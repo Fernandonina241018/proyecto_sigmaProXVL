@@ -15,10 +15,10 @@ var _V = {
 };
 
 // ══ CONSTANTS ════════════════════════════════════════════════════
-var _V_ACC = '#2f81f7';
-var _V_ACC2 = '#58a6ff';
-var _V_ACCL = 'rgba(47,129,247,.25)';
-var _V_SEP = 'rgba(255,255,255,.06)';
+var _V_ACC = 'currentColor';
+var _V_ACC2 = 'currentColor';
+var _V_ACCL = 'currentColor';
+var _V_SEP = 'currentColor';
 
 var _V_PALETTES = [
   { id: 'violet', lbl: 'Azul', c: ['#2f81f7','#58a6ff','#a5d6ff','#1f6feb','#cae8ff'] },
@@ -251,7 +251,38 @@ function _V_injectCSS() {
     + '.viz-root .tbtn-dropdown-item{width:100%;text-align:left;padding:8px 12px;background:transparent;border:none;color:var(--t1);font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px}'
     + '.viz-root .tbtn-dropdown-item:hover{background:var(--bg3)}'
     + '.viz-root .tbtn-dropdown.open .tbtn-dropdown-menu{display:block}'
-    + '.viz-root .tbtn-dropdown.open .tbtn{background:var(--bg4);color:var(--t1)}';
+    + '.viz-root .tbtn-dropdown.open .tbtn{background:var(--bg4);color:var(--t1)}'
+    + '.viz-root .tbtn-acc{background:var(--bg3);color:var(--t2);border-color:var(--sep)}'
+    + '.viz-root .tbtn-acc:hover{background:var(--bg4);color:var(--t1)}'
+    + '.viz-root .viz-tabs{overflow-x:auto;scrollbar-width:none}'
+    + '.viz-root .viz-tabs::-webkit-scrollbar{display:none}'
+    + '@media (max-width:640px){.viz-root .toolbar{flex-wrap:wrap}.viz-root .toolbar-info{flex-basis:100%}.viz-root .tbtn{white-space:nowrap}.viz-root .viz-options{grid-template-columns:repeat(2,minmax(0,1fr))}}'
+    // ── Ola 1: chrome sobrio, miniaturas neutras, un solo acento ──
+    + '.viz-root .sec-hdr-label{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--t2)}'
+    + '.viz-root .viz-card-title{font-size:14px;font-weight:600;letter-spacing:0}'
+    + '.viz-root .viz-card-sub{font-size:11.5px}'
+    + '.viz-root .viz-card-icon{width:32px;height:32px;border:1px solid var(--sep);border-radius:8px;background:var(--bg3);color:var(--t2)}'
+    + '.viz-root .viz-collapse{width:28px;height:28px;border-radius:6px;border-color:transparent;background:transparent}'
+    + '.viz-root .viz-tabs{border-radius:8px;padding:3px}'
+    + '.viz-root .viz-tab{font-size:11px;font-weight:500;padding:7px 6px}'
+    + '.viz-root .viz-option{min-height:96px;border-radius:10px;box-shadow:none;transition:background .15s,border-color .15s,color .15s}'
+    + '.viz-root .viz-option:hover{transform:none;background:var(--bg3);border-color:var(--sep)}'
+    + '.viz-root .viz-option:hover svg{transform:none}'
+    + '.viz-root .viz-option svg{color:var(--t3)}'
+    + '.viz-root .viz-option[aria-pressed="true"]{box-shadow:none}'
+    + '.viz-root .viz-option[aria-pressed="true"] svg{color:var(--acc)}'
+    + '.viz-root .viz-option-label{font-size:11px;font-weight:500}'
+    + '.viz-root .ct:hover{transform:none}'
+    + '.viz-root .gal-label{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--t3)}'
+    + '.viz-root .chart-type-tag{background:none;padding:0;font-size:11px;font-weight:500;letter-spacing:0;color:var(--t3)}'
+    + '.viz-root .btn-prim:hover{box-shadow:none}'
+    + '.viz-root .empty-icon{width:52px;height:52px;border:1px solid var(--sep);border-radius:50%;background:var(--bg3);color:var(--t3)}'
+    + '.viz-root .empty-icon svg{width:22px;height:22px}'
+    + '.viz-root .empty-state h3{font-size:15px;font-weight:600}'
+    + '.viz-root .empty-state p{font-size:12px;line-height:1.6;color:var(--t3)}'
+    + '.viz-root .empty-steps{gap:14px}'
+    + '.viz-root .estep{flex-direction:row;gap:6px;min-width:0;padding:0;border:0;background:none;font-size:11px;color:var(--t3)}'
+    + '.viz-root .estep-num{width:auto;height:auto;border-radius:0;background:none;font-family:var(--font-mono);font-size:10px;font-weight:400;color:var(--t2)}';
   var style = document.createElement('style');
   style.textContent = css;
   document.head.appendChild(style);
@@ -270,8 +301,8 @@ function _V_svgHistograma() { return _V_svg('<rect x="2" y="27" width="6" height
 function _V_svgDispersion() { return _V_svg([[5,30],[9,24],[14,28],[18,18],[22,25],[26,14],[30,21],[34,10],[38,18],[43,7]].map(function(p){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.5" fill="' + _V_ACC + '" opacity=".8"/>'; }).join('')); }
 function _V_svgLinealidad() { return _V_svg([[4,31],[8,26],[13,24],[18,20],[23,18],[28,15],[33,11],[38,9]].map(function(p){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="' + _V_ACC + '" opacity=".7"/>'; }).join('') + '<line x1="2" y1="33" x2="46" y2="6" stroke="' + _V_ACC2 + '" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>'); }
 function _V_svgBurbuja() { return _V_svg('<circle cx="12" cy="24" r="7" fill="' + _V_ACC + '" opacity=".55"/><circle cx="32" cy="13" r="10" fill="' + _V_ACC + '" opacity=".45"/><circle cx="40" cy="27" r="4" fill="' + _V_ACC + '" opacity=".7"/><circle cx="20" cy="29" r="3" fill="' + _V_ACC2 + '" opacity=".8"/><circle cx="22" cy="10" r="5" fill="' + _V_ACC + '" opacity=".5"/>'); }
-function _V_svgCircular() { return _V_svg('<circle cx="24" cy="18" r="14" fill="none" stroke="' + _V_ACCL + '" stroke-width="14"/><circle cx="24" cy="18" r="14" fill="none" stroke="' + _V_ACC + '" stroke-width="14" stroke-dasharray="36 52" stroke-dashoffset="0"/><circle cx="24" cy="18" r="14" fill="none" stroke="' + _V_ACC2 + '" stroke-width="14" stroke-dasharray="22 66" stroke-dashoffset="-36"/><circle cx="24" cy="18" r="14" fill="none" stroke="rgba(47,129,247,.5)" stroke-width="14" stroke-dasharray="14 74" stroke-dashoffset="-58"/>'); }
-function _V_svgDona() { return _V_svg('<circle cx="24" cy="18" r="13" fill="none" stroke="' + _V_ACC + '" stroke-width="8" stroke-dasharray="36 46" stroke-dashoffset="0"/><circle cx="24" cy="18" r="13" fill="none" stroke="' + _V_ACC2 + '" stroke-width="8" stroke-dasharray="24 58" stroke-dashoffset="-36"/><circle cx="24" cy="18" r="13" fill="none" stroke="rgba(47,129,247,.45)" stroke-width="8" stroke-dasharray="16 66" stroke-dashoffset="-60"/><circle cx="24" cy="18" r="7" fill="#1a1a30"/>'); }
+function _V_svgCircular() { return _V_svg('<circle cx="24" cy="18" r="14" fill="none" stroke="' + _V_ACCL + '" stroke-width="14"/><circle cx="24" cy="18" r="14" fill="none" stroke="' + _V_ACC + '" stroke-width="14" stroke-dasharray="36 52" stroke-dashoffset="0"/><circle cx="24" cy="18" r="14" fill="none" stroke="' + _V_ACC2 + '" stroke-width="14" stroke-dasharray="22 66" stroke-dashoffset="-36"/><circle cx="24" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="14" stroke-dasharray="14 74" stroke-dashoffset="-58"/>'); }
+function _V_svgDona() { return _V_svg('<circle cx="24" cy="18" r="13" fill="none" stroke="' + _V_ACC + '" stroke-width="8" stroke-dasharray="36 46" stroke-dashoffset="0"/><circle cx="24" cy="18" r="13" fill="none" stroke="' + _V_ACC2 + '" stroke-width="8" stroke-dasharray="24 58" stroke-dashoffset="-36"/><circle cx="24" cy="18" r="13" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="16 66" stroke-dashoffset="-60"/><circle cx="24" cy="18" r="7" fill="none"/>'); }
 function _V_svgPolar() { return _V_svg('<circle cx="24" cy="18" r="14" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/><circle cx="24" cy="18" r="8" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/><circle cx="24" cy="18" r="14" fill="none" stroke="' + _V_ACC + '" stroke-width="14" stroke-dasharray="20 68" stroke-dashoffset="0" opacity=".6"/><circle cx="24" cy="18" r="14" fill="none" stroke="' + _V_ACC2 + '" stroke-width="11" stroke-dasharray="16 72" stroke-dashoffset="-25" opacity=".5"/><circle cx="24" cy="18" r="14" fill="none" stroke="' + _V_ACCL + '" stroke-width="8" stroke-dasharray="12 76" stroke-dashoffset="-48" opacity=".7"/>'); }
 function _V_svgRadar() { return _V_svg('<polygon points="24,4 38,14 33,30 15,30 10,14" fill="' + _V_ACCL + '" stroke="' + _V_ACC + '" stroke-width="1.5"/><polygon points="24,10 33,17 29,27 19,27 15,17" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>' + [['24,4'],['38,14'],['33,30'],['15,30'],['10,14']].map(function(p){ var coords = p[0].split(','); return '<circle cx="' + coords[0] + '" cy="' + coords[1] + '" r="2.5" fill="' + _V_ACC2 + '"/>'; }).join('')); }
 function _V_svgControl() { return _V_svg('<polyline points="2,28 8,22 14,26 20,14 26,20 32,8 38,16 44,12" stroke="' + _V_ACC + '" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +

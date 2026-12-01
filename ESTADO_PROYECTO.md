@@ -90,6 +90,34 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-01 (375): Diseño — Ola 0/1 (unslop): shell grafito + Datos/Análisis/Visualización
+
+**Qué:** se aplicó la primera ola de la auditoría de diseño (unslop) para llevar la app a una dirección de instrumento de laboratorio: grafito, un solo acento y los datos como protagonistas.
+- **Tipografía y tokens:** IBM Plex Sans (variable) + IBM Plex Mono self-hosted en `fonts/` (OFL), tokens de grafito, texto y estados semánticos tonificados. Un solo acento azul; sin degradados ni glows en el shell.
+- **Shell:** barra superior de 40 px, menús visibles en español (se conservan `data-menu`/`data-submenu`), sidebar densa de 34 px con iconos SVG del sprite y sin descripciones truncadas, pestañas planas con scroll, un solo título de página, barra inferior como regla graduada de pasos, perfil compacto a la derecha y banner de espacio de datos oculto.
+- **Datos:** tabla con números alineados a la derecha y figuras tabulares, marca de tipo solo para columnas numéricas, toolbar con un único botón primario y estado vacío útil.
+- **Análisis:** resumen n / p / α / decisión como certificado, estado vacío nuevo y EDA con header, KPIs y tablas en tokens; se retiró el título duplicado del EDA dentro del resultado.
+- **Visualización:** miniaturas SVG neutras (el acento aparece solo al seleccionar), barra de galería sobria, toolbar sin emoji, acciones secundarias neutras y corrección del overflow en móvil.
+- **Copy:** sin emoji en el shell; se retiró “Statistical Analysis” de la UI visible y se normalizó el español.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `fonts/*` | IBM Plex Sans/Mono + licencia OFL |
+| `css/core/indexx.css` | +720 líneas: tokens, tipografía, shell, Datos, certificado de Análisis, Visualización y tema claro |
+| `css/core/eda-dashboard.css` | Overrides EDA en tokens |
+| `indexx.html` | Sprite de iconos, marca, menús en español, footer SVG y tema SVG |
+| `js/core/indexx-ui.js` | Iconos de página SVG, tabs sin emoji, perfil a la derecha, paneles Datos/Análisis/Visualización |
+| `js/core/indexx-datos.js` | Tabla: tipos discretos, columnas numéricas alineadas, badge neutro |
+| `js/core/indexx-viz.js` | Miniaturas en `currentColor`, toolbar sin emoji y media query móvil |
+| `js/core/indexx-trabajo.js` | Copy de ayuda: menú Análisis |
+
+No se renombraron IDs ni `data-*`; los contratos de test y `docs/MAPA_DISENO.md` se mantienen.
+
+**Verificación:** `npm run preflight` OK: frontend 75 archivos / 1315 tests, backend 154 tests y E2E 18/18. Capturas before/after en `/tmp/opencode/audit/v2` (login, Datos, Análisis, Visualización, tema claro y móvil).
+
+**Pendiente:** Olas 2–4 (Reportes/Firma, ML/Auditoría/Usuarios/Dispositivos, Auth/área/Validaciones), el crash de Modelo Stats (`n_rows`) y el ancho de 160 px de ML quedan fuera de esta ola.
+
 ### 2026-12-01 (374): UX de URS/riesgo y aviso de borradores software sin Código
 
 **Qué:** se completan los pendientes de UX del schema.

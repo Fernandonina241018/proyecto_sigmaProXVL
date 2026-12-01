@@ -24,7 +24,7 @@ comportamientos. Última actualización: 2026-11-28 (P1-A…P1-J).
 | Motion | `--motion-fast .15s`, `--motion-base .22s`, `--ease-standard` |
 | Breakpoints | 640/768/1024/1100 documentados; CSS no permite `var()` en `@media` |
 
-Regla: **no introducir hex nuevos**; si falta un color, se añade token.
+Regla: el color se declara solo en los tokens de `:root`; los componentes usan `var(--...)`. No introducir hex sueltos en componentes.
 
 ## 2. Componentes
 
@@ -55,13 +55,13 @@ Estados iniciales: Trabajo solo "Hoja de Trabajo" colapsada; Reportes solo
 
 ## 3. Reglas "sobrio"
 
-1. Un solo acento (azul `#2f81f7` / `#0969da` en claro); degradados solo en el botón primario.
+1. Un solo acento (azul `#2f81f7` / `#1f6feb` en claro); sin degradados en el chrome.
 2. Máximo dos niveles de sombra (`--shadow-sm`, `--shadow-md`).
-3. Radios de la escala (6/8/12/16/20).
-4. Títulos 13.5–14 px / 750; subtítulos 10.5 px.
+3. Radios de la escala (6/8/12/16/20); controles 8, cards 12.
+4. Títulos 14 px / 600; subtítulos 11.5–12 px.
 5. Sin `translateY` en contenedores grandes (solo hover de opciones pequeñas).
 6. Color de estado en punto, badge o borde; nunca fondo completo saturado.
-7. Emoji solo como icono funcional; el resto SVG stroke `--icon-stroke`.
+7. El shell usa SVG stroke 1.6 del sprite; sin emoji en el chrome.
 
 ## 4. Módulo estadístico (F1/F2 aplicado)
 
@@ -181,5 +181,17 @@ Estados iniciales: Trabajo solo "Hoja de Trabajo" colapsada; Reportes solo
 ### Pendiente
 
 - Consolidación de navegaciones, variantes de modal y emoji: se mantienen por rol/identidad; no hay rediseño pendiente de F3/F4.
+
+## 11. Ola 0/1 — dirección unslop (2026-12-01)
+
+- **Dirección:** instrumento de laboratorio, no dashboard genérico. Carácter exacto y sereno; mundo de grafito, acero mate y papel certificado; firma: regla graduada en el workflow y cifras en mono tabular.
+- **Tipografía:** IBM Plex Sans (variable) + IBM Plex Mono self-hosted (`fonts/`, OFL). `--font-display`, `--font-body`, `--font-mono`; los números de resultados, tablas y metadatos usan mono.
+- **Tokens:** `indexx.css` define el grafito y su variante clara. Un solo acento (`--accent`, `--accent-fill`); estados `--ok/--warn/--danger` tonificados; `--hairline` para separadores. Sin degradados, glows ni sombras de color en el shell.
+- **Shell:** barra superior de 40 px con marca Σ y menús en español (los `data-menu`/`data-submenu` no cambian); sidebar plana de 236 px con filas de 34 px e iconos `i-page-*`; pestañas de 38 px con scroll; un solo título visible (`#paneLeft .pane-header` oculto en desktop); barra inferior de 40 px con ticks; perfil compacto a la derecha; `#datasetOwnerBanner` oculto.
+- **Datos:** `.datos-toolbar` + `.datos-count` + `.datos-empty`; tabla con `.data-type` solo en numéricas y celdas `.num` alineadas a la derecha en mono. El badge de filas es texto mono, no una píldora.
+- **Análisis:** `.anl-result-summary` es un certificado de 4 celdas (n / p / α / decisión); `.anl-empty` reemplaza el emoji y el borde punteado. El EDA conserva su lógica y toma tokens desde `eda-dashboard.css`; el título interno se oculta dentro del resultado para no duplicar.
+- **Visualización:** `.viz-gallery-bar`; miniaturas SVG en `currentColor` (acento solo en la opción seleccionada); toolbar con acciones neutras y sin emoji.
+- **Reglas:** no renombrar IDs ni `data-*`; mantener ambos temas; no volver a introducir emoji en el shell; las descripciones de la nav se ocultan (siguen en el DOM para el tooltip del rail).
+- **Pendiente:** olas 2–4 (Reportes/Firma, ML/Auditoría/Usuarios/Dispositivos, Auth/área/Validaciones).
 
 Cada fase va en commit propio y con `npx vitest run` + `backend npm test` verdes.

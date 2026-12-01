@@ -229,51 +229,15 @@ function mountPerfilNotch() {
     b.style.transform = 'translateX(-50%)';
     if (b.parentNode !== valShell) valShell.appendChild(b);
   } else {
-    // Estadística: borde superior de la ventana (titlebar), no sobre las pestañas.
+    // Estadística: acción compacta al borde derecho de la barra superior.
     var titlebar = document.querySelector('.titlebar');
     var titlebarVisible = titlebar && getComputedStyle(titlebar).display !== 'none';
-    var menu = document.querySelector('.menubar');
-    var centered = false;
-    if (titlebarVisible && menu) {
-      var center = window.innerWidth / 2;
-      var notchLeft = center - 58;
-      var notchRight = center + 58;
-      var items = menu.querySelectorAll('.menu-item');
-      var firstAfter = null;
-      for (var i = 0; i < items.length; i++) {
-        if (items[i].getBoundingClientRect().right > notchLeft) { firstAfter = items[i]; break; }
-      }
-      if (firstAfter) {
-        var gap = Math.round((notchRight + 6) - firstAfter.getBoundingClientRect().left);
-        if (gap > 0) {
-          var sp = document.createElement('span');
-          sp.id = 'sigma-notch-spacer';
-          sp.setAttribute('aria-hidden', 'true');
-          sp.style.cssText = 'display:block;flex:0 0 ' + gap + 'px;width:' + gap + 'px;height:1px;align-self:center;pointer-events:none';
-          menu.insertBefore(sp, firstAfter);
-          if (menu.scrollWidth > menu.clientWidth + 1) {
-            sp.remove();
-          } else {
-            centered = true;
-          }
-        }
-      } else {
-        centered = true;
-      }
-    }
     b.style.position = 'fixed';
-    b.style.top = Math.round(titlebarVisible ? titlebar.getBoundingClientRect().top : mainApp.getBoundingClientRect().top) + 'px';
+    b.style.top = Math.round((titlebarVisible ? titlebar.getBoundingClientRect().top : mainApp.getBoundingClientRect().top) + 5) + 'px';
     b.style.zIndex = '60';
-    if (centered) {
-      b.style.left = '50%';
-      b.style.right = 'auto';
-      b.style.transform = 'translateX(-50%)';
-    } else {
-      // Sin hueco central: borde derecho, fuera de pestañas y menús.
-      b.style.left = 'auto';
-      b.style.right = '12px';
-      b.style.transform = 'none';
-    }
+    b.style.left = 'auto';
+    b.style.right = '10px';
+    b.style.transform = 'none';
     if (b.parentNode !== document.body) document.body.appendChild(b);
   }
 }
@@ -872,17 +836,6 @@ var leftPanels = {
     '</div>';
   },
   analisis: function() { 
-      var categoryNames = {
-        descriptiva: '📊 Descriptiva',
-        hipotesis: '⚖️ Hipótesis',
-        correlacion: '🔗 Correlación',
-        regresion: '📈 Regresión',
-        noParametricos: '📉 No Paramétricos',
-        multivariado: '📦 Multivariado'
-      };
-      var catLabel = categoryNames[analisisSelectedCategory] || '📊 Descriptiva';
-      var catIcon = catLabel.split(' ')[0];
-      var catText = catLabel.substring(2);
       var lastTest = analisisLastResult ? analisisLastResult.testName : '—';
       var lastPVal = (typeof formatPValue === 'function') ? formatPValue(analisisLastResult ? analisisLastResult.pValue : null) : '—';
       var lastAlpha = analisisLastResult && analisisLastResult.alfa != null ? analisisLastResult.alfa : '—';
@@ -900,12 +853,10 @@ var leftPanels = {
       var selectedTestsHtml = '';
       if (selectedTests.length > 0) {
         selectedTests.forEach(function(t) {
-          var _cfgT = (typeof getEstadisticoConfig === 'function') ? getEstadisticoConfig(t) : null;
-          var icon = _cfgT && _cfgT.icono ? _cfgT.icono : '📊';
           var isCurrent = analisisSelectedTest === t ? ' active' : '';
           selectedTestsHtml += '<div class="info-item anl-test' + isCurrent + '">' +
             '<span class="anl-test-ok">✓</span>' +
-            '<span class="anl-test-name">' + icon + ' ' + t + '</span>' +
+            '<span class="anl-test-name">' + t + '</span>' +
           '</div>';
         });
       } else {
@@ -936,7 +887,7 @@ var leftPanels = {
         '<div class="anl-flags">' +
           '<label class="anl-check"><input type="checkbox" id="colForceInclude" onchange="columnAnalysisConfig.forceInclude=this.checked"> Forzar</label>' +
           '<label class="anl-check"><input type="checkbox" id="colImputeMissing" onchange="columnAnalysisConfig.imputeMissing=this.checked"> Imputar</label>' +
-          '<button class="anl-icon-btn" type="button" onclick="showColumnExclusionModal()" title="Excluir columnas" aria-label="Excluir columnas">🚫</button>' +
+          '<button class="anl-icon-btn" type="button" onclick="showColumnExclusionModal()" title="Excluir columnas" aria-label="Excluir columnas"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg></button>' +
         '</div>' +
         '<div id="analisisExcludedTags" class="anl-tags"></div>' +
         '<div class="anl-focus-note">El análisis queda ligado a esta hoja: si cambias de dataset, se descarta.</div>';
@@ -1241,15 +1192,17 @@ var rightPanels = {
   },
 
   datos: function() {
-    return '<div style="display:flex;flex-direction:column;height:100%;overflow:hidden" id="datosRightPanel">' +
-      '<div style="padding:10px 16px;border-bottom:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;gap:10px;background:var(--card-bg)">' +
-        '<span style="font-size:16px">👁️</span>' +
-        '<span style="font-size:14px;font-weight:600;color:var(--text-primary);flex:1">Vista Previa del Dataset</span>' +
-        '<span class="page-card-badge" id="datosRecordBadge" style="background:var(--item-bg);color:var(--text-muted)">Sin datos</span>' +
-        '<div style="display:flex;gap:6px">' +
-          '<button class="btn btn-secondary" style="font-size:11px;padding:4px 10px" id="btnFilterRows">🔍 Filtrar</button>' +
-          '<button class="btn btn-primary" style="font-size:12px;padding:4px 10px" id="btnSendToTrabajo" title="Enviar a Hoja de Trabajo">📋 Trabajo</button>' +
-          '<button class="btn btn-primary" style="font-size:12px;padding:4px 10px" id="btnExport">↓ Exportar</button>' +
+    return '<div id="datosRightPanel">' +
+      '<div class="datos-toolbar">' +
+        '<div class="datos-preview-title">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-eye"/></svg>' +
+          'Vista previa' +
+        '</div>' +
+        '<span class="datos-count" id="datosRecordBadge">Sin datos</span>' +
+        '<div class="datos-toolbar-actions">' +
+          '<button class="btn btn-secondary btn-sm" id="btnFilterRows"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-filter"/></svg>Filtrar</button>' +
+          '<button class="btn btn-primary btn-sm" id="btnSendToTrabajo" title="Enviar a Hoja de Trabajo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-page-trabajo"/></svg>Trabajo</button>' +
+          '<button class="btn btn-secondary btn-sm" id="btnExport"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-download"/></svg>Exportar</button>' +
         '</div>' +
       '</div>' +
       '<div id="datosFilterBar" style="display:none"></div>' +
@@ -1260,10 +1213,10 @@ var rightPanels = {
             '<tbody id="datosTableBody"></tbody>' +
           '</table>' +
         '</div>' +
-        '<div id="datosEmptyState" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:40px;color:var(--text-muted)">' +
-          '<div style="font-size:36px">📭</div>' +
-          '<div style="font-size:13px;color:var(--text-muted)">Sin datos cargados</div>' +
-          '<div style="font-size:11px">Usa el panel izquierdo para cargar un archivo CSV, JSON o Excel</div>' +
+        '<div id="datosEmptyState" class="datos-empty">' +
+          '<div class="datos-empty-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-upload"/></svg></div>' +
+          '<div class="datos-empty-title">Sin dataset</div>' +
+          '<p>Importá un archivo CSV, Excel o JSON desde el panel de la izquierda.</p>' +
         '</div>' +
       '</div>' +
       '<div class="pagination-bar" id="datosPaginationBar" style="display:none">' +
@@ -1287,9 +1240,9 @@ var rightPanels = {
       return '<div class="page-body anl-results-scope">' +
         '<div class="anl-result-head">' +
           '<span class="anl-result-title">' + escapeHtml(testLabel) + '</span>' +
-          '<span class="anl-result-origin" title="Hoja que originó este análisis">📋 ' + escapeHtml(_originName || 'Sin hoja') + '</span>' +
+          '<span class="anl-result-origin" title="Hoja que originó este análisis">' + escapeHtml(_originName || 'Sin hoja') + '</span>' +
           '<div class="anl-result-actions">' +
-            '<button class="btn btn-secondary anl-btn" onclick="analisisResultContent=null;analisisSelectedTest=null;loadPage(&#39;analisis&#39;)">✕ Cerrar resultado</button>' +
+            '<button class="btn btn-secondary anl-btn" onclick="analisisResultContent=null;analisisSelectedTest=null;loadPage(&#39;analisis&#39;)">Cerrar resultado</button>' +
           '</div>' +
         '</div>' +
         '<div class="anl-result-summary">' +
@@ -1317,29 +1270,25 @@ var rightPanels = {
     
     // 3. Estado inicial / carga (wrapper con tres secciones solapadas)
     return '<div class="page-body">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
-        '<span style="font-size:12px;color:var(--text-muted)">Selecciona un test desde el menú Statistical Analysis</span>' +
-      '</div>' +
       // Wrapper con tres secciones que se solapan
       '<div id="analisis-content-wrapper" class="analisis-wrapper" style="flex:1;position:relative;overflow:hidden">' +
         // MAIN 1: Estado inicial (sin analíticos seleccionados)
         '<div class="analisis-main analisis-main-initial" style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:20px' + (analisisSelectedTest ? ';display:none' : '') + '">' +
-          '<div style="text-align:center;color:var(--text-faint);padding:40px;border:2px dashed var(--border);border-radius:8px;width:100%;max-width:600px">' +
-            '<div style="font-size:48px;margin-bottom:16px">📊</div>' +
-            '<div style="font-size:16px;font-weight:500;color:var(--text-muted);margin-bottom:8px">Área de Análisis</div>' +
-            '<div style="font-size:12px;color:var(--text-faint)">Selecciona tests desde el menú Statistical Analysis</div>' +
-            '<div style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
-              '<span class="badge" style="background:var(--card-bg)">1. Seleccionar</span>' +
-              '<span class="badge" style="background:var(--card-bg)">2. Ejecutar</span>' +
-              '<span class="badge" style="background:var(--card-bg)">3. Ver resultados</span>' +
+          '<div class="anl-empty">' +
+            '<div class="anl-empty-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-page-analisis"/></svg></div>' +
+            '<h3>Sin análisis todavía</h3>' +
+            '<p>Elegí un test en el menú Análisis, configuralo y ejecutalo. El resultado queda acá con sus métricas y su decisión.</p>' +
+            '<div class="anl-empty-steps">' +
+              '<span><b>01</b> Elegir test</span>' +
+              '<span><b>02</b> Ejecutar</span>' +
+              '<span><b>03</b> Revisar</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
         // MAIN 2: Estado de carga/ejecución (cuando hay test seleccionado pero sin resultado)
         '<div class="analisis-main analisis-main-loading" style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:20px' + (analisisSelectedTest && !analisisResultContent ? '' : ';display:none') + '">' +
           '<div style="text-align:center;padding:40px;width:100%;max-width:500px">' +
-            '<div style="font-size:32px;margin-bottom:16px">⏳</div>' +
-            '<div style="font-size:16px;font-weight:500;color:var(--text-muted);margin-bottom:8px">Ejecutando: ' + (analisisSelectedTest || '...') + '</div>' +
+            '<div style="font-size:15px;font-weight:500;color:var(--text-muted);margin-bottom:8px">Ejecutando: ' + (analisisSelectedTest || '...') + '</div>' +
             '<div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin:16px 0">' +
               '<div style="height:100%;width:30%;background:var(--accent);animation:analisis-loading 1.5s infinite"></div>' +
             '</div>' +
@@ -1350,9 +1299,9 @@ var rightPanels = {
           '<div class="anl-result-inline anl-results-scope" style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:20px">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)">' +
               '<span style="font-size:14px;font-weight:600;color:var(--text-primary)">' + (analisisLastResult ? analisisLastResult.testName : 'Resultado') + '</span>' +
-              '<span class="anl-result-origin" title="Hoja que originó este análisis">📋 ' + escapeHtml((analisisResultOrigin && analisisResultOrigin.name) || (getCurrentSheet() ? getCurrentSheet().name : 'Sin hoja')) + '</span>' +
+              '<span class="anl-result-origin" title="Hoja que originó este análisis">' + escapeHtml((analisisResultOrigin && analisisResultOrigin.name) || (getCurrentSheet() ? getCurrentSheet().name : 'Sin hoja')) + '</span>' +
               '<div style="display:flex;gap:6px">' +
-                '<button class="btn btn-secondary" style="font-size:11px;padding:4px 8px" onclick="analisisResultContent=null;analisisSelectedTest=null;loadPage(&#39;analisis&#39;)">✕ Cerrar</button>' +
+                '<button class="btn btn-secondary" style="font-size:11px;padding:4px 8px" onclick="analisisResultContent=null;analisisSelectedTest=null;loadPage(&#39;analisis&#39;)">Cerrar</button>' +
               '</div>' +
             '</div>' +
             '<div>' + (analisisResultContent || '<div style="color:var(--text-faint)">Sin resultados</div>') + '</div>' +
@@ -1363,24 +1312,19 @@ var rightPanels = {
     '</div>';
   },
   visualizacion: function() { return '<div class="page-body viz-root" style="display:flex;flex-direction:column;height:100%;padding:0;overflow:hidden">' +
-    '<div class="hdr" style="display:flex;align-items:center;gap:10px;padding:11px 18px;border-bottom:1px solid var(--sep);background:var(--bg1);flex-shrink:0">' +
-      '<span style="font-size:18px">📊</span>' +
-      '<div class="hdr-title" style="font-size:14px;font-weight:700;letter-spacing:-.2px">Visualización</div>' +
-      '<div style="font-size:10px;padding:2px 9px;border-radius:99px;background:var(--accDim);color:var(--acc2);font-weight:700;letter-spacing:.6px">MÓDULO</div>' +
-      '<div style="margin-left:auto;display:flex;align-items:center;gap:8px">' +
-        '<div style="font-size:11px;color:var(--t3);display:flex;align-items:center;gap:4px">Gráficos guardados: <strong id="vizGalCount" style="color:var(--t2);font-weight:600">0</strong></div>' +
-        '<button class="viz-clear-btn" id="vizGalClear" type="button" onclick="vizClearGallery()" title="Borrar todos los gráficos guardados" aria-label="Borrar todos los gráficos guardados">' +
-          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>' +
-          '<span>Borrar todo</span>' +
-        '</button>' +
-      '</div>' +
+    '<div class="viz-gallery-bar">' +
+      '<div class="viz-gallery-meta">Gráficos guardados <strong id="vizGalCount">0</strong></div>' +
+      '<button class="viz-clear-btn" id="vizGalClear" type="button" onclick="vizClearGallery()" title="Borrar todos los gráficos guardados" aria-label="Borrar todos los gráficos guardados">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>' +
+        '<span>Borrar todo</span>' +
+      '</button>' +
     '</div>' +
-    '<div class="gallery" id="vizGallery"><div class="gal-label">Gráficos Guardados 📈</div></div>' +
+    '<div class="gallery" id="vizGallery"><div class="gal-label">Gráficos guardados</div></div>' +
     '<div class="chart-area">' +
       '<div class="empty-state" id="vizEmptyState">' +
-        '<div class="empty-icon">📈</div>' +
+        '<div class="empty-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-page-visualizacion"/></svg></div>' +
         '<h3>Sin gráfico activo</h3>' +
-        '<p>Configura las opciones en el panel izquierdo y pulsa Renderizar para generar tu visualización</p>' +
+        '<p>Elegí tipo, variables y estilo en el panel izquierdo; después, Renderizar.</p>' +
         '<div class="empty-steps">' +
           '<div class="estep"><div class="estep-num">1</div>Tipo</div>' +
           '<div class="estep"><div class="estep-num">2</div>Variables</div>' +
@@ -1403,13 +1347,13 @@ var rightPanels = {
       '</span>' +
       '<button class="tbtn" onclick="vizExportPNG()">PNG</button>' +
       '<div class="tbtn-dropdown">' +
-        '<button class="tbtn" onclick="vizDownloadGallery()" title="Descargar galería completa">📦 Galery</button>' +
+        '<button class="tbtn" onclick="vizDownloadGallery()" title="Descargar galería completa">Galería</button>' +
         '<div class="tbtn-dropdown-menu" id="vizDownloadMenu">' +
-          '<button class="tbtn-dropdown-item" onclick="vizDownloadGalleryZip()" style="width:100%;text-align:left;padding:8px 12px;background:transparent;border:none;color:var(--t1);font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px" onmouseover="this.style.background=\'var(--bg3)\'" onmouseout="this.style.background=\'transparent\'"><span>🗜️</span> Descargar ZIP (JPEGs)</button>' +
-          '<button class="tbtn-dropdown-item" onclick="vizDownloadGalleryPDF()" style="width:100%;text-align:left;padding:8px 12px;background:transparent;border:none;color:var(--t1);font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px" onmouseover="this.style.background=\'var(--bg3)\'" onmouseout="this.style.background=\'transparent\'"><span>📄</span> Descargar PDF</button>' +
+          '<button class="tbtn-dropdown-item" onclick="vizDownloadGalleryZip()" style="width:100%;text-align:left;padding:8px 12px;background:transparent;border:none;color:var(--t1);font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px" onmouseover="this.style.background=\'var(--bg3)\'" onmouseout="this.style.background=\'transparent\'">Descargar ZIP (JPEGs)</button>' +
+          '<button class="tbtn-dropdown-item" onclick="vizDownloadGalleryPDF()" style="width:100%;text-align:left;padding:8px 12px;background:transparent;border:none;color:var(--t1);font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px" onmouseover="this.style.background=\'var(--bg3)\'" onmouseout="this.style.background=\'transparent\'">Descargar PDF</button>' +
         '</div>' +
       '</div>' +
-      '<button class="tbtn tbtn-acc" onclick="vizToggleFS()">⛶ Pantalla completa</button>' +
+      '<button class="tbtn" onclick="vizToggleFS()">Pantalla completa</button>' +
     '</div>' +
   '</div>'; },
   reportes: function() { return '<div class="page-body"><div id="reportes-editor-container"></div></div>'; },
@@ -1457,7 +1401,7 @@ function loadPage(name, _retry) {
     if (!window.__sigmaPageLoading[name]) {
       window.__sigmaPageLoading[name] = true;
       try {
-        rightPaneBody.innerHTML = '<div class="page-body"><div style="padding:28px;color:var(--text-faint);font-size:13px">⏳ Cargando ' + (pageTitles[name] || name) + '…</div></div>';
+        rightPaneBody.innerHTML = '<div class="page-body"><div style="padding:28px;color:var(--text-faint);font-size:13px">Cargando ' + (pageTitles[name] || name) + '…</div></div>';
       } catch (e) {}
       window.__sigmaLoadGroup(_grp).then(function() {
         delete window.__sigmaPageLoading[name];
@@ -1474,7 +1418,7 @@ function loadPage(name, _retry) {
   var pageTab = tabbar.querySelector('[data-page-tab="' + name + '"]');
   if (!pageTab) {
     pageTab = document.createElement('div'); pageTab.className = 'tab'; pageTab.dataset.pageTab = name;
-    pageTab.innerHTML = '<span class="tab-icon" aria-hidden="true">' + pageIcons[name] + '</span> ' + pageTitles[name] + ' <span class="tab-close" aria-hidden="true">×</span>';
+    pageTab.innerHTML = pageTitles[name] + ' <span class="tab-close" aria-hidden="true">×</span>';
     tabbar.insertBefore(pageTab, tabbar.querySelector('.tabbar-spacer'));
     initTabEl(pageTab);
     pageTab.querySelector('.tab-close').addEventListener('click', function(e){ closeTab(pageTab, e); });
@@ -1554,6 +1498,26 @@ document.querySelector('.sidebar-nav')?.addEventListener('click', function(e) {
   if (item) loadPage(item.dataset.page);
 });
 
+// ── Iconos de página (sprite SVG; reemplaza los emoji del registro) ──
+var PAGE_ICON_SYMBOL = {
+  datos: 'i-page-datos',
+  trabajo: 'i-page-trabajo',
+  analisis: 'i-page-analisis',
+  visualizacion: 'i-page-visualizacion',
+  reportes: 'i-page-reportes',
+  firmarReporte: 'i-page-firmar',
+  ml: 'i-page-ml',
+  'modelo-estadistico': 'i-page-modelo',
+  auditoria: 'i-page-auditoria',
+  usuarios: 'i-page-usuarios',
+  dispositivos: 'i-page-dispositivos'
+};
+function pageIconSvg(pageId) {
+  var symbol = PAGE_ICON_SYMBOL[pageId];
+  if (!symbol) return '';
+  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#' + symbol + '"/></svg>';
+}
+
 // ── Sidebar nav (generada desde SIGMA_PAGES) ──
 function buildSidebarNav() {
   var nav = document.querySelector('.sidebar-nav');
@@ -1576,7 +1540,7 @@ function buildSidebarNav() {
       var icon = document.createElement('span');
       icon.className = 'nav-icon';
       icon.setAttribute('aria-hidden', 'true');
-      icon.textContent = p.icon;
+      icon.innerHTML = pageIconSvg(p.id);
       var tx = document.createElement('span');
       tx.className = 'snav-tx';
       var name = document.createElement('b');
@@ -1606,7 +1570,7 @@ function buildRibbonNavPopup() {
   document.querySelectorAll('.snav-card[data-page]').forEach(function(item) {
     var page = item.dataset.page;
     if (typeof _getAllowedPages === 'function' && _getAllowedPages().indexOf(page) === -1) return;
-    var icon = pageIcons[page] || '📄';
+    var icon = pageIconSvg(page);
     var label = pageTitles[page] || page;
     var el = document.createElement('div');
     el.className = 'ribbon-nav-item' + (currentPage === page ? ' active' : '');
@@ -1615,7 +1579,7 @@ function buildRibbonNavPopup() {
     el.setAttribute('tabindex', '0');
     el.setAttribute('aria-label', label);
     if (currentPage === page) el.setAttribute('aria-current', 'page');
-    el.innerHTML = '<span>' + icon + '</span> <span>' + label + '</span>';
+    el.innerHTML = '<span class="ribbon-nav-ico">' + icon + '</span><span>' + label + '</span>';
     el.addEventListener('click', function() {
       loadPage(page);
       document.getElementById('ribbonNavPopup').classList.remove('open');
@@ -1670,9 +1634,8 @@ function updateBottomNav(name) {
   var btnNext  = document.getElementById('btnNext');
   if (!dotsEl || !navLabel) return;
 
-  var icon = pageIcons[name] || '📄';
   var title = pageTitles[name] || name;
-  navLabel.textContent = icon + ' ' + title;
+  navLabel.textContent = title;
 
   var idx = workflowIds.indexOf(name);
   var isWorkflowPage = idx !== -1;

@@ -103,7 +103,7 @@ function showHelpModal() {
     '<ol style="margin:0;padding-left:18px;font-size:0.8rem;color:var(--text-muted);line-height:1.7">' +
     '<li>Carga un dataset (CSV, JSON, Excel, o pégalo)</li>' +
     '<li>Trabaja los datos en la hoja de cálculo</li>' +
-    '<li>Ejecuta análisis estadísticos desde Statistical Analysis</li>' +
+    '<li>Ejecuta análisis estadísticos desde el menú Análisis</li>' +
     '<li>Visualiza resultados con gráficos Chart.js</li>' +
     '<li>Genera reportes en PDF/DOCX/HTML</li>' +
     '</ol></div>' +
