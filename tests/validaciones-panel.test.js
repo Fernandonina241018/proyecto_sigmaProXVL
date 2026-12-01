@@ -429,6 +429,12 @@ describe('Validaciones V7', () => {
     expect(sw).not.toContain('próximamente');
     expect(Validaciones.GEN_FASES.software).toEqual(['DQ', 'IQ', 'OQ', 'PQ']);
     expect(Validaciones.getEntidades('software').map((e) => e.id)).toEqual(['cat3', 'cat4', 'cat5', 'excel']);
+    // El generador exige codigo/fecha/URS/riesgo: deben estar en el schema visible.
+    const swSchema = Validaciones.getSchema('software').map((f) => f.k);
+    for (const k of ['descripcion', 'codigo', 'ubicacion', 'responsable', 'fecha', 'ursCodigo', 'ursVersion', 'riesgoCodigo', 'riesgoVersion', 'proveedor', 'versionSoftware', 'usoPrevisto', 'modalidad']) {
+      expect(swSchema).toContain(k);
+    }
+    expect(sw).toContain('data-k="codigo"');
     expect(Validaciones.FASES_GEN).toEqual(['DQ', 'IQ', 'OQ', 'PQ']);
   });
 
