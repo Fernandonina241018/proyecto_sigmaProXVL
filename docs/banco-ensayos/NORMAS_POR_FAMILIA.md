@@ -1,6 +1,6 @@
 # Normas específicas por familia — control de completitud
 
-**Versión:** 1.2 · 2026-11-08
+**Versión:** 1.3 · 2026-11-30
 **Alcance:** familias de equipos de producción y laboratorio con protocolo de calificación (OQ/PQ), e instrumentos analíticos tipo L con protocolo OQ.
 **Propósito:** dejar trazable qué norma específica respalda cada familia (fila 6.6 del bloque de referencias) y qué queda pendiente de decisión del responsable técnico.
 
@@ -13,6 +13,8 @@
 | Tableteadora | M | `oq-tableteadora.html`, `pq-tableteadora.html` | — | `PENDIENTE DEL RESPONSABLE` |
 | Encapsuladora | M | `oq-encapsuladora.html`, `pq-encapsuladora.html` | — | `PENDIENTE DEL RESPONSABLE` |
 | Granulador | M | `oq-granulador.html`, `pq-granulador.html` | — | `PENDIENTE DEL RESPONSABLE` |
+| Compactadora de rodillos | M | `oq-compactadora-rodillos.html`, `pq-compactadora-rodillos.html` | — | `PENDIENTE DEL RESPONSABLE` |
+| Molino / tamiz oscilante | M | `oq-molino.html`, `pq-molino.html` | — | `PENDIENTE DEL RESPONSABLE` |
 | Recubridora | M | `oq-recubridora.html`, `pq-recubridora.html` | — | `PENDIENTE DEL RESPONSABLE` |
 | Blistera / encartonadora | M | `oq-blistera.html`, `pq-blistera.html` | — | `PENDIENTE DEL RESPONSABLE` |
 | Detector de metales | M | `oq-detector-metales.html`, `pq-detector-metales.html` | — | `PENDIENTE DEL RESPONSABLE` |
@@ -66,6 +68,7 @@ Las **9 familias prioritarias** (tableteadora, encapsuladora, granulador, recubr
 
 - **6 familias M con OQ+PQ (6 ensayos por fase y familia):** liofilizador (`EQ-OQ-LI`/`EQ-PQ-LI`), túnel de despirogenización (`TD`), secador de bandejas (`SB`), secador de tambor (`ST`), cabina de flujo laminar (`CF`) y cabina de bioseguridad (`CB`). La fila 6.6 de los 12 documentos queda como `PENDIENTE DEL RESPONSABLE`: no se inferieron normas de liofilización, despirogenización, secado ni cabinas.
 - **15 instrumentos L con OQ (6 ensayos cada uno):** pH-metro (`PH`), espectrofotómetro UV-Vis (`UV`), espectrofotómetro IR (`IR`), espectrómetro (`ES`), HPLC (`HL`), GC (`GC`), disolutor (`DS`), desintegrador (`DI`), friabilómetro (`FR`), durómetro (`DU`), Karl Fischer (`KF`), TOC (`TO`), incubadora (`IN`), centrífuga (`CE`) y termómetros/data loggers (`TE`). Todos declaran `USP <1058>` como referencia base y dejan la norma específica del instrumento como `PENDIENTE DEL RESPONSABLE`; no llevan PQ.
+- **Banco 2026-11-30 (2 familias M):** compactadora de rodillos (`CR`) y molino/tamiz oscilante (`ML`) con OQ+PQ de 6 ensayos cada uno. Los criterios se toman de la URS aprobada y del manual del fabricante; la norma específica de ambas queda `PENDIENTE DEL RESPONSABLE`.
 
 Los criterios de los 27 bancos son verificables pero condicionados: remiten a la URS aprobada y al manual del fabricante, sin límites numéricos inventados.
 

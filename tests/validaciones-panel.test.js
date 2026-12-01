@@ -720,6 +720,10 @@ describe('Validaciones V7', () => {
       expect(Validaciones.tieneBancoFam('OQ', 'equipos', 'blistera')).toBe(true);
       expect(Validaciones.tieneBancoFam('OQ', 'equipos', 'reactor')).toBe(true);
       expect(Validaciones.tieneBancoFam('PQ', 'equipos', 'mezclador')).toBe(true);
+      expect(Validaciones.tieneBancoFam('OQ', 'equipos', 'compactadora-rodillos')).toBe(true);
+      expect(Validaciones.tieneBancoFam('PQ', 'equipos', 'compactadora-rodillos')).toBe(true);
+      expect(Validaciones.tieneBancoFam('OQ', 'equipos', 'molino')).toBe(true);
+      expect(Validaciones.tieneBancoFam('PQ', 'equipos', 'molino')).toBe(true);
       expect(Validaciones.tieneBancoFam('IQ', 'equipos', 'tableteadora')).toBe(true);
       expect(Validaciones.tieneBancoFam('OQ', 'estabilidad', 'cabina-est-acelerada')).toBe(true);
       expect(Validaciones.tieneBancoFam('OQ', 'almacenes', 'cuarto-frio')).toBe(true);

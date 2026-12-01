@@ -105,6 +105,17 @@ describe('OQ lecho fluido (banco por familia)', () => {
     expect(doc).not.toContain('EQ-OQ-AU-001');
   });
 
+  it('compactadora de rodillos y molino tienen banco OQ propio', async () => {
+    const cr = await genOQ({ id: 'compactadora-rodillos', nombre: 'Compactadora de rodillos' });
+    expect(cr.r.ensayos).toHaveLength(7); // 6 familia + EQ-OQ-COM-001
+    expect(cr.r.ensayos[0]).toBe('EQ-OQ-COM-001');
+    expect(cr.r.ensayos).toContain('EQ-OQ-CR-001');
+    const ml = await genOQ({ id: 'molino', nombre: 'Molino / tamiz oscilante' });
+    expect(ml.r.ensayos).toHaveLength(7); // 6 familia + EQ-OQ-COM-001
+    expect(ml.r.ensayos[0]).toBe('EQ-OQ-COM-001');
+    expect(ml.r.ensayos).toContain('EQ-OQ-ML-001');
+  });
+
   it('una entidad sin banco de familia recibe solo el común', async () => {
     const { r } = await genOQ({ id: 'sin-banco', nombre: 'Equipo sin banco' });
     expect(r.ensayos).toEqual(['EQ-OQ-COM-001']);

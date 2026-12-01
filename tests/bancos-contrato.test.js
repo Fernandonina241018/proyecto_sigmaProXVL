@@ -37,7 +37,7 @@ describe('banco de equipos: contrato', () => {
 
   it('solo familias conocidas', () => {
     const fams = [...new Set(todos.filter((x) => x.familia).map((x) => x.familia))].sort();
-    expect(fams).toEqual(['autoclave', 'balanza', 'blistera', 'cabina-bioseguridad', 'cabina-flujo', 'centrifuga', 'congelador-lab', 'desintegrador', 'detector-metales', 'disolutor', 'durometro', 'encapsuladora', 'espectrofotometro', 'espectrofotometro-ir', 'espectrometro', 'etiquetadora', 'friabilometro', 'gc', 'granulador', 'horno-secado', 'horno-vacio', 'hplc', 'incubadora', 'karl-fischer', 'lecho-fluido', 'liofilizador', 'llenadora', 'llenadora-tubos', 'mezclador', 'phmetro', 'reactor', 'recubridora', 'refrigerador-lab', 'secador-bandejas', 'secador-tambor', 'sistema-cremas-vacio', 'tableteadora', 'termometro', 'toc', 'tunel-despirogenizacion', 'viscosimetro']);
+    expect(fams).toEqual(['autoclave', 'balanza', 'blistera', 'cabina-bioseguridad', 'cabina-flujo', 'centrifuga', 'compactadora-rodillos', 'congelador-lab', 'desintegrador', 'detector-metales', 'disolutor', 'durometro', 'encapsuladora', 'espectrofotometro', 'espectrofotometro-ir', 'espectrometro', 'etiquetadora', 'friabilometro', 'gc', 'granulador', 'horno-secado', 'horno-vacio', 'hplc', 'incubadora', 'karl-fischer', 'lecho-fluido', 'liofilizador', 'llenadora', 'llenadora-tubos', 'mezclador', 'molino', 'phmetro', 'reactor', 'recubridora', 'refrigerador-lab', 'secador-bandejas', 'secador-tambor', 'sistema-cremas-vacio', 'tableteadora', 'termometro', 'toc', 'tunel-despirogenizacion', 'viscosimetro']);
   });
 
   it.each([
@@ -95,7 +95,7 @@ describe('banco de equipos: contrato', () => {
     ['PQ', 'autoclave', 17],
     ['PQ', 'mezclador', 14],
     ['OQ', 'viscosimetro', 17], // banco OQ tipo L, sin PQ (2026-11-06)
-    // Banco de ensayos 2026-11-08: 6 familias M (OQ+PQ) y 15 instrumentos L (OQ).
+    // Banco de ensayos 2026-11-08/2026-11-30: 8 familias M (OQ+PQ) y 15 instrumentos L (OQ).
     ['OQ', 'liofilizador', 6],
     ['PQ', 'liofilizador', 6],
     ['OQ', 'tunel-despirogenizacion', 6],
@@ -112,6 +112,11 @@ describe('banco de equipos: contrato', () => {
     ['IQ', 'cabina-bioseguridad', 5],
     ['OQ', 'cabina-bioseguridad', 6],
     ['PQ', 'cabina-bioseguridad', 6],
+    // Compactadora de rodillos y molino (2026-11-30): OQ+PQ; IQ usa el núcleo común.
+    ['OQ', 'compactadora-rodillos', 6],
+    ['PQ', 'compactadora-rodillos', 6],
+    ['OQ', 'molino', 6],
+    ['PQ', 'molino', 6],
     ['OQ', 'phmetro', 6],
     ['OQ', 'espectrofotometro', 6],
     ['OQ', 'espectrofotometro-ir', 6],

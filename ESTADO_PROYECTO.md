@@ -90,6 +90,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-11-30 (370): Protocolos OQ/PQ de compactadora de rodillos y molino
+
+**Qué:** se completa el banco de equipos para las dos entidades que estaban en el tren de granulación seca sin protocolos propios.
+- **Compactadora de rodillos (`CR`)**: 6 ensayos OQ + 6 PQ (componentes/giros, presión, gap/espesor de cinta, velocidades, temperatura, alarmas; PQ de densidad/granulometría/flujo/rendimiento/repetibilidad/registros).
+- **Molino / tamiz oscilante (`ML`)**: 6 ensayos OQ + 6 PQ (componentes/tamiz, velocidad, cambio de tamiz, vibración, temperatura, alarmas; PQ de granulometría/rendimiento/repetibilidad/malla-velocidad/temperatura/registros).
+- **Criterios:** se toman de la URS aprobada y del manual del fabricante; no se fijaron límites numéricos nuevos. La norma específica de ambas familias queda `PENDIENTE DEL RESPONSABLE`.
+- **IQ:** sigue usando el núcleo común; no se creó banco IQ específico.
+- **Generador:** `M` pasa de 6 a 8 familias; `documento()` admite fecha/versión por familia para no reescribir los bancos existentes.
+- **Extracción:** las 4 fuentes nuevas se agregan a `scripts/extraer-banco.mjs` y se regenera `banco-equipos-data.js`.
+
+**Archivos:** `scripts/generar-bancos-equipos.mjs`, `scripts/extraer-banco.mjs`, `docs/banco-ensayos/equipos/{oq,pq}-compactadora-rodillos.html`, `docs/banco-ensayos/equipos/{oq,pq}-molino.html`, `js/core/banco-equipos-data.js`, `tests/bancos-contrato.test.js`, `tests/validaciones-panel.test.js`, `tests/plantilla-equipos.test.js`, `docs/banco-ensayos/NORMAS_POR_FAMILIA.md`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK (vitest **1307**, backend **154**, E2E **18**); pruebas dirigidas **237/237**; `node scripts/extraer-banco.mjs equipos --estricto` OK (**1247** artículos, IDs únicos); `banco:check` **1538** ensayos (+24), instrumentos sin declarar **744** (los 24 nuevos se suman al backlog existente).
+
+**Pendiente:** validar los criterios con el responsable técnico/URS y declarar instrumentos de los 24 ensayos nuevos; el software sigue fuera de alcance (“próximamente”).
+
 ### 2026-11-28 (369): P1-J — F3/F4 EDA/ML y alias `.viz-card`
 
 **Qué:** cierre del rediseño F3/F4 del mapa.
