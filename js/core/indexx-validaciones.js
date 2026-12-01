@@ -111,10 +111,10 @@ const Validaciones = (() => {
       { id: 'emulsiones', nombre: 'Emulsiones', grupo: 'liquidos', subtipo: 'Emulsión' },
     ],
     software: [
-      { id: 'software-gxp', nombre: 'Sistema computarizado GxP' },
-      { id: 'lims', nombre: 'LIMS' },
-      { id: 'erp', nombre: 'ERP' },
-      { id: 'excel-validado', nombre: 'Hojas de cálculo validadas' },
+      { id: 'cat3', nombre: 'GAMP 5 Cat 3 — Producto estándar / software de equipo' },
+      { id: 'cat4', nombre: 'GAMP 5 Cat 4 — Producto configurado / ERP (SAP S/4HANA)' },
+      { id: 'cat5', nombre: 'GAMP 5 Cat 5 — Aplicación a medida' },
+      { id: 'excel', nombre: 'Excel — Hoja de cálculo validada' },
     ],
   };
 
@@ -354,7 +354,12 @@ const Validaciones = (() => {
       ..._protocolo,
     ],
     software: [
-      { k: 'descripcion', label: 'Descripción', tipo: 'text', req: true },
+      { k: 'proveedor', label: 'Proveedor / desarrollador', tipo: 'text', req: true },
+      { k: 'versionSoftware', label: 'Versión del software', tipo: 'text', req: true },
+      { k: 'usoPrevisto', label: 'Uso previsto', tipo: 'text', req: true },
+      { k: 'modalidad', label: 'Modalidad', tipo: 'select', req: true, opciones: ['On-premise', 'Cloud / SaaS', 'Híbrida'] },
+      { k: 'interfaces', label: 'Interfaces / integraciones', tipo: 'text', req: false },
+      { k: 'datosMigrados', label: 'Datos migrados', tipo: 'text', req: false },
     ],
   };
 
@@ -390,8 +395,13 @@ const Validaciones = (() => {
     especificacionVersion: 'Versión de la especificación del producto aprobada.',
     metodoCodigo: 'Código del protocolo de validación del método analítico; se imprime en requisitos previos.',
     metodoVersion: 'Versión del protocolo de validación del método analítico.',
-    usoPrevisto: 'Indicación o uso previsto del producto; se imprime en la descripción del proceso.',
+    usoPrevisto: 'Uso previsto del producto o software; se imprime en la descripción del proceso.',
     area: 'Área o línea que usa el sistema; se imprime en el alcance.',
+    proveedor: 'Fabricante o equipo de desarrollo responsable del software.',
+    versionSoftware: 'Versión y build que se validan; debe coincidir con la instalación.',
+    modalidad: 'On-premise, cloud/SaaS o híbrida; define el alcance de IQ, proveedor y seguridad.',
+    interfaces: 'Sistemas, equipos o archivos con los que intercambia datos.',
+    datosMigrados: 'Datos existentes que se cargan o migran; incluir estrategia de reconciliación.',
   };
 
   function getSchema(cat) {
@@ -522,6 +532,7 @@ const Validaciones = (() => {
       ['estabilidad', typeof BancoEstabilidad !== 'undefined' ? BancoEstabilidad : null],
       ['sistemas', typeof BancoSistemas !== 'undefined' ? BancoSistemas : null],
       ['procesos', typeof BancoProcesos !== 'undefined' ? BancoProcesos : null],
+      ['software', typeof BancoSoftware !== 'undefined' ? BancoSoftware : null],
     ];
     const total = { total: 0, fases: { DQ: 0, IQ: 0, OQ: 0, PQ: 0 }, categorias: {} };
     let cargados = 0;
@@ -974,9 +985,9 @@ const Validaciones = (() => {
   }
 
   const FASES_GEN = ['DQ', 'IQ', 'OQ', 'PQ'];
-  const GEN_CATS = ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'procesos'];
+  const GEN_CATS = ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'procesos', 'software'];
   // Fases con generador por categoría (equipos: IQ común + OQ/PQ por familia).
-  const GEN_FASES = { almacenes: FASES_GEN.slice(), equipos: ['DQ', 'IQ', 'OQ', 'PQ'], estabilidad: ['DQ', 'IQ', 'OQ', 'PQ'], sistemas: ['DQ', 'IQ', 'OQ', 'PQ'], procesos: ['PQ'] };
+  const GEN_FASES = { almacenes: FASES_GEN.slice(), equipos: ['DQ', 'IQ', 'OQ', 'PQ'], estabilidad: ['DQ', 'IQ', 'OQ', 'PQ'], sistemas: ['DQ', 'IQ', 'OQ', 'PQ'], procesos: ['PQ'], software: FASES_GEN.slice() };
   // Para procesos el documento se llama protocolo de validación, no PQ.
   function faseLabel(fase, catId) {
     return (catId === 'procesos' && fase === 'PQ') ? 'Protocolo de validación' : fase;
@@ -1298,6 +1309,9 @@ const Validaciones = (() => {
       } catch (e) {}
       return 'no-cargado';
     }
+    if (catId === 'software') {
+      return (typeof BancoSoftware !== 'undefined' && BancoSoftware && BancoSoftware.fases) ? 'ok' : 'no-cargado';
+    }
     if (catId !== 'equipos' || (fase !== 'OQ' && fase !== 'PQ')) return 'ok';
     try {
       if (typeof BancoEquipos !== 'undefined' && BancoEquipos && BancoEquipos.fases) {
@@ -1333,7 +1347,7 @@ const Validaciones = (() => {
     try {
       // DQ es un documento base desde la plantilla (sin banco de ensayos);
       // almacenes conserva su DQ con contenido.
-      if (fase === 'DQ' && catId !== 'almacenes') return null;
+      if (fase === 'DQ' && catId !== 'almacenes' && catId !== 'software') return null;
       if (catId === 'procesos') {
         if (typeof BancoProcesos === 'undefined' || !BancoProcesos || !BancoProcesos.fases) return null;
         const ent = getEntidades(catId).filter((x) => x.id === entId)[0];
@@ -1346,8 +1360,11 @@ const Validaciones = (() => {
         ? (typeof BancoEstabilidad !== 'undefined' ? BancoEstabilidad : null)
         : catId === 'sistemas'
           ? (typeof BancoSistemas !== 'undefined' ? BancoSistemas : null)
-          : (typeof BancoEquipos !== 'undefined' ? BancoEquipos : null);
-      if ((catId === 'equipos' || catId === 'estabilidad' || catId === 'sistemas') && BB && BB.fases) {
+          : catId === 'software'
+            ? (typeof BancoSoftware !== 'undefined' ? BancoSoftware : null)
+            : (typeof BancoEquipos !== 'undefined' ? BancoEquipos : null);
+      if (catId === 'software' && (!BB || !BB.fases)) return null;
+      if ((catId === 'equipos' || catId === 'estabilidad' || catId === 'sistemas' || catId === 'software') && BB && BB.fases) {
         // Núcleo compartido (igual que mezclarComun en descargar): estabilidad IQ
         // suma los ensayos comunes del IQ de equipos.
         let items = (BB.fases[fase] || []).filter((i) => i.id && (i.bloque === 2 || i.bloque === 3));
@@ -2140,9 +2157,16 @@ const Validaciones = (() => {
           // DQ: siempre desde la plantilla DQ. Almacenes anexa los ensayos de
           // diseño del banco para no perder su contenido.
           if (f === 'DQ' && typeof PlantillaDocx !== 'undefined' && PlantillaDocx.descargarDQ) {
+            const entIdDQ = String(entActual || '').trim();
+            const condDQ = sel.cond || 'ambas';
             const ensayosDQ = catId === 'almacenes' && typeof BancoAlmacenes !== 'undefined'
               ? ((BancoAlmacenes.fases || {}).DQ || []).filter((x) => x.kind === 'ensayo')
-              : null;
+              : catId === 'software' && typeof BancoSoftware !== 'undefined'
+                ? ((BancoSoftware.fases || {}).DQ || []).filter((x) => x.kind === 'ensayo'
+                  && (x.bloque === 2 || x.bloque === 3)
+                  && (!x.familia || x.familia === entIdDQ)
+                  && (condDQ === 'ambas' || x.cond === 'ambas' || x.cond === condDQ))
+                : null;
             const rDQ = await PlantillaDocx.descargarDQ(draft, ent, registrar, ensayosDQ);
             if (rDQ && rDQ.avisos && rDQ.avisos.length) setGenMsg('[' + f + '] ' + rDQ.avisos[0], true);
           } else if (typeof PlantillaDocx !== 'undefined' && PlantillaDocx.soporta(f)) {

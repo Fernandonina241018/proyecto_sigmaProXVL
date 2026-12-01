@@ -2037,6 +2037,7 @@ const PlantillaDocx = (() => {
       if (cat === 'estabilidad' && typeof BancoEstabilidad !== 'undefined') return BancoEstabilidad;
       if (cat === 'sistemas' && typeof BancoSistemas !== 'undefined') return BancoSistemas;
       if (cat === 'procesos' && typeof BancoProcesos !== 'undefined') return BancoProcesos;
+      if (cat === 'software') return (typeof BancoSoftware !== 'undefined' && BancoSoftware) ? BancoSoftware : { version: '', fases: {} };
       if (typeof BancoAlmacenes !== 'undefined') return BancoAlmacenes;
       if (typeof GeneradorDocx !== 'undefined' && GeneradorDocx.banco) return GeneradorDocx.banco();
     } catch (e) { /* sigue */ }

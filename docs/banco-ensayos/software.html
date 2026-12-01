@@ -13,17 +13,17 @@
 <p><a href="index.html">← Índice</a></p>
 <h1>Software — Entidades</h1>
 
-<p><label for="softwareSelect"><strong>Seleccionar software:</strong></label>
+<p><label for="softwareSelect"><strong>Seleccionar plantilla:</strong></label>
 <select id="softwareSelect" onchange="if(this.value)location.href='software/'+this.value+'.html';">
   <option value="">— elegir —</option>
-  <option value="software-gxp">Sistema computarizado GxP (genérico, GAMP 5)</option>
-  <option value="lims">LIMS</option>
-  <option value="erp">ERP (inventarios / trazabilidad)</option>
-  <option value="excel-validado">Hojas de cálculo validadas (Excel)</option>
+  <option value="cat3">GAMP 5 Cat 3 — Producto estándar / software de equipo</option>
+  <option value="cat4">GAMP 5 Cat 4 — Producto configurado / ERP (SAP S/4HANA)</option>
+  <option value="cat5">GAMP 5 Cat 5 — Aplicación a medida</option>
+  <option value="excel">Excel — Hoja de cálculo validada</option>
 </select></p>
 
-<h2>Ensayos por entidad</h2>
-<p>Cada entidad tiene su propia page. Usa el combobox de arriba para ir a la ficha.</p>
+<h2>Plantillas generales</h2>
+<p>Cada plantilla combina los <a href="software/software-comun.html">ensayos comunes</a> con 6 ensayos específicos por fase (DQ/IQ/OQ/PQ). Se adaptan con la URS, el análisis de riesgo y la documentación del proveedor. Las fichas por producto (GxP, LIMS, ERP, Excel) quedan como referencia histórica; usá la plantilla de la categoría que corresponda.</p>
 
 </body>
 </html>
