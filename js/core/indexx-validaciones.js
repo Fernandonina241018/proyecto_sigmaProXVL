@@ -227,19 +227,23 @@ const Validaciones = (() => {
       { k: 'ursCodigo',
         label: 'URS (código)',
         tipo: 'text',
-        req: false },
+        req: false,
+        genReq: true },
       { k: 'ursVersion',
         label: 'URS (versión)',
         tipo: 'text',
-        req: false },
+        req: false,
+        genReq: true },
       { k: 'riesgoCodigo',
         label: 'Análisis de riesgo (código)',
         tipo: 'text',
-        req: false },
+        req: false,
+        genReq: true },
       { k: 'riesgoVersion',
         label: 'Análisis de riesgo (versión)',
         tipo: 'text',
-        req: false },
+        req: false,
+        genReq: true },
     ],
     almacenes: [
       ..._ident,
@@ -370,10 +374,10 @@ const Validaciones = (() => {
   const AYUDAS = {
     responsable: 'Se llena con el usuario logueado. Cambialo solo si el responsable real es otra persona.',
     fecha: 'Fecha de emisión del protocolo; se imprime en la portada.',
-    ursCodigo: 'Código de la URS aprobada. Es obligatorio al generar el protocolo.',
-    ursVersion: 'Versión de la URS aprobada. Debe coincidir con el documento vigente.',
-    riesgoCodigo: 'Código del análisis de riesgo aprobado; se exige al generar.',
-    riesgoVersion: 'Versión del análisis de riesgo; debe coincidir con el documento vigente.',
+    ursCodigo: 'Código de la URS aprobada. Obligatorio al generar el protocolo.',
+    ursVersion: 'Versión de la URS aprobada. Debe coincidir con el documento vigente; obligatoria al generar.',
+    riesgoCodigo: 'Código del análisis de riesgo aprobado; obligatorio al generar.',
+    riesgoVersion: 'Versión del análisis de riesgo; debe coincidir con el documento vigente y es obligatoria al generar.',
     descripcion: 'Nombre del equipo, sistema o proceso tal como debe salir en portada y registro.',
     codigo: 'Código interno único; se usa en el nombre del archivo y en el registro del protocolo.',
     ubicacion: 'Área, línea, edificio o sala donde está instalado. Se imprime en el alcance.',
@@ -947,7 +951,7 @@ const Validaciones = (() => {
     const desc = ayuda ? ' aria-describedby="' + helpId + '"' : '';
     const help = ayuda ? '<small class="v7-help" id="' + helpId + '">' + esc(ayuda) + '</small>' : '';
     const grupos = f.grupos ? ' data-grupos="' + esc(f.grupos.join(',')) + '"' : '';
-    const lab = '<label class="v7-field"' + grupos + ' data-f="' + f.k + '"><span>' + esc(f.label) + (f.auto === 'login' ? ' (automático)' : '') + (f.req ? ' <b>*</b>' : '') + '</span>';
+    const lab = '<label class="v7-field"' + grupos + ' data-f="' + f.k + '"><span>' + esc(f.label) + (f.auto === 'login' ? ' (automático)' : '') + ((f.req || f.genReq) ? ' <b>*</b>' : '') + '</span>';
     if (f.tipo === 'select') {
       const opts = ['<option value="">— Seleccione —</option>'].concat(
         (f.opciones || []).map((o) => '<option value="' + esc(o) + '"' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>')
@@ -1780,6 +1784,12 @@ const Validaciones = (() => {
       }
       pintarResumenTren();
       pintarEstadoCampos();
+      // Borradores de software anteriores al fix del schema pueden no tener
+      // Código; el campo ya está visible, pero avisamos para que no fallen al generar.
+      const msg = form.querySelector('.v7-form-msg');
+      if (msg && catId === 'software' && data && Object.keys(data).length && !String(data.codigo || '').trim()) {
+        msg.textContent = 'Borrador anterior sin Código: completá Código, URS y riesgo antes de generar.';
+      }
     }
 
     // ---- Parámetros de límites por entidad (mejora #1, H-05) ----

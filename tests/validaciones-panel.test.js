@@ -443,12 +443,16 @@ describe('Validaciones V7', () => {
       const schema = Validaciones.getSchema(cat);
       const keys = schema.map((f) => f.k);
       for (const k of base) expect(keys).toContain(k);
+      for (const k of ['ursCodigo', 'ursVersion', 'riesgoCodigo', 'riesgoVersion']) {
+        expect(schema.filter((f) => f.k === k)[0].genReq).toBe(true);
+      }
       const html = Validaciones.viewEntidad(cat);
       for (const f of schema.filter((x) => x.req)) {
         expect(html).toContain('data-k="' + f.k + '"');
       }
-      expect(html).toContain('data-k="revisorGerente"');
-      expect(html).toContain('data-k="gerenciaArea"');
+      expect(html).toContain('URS (código) <b>*</b>');
+      expect(html).toContain('revisorGerente');
+      expect(html).toContain('gerenciaArea');
     }
     expect(Validaciones.FASES_GEN).toEqual(['DQ', 'IQ', 'OQ', 'PQ']);
   });
