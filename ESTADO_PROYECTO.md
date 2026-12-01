@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-01 (374): UX de URS/riesgo y aviso de borradores software sin Código
+
+**Qué:** se completan los pendientes de UX del schema.
+- URS (código/versión) y análisis de riesgo (código/versión) ahora llevan `*` mediante `genReq: true`: son obligatorios al **generar**, pero siguen sin bloquear **Guardar borrador** para no romper borradores viejos.
+- Al cargar un borrador de software sin `codigo`, el paso 2 muestra: “Borrador anterior sin Código: completá Código, URS y riesgo antes de generar.”
+- No se inventa ni autocompleta el código: es un dato del usuario.
+
+**Archivos:** `js/core/indexx-validaciones.js`, `tests/validaciones-panel.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK (vitest **1315**, backend **154**, E2E **18**); `validaciones-panel` **57/57**.
+
+**Pendiente (no código):** validación de procedimientos/URS con el responsable técnico; adaptación SAP S/4HANA/equipo a la configuración real; portada DOCX específica de software. Los borradores viejos requieren completar Código una vez.
+
 ### 2026-12-01 (373): Auditoría de schemas — mismo patrón en todos los bancos
 
 **Qué:** se auditó el patrón que bloqueaba software (`campos base no renderizados`) en los seis schemas: almacenes, equipos, estabilidad, sistemas, procesos y software.
