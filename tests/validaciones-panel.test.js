@@ -435,6 +435,21 @@ describe('Validaciones V7', () => {
       expect(swSchema).toContain(k);
     }
     expect(sw).toContain('data-k="codigo"');
+  });
+
+  test('todos los schemas incluyen los campos base y los requeridos se renderizan', () => {
+    const base = ['descripcion', 'codigo', 'ubicacion', 'responsable', 'fecha', 'ursCodigo', 'ursVersion', 'riesgoCodigo', 'riesgoVersion'];
+    for (const cat of ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'procesos', 'software']) {
+      const schema = Validaciones.getSchema(cat);
+      const keys = schema.map((f) => f.k);
+      for (const k of base) expect(keys).toContain(k);
+      const html = Validaciones.viewEntidad(cat);
+      for (const f of schema.filter((x) => x.req)) {
+        expect(html).toContain('data-k="' + f.k + '"');
+      }
+      expect(html).toContain('data-k="revisorGerente"');
+      expect(html).toContain('data-k="gerenciaArea"');
+    }
     expect(Validaciones.FASES_GEN).toEqual(['DQ', 'IQ', 'OQ', 'PQ']);
   });
 
