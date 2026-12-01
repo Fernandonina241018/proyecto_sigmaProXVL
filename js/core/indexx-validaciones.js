@@ -354,6 +354,7 @@ const Validaciones = (() => {
       ..._protocolo,
     ],
     software: [
+      ..._ident,
       { k: 'proveedor', label: 'Proveedor / desarrollador', tipo: 'text', req: true },
       { k: 'versionSoftware', label: 'Versión del software', tipo: 'text', req: true },
       { k: 'usoPrevisto', label: 'Uso previsto', tipo: 'text', req: true },

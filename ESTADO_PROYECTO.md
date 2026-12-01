@@ -90,6 +90,17 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-11-30 (372): Fix schema software — campos `codigo`/`descripcion`/`ubicacion` visibles
+
+**Qué:** el generador de software bloqueaba con “Complete el Código del paso 2 antes de generar.” porque `SCHEMAS.software` no incluía `_ident`; `codigo` (y `descripcion`/`ubicacion`) no se renderizaban, pero `generarDescargar()` exige `draft.codigo`.
+- Se agregó `..._ident` al schema de software.
+- Regresión en `tests/validaciones-panel.test.js`: el schema y el HTML del paso 2 deben contener `descripcion`, `codigo`, `ubicacion`, `responsable`, `fecha`, URS/riesgo y los campos de software.
+- No se tocaron los demás schemas: todos ya incluían `_ident`; `_comun` aporta `fecha`, URS y riesgo.
+
+**Archivos:** `js/core/indexx-validaciones.js`, `tests/validaciones-panel.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK (vitest **1314**, backend **154**, E2E **18**); dirigidas **69/69**; el HTML de software contiene `data-k="codigo"`.
+
 ### 2026-11-30 (371): Plantillas generales de software GAMP 5 (Cat 3/4/5 + Excel)
 
 **Qué:** se habilita el módulo Software con cuatro plantillas generales, DQ/IQ/OQ/PQ y un catálogo completo de 144 ensayos únicos (48 comunes + 24 por plantilla). Cada plantilla muestra 72 ensayos: 12 comunes + 6 específicos por fase.
