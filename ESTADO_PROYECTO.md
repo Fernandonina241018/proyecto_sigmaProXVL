@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-01 (373): Auditoría de schemas — mismo patrón en todos los bancos
+
+**Qué:** se auditó el patrón que bloqueaba software (`campos base no renderizados`) en los seis schemas: almacenes, equipos, estabilidad, sistemas, procesos y software.
+- Solo **software** tenía el bug (`_ident` faltante), corregido en 372.
+- Los otros cinco ya incluyen `_ident`; `_comun` aporta `responsable`, `fecha`, URS y riesgo; los firmantes (`revisorGerente`, `gerenciaArea`) se renderizan en todas las categorías con generador.
+- Los campos condicionales por grupo (`tipoGranulacion` en procesos) se filtran en `schemaTotal()` cuando no aplican, así que no se validan ocultos ni bloquean la descarga.
+
+**Test:** `tests/validaciones-panel.test.js` recorre los seis schemas y exige los campos base (`descripcion`, `codigo`, `ubicacion`, `responsable`, `fecha`, URS/riesgo) y que cada campo `req` tenga su `data-k` en el HTML, además de los firmantes.
+
+**Archivos:** `tests/validaciones-panel.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK (vitest **1315**, backend **154**, E2E **18**); `validaciones-panel` **57/57**.
+
 ### 2026-11-30 (372): Fix schema software — campos `codigo`/`descripcion`/`ubicacion` visibles
 
 **Qué:** el generador de software bloqueaba con “Complete el Código del paso 2 antes de generar.” porque `SCHEMAS.software` no incluía `_ident`; `codigo` (y `descripcion`/`ubicacion`) no se renderizaban, pero `generarDescargar()` exige `draft.codigo`.
