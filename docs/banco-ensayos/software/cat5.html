@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Tahoma, sans-serif; font-size: 11pt; }
+  strong { text-transform: uppercase; }
+</style>
+<title>Banco de Ensayos — Software Software GAMP 5 — Categoría 5 (aplicación a medida)</title>
+</head>
+<body>
+
+<p><a href="../software.html">← Software</a> · <a href="software-comun.html">Ensayos comunes</a></p>
+<h1>Software GAMP 5 — Categoría 5 (aplicación a medida)</h1>
+<p>Versión del banco: <span data-banco-version>SW 2026-11-30 v1</span></p>
+<p>Plantilla general para aplicaciones y componentes a medida. Cubre especificación funcional y de diseño, arquitectura, revisión de código, pruebas unitarias/integración/sistema, seguridad, build/despliegue y operación. Se adapta con la URS, el análisis de riesgo y el proceso de desarrollo.</p>
+<p>Los <a href="software-comun.html">ensayos comunes</a> aplican a todas las categorías y se suman a los específicos de esta plantilla.</p>
+
+  <section id="fase-dq" data-fase="DQ" data-familia="cat5">
+  <h2>DQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-DQ-C5-001" class="ensayo" data-id="SW-DQ-C5-001" data-fase="DQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-DQ-C5-001 — Especificación funcional y de diseño</h3>
+  <p><strong>Objetivo:</strong><br>Documentar la especificación funcional y de diseño y su trazabilidad con la URS.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Elaborar la especificación funcional (FS)<br>
+  2) Elaborar la especificación de diseño (DS) y arquitectura<br>
+  3) Trazar URS → FS → DS<br>
+  4) Registrar decisiones de diseño<br>
+  5) Aprobar las especificaciones</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los requisitos críticos está trazado.<br>
+  La arquitectura y las decisiones están documentadas.<br>
+  Las especificaciones están aprobadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - FS/DS<br>
+  - Matriz de trazabilidad</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ASTM E2500 — Specification, Design, and Verification of Pharmaceutical and Biomanufacturing Systems (si aplica). FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C5-002" class="ensayo" data-id="SW-DQ-C5-002" data-fase="DQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-DQ-C5-002 — Arquitectura, componentes y dependencias</h3>
+  <p><strong>Objetivo:</strong><br>Documentar la arquitectura, los componentes y las dependencias del software a medida.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir la arquitectura y los componentes<br>
+  2) Inventariar librerías, servicios y dependencias<br>
+  3) Evaluar el impacto de las dependencias en GxP y seguridad<br>
+  4) Definir los controles de versiones y licencias<br>
+  5) Aprobar la arquitectura</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La arquitectura cubre los requisitos críticos.<br>
+  Las dependencias están inventariadas y evaluadas.<br>
+  Los controles de versión y licencia están definidos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Documento de arquitectura<br>
+  - Inventario de dependencias</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C5-003" class="ensayo" data-id="SW-DQ-C5-003" data-fase="DQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-DQ-C5-003 — Revisión de código y análisis estático</h3>
+  <p><strong>Objetivo:</strong><br>Definir y ejecutar la revisión de código y el análisis estático de las funciones críticas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir el alcance y los criterios de revisión<br>
+  2) Ejecutar la revisión de código<br>
+  3) Ejecutar el análisis estático<br>
+  4) Registrar hallazgos y correcciones<br>
+  5) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las funciones críticas tienen revisión de código.<br>
+  Los hallazgos críticos están cerrados.<br>
+  El análisis estático no tiene hallazgos críticos abiertos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de revisión de código<br>
+  - Resultados de análisis estático</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C5-004" class="ensayo" data-id="SW-DQ-C5-004" data-fase="DQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-DQ-C5-004 — Plan de pruebas unitarias, integración y sistema</h3>
+  <p><strong>Objetivo:</strong><br>Definir la estrategia y los casos de prueba para el software a medida.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir la estrategia por nivel de prueba<br>
+  2) Definir los casos unitarios, de integración y de sistema<br>
+  3) Definir los datos y criterios de aceptación<br>
+  4) Definir la cobertura de funciones críticas<br>
+  5) Aprobar el plan de pruebas</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La estrategia cubre las funciones críticas.<br>
+  Los casos y criterios están definidos.<br>
+  La cobertura es proporcional al riesgo.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de pruebas<br>
+  - Matriz de cobertura</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022). FDA — General Principles of Software Validation (2002), si aplica.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C5-005" class="ensayo" data-id="SW-DQ-C5-005" data-fase="DQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-DQ-C5-005 — Diseño de seguridad y gestión de secretos</h3>
+  <p><strong>Objetivo:</strong><br>Definir los controles de seguridad, autenticación, autorización y gestión de secretos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir autenticación, autorización y sesión<br>
+  2) Definir la gestión de secretos y credenciales<br>
+  3) Definir el cifrado y la protección de datos<br>
+  4) Definir el registro y monitoreo de seguridad<br>
+  5) Aprobar el diseño de seguridad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los controles de seguridad cubren los requisitos.<br>
+  Los secretos y credenciales están gestionados.<br>
+  El cifrado y el monitoreo están definidos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Diseño de seguridad<br>
+  - Matriz de controles</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). ISO/IEC 27001 — Information security management (si aplica). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C5-006" class="ensayo" data-id="SW-DQ-C5-006" data-fase="DQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-DQ-C5-006 — Plan de build, despliegue y reproducibilidad</h3>
+  <p><strong>Objetivo:</strong><br>Definir el build, el despliegue y la reproducibilidad del software a medida.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir el pipeline de build y sus dependencias<br>
+  2) Definir el versionado y los artefactos<br>
+  3) Definir el despliegue y la configuración<br>
+  4) Definir la reproducibilidad y la firma de artefactos<br>
+  5) Aprobar el plan</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El build es reproducible y versionado.<br>
+  Los artefactos y el despliegue están definidos.<br>
+  La firma o verificación de artefactos está prevista.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de build y despliegue<br>
+  - Inventario de artefactos</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022). ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+  </section>
+
+  <section id="fase-iq" data-fase="IQ" data-familia="cat5">
+  <h2>IQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-IQ-C5-001" class="ensayo" data-id="SW-IQ-C5-001" data-fase="IQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-IQ-C5-001 — Build, artefactos y versionado</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que el build y los artefactos corresponden a la versión aprobada.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar o revisar el build<br>
+  2) Registrar versión y hash de los artefactos<br>
+  3) Verificar la reproducibilidad<br>
+  4) Cotejar con la versión aprobada<br>
+  5) Aprobar el build</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El build corresponde a la versión aprobada.<br>
+  Los hashes coinciden.<br>
+  El build es reproducible.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de build<br>
+  - Evidencia de hashes</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C5-002" class="ensayo" data-id="SW-IQ-C5-002" data-fase="IQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-IQ-C5-002 — Despliegue y configuración del entorno</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el despliegue y la configuración del entorno del software a medida.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar o revisar el despliegue<br>
+  2) Verificar la configuración del entorno<br>
+  3) Verificar variables, secretos y permisos<br>
+  4) Registrar la versión desplegada<br>
+  5) Aprobar el despliegue</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El despliegue coincide con la versión aprobada.<br>
+  La configuración y los secretos son correctos.<br>
+  Los permisos son los definidos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de despliegue<br>
+  - Configuración del entorno</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C5-003" class="ensayo" data-id="SW-IQ-C5-003" data-fase="IQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-IQ-C5-003 — Dependencias, librerías y licencias</h3>
+  <p><strong>Objetivo:</strong><br>Verificar las dependencias, librerías y licencias del software desplegado.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Inventariar dependencias y versiones<br>
+  2) Verificar licencias y restricciones<br>
+  3) Verificar vulnerabilidades conocidas<br>
+  4) Registrar excepciones y controles<br>
+  5) Aprobar las dependencias</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las dependencias están inventariadas y aprobadas.<br>
+  Las licencias son compatibles.<br>
+  Las vulnerabilidades críticas están resueltas o controladas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Inventario de dependencias<br>
+  - Reporte de vulnerabilidades</p>
+  <p><strong>Referencia:</strong><br>ISO/IEC 27001 — Information security management (si aplica). GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C5-004" class="ensayo" data-id="SW-IQ-C5-004" data-fase="IQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-IQ-C5-004 — Integración de componentes y servicios</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la integración de componentes, servicios y APIs del software a medida.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar cada componente y servicio<br>
+  2) Verificar APIs, contratos y credenciales<br>
+  3) Probar la integración y los errores<br>
+  4) Verificar logs y monitoreo<br>
+  5) Aprobar la integración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los componentes y servicios funcionan.<br>
+  Las APIs y contratos se cumplen.<br>
+  Los errores y logs están cubiertos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de integración<br>
+  - Prueba de APIs</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C5-005" class="ensayo" data-id="SW-IQ-C5-005" data-fase="IQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-IQ-C5-005 — Seguridad del build y despliegue</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la seguridad del pipeline, los artefactos y el despliegue.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar permisos del pipeline y repositorio<br>
+  2) Verificar la firma o integridad de artefactos<br>
+  3) Verificar la gestión de secretos<br>
+  4) Verificar el hardening del entorno<br>
+  5) Aprobar la seguridad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El pipeline y repositorio están controlados.<br>
+  Los artefactos son íntegros y verificables.<br>
+  Los secretos y el entorno están protegidos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Evidencia de seguridad del pipeline</p>
+  <p><strong>Referencia:</strong><br>ISO/IEC 27001 — Information security management (si aplica). GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C5-006" class="ensayo" data-id="SW-IQ-C5-006" data-fase="IQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-IQ-C5-006 — Documentación técnica y runbook</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la documentación técnica, el runbook y el soporte del software a medida.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar documentación de arquitectura y APIs<br>
+  2) Verificar el runbook de operación y recuperación<br>
+  3) Verificar el plan de soporte y escalamiento<br>
+  4) Verificar la capacitación<br>
+  5) Aprobar la documentación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La documentación cubre operación y recuperación.<br>
+  El runbook y el soporte están disponibles.<br>
+  La capacitación está registrada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Documentación técnica<br>
+  - Runbook y plan de soporte</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+  <section id="fase-oq" data-fase="OQ" data-familia="cat5">
+  <h2>OQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-OQ-C5-001" class="ensayo" data-id="SW-OQ-C5-001" data-fase="OQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-OQ-C5-001 — Pruebas unitarias y cobertura de funciones críticas</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que las pruebas unitarias cubren las funciones críticas y pasan.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar las pruebas unitarias<br>
+  2) Verificar la cobertura de funciones críticas<br>
+  3) Registrar fallas y correcciones<br>
+  4) Aprobar los resultados</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de las pruebas unitarias críticas pasa.<br>
+  La cobertura es la definida.<br>
+  Las fallas están corregidas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de pruebas unitarias<br>
+  - Reporte de cobertura</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C5-002" class="ensayo" data-id="SW-OQ-C5-002" data-fase="OQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-OQ-C5-002 — Pruebas de integración</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la integración de componentes, servicios y APIs.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar los casos de integración<br>
+  2) Verificar contratos y datos<br>
+  3) Probar errores y reintentos<br>
+  4) Registrar resultados<br>
+  5) Aprobar la integración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los casos críticos pasa.<br>
+  Los contratos y datos se cumplen.<br>
+  Los errores se manejan.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de integración</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C5-003" class="ensayo" data-id="SW-OQ-C5-003" data-fase="OQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-OQ-C5-003 — Pruebas de sistema y end-to-end</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el sistema completo de extremo a extremo.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar los casos end-to-end<br>
+  2) Verificar entradas, procesos y salidas<br>
+  3) Probar escenarios alternativos y errores<br>
+  4) Registrar resultados<br>
+  5) Aprobar el sistema</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los casos críticos pasa.<br>
+  Los escenarios alternativos se manejan.<br>
+  Las salidas son correctas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de sistema</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C5-004" class="ensayo" data-id="SW-OQ-C5-004" data-fase="OQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-OQ-C5-004 — Seguridad y vulnerabilidades</h3>
+  <p><strong>Objetivo:</strong><br>Verificar los controles de seguridad y la ausencia de vulnerabilidades críticas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar pruebas de autenticación y autorización<br>
+  2) Probar inyección, sesión y exposición de datos<br>
+  3) Ejecutar análisis de vulnerabilidades<br>
+  4) Registrar hallazgos y correcciones<br>
+  5) Aprobar la seguridad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los controles de seguridad funcionan.<br>
+  No hay vulnerabilidades críticas abiertas.<br>
+  Los hallazgos están corregidos o controlados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de pruebas de seguridad<br>
+  - Análisis de vulnerabilidades</p>
+  <p><strong>Referencia:</strong><br>ISO/IEC 27001 — Information security management (si aplica). 21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C5-005" class="ensayo" data-id="SW-OQ-C5-005" data-fase="OQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-OQ-C5-005 — Errores, recuperación y límites</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el manejo de errores, la recuperación y los límites del software a medida.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Probar entradas inválidas y límites<br>
+  2) Provocar fallas de servicios y red<br>
+  3) Verificar la recuperación y la integridad<br>
+  4) Registrar resultados<br>
+  5) Aprobar la recuperación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las entradas inválidas se rechazan.<br>
+  El sistema se recupera sin pérdida de datos.<br>
+  Los errores quedan registrados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de errores y recuperación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C5-006" class="ensayo" data-id="SW-OQ-C5-006" data-fase="OQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-OQ-C5-006 — Regresión y desempeño</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la regresión y el desempeño del software a medida.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Identificar las funciones afectadas<br>
+  2) Ejecutar la regresión<br>
+  3) Ejecutar pruebas de desempeño<br>
+  4) Registrar resultados<br>
+  5) Aprobar la regresión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La regresión cubre las funciones afectadas.<br>
+  El desempeño cumple la URS.<br>
+  No hay regresiones no justificadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de regresión y desempeño</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+  </section>
+
+  <section id="fase-pq" data-fase="PQ" data-familia="cat5">
+  <h2>PQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-PQ-C5-001" class="ensayo" data-id="SW-PQ-C5-001" data-fase="PQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-PQ-C5-001 — Desempeño en producción</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el desempeño del software a medida con usuarios y datos reales.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Operar durante el período definido<br>
+  2) Registrar incidentes y tiempos<br>
+  3) Revisar la integridad de los datos<br>
+  4) Concluir el PQ</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El desempeño cumple la URS.<br>
+  No hay pérdida de datos.<br>
+  Los incidentes tienen evaluación.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de PQ</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C5-002" class="ensayo" data-id="SW-PQ-C5-002" data-fase="PQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-PQ-C5-002 — Estabilidad y errores en producción</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la estabilidad y el comportamiento ante errores en producción.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar logs y errores<br>
+  2) Verificar la recuperación<br>
+  3) Evaluar tendencias<br>
+  4) Aprobar la estabilidad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El sistema es estable.<br>
+  Los errores se recuperan.<br>
+  Las tendencias están evaluadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de estabilidad</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C5-003" class="ensayo" data-id="SW-PQ-C5-003" data-fase="PQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-PQ-C5-003 — Logs y observabilidad</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los logs y la observabilidad permiten investigar incidentes y auditorías.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar la cobertura de logs<br>
+  2) Verificar retención y acceso<br>
+  3) Probar la búsqueda y correlación<br>
+  4) Aprobar la observabilidad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los eventos críticos quedan registrados.<br>
+  La retención y el acceso son correctos.<br>
+  La investigación es posible.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Configuración de logs<br>
+  - Prueba de investigación</p>
+  <p><strong>Referencia:</strong><br>MHRA — GxP Data Integrity Guidance and Definitions (2018). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C5-004" class="ensayo" data-id="SW-PQ-C5-004" data-fase="PQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-PQ-C5-004 — Seguridad post-despliegue</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la seguridad del software en producción.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar accesos y secretos<br>
+  2) Revisar parches y vulnerabilidades<br>
+  3) Revisar monitoreo y alertas<br>
+  4) Aprobar la seguridad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los accesos y secretos están controlados.<br>
+  Los parches están al día o evaluados.<br>
+  El monitoreo está activo.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión de seguridad en producción</p>
+  <p><strong>Referencia:</strong><br>ISO/IEC 27001 — Information security management (si aplica). 21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C5-005" class="ensayo" data-id="SW-PQ-C5-005" data-fase="PQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-PQ-C5-005 — Versiones y control de cambios</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el control de versiones y cambios del software a medida.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar las versiones desplegadas<br>
+  2) Verificar la aprobación y regresión<br>
+  3) Verificar la documentación y trazabilidad<br>
+  4) Aprobar el control</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las versiones están controladas.<br>
+  La regresión se ejecutó.<br>
+  La trazabilidad está actualizada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de versiones<br>
+  - Evidencia de cambios</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C5-006" class="ensayo" data-id="SW-PQ-C5-006" data-fase="PQ" data-cond="ambas" data-familia="cat5">
+  <h3>SW-PQ-C5-006 — Retiro o transferencia</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el retiro o la transferencia del software a medida.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir el plan de retiro o transferencia<br>
+  2) Archivar o migrar los datos<br>
+  3) Verificar la recuperación y la integridad<br>
+  4) Aprobar el cierre</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los datos se conservan y recuperan.<br>
+  La documentación está actualizada.<br>
+  El retiro está aprobado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de retiro<br>
+  - Evidencia de archivo</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+</body>
+</html>

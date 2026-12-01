@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Tahoma, sans-serif; font-size: 11pt; }
+  strong { text-transform: uppercase; }
+</style>
+<title>Banco de Ensayos — Software Software GAMP 5 — Categoría 4 (producto configurado / ERP)</title>
+</head>
+<body>
+
+<p><a href="../software.html">← Software</a> · <a href="software-comun.html">Ensayos comunes</a></p>
+<h1>Software GAMP 5 — Categoría 4 (producto configurado / ERP)</h1>
+<p>Versión del banco: <span data-banco-version>SW 2026-11-30 v1</span></p>
+<p>Plantilla general para productos configurados, incluida la configuración de ERP como SAP S/4HANA. Cubre procesos de negocio, roles y segregación de funciones (SoD), datos maestros, migración, interfaces/IDocs/APIs, reportes, jobs, transportes y control de cambios. Se adapta con la URS, el análisis de riesgo y la configuración real.</p>
+<p>Los <a href="software-comun.html">ensayos comunes</a> aplican a todas las categorías y se suman a los específicos de esta plantilla.</p>
+
+  <section id="fase-dq" data-fase="DQ" data-familia="cat4">
+  <h2>DQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-DQ-C4-001" class="ensayo" data-id="SW-DQ-C4-001" data-fase="DQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-DQ-C4-001 — Especificación de configuración y trazabilidad</h3>
+  <p><strong>Objetivo:</strong><br>Documentar la configuración que implementa cada requisito y su trazabilidad.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Identificar los ítems de configuración (customizing, parámetros, reglas)<br>
+  2) Trazar URS → configuración → prueba<br>
+  3) Documentar valores, tablas y dependencias<br>
+  4) Registrar decisiones y desviaciones<br>
+  5) Aprobar la especificación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los requisitos críticos tiene configuración trazada.<br>
+  Los valores y dependencias están documentados.<br>
+  Las desviaciones están aprobadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Especificación de configuración<br>
+  - Matriz de trazabilidad</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C4-002" class="ensayo" data-id="SW-DQ-C4-002" data-fase="DQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-DQ-C4-002 — Diseño de procesos de negocio (SAP S/4HANA)</h3>
+  <p><strong>Objetivo:</strong><br>Diseñar los procesos de negocio que el ERP soporta y sus controles GxP.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Identificar los procesos y módulos afectados (FI/CO, MM, SD, PP, QM, etc.)<br>
+  2) Documentar el flujo actual y el flujo en el sistema<br>
+  3) Definir controles, aprobaciones y puntos críticos<br>
+  4) Definir los casos de prueba end-to-end<br>
+  5) Aprobar el diseño de procesos</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los procesos críticos están documentados y aprobados.<br>
+  Los controles y aprobaciones están definidos.<br>
+  Los casos end-to-end están trazados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Diseño de procesos<br>
+  - Matriz de controles</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ICH Q9(R1) — Quality Risk Management. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C4-003" class="ensayo" data-id="SW-DQ-C4-003" data-fase="DQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-DQ-C4-003 — Diseño de roles, autorizaciones y SoD</h3>
+  <p><strong>Objetivo:</strong><br>Diseñar roles y autorizaciones con segregación de funciones para evitar conflictos de interés.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Identificar funciones y transacciones críticas<br>
+  2) Diseñar roles y autorizaciones por puesto<br>
+  3) Detectar conflictos de segregación de funciones<br>
+  4) Definir controles compensatorios<br>
+  5) Aprobar la matriz de roles</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La matriz de roles cubre el 100 % de los puestos.<br>
+  Los conflictos de SoD están resueltos o controlados.<br>
+  La matriz está aprobada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Matriz de roles y autorizaciones<br>
+  - Análisis de SoD</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C4-004" class="ensayo" data-id="SW-DQ-C4-004" data-fase="DQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-DQ-C4-004 — Diseño de datos maestros y migración</h3>
+  <p><strong>Objetivo:</strong><br>Definir los datos maestros, su origen, calidad, migración y reconciliación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Inventariar datos maestros y tablas<br>
+  2) Definir reglas de calidad y valores permitidos<br>
+  3) Definir la estrategia de migración y corte<br>
+  4) Definir la reconciliación y los criterios de aceptación<br>
+  5) Aprobar los datos y la migración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los datos maestros críticos está inventariado.<br>
+  Las reglas de calidad y reconciliación están definidas.<br>
+  El plan de migración está aprobado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Inventario de datos maestros<br>
+  - Plan de migración y reconciliación</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. MHRA — GxP Data Integrity Guidance and Definitions (2018). GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C4-005" class="ensayo" data-id="SW-DQ-C4-005" data-fase="DQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-DQ-C4-005 — Diseño de interfaces, IDocs/APIs y reportes</h3>
+  <p><strong>Objetivo:</strong><br>Definir las interfaces, IDocs/APIs, reportes y salidas del ERP.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Inventariar interfaces, IDocs, APIs y archivos<br>
+  2) Definir formatos, frecuencia y responsables<br>
+  3) Definir reportes y salidas reguladas<br>
+  4) Definir manejo de errores y reproceso<br>
+  5) Aprobar el diseño</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de las interfaces y reportes críticos está inventariado.<br>
+  Los formatos y criterios están definidos.<br>
+  El manejo de errores está aprobado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Inventario de interfaces<br>
+  - Especificación de reportes</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C4-006" class="ensayo" data-id="SW-DQ-C4-006" data-fase="DQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-DQ-C4-006 — Plan de transportes y control de cambios</h3>
+  <p><strong>Objetivo:</strong><br>Definir el control de transportes, cambios y regresión de la configuración.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir el flujo de transportes y ambientes<br>
+  2) Definir la evaluación de impacto y aprobación<br>
+  3) Definir la regresión por cambio<br>
+  4) Definir el rollback y la evidencia<br>
+  5) Aprobar el plan</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Todo cambio tiene evaluación y aprobación.<br>
+  La regresión y el rollback están definidos.<br>
+  El flujo de transportes está controlado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de transportes<br>
+  - Matriz de cambios y regresión</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+  <section id="fase-iq" data-fase="IQ" data-familia="cat4">
+  <h2>IQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-IQ-C4-001" class="ensayo" data-id="SW-IQ-C4-001" data-fase="IQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-IQ-C4-001 — Línea base de configuración</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la configuración instalada coincide con la línea base aprobada.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Exportar o registrar la configuración<br>
+  2) Comparar con la línea base aprobada<br>
+  3) Registrar diferencias y su disposición<br>
+  4) Verificar el control de versiones<br>
+  5) Aprobar la línea base</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La configuración coincide con la línea base.<br>
+  Las diferencias están justificadas y aprobadas.<br>
+  El control de versiones está aplicado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Línea base de configuración<br>
+  - Comparación y diferencias</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C4-002" class="ensayo" data-id="SW-IQ-C4-002" data-fase="IQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-IQ-C4-002 — Roles, autorizaciones y SoD</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la configuración de roles, autorizaciones y segregación de funciones.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Listar roles y autorizaciones instaladas<br>
+  2) Comparar con la matriz aprobada<br>
+  3) Verificar conflictos de SoD<br>
+  4) Verificar usuarios y cuentas técnicas<br>
+  5) Aprobar la configuración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los roles coinciden con la matriz aprobada.<br>
+  Los conflictos de SoD están controlados.<br>
+  Las cuentas técnicas están justificadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Matriz de roles instalada<br>
+  - Reporte de SoD</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C4-003" class="ensayo" data-id="SW-IQ-C4-003" data-fase="IQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-IQ-C4-003 — Carga de datos maestros y reconciliación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la carga de datos maestros y su reconciliación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Cargar los datos maestros según el plan<br>
+  2) Reconciliar conteos, totales y valores críticos<br>
+  3) Verificar duplicados, nulos y truncamientos<br>
+  4) Verificar el audit trail de la carga<br>
+  5) Aprobar la carga</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los datos están completos y reconciliados.<br>
+  No hay duplicados ni valores inválidos.<br>
+  La carga está documentada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de carga<br>
+  - Reconciliación de datos</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C4-004" class="ensayo" data-id="SW-IQ-C4-004" data-fase="IQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-IQ-C4-004 — Interfaces, IDocs y APIs</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la configuración y conectividad de interfaces, IDocs y APIs.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar cada interfaz y sus parámetros<br>
+  2) Verificar conectividad y credenciales<br>
+  3) Probar envío/recepción y errores<br>
+  4) Verificar logs y monitoreo<br>
+  5) Aprobar las interfaces</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las interfaces coinciden con la especificación.<br>
+  La conectividad y el manejo de errores funcionan.<br>
+  Los logs están activos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de interfaces<br>
+  - Prueba de conectividad</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C4-005" class="ensayo" data-id="SW-IQ-C4-005" data-fase="IQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-IQ-C4-005 — Reportes, salidas y jobs</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la configuración de reportes, salidas y jobs programados.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Listar reportes, salidas y jobs críticos<br>
+  2) Verificar parámetros, filtros y formatos<br>
+  3) Verificar la programación y el monitoreo<br>
+  4) Verificar la gestión de errores<br>
+  5) Aprobar la configuración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los reportes y jobs críticos están configurados.<br>
+  Los parámetros y formatos son los aprobados.<br>
+  El monitoreo y los errores están cubiertos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Configuración de reportes y jobs</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C4-006" class="ensayo" data-id="SW-IQ-C4-006" data-fase="IQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-IQ-C4-006 — Audit trail, firmas y seguridad</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el audit trail, las firmas electrónicas y la seguridad del ERP.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar la configuración del audit trail<br>
+  2) Verificar las firmas electrónicas y su ligadura<br>
+  3) Verificar autenticación, sesión y bloqueo<br>
+  4) Verificar la sincronización horaria<br>
+  5) Aprobar la configuración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El audit trail y las firmas cumplen Part 11/Annex 11.<br>
+  La autenticación y el bloqueo están configurados.<br>
+  La hora es confiable.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Configuración de audit trail y firmas</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+  </section>
+
+  <section id="fase-oq" data-fase="OQ" data-familia="cat4">
+  <h2>OQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-OQ-C4-001" class="ensayo" data-id="SW-OQ-C4-001" data-fase="OQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-OQ-C4-001 — Procesos de negocio end-to-end</h3>
+  <p><strong>Objetivo:</strong><br>Verificar los procesos de negocio configurados de extremo a extremo.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar los casos end-to-end por proceso<br>
+  2) Verificar entradas, aprobaciones y salidas<br>
+  3) Verificar cálculos y documentos generados<br>
+  4) Registrar desviaciones<br>
+  5) Aprobar los procesos</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los procesos críticos pasa.<br>
+  Las aprobaciones y salidas son correctas.<br>
+  Las desviaciones tienen disposición.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Casos y resultados end-to-end</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C4-002" class="ensayo" data-id="SW-OQ-C4-002" data-fase="OQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-OQ-C4-002 — Roles, autorizaciones y SoD en operación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los roles y la segregación de funciones se cumplen en la operación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar pruebas por rol y transacción<br>
+  2) Intentar accesos y aprobaciones no autorizadas<br>
+  3) Verificar conflictos de SoD<br>
+  4) Registrar resultados<br>
+  5) Aprobar la operación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los accesos no autorizados se bloquean.<br>
+  La segregación de funciones se cumple.<br>
+  Los conflictos están controlados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados por rol<br>
+  - Evidencia de SoD</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C4-003" class="ensayo" data-id="SW-OQ-C4-003" data-fase="OQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-OQ-C4-003 — Datos maestros y migración</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la integridad de los datos maestros y la migración en operación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Consultar y validar datos críticos<br>
+  2) Reconciliar con la fuente<br>
+  3) Verificar históricos y cambios<br>
+  4) Registrar desviaciones<br>
+  5) Aprobar los datos</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los datos críticos son correctos y completos.<br>
+  La reconciliación es exitosa.<br>
+  Los históricos son trazables.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Validación de datos maestros</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C4-004" class="ensayo" data-id="SW-OQ-C4-004" data-fase="OQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-OQ-C4-004 — Interfaces, IDocs y APIs</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el intercambio de datos y el manejo de errores de las interfaces.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar pruebas de cada interfaz<br>
+  2) Verificar contenido, formato y secuencia<br>
+  3) Probar errores, reintentos y reproceso<br>
+  4) Reconciliar origen y destino<br>
+  5) Aprobar las interfaces</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las interfaces críticas funcionan.<br>
+  Los datos llegan completos e íntegros.<br>
+  Los errores se manejan.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de interfaces<br>
+  - Reconciliación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C4-005" class="ensayo" data-id="SW-OQ-C4-005" data-fase="OQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-OQ-C4-005 — Reportes, salidas y jobs</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la exactitud y reproducibilidad de reportes, salidas y jobs.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar reportes y jobs críticos<br>
+  2) Verificar filtros, totales y formatos<br>
+  3) Comparar con la fuente<br>
+  4) Verificar la programación y el reproceso<br>
+  5) Aprobar las salidas</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los reportes coinciden con la fuente.<br>
+  Los jobs se ejecutan y monitorean.<br>
+  El reproceso funciona.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reportes de prueba<br>
+  - Registro de jobs</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C4-006" class="ensayo" data-id="SW-OQ-C4-006" data-fase="OQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-OQ-C4-006 — Regresión de configuración y transportes</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los cambios y transportes no rompen funciones existentes.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Identificar las funciones afectadas<br>
+  2) Ejecutar la regresión definida<br>
+  3) Verificar el transporte y el orden de aplicación<br>
+  4) Probar el rollback<br>
+  5) Aprobar la regresión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La regresión cubre las funciones afectadas.<br>
+  El transporte se aplicó correctamente.<br>
+  El rollback funciona.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan y resultados de regresión<br>
+  - Evidencia de transporte</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+  <section id="fase-pq" data-fase="PQ" data-familia="cat4">
+  <h2>PQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-PQ-C4-001" class="ensayo" data-id="SW-PQ-C4-001" data-fase="PQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-PQ-C4-001 — Desempeño de procesos de negocio en producción</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el desempeño de los procesos de negocio con usuarios y datos reales.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Operar durante el período definido<br>
+  2) Registrar incidentes y tiempos<br>
+  3) Revisar la integridad de los datos<br>
+  4) Concluir el PQ</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El desempeño cumple la URS.<br>
+  No hay pérdida de datos.<br>
+  Los incidentes tienen evaluación.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de PQ de procesos</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C4-002" class="ensayo" data-id="SW-PQ-C4-002" data-fase="PQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-PQ-C4-002 — Revisión de roles y SoD en producción</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los roles y la segregación de funciones siguen vigentes.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Listar usuarios y roles activos<br>
+  2) Verificar conflictos de SoD<br>
+  3) Revisar altas, bajas y cambios<br>
+  4) Retirar accesos innecesarios<br>
+  5) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los usuarios activos están justificados.<br>
+  Los conflictos de SoD están controlados.<br>
+  Los accesos innecesarios se retiraron.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión de roles y SoD</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C4-003" class="ensayo" data-id="SW-PQ-C4-003" data-fase="PQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-PQ-C4-003 — Revisión de datos maestros</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la calidad y vigencia de los datos maestros en producción.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Muestrear datos maestros críticos<br>
+  2) Verificar valores, duplicados y vigencia<br>
+  3) Reconciliar con la fuente<br>
+  4) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los datos críticos son correctos y vigentes.<br>
+  No hay duplicados ni valores inválidos.<br>
+  La revisión está documentada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión de datos maestros</p>
+  <p><strong>Referencia:</strong><br>MHRA — GxP Data Integrity Guidance and Definitions (2018). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C4-004" class="ensayo" data-id="SW-PQ-C4-004" data-fase="PQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-PQ-C4-004 — Revisión de interfaces, jobs y reportes</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el desempeño y los errores de interfaces, jobs y reportes.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar logs y errores<br>
+  2) Verificar jobs y reportes críticos<br>
+  3) Reconciliar datos<br>
+  4) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las interfaces y jobs funcionan.<br>
+  Los errores se atienden.<br>
+  Los reportes son correctos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión de interfaces y jobs</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C4-005" class="ensayo" data-id="SW-PQ-C4-005" data-fase="PQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-PQ-C4-005 — Control de transportes y cambios</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el control de transportes y cambios en producción.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar los transportes aplicados<br>
+  2) Verificar la aprobación y la regresión<br>
+  3) Verificar la documentación y la trazabilidad<br>
+  4) Aprobar el control</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Todo transporte tiene aprobación y evidencia.<br>
+  La regresión se ejecutó.<br>
+  La trazabilidad está actualizada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de transportes<br>
+  - Evidencia de regresión</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C4-006" class="ensayo" data-id="SW-PQ-C4-006" data-fase="PQ" data-cond="ambas" data-familia="cat4">
+  <h3>SW-PQ-C4-006 — Revisión periódica y actualizaciones SAP</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la revisión periódica y la gestión de actualizaciones del ERP.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar desempeño, incidentes y cambios<br>
+  2) Revisar versiones, parches y avisos del proveedor<br>
+  3) Evaluar el impacto y la regresión<br>
+  4) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La revisión cubre todos los aspectos.<br>
+  Las actualizaciones tienen evaluación y regresión.<br>
+  La revalidación está evaluada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión periódica<br>
+  - Plan de actualizaciones</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ICH Q10 — Pharmaceutical Quality System.</p>
+  </article>
+  </section>
+
+</body>
+</html>

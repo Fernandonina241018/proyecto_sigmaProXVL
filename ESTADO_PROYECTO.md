@@ -90,6 +90,23 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-11-30 (371): Plantillas generales de software GAMP 5 (Cat 3/4/5 + Excel)
+
+**Qué:** se habilita el módulo Software con cuatro plantillas generales, DQ/IQ/OQ/PQ y un catálogo completo de 144 ensayos únicos (48 comunes + 24 por plantilla). Cada plantilla muestra 72 ensayos: 12 comunes + 6 específicos por fase.
+- **Cat 3 — producto estándar / software de equipo:** gap analysis, proveedor, instalación estándar, configuración permitida, I/O, alarmas/interlocks, parches y ciclo de vida.
+- **Cat 4 — producto configurado / ERP (SAP S/4HANA):** configuración y trazabilidad, procesos de negocio, roles/SoD, datos maestros, migración, interfaces/IDocs/APIs, reportes/jobs, transportes y regresión.
+- **Cat 5 — aplicación a medida:** FS/DS, arquitectura, revisión de código, unitarias/integración/sistema, seguridad, build/despliegue y operación.
+- **Excel:** diseño y riesgo, fórmulas, protecciones, versiones, verificación de cálculos, límites, uso rutinario y retención.
+- **Referencias:** GAMP 5 2.ª ed. (2022), EU GMP Anexo 11 (2011; revisión 2025 en consulta), 21 CFR Part 11, FDA CSA (2022), ICH Q9(R1)/Q10, PIC/S PI 011-3, MHRA DI, WHO TRS 996 Anexo 5, ISPE Excel, ASTM E2500 y FDA Software Validation (si aplica). No se fijaron límites numéricos: cada plantilla se adapta con la URS y el análisis de riesgo.
+- **Wiring:** `banco-software-data.js` generado; `GEN_CATS`/`GEN_FASES` incluyen software; `PlantillaDocx.banco('software')`, `manifest()`, `contarGen()` y el DQ del generador usan el banco; el grupo lazy de validaciones carga el nuevo script.
+- **UI:** el selector de software pasa a las cuatro plantillas generales; las fichas por producto quedan como referencia histórica.
+
+**Archivos:** `scripts/generar-bancos-software.mjs`, `scripts/extraer-banco.mjs`, `js/core/banco-software-data.js`, `js/core/indexx-validaciones.js`, `js/core/plantilla-docx.js`, `indexx.html`, `docs/banco-ensayos/software/{software-comun,cat3,cat4,cat5,excel}.html`, `docs/banco-ensayos/software.html`, `tests/banco-software.test.js`, `tests/plantilla-software.test.js`, `tests/validaciones-panel.test.js`, `tests/lazy-load.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK (vitest **1314**, backend **154**, E2E **18**); dirigidas **69/69**; `extraer-banco software --estricto` OK (**144** artículos, IDs únicos); generador Cat 4/OQ **18** ensayos (12 comunes + 6 específicos).
+
+**Pendiente:** revisión de procedimientos y criterios con el responsable técnico/URS; la plantilla DOCX sigue usando la portada/estructura compartida (no se creó un .docx específico de software); `banco:check` sigue reportando solo los 5 bancos previos; las fichas antiguas de software quedan como referencia. SAP S/4HANA requiere adaptar módulos, roles/SoD y transportes a la configuración real.
+
 ### 2026-11-30 (370): Protocolos OQ/PQ de compactadora de rodillos y molino
 
 **Qué:** se completa el banco de equipos para las dos entidades que estaban en el tren de granulación seca sin protocolos propios.

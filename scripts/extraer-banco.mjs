@@ -45,6 +45,8 @@ const BANCOS = {
   procesos: { src: ['procesos/pq-comun.html', 'procesos/pq-solidos.html', 'procesos/pq-comprimidos.html', 'procesos/pq-capsulas.html', 'procesos/pq-granulados-polvos.html',
     'procesos/pq-semisolidos.html', 'procesos/pq-cremas.html', 'procesos/pq-pomadas.html', 'procesos/pq-geles.html',
     'procesos/pq-liquidos.html', 'procesos/pq-soluciones.html', 'procesos/pq-suspensiones.html', 'procesos/pq-emulsiones.html'], dst: 'banco-procesos-data.js', global: 'BancoProcesos' },
+  // software: núcleo común + plantillas generales GAMP 5 Cat 3/4/5 y Excel.
+  software: { src: ['software/software-comun.html', 'software/cat3.html', 'software/cat4.html', 'software/cat5.html', 'software/excel.html'], dst: 'banco-software-data.js', global: 'BancoSoftware' },
 };
 const cat = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'equipos';
 const ESTRICTO = process.argv.includes('--estricto');

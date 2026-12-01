@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Tahoma, sans-serif; font-size: 11pt; }
+  strong { text-transform: uppercase; }
+</style>
+<title>Banco de Ensayos — Software Software GAMP 5 — Categoría 3 (producto estándar / software de equipo)</title>
+</head>
+<body>
+
+<p><a href="../software.html">← Software</a> · <a href="software-comun.html">Ensayos comunes</a></p>
+<h1>Software GAMP 5 — Categoría 3 (producto estándar / software de equipo)</h1>
+<p>Versión del banco: <span data-banco-version>SW 2026-11-30 v1</span></p>
+<p>Plantilla general para productos estándar (COTS) y software de equipo/embebido (firmware, PLC, HMI, controladores). Se adapta con la URS, el análisis de riesgo y la documentación del proveedor. Los ensayos específicos cubren instalación estándar, configuración permitida, I/O, alarmas, interlocks y actualizaciones del proveedor.</p>
+<p>Los <a href="software-comun.html">ensayos comunes</a> aplican a todas las categorías y se suman a los específicos de esta plantilla.</p>
+
+  <section id="fase-dq" data-fase="DQ" data-familia="cat3">
+  <h2>DQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-DQ-C3-001" class="ensayo" data-id="SW-DQ-C3-001" data-fase="DQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-DQ-C3-001 — Gap analysis URS vs producto estándar</h3>
+  <p><strong>Objetivo:</strong><br>Comparar los requisitos de usuario con las funciones estándar del producto y documentar las brechas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Cotejar la URS contra la documentación y las funciones estándar<br>
+  2) Identificar funciones no cubiertas y workarounds<br>
+  3) Evaluar el impacto de cada brecha en GxP<br>
+  4) Definir controles o cambios de proceso<br>
+  5) Aprobar la adecuación del producto</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los requisitos críticos está cubierto o con control aprobado.<br>
+  Las brechas tienen justificación y aprobación.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Gap analysis URS vs producto<br>
+  - Lista de brechas y controles</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C3-002" class="ensayo" data-id="SW-DQ-C3-002" data-fase="DQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-DQ-C3-002 — Documentación, certificaciones y avisos del proveedor</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que el proveedor entrega documentación, certificaciones y avisos de seguridad para el uso previsto.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar manuales, release notes y documentación de validación<br>
+  2) Verificar certificaciones y sistema de calidad del proveedor<br>
+  3) Verificar el canal de avisos de seguridad y parches<br>
+  4) Registrar el SLA y los contactos de soporte<br>
+  5) Aprobar el expediente del proveedor</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La documentación cubre instalación, operación y soporte.<br>
+  Los avisos de seguridad y parches tienen canal definido.<br>
+  El SLA y los contactos están aprobados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Expediente del proveedor<br>
+  - SLA y contactos</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C3-003" class="ensayo" data-id="SW-DQ-C3-003" data-fase="DQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-DQ-C3-003 — Ciclo de vida y soporte del producto estándar</h3>
+  <p><strong>Objetivo:</strong><br>Evaluar la vigencia, el soporte y el ciclo de vida del producto estándar.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar la versión y la fecha de fin de soporte<br>
+  2) Revisar la política de actualizaciones y compatibilidad<br>
+  3) Evaluar el riesgo de obsolescencia<br>
+  4) Definir el plan de actualización o reemplazo<br>
+  5) Aprobar el ciclo de vida</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La versión es soportada por el proveedor.<br>
+  El riesgo de obsolescencia está evaluado.<br>
+  El plan de actualización o reemplazo está aprobado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Evaluación de ciclo de vida<br>
+  - Plan de actualización</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C3-004" class="ensayo" data-id="SW-DQ-C3-004" data-fase="DQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-DQ-C3-004 — Requisitos de software de equipo/embebido</h3>
+  <p><strong>Objetivo:</strong><br>Definir los requisitos del software embebido, firmware, PLC/HMI y su integración con el equipo.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Identificar firmware, PLC, HMI y controladores<br>
+  2) Definir requisitos de I/O, sensores, actuadores y lazos<br>
+  3) Definir requisitos de alarmas, interlocks y seguridad<br>
+  4) Definir requisitos de datos, hora y comunicaciones<br>
+  5) Aprobar los requisitos del software de equipo</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los componentes embebidos está inventariado.<br>
+  Los requisitos de I/O, alarmas e interlocks están definidos.<br>
+  Los requisitos de datos y comunicaciones están aprobados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Inventario embebido<br>
+  - Requisitos de software de equipo</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. 21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C3-005" class="ensayo" data-id="SW-DQ-C3-005" data-fase="DQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-DQ-C3-005 — Matriz de funciones estándar y uso previsto</h3>
+  <p><strong>Objetivo:</strong><br>Trazar las funciones estándar del producto a los requisitos y al uso previsto.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Listar las funciones estándar relevantes<br>
+  2) Trazar cada función a la URS y al proceso<br>
+  3) Identificar funciones no usadas y su justificación<br>
+  4) Definir las pruebas de aceptación<br>
+  5) Aprobar la matriz</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las funciones críticas están trazadas a la URS.<br>
+  Las funciones no usadas están justificadas.<br>
+  Las pruebas de aceptación están definidas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Matriz función-requisito<br>
+  - Plan de pruebas de aceptación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-C3-006" class="ensayo" data-id="SW-DQ-C3-006" data-fase="DQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-DQ-C3-006 — Plan de actualizaciones, parches y reinstalación</h3>
+  <p><strong>Objetivo:</strong><br>Definir cómo se evaluarán, probarán y aplicarán las actualizaciones y parches del proveedor.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir el canal de recepción de parches y avisos<br>
+  2) Definir la evaluación de impacto y la regresión<br>
+  3) Definir el respaldo y la reinstalación<br>
+  4) Definir la aprobación y la comunicación<br>
+  5) Aprobar el plan</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Todo parche tiene evaluación de impacto.<br>
+  La regresión y el rollback están definidos.<br>
+  La aprobación y comunicación están asignadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de parches<br>
+  - Matriz de impacto y regresión</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+  <section id="fase-iq" data-fase="IQ" data-familia="cat3">
+  <h2>IQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-IQ-C3-001" class="ensayo" data-id="SW-IQ-C3-001" data-fase="IQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-IQ-C3-001 — Instalación estándar y verificación de versión/hash</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la instalación se ejecutó según el procedimiento estándar y que la versión/hash coinciden.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar o revisar la instalación estándar<br>
+  2) Registrar versión, build y hash<br>
+  3) Verificar que no hay personalizaciones<br>
+  4) Registrar el entorno y los componentes<br>
+  5) Aprobar la instalación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La instalación coincide con el procedimiento del proveedor.<br>
+  La versión y el hash coinciden con la aprobada.<br>
+  No hay personalizaciones no aprobadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de instalación estándar<br>
+  - Evidencia de versión/hash</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C3-002" class="ensayo" data-id="SW-IQ-C3-002" data-fase="IQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-IQ-C3-002 — Configuración permitida y desviaciones</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que solo se aplicaron configuraciones estándar permitidas y que las desviaciones están controladas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Listar la configuración aplicada<br>
+  2) Comparar con la configuración estándar aprobada<br>
+  3) Registrar desviaciones y justificación<br>
+  4) Verificar el control de cambios<br>
+  5) Aprobar la configuración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La configuración está dentro de lo permitido.<br>
+  Toda desviación está justificada y aprobada.<br>
+  El control de cambios está aplicado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de configuración<br>
+  - Desviaciones aprobadas</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C3-003" class="ensayo" data-id="SW-IQ-C3-003" data-fase="IQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-IQ-C3-003 — Inventario de hardware y firmware del equipo</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el hardware, firmware y versiones del equipo y su compatibilidad.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Inventariar hardware, firmware y versiones<br>
+  2) Verificar compatibilidad con el software<br>
+  3) Registrar números de serie y ubicación<br>
+  4) Verificar la documentación del fabricante<br>
+  5) Aprobar el inventario</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El inventario está completo y actualizado.<br>
+  Las versiones son compatibles.<br>
+  La documentación del fabricante está disponible.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Inventario de hardware/firmware</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C3-004" class="ensayo" data-id="SW-IQ-C3-004" data-fase="IQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-IQ-C3-004 — Verificación de I/O, sensores y actuadores</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la conexión y respuesta de entradas, salidas, sensores y actuadores del equipo.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar cada entrada y salida contra el plano<br>
+  2) Verificar sensores y su calibración<br>
+  3) Verificar actuadores y su respuesta<br>
+  4) Registrar puntos no conformes<br>
+  5) Aprobar la verificación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los puntos críticos está verificado.<br>
+  Los sensores y actuadores responden según la especificación.<br>
+  Los no conformes están resueltos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de I/O y sensores</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C3-005" class="ensayo" data-id="SW-IQ-C3-005" data-fase="IQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-IQ-C3-005 — Verificación de alarmas e interlocks del equipo</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que las alarmas, interlocks y paradas de seguridad están configurados y activos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Listar alarmas e interlocks críticos<br>
+  2) Provocar cada alarma e interlock<br>
+  3) Verificar la acción de seguridad y el registro<br>
+  4) Verificar la recuperación<br>
+  5) Aprobar la verificación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de las alarmas e interlocks críticos actúa.<br>
+  La acción de seguridad es la especificada.<br>
+  Las alarmas quedan registradas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de alarmas e interlocks</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. 21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-C3-006" class="ensayo" data-id="SW-IQ-C3-006" data-fase="IQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-IQ-C3-006 — Licencias, garantía y soporte</h3>
+  <p><strong>Objetivo:</strong><br>Verificar licencias, garantía, soporte y acceso a actualizaciones del producto.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Registrar licencias y vencimientos<br>
+  2) Verificar la garantía y el SLA<br>
+  3) Verificar el acceso al portal de soporte<br>
+  4) Registrar contactos y escalamiento<br>
+  5) Aprobar el soporte</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las licencias están vigentes y registradas.<br>
+  La garantía y el SLA están documentados.<br>
+  El soporte y el escalamiento están disponibles.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de licencias<br>
+  - SLA y contactos</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+  <section id="fase-oq" data-fase="OQ" data-familia="cat3">
+  <h2>OQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-OQ-C3-001" class="ensayo" data-id="SW-OQ-C3-001" data-fase="OQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-OQ-C3-001 — Pruebas de funciones estándar críticas</h3>
+  <p><strong>Objetivo:</strong><br>Verificar las funciones estándar críticas para el uso previsto, sin configuración adicional.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar los casos de las funciones estándar<br>
+  2) Verificar los resultados contra la documentación<br>
+  3) Registrar desviaciones<br>
+  4) Aprobar la verificación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de las funciones críticas estándar pasa.<br>
+  Las desviaciones tienen disposición.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Casos y resultados de funciones estándar</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C3-002" class="ensayo" data-id="SW-OQ-C3-002" data-fase="OQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-OQ-C3-002 — Alarmas, interlocks y fallas del equipo</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la respuesta del software de equipo ante alarmas, interlocks y fallas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Provocar alarmas e interlocks<br>
+  2) Provocar fallas de sensores y comunicaciones<br>
+  3) Verificar la acción de seguridad y el registro<br>
+  4) Verificar la recuperación<br>
+  5) Aprobar las pruebas</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las alarmas e interlocks actúan según la especificación.<br>
+  Las fallas se registran y recuperan.<br>
+  No hay pérdida de datos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de alarmas e interlocks</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. 21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C3-003" class="ensayo" data-id="SW-OQ-C3-003" data-fase="OQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-OQ-C3-003 — Lazo de control y respuesta del equipo</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el lazo de control, la respuesta y la estabilidad del software de equipo.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar el lazo en los setpoints definidos<br>
+  2) Medir la respuesta y el tiempo de estabilización<br>
+  3) Verificar la acción ante perturbaciones<br>
+  4) Registrar desviaciones<br>
+  5) Aprobar el lazo</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La respuesta cumple la especificación.<br>
+  La estabilidad es la aprobada.<br>
+  Las perturbaciones se manejan.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro del lazo de control</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C3-004" class="ensayo" data-id="SW-OQ-C3-004" data-fase="OQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-OQ-C3-004 — Actualización o parche del proveedor</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la actualización o parche se evalúa, prueba y aplica sin romper el uso previsto.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar el aviso y la evaluación de impacto<br>
+  2) Ejecutar la regresión definida<br>
+  3) Aplicar el parche en el entorno de prueba<br>
+  4) Verificar la versión y el rollback<br>
+  5) Aprobar la aplicación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La actualización tiene evaluación y regresión.<br>
+  La versión aplicada es la aprobada.<br>
+  El rollback funciona.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Evaluación de impacto<br>
+  - Registro de regresión</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C3-005" class="ensayo" data-id="SW-OQ-C3-005" data-fase="OQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-OQ-C3-005 — Interfaces estándar</h3>
+  <p><strong>Objetivo:</strong><br>Verificar las interfaces estándar del producto y del equipo.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar pruebas de cada interfaz<br>
+  2) Verificar formato y contenido<br>
+  3) Probar errores y reintentos<br>
+  4) Reconciliar origen y destino<br>
+  5) Aprobar las interfaces</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las interfaces críticas funcionan.<br>
+  Los datos llegan completos e íntegros.<br>
+  Los errores se manejan.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de interfaces</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-C3-006" class="ensayo" data-id="SW-OQ-C3-006" data-fase="OQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-OQ-C3-006 — Desempeño del producto estándar</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el desempeño del producto estándar con la carga y el uso previstos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar con el volumen definido<br>
+  2) Medir tiempos y estabilidad<br>
+  3) Verificar la recuperación<br>
+  4) Registrar resultados<br>
+  5) Aprobar el desempeño</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El desempeño cumple la URS.<br>
+  El sistema es estable con la carga.<br>
+  La recuperación es aceptable.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de desempeño</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+  </section>
+
+  <section id="fase-pq" data-fase="PQ" data-familia="cat3">
+  <h2>PQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-PQ-C3-001" class="ensayo" data-id="SW-PQ-C3-001" data-fase="PQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-PQ-C3-001 — Uso rutinario del producto estándar</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el desempeño del producto estándar con usuarios y datos reales.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Operar durante el período definido<br>
+  2) Registrar incidentes y tiempos<br>
+  3) Revisar la integridad de los datos<br>
+  4) Concluir el PQ</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El desempeño cumple la URS.<br>
+  No hay pérdida de datos.<br>
+  Los incidentes tienen evaluación.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de PQ del producto estándar</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C3-002" class="ensayo" data-id="SW-PQ-C3-002" data-fase="PQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-PQ-C3-002 — Avisos de seguridad y nuevas versiones</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la revisión periódica incorpora avisos de seguridad y nuevas versiones del proveedor.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar avisos y versiones del período<br>
+  2) Evaluar el impacto en el uso previsto<br>
+  3) Definir acciones y regresión<br>
+  4) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los avisos fueron evaluados.<br>
+  Las acciones tienen responsable y plazo.<br>
+  La regresión está definida.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión de avisos<br>
+  - Plan de acciones</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C3-003" class="ensayo" data-id="SW-PQ-C3-003" data-fase="PQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-PQ-C3-003 — Alarmas e interlocks en producción</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el comportamiento de alarmas e interlocks durante el uso rutinario.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar el registro de alarmas<br>
+  2) Verificar la respuesta y la recuperación<br>
+  3) Evaluar alarmas repetitivas o falsas<br>
+  4) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las alarmas críticas se registran y atienden.<br>
+  No hay alarmas repetitivas sin evaluación.<br>
+  La recuperación es correcta.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión de alarmas</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. 21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C3-004" class="ensayo" data-id="SW-PQ-C3-004" data-fase="PQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-PQ-C3-004 — Incidentes del equipo</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los incidentes del software de equipo se registran, evalúan y cierran.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar el registro de incidentes<br>
+  2) Evaluar el impacto en calidad y datos<br>
+  3) Verificar la CAPA<br>
+  4) Aprobar el cierre</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los incidentes tiene evaluación.<br>
+  Las CAPA están cerradas.<br>
+  La conclusión está aprobada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de incidentes y CAPA</p>
+  <p><strong>Referencia:</strong><br>ICH Q10 — Pharmaceutical Quality System. GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C3-005" class="ensayo" data-id="SW-PQ-C3-005" data-fase="PQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-PQ-C3-005 — Revisión periódica del producto estándar</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la revisión periódica mantiene el producto estándar en estado validado.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar desempeño, incidentes y cambios<br>
+  2) Revisar licencias, soporte y versiones<br>
+  3) Revisar accesos y audit trail<br>
+  4) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La revisión cubre todos los aspectos.<br>
+  Las acciones están asignadas.<br>
+  La revalidación está evaluada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión periódica</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-C3-006" class="ensayo" data-id="SW-PQ-C3-006" data-fase="PQ" data-cond="ambas" data-familia="cat3">
+  <h3>SW-PQ-C3-006 — Retiro o actualización mayor</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el retiro o la actualización mayor del producto estándar.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir el plan de retiro o actualización<br>
+  2) Archivar o migrar los datos<br>
+  3) Verificar la integridad y la recuperación<br>
+  4) Aprobar el cierre</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los datos se conservan y recuperan.<br>
+  La documentación está actualizada.<br>
+  El retiro está aprobado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de retiro/actualización<br>
+  - Evidencia de archivo</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+</body>
+</html>

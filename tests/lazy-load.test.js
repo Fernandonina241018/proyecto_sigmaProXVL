@@ -118,9 +118,10 @@ describe('cargador bajo demanda (D2)', () => {
     const antes = requests.length;
     await win.__sigmaLoadGroup('validaciones');
     const pedidos = requests.slice(antes);
-    expect(pedidos).toHaveLength(7);
+    expect(pedidos).toHaveLength(8);
     expect(pedidos).toContain('js/core/banco-equipos-data.js?v=abc123');
     expect(pedidos).toContain('js/core/banco-procesos-data.js?v=abc123');
+    expect(pedidos).toContain('js/core/banco-software-data.js?v=abc123');
     expect(pedidos).toContain('js/core/plantilla-docx.js?v=abc123');
   });
 

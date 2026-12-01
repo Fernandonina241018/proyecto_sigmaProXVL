@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Tahoma, sans-serif; font-size: 11pt; }
+  strong { text-transform: uppercase; }
+</style>
+<title>Banco de Ensayos — Software Plantillas Excel — hoja de cálculo validada</title>
+</head>
+<body>
+
+<p><a href="../software.html">← Software</a> · <a href="software-comun.html">Ensayos comunes</a></p>
+<h1>Plantillas Excel — hoja de cálculo validada</h1>
+<p>Versión del banco: <span data-banco-version>SW 2026-11-30 v1</span></p>
+<p>Plantilla general para hojas de cálculo GxP (Excel y equivalentes). Cubre diseño, análisis de riesgo, fórmulas, protecciones, versiones, verificación de cálculos, límites, uso rutinario y retención. Se adapta con la URS, el análisis de riesgo y la especificación de cálculos.</p>
+<p>Los <a href="software-comun.html">ensayos comunes</a> aplican a todas las categorías y se suman a los específicos de esta plantilla.</p>
+
+  <section id="fase-dq" data-fase="DQ" data-familia="excel">
+  <h2>DQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-DQ-EX-001" class="ensayo" data-id="SW-DQ-EX-001" data-fase="DQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-DQ-EX-001 — Propósito, alcance y análisis de riesgo de la hoja</h3>
+  <p><strong>Objetivo:</strong><br>Documentar el propósito, alcance y riesgos de la hoja de cálculo.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir el propósito y el alcance<br>
+  2) Identificar usuarios, datos y decisiones afectadas<br>
+  3) Evaluar el riesgo de error e impacto GxP<br>
+  4) Definir controles y criterios de aceptación<br>
+  5) Aprobar el diseño</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El propósito y el alcance están definidos.<br>
+  Los riesgos y controles están evaluados.<br>
+  Los criterios de aceptación están aprobados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Diseño de la hoja<br>
+  - Análisis de riesgo</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications. ICH Q9(R1) — Quality Risk Management.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-EX-002" class="ensayo" data-id="SW-DQ-EX-002" data-fase="DQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-DQ-EX-002 — Entradas, salidas y fórmulas</h3>
+  <p><strong>Objetivo:</strong><br>Documentar las entradas, salidas y fórmulas de la hoja.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Listar entradas y salidas<br>
+  2) Documentar cada fórmula y su fuente<br>
+  3) Identificar celdas críticas y dependencias<br>
+  4) Definir los datos de prueba<br>
+  5) Aprobar el diseño</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de las fórmulas críticas está documentado.<br>
+  Las entradas, salidas y dependencias están claras.<br>
+  Los datos de prueba están definidos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Especificación de entradas/salidas<br>
+  - Inventario de fórmulas</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-EX-003" class="ensayo" data-id="SW-DQ-EX-003" data-fase="DQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-DQ-EX-003 — Especificación de cálculos y fuente de datos</h3>
+  <p><strong>Objetivo:</strong><br>Especificar los cálculos, unidades, redondeos y fuentes de datos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Documentar cada cálculo y su base<br>
+  2) Definir unidades, redondeos y tolerancias<br>
+  3) Definir la fuente y vigencia de los datos<br>
+  4) Definir la reconciliación con el cálculo independiente<br>
+  5) Aprobar la especificación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los cálculos y unidades están definidos.<br>
+  Las fuentes y la vigencia son trazables.<br>
+  La reconciliación está prevista.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Especificación de cálculos<br>
+  - Matriz de fuentes</p>
+  <p><strong>Referencia:</strong><br>MHRA — GxP Data Integrity Guidance and Definitions (2018). ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-EX-004" class="ensayo" data-id="SW-DQ-EX-004" data-fase="DQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-DQ-EX-004 — Protecciones y validaciones</h3>
+  <p><strong>Objetivo:</strong><br>Definir las protecciones de celdas/hojas y las validaciones de entrada.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Identificar celdas de entrada y cálculo<br>
+  2) Definir protecciones y contraseñas<br>
+  3) Definir validaciones, listas y rangos<br>
+  4) Definir el control de cambios de la hoja<br>
+  5) Aprobar las protecciones</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las celdas críticas están protegidas.<br>
+  Las validaciones cubren las entradas críticas.<br>
+  El control de cambios está definido.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Matriz de protecciones<br>
+  - Especificación de validaciones</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-EX-005" class="ensayo" data-id="SW-DQ-EX-005" data-fase="DQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-DQ-EX-005 — Versiones, almacenamiento y acceso</h3>
+  <p><strong>Objetivo:</strong><br>Definir el versionado, almacenamiento, acceso y distribución de la hoja.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir el esquema de versiones<br>
+  2) Definir la ubicación y el respaldo<br>
+  3) Definir los permisos de acceso<br>
+  4) Definir el canal de distribución<br>
+  5) Aprobar el control</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El versionado y la ubicación están definidos.<br>
+  Los permisos y el respaldo están definidos.<br>
+  La distribución está controlada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Esquema de versiones<br>
+  - Matriz de accesos</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-EX-006" class="ensayo" data-id="SW-DQ-EX-006" data-fase="DQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-DQ-EX-006 — Plan de verificación y criterios</h3>
+  <p><strong>Objetivo:</strong><br>Definir el plan de verificación, los casos y los criterios de aceptación de la hoja.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir los casos de verificación<br>
+  2) Definir datos de entrada y resultados esperados<br>
+  3) Definir el cálculo independiente<br>
+  4) Definir los criterios y la evidencia<br>
+  5) Aprobar el plan</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los casos cubren las fórmulas y entradas críticas.<br>
+  Los resultados esperados están definidos.<br>
+  Los criterios y la evidencia están aprobados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de verificación<br>
+  - Casos y criterios</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+  </section>
+
+  <section id="fase-iq" data-fase="IQ" data-familia="excel">
+  <h2>IQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-IQ-EX-001" class="ensayo" data-id="SW-IQ-EX-001" data-fase="IQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-IQ-EX-001 — Versión, ubicación y hash</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la versión, ubicación y hash del archivo de la hoja.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Registrar versión y ubicación<br>
+  2) Calcular y registrar el hash<br>
+  3) Cotejar con la versión aprobada<br>
+  4) Verificar que no hay copias no controladas<br>
+  5) Aprobar la instalación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La versión y el hash coinciden con la aprobada.<br>
+  La ubicación es la controlada.<br>
+  No hay copias no controladas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de versión y hash<br>
+  - Evidencia de ubicación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-EX-002" class="ensayo" data-id="SW-IQ-EX-002" data-fase="IQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-IQ-EX-002 — Protecciones y permisos</h3>
+  <p><strong>Objetivo:</strong><br>Verificar las protecciones de celdas/hojas y los permisos de acceso.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar la protección de celdas y hojas<br>
+  2) Verificar contraseñas y permisos<br>
+  3) Verificar la segregación de funciones<br>
+  4) Registrar la configuración<br>
+  5) Aprobar las protecciones</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las celdas críticas están protegidas.<br>
+  Los permisos coinciden con la matriz.<br>
+  La segregación de funciones se aplica.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Configuración de protecciones<br>
+  - Matriz de permisos</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-EX-003" class="ensayo" data-id="SW-IQ-EX-003" data-fase="IQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-IQ-EX-003 — Validaciones y listas</h3>
+  <p><strong>Objetivo:</strong><br>Verificar las validaciones de entrada, listas y rangos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar cada validación y lista<br>
+  2) Probar entradas válidas e inválidas<br>
+  3) Verificar mensajes y bloqueos<br>
+  4) Registrar la configuración<br>
+  5) Aprobar las validaciones</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las validaciones cubren las entradas críticas.<br>
+  Las entradas inválidas se rechazan o señalizan.<br>
+  Los mensajes son claros.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de validaciones</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-EX-004" class="ensayo" data-id="SW-IQ-EX-004" data-fase="IQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-IQ-EX-004 — Fórmulas, nombres y macros</h3>
+  <p><strong>Objetivo:</strong><br>Verificar las fórmulas, nombres definidos y macros instaladas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar las fórmulas críticas<br>
+  2) Verificar los nombres definidos<br>
+  3) Verificar las macros y su firma<br>
+  4) Verificar que no hay fórmulas ocultas no documentadas<br>
+  5) Aprobar la configuración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las fórmulas coinciden con la especificación.<br>
+  Los nombres y macros están documentados.<br>
+  No hay fórmulas ocultas no aprobadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Inventario de fórmulas y macros</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-EX-005" class="ensayo" data-id="SW-IQ-EX-005" data-fase="IQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-IQ-EX-005 — Backup y distribución</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el respaldo y la distribución controlada de la hoja.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar la programación de respaldo<br>
+  2) Ejecutar una restauración de prueba<br>
+  3) Verificar la distribución y las copias<br>
+  4) Registrar la evidencia<br>
+  5) Aprobar el backup</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El respaldo y la restauración funcionan.<br>
+  La distribución está controlada.<br>
+  No hay copias no autorizadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de backup<br>
+  - Control de distribución</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-EX-006" class="ensayo" data-id="SW-IQ-EX-006" data-fase="IQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-IQ-EX-006 — Registro de cambios y aprobación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el registro de cambios y la aprobación de la versión instalada.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar el historial de versiones<br>
+  2) Verificar la aprobación de cada cambio<br>
+  3) Verificar la justificación y el impacto<br>
+  4) Verificar la comunicación a usuarios<br>
+  5) Aprobar el historial</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Cada cambio tiene aprobación y justificación.<br>
+  El historial está completo.<br>
+  Los usuarios fueron comunicados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Historial de cambios<br>
+  - Evidencia de aprobación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+  </section>
+
+  <section id="fase-oq" data-fase="OQ" data-familia="excel">
+  <h2>OQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-OQ-EX-001" class="ensayo" data-id="SW-OQ-EX-001" data-fase="OQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-OQ-EX-001 — Verificación de fórmulas con datos conocidos</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que las fórmulas producen los resultados esperados para datos conocidos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Seleccionar casos con resultado conocido<br>
+  2) Ingresar los datos y registrar el resultado<br>
+  3) Comparar con el resultado esperado<br>
+  4) Registrar desviaciones<br>
+  5) Aprobar la verificación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los cálculos críticos coincide.<br>
+  Las desviaciones tienen disposición.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Casos y resultados de cálculo</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-EX-002" class="ensayo" data-id="SW-OQ-EX-002" data-fase="OQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-OQ-EX-002 — Cálculo independiente y reconciliación</h3>
+  <p><strong>Objetivo:</strong><br>Comparar los resultados de la hoja con un cálculo independiente.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Calcular los mismos casos por un método independiente<br>
+  2) Comparar resultados y diferencias<br>
+  3) Investigar diferencias fuera de tolerancia<br>
+  4) Documentar la reconciliación<br>
+  5) Aprobar la reconciliación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los resultados coinciden dentro de la tolerancia.<br>
+  Las diferencias están investigadas.<br>
+  La reconciliación está documentada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Cálculo independiente<br>
+  - Reconciliación</p>
+  <p><strong>Referencia:</strong><br>MHRA — GxP Data Integrity Guidance and Definitions (2018). ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-EX-003" class="ensayo" data-id="SW-OQ-EX-003" data-fase="OQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-OQ-EX-003 — Límites y entradas inválidas</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el comportamiento ante límites y entradas inválidas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Probar entradas vacías, texto y fuera de rango<br>
+  2) Probar los límites definidos<br>
+  3) Verificar mensajes y bloqueos<br>
+  4) Registrar resultados<br>
+  5) Aprobar las pruebas</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las entradas inválidas se rechazan o señalizan.<br>
+  Los límites se comportan según la especificación.<br>
+  No hay cálculos silenciosos con datos inválidos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de límites</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-EX-004" class="ensayo" data-id="SW-OQ-EX-004" data-fase="OQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-OQ-EX-004 — Protecciones y bloqueos</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que las protecciones impiden cambios no autorizados.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Intentar editar celdas protegidas<br>
+  2) Intentar desproteger sin autorización<br>
+  3) Verificar la segregación de funciones<br>
+  4) Registrar resultados<br>
+  5) Aprobar las protecciones</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las celdas críticas no se pueden editar.<br>
+  La desprotección requiere autorización.<br>
+  La segregación se cumple.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de protecciones</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-EX-005" class="ensayo" data-id="SW-OQ-EX-005" data-fase="OQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-OQ-EX-005 — Macros y automatización</h3>
+  <p><strong>Objetivo:</strong><br>Verificar las macros y automatizaciones de la hoja.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar cada macro crítica<br>
+  2) Verificar entradas, salidas y errores<br>
+  3) Verificar la firma y el control de versiones<br>
+  4) Registrar resultados<br>
+  5) Aprobar las macros</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las macros funcionan según la especificación.<br>
+  Los errores se manejan.<br>
+  La firma y versión están controladas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de macros</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-EX-006" class="ensayo" data-id="SW-OQ-EX-006" data-fase="OQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-OQ-EX-006 — Reportes y salidas</h3>
+  <p><strong>Objetivo:</strong><br>Verificar los reportes y salidas generados por la hoja.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Generar cada reporte crítico<br>
+  2) Verificar filtros, totales y formato<br>
+  3) Comparar con la fuente<br>
+  4) Registrar resultados<br>
+  5) Aprobar las salidas</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los reportes coinciden con la fuente.<br>
+  Los filtros y totales son correctos.<br>
+  La salida es reproducible.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reportes de prueba</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+  </section>
+
+  <section id="fase-pq" data-fase="PQ" data-familia="excel">
+  <h2>PQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-PQ-EX-001" class="ensayo" data-id="SW-PQ-EX-001" data-fase="PQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-PQ-EX-001 — Uso rutinario y revisión de errores</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el uso rutinario de la hoja y la revisión de errores.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Usar la hoja con datos reales<br>
+  2) Registrar errores e incidentes<br>
+  3) Revisar la integridad de los resultados<br>
+  4) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  No hay errores de cálculo no investigados.<br>
+  Los incidentes están registrados.<br>
+  Los resultados son íntegros.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de uso<br>
+  - Revisión de errores</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-EX-002" class="ensayo" data-id="SW-PQ-EX-002" data-fase="PQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-PQ-EX-002 — Revisión periódica de fórmulas y datos</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la revisión periódica de fórmulas, datos y vigencia.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar las fórmulas y su vigencia<br>
+  2) Revisar las fuentes de datos<br>
+  3) Revisar los cambios y versiones<br>
+  4) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La revisión cubre fórmulas y datos.<br>
+  Las fuentes están vigentes.<br>
+  Los cambios están controlados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión periódica</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-EX-003" class="ensayo" data-id="SW-PQ-EX-003" data-fase="PQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-PQ-EX-003 — Control de cambios y versiones</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el control de cambios y versiones de la hoja en uso.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar el historial de versiones<br>
+  2) Verificar la aprobación de cambios<br>
+  3) Verificar la distribución de la versión vigente<br>
+  4) Aprobar el control</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La versión vigente es la aprobada.<br>
+  Los cambios están aprobados.<br>
+  La distribución está controlada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Historial de versiones</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-EX-004" class="ensayo" data-id="SW-PQ-EX-004" data-fase="PQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-PQ-EX-004 — Accesos y protecciones en uso</h3>
+  <p><strong>Objetivo:</strong><br>Verificar los accesos y protecciones de la hoja en uso.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Listar usuarios y permisos<br>
+  2) Verificar protecciones y contraseñas<br>
+  3) Revisar altas, bajas y cambios<br>
+  4) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los accesos están justificados.<br>
+  Las protecciones se mantienen.<br>
+  Los accesos innecesarios se retiraron.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión de accesos</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-EX-005" class="ensayo" data-id="SW-PQ-EX-005" data-fase="PQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-PQ-EX-005 — Retención, archivo y recuperación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la retención, el archivo y la recuperación de la hoja.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar la política de retención<br>
+  2) Archivar la versión vigente<br>
+  3) Recuperar y verificar la integridad<br>
+  4) Aprobar la retención</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La retención cumple la política.<br>
+  La hoja archivada es legible e íntegra.<br>
+  La recuperación es posible.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Evidencia de retención<br>
+  - Prueba de recuperación</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. MHRA — GxP Data Integrity Guidance and Definitions (2018). ISPE GAMP Good Practice Guide — Validation of Spreadsheet Applications.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-EX-006" class="ensayo" data-id="SW-PQ-EX-006" data-fase="PQ" data-cond="ambas" data-familia="excel">
+  <h3>SW-PQ-EX-006 — Retiro de la hoja</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el retiro de la hoja y la conservación de los datos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir el plan de retiro<br>
+  2) Archivar los datos y la documentación<br>
+  3) Verificar la recuperación<br>
+  4) Aprobar el retiro</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los datos se conservan.<br>
+  La documentación está archivada.<br>
+  El retiro está aprobado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de retiro<br>
+  - Evidencia de archivo</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+</body>
+</html>

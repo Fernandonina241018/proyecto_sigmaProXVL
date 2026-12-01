@@ -423,11 +423,12 @@ describe('Validaciones V7', () => {
     expect(sis).toContain('Protocolos a generar');
     expect(sis).toContain('Generar y descargar');
     expect(sis).not.toContain('Generar (próximamente)');
-    for (const cat of ['software']) {
-      const h = Validaciones.viewEntidad(cat);
-      expect(h).toContain('Generar (próximamente)');
-      expect(h).toContain('próximamente para esta categoría');
-    }
+    const sw = Validaciones.viewEntidad('software');
+    expect(sw).toContain('Protocolos a generar');
+    expect(sw).toContain('Generar y descargar');
+    expect(sw).not.toContain('próximamente');
+    expect(Validaciones.GEN_FASES.software).toEqual(['DQ', 'IQ', 'OQ', 'PQ']);
+    expect(Validaciones.getEntidades('software').map((e) => e.id)).toEqual(['cat3', 'cat4', 'cat5', 'excel']);
     expect(Validaciones.FASES_GEN).toEqual(['DQ', 'IQ', 'OQ', 'PQ']);
   });
 

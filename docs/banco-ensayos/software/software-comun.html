@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Tahoma, sans-serif; font-size: 11pt; }
+  strong { text-transform: uppercase; }
+</style>
+<title>Banco de Ensayos — Software Software GxP — ensayos comunes</title>
+</head>
+<body>
+
+<p><a href="../software.html">← Software</a> · <a href="software-comun.html">Ensayos comunes</a></p>
+<h1>Software GxP — ensayos comunes</h1>
+<p>Versión del banco: <span data-banco-version>SW 2026-11-30 v1</span></p>
+<p>Núcleo común de ensayos para sistemas informatizados GxP. Se combina con los ensayos específicos de la categoría GAMP 5 seleccionada. Los criterios se adaptan con la URS, el análisis de riesgo y el proveedor; no se fijan límites numéricos.</p>
+<p>Estos ensayos aplican a todas las plantillas de software (Cat 3, Cat 4, Cat 5 y Excel).</p>
+
+  <section id="fase-dq" data-fase="DQ">
+  <h2>DQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-DQ-COM-001" class="ensayo" data-id="SW-DQ-COM-001" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-001 — Inventario, clasificación GAMP y criticidad del sistema</h3>
+  <p><strong>Objetivo:</strong><br>Identificar el sistema y sus componentes, clasificarlos según GAMP 5 y determinar su impacto GxP antes de definir el enfoque de validación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Inventariar el sistema, sus componentes, interfaces y proveedores<br>
+  2) Clasificar cada componente como Cat 1, 3, 4 o 5 y registrar la justificación<br>
+  3) Evaluar el impacto en seguridad del paciente, calidad del producto y integridad de datos<br>
+  4) Definir la criticidad y el nivel de rigor de validación proporcional al riesgo<br>
+  5) Aprobar el inventario y la clasificación con el responsable técnico</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El inventario cubre el 100 % de los componentes e interfaces del sistema.<br>
+  Cada componente tiene categoría GAMP y justificación documentada.<br>
+  La criticidad y el rigor de validación están aprobados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Inventario y clasificación GAMP<br>
+  - Matriz de criticidad y justificación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ICH Q9(R1) — Quality Risk Management. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-002" class="ensayo" data-id="SW-DQ-COM-002" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-002 — URS y criterios de aceptación</h3>
+  <p><strong>Objetivo:</strong><br>Definir los requisitos de usuario y los criterios de aceptación verificables que gobiernan la validación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Relevar los requisitos funcionales, de datos, seguridad, interfaces y desempeño<br>
+  2) Asignar identificador único y prioridad a cada requisito<br>
+  3) Definir criterios de aceptación medibles y verificables para cada requisito<br>
+  4) Identificar requisitos regulados y su impacto en Part 11/Annex 11<br>
+  5) Aprobar la URS con el process owner y calidad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Cada requisito tiene identificador, prioridad y criterio de aceptación verificable.<br>
+  Los requisitos regulados están identificados y aprobados.<br>
+  La URS está aprobada antes de diseñar o configurar.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - URS aprobada<br>
+  - Matriz de criterios de aceptación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. 21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-003" class="ensayo" data-id="SW-DQ-COM-003" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-003 — Evaluación de riesgo y controles</h3>
+  <p><strong>Objetivo:</strong><br>Aplicar gestión de riesgo durante el ciclo de vida para identificar funciones y datos críticos y definir controles proporcionales.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Identificar funciones, datos e interfaces que impactan en GxP<br>
+  2) Evaluar severidad, probabilidad y detectabilidad con el método aprobado<br>
+  3) Definir controles técnicos y de proceso para cada riesgo<br>
+  4) Trazar cada control a una prueba o evidencia<br>
+  5) Aprobar el riesgo residual y su aceptación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de las funciones y datos críticos está evaluado.<br>
+  Cada control tiene prueba o evidencia asociada.<br>
+  El riesgo residual está aceptado y aprobado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Evaluación de riesgo<br>
+  - Matriz de controles y pruebas</p>
+  <p><strong>Referencia:</strong><br>ICH Q9(R1) — Quality Risk Management. GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-004" class="ensayo" data-id="SW-DQ-COM-004" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-004 — Evaluación del proveedor o del proceso de desarrollo</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que el proveedor o el proceso interno de desarrollo tiene capacidad, calidad y soporte para el uso previsto.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar el sistema de calidad, certificaciones y proceso de desarrollo<br>
+  2) Revisar seguridad, soporte, SLA, gestión de versiones y avisos<br>
+  3) Para desarrollo interno, revisar el SDLC, revisión de código y pruebas<br>
+  4) Registrar brechas y controles compensatorios<br>
+  5) Aprobar la evaluación y el nivel de auditoría</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El proveedor o proceso cumple los requisitos aprobados.<br>
+  Las brechas tienen control, responsable y plazo.<br>
+  La evaluación está aprobada y es trazable.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Cuestionario o auditoría de proveedor<br>
+  - Evidencia del proceso de desarrollo</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. PIC/S PI 011-3 — Good Practices for Computerised Systems in Regulated GxP Environments (2007).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-005" class="ensayo" data-id="SW-DQ-COM-005" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-005 — Especificación funcional y de diseño</h3>
+  <p><strong>Objetivo:</strong><br>Documentar cómo el sistema implementa cada requisito de usuario, incluyendo datos, interfaces, seguridad y controles.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Elaborar la especificación funcional a partir de la URS<br>
+  2) Elaborar la especificación de diseño para componentes Cat 4/5<br>
+  3) Documentar reglas de negocio, cálculos, datos e interfaces<br>
+  4) Revisar y aprobar con los responsables funcionales y técnicos<br>
+  5) Registrar decisiones de diseño y desviaciones</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La especificación cubre el 100 % de los requisitos críticos.<br>
+  Las reglas de negocio, cálculos e interfaces están documentados.<br>
+  Las decisiones y desviaciones están aprobadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Especificación funcional<br>
+  - Especificación de diseño</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ASTM E2500 — Specification, Design, and Verification of Pharmaceutical and Biomanufacturing Systems (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-006" class="ensayo" data-id="SW-DQ-COM-006" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-006 — Trazabilidad URS → especificación → prueba</h3>
+  <p><strong>Objetivo:</strong><br>Asegurar que cada requisito de usuario tiene especificación, control y prueba asociada, sin requisitos huérfanos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Construir la matriz URS → FS → DS → prueba<br>
+  2) Identificar requisitos sin especificación o pruebas sin requisito<br>
+  3) Registrar brechas y cerrarlas antes de configurar o desarrollar<br>
+  4) Verificar la cobertura de requisitos regulados y críticos<br>
+  5) Aprobar la matriz con el responsable técnico</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  0 requisitos URS sin trazabilidad.<br>
+  0 especificaciones o pruebas sin requisito de origen.<br>
+  Las brechas están cerradas o aprobadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Matriz de trazabilidad<br>
+  - Lista de brechas y cierre</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-007" class="ensayo" data-id="SW-DQ-COM-007" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-007 — Plan de validación y estrategia de pruebas</h3>
+  <p><strong>Objetivo:</strong><br>Definir alcance, fases, roles, entregables, estrategia de pruebas y manejo de desviaciones antes de ejecutar.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir alcance, fases y criterios de entrada/salida<br>
+  2) Definir estrategia de pruebas por riesgo y categoría<br>
+  3) Asignar roles, responsabilidades y aprobadores<br>
+  4) Definir manejo de desviaciones, cambios y evidencia<br>
+  5) Aprobar el plan antes de la ejecución</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El plan cubre todas las fases aplicables y requisitos críticos.<br>
+  Roles, entregables y criterios están aprobados.<br>
+  El manejo de desviaciones y cambios está definido.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de validación<br>
+  - Matriz de roles y entregables</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-008" class="ensayo" data-id="SW-DQ-COM-008" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-008 — Requisitos de datos e integridad (ALCOA+)</h3>
+  <p><strong>Objetivo:</strong><br>Definir los requisitos de datos, metadatos, integridad, retención y archivo para el sistema.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Identificar datos GxP, metadatos y registros requeridos<br>
+  2) Definir reglas ALCOA+ y controles de integridad<br>
+  3) Definir retención, archivo, recuperación y disposición<br>
+  4) Definir revisión de datos y audit trail<br>
+  5) Aprobar los requisitos con calidad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los datos GxP está inventariado.<br>
+  Las reglas ALCOA+ y retención están aprobadas.<br>
+  Los controles de integridad están trazados a pruebas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Inventario de datos<br>
+  - Requisitos de integridad y retención</p>
+  <p><strong>Referencia:</strong><br>MHRA — GxP Data Integrity Guidance and Definitions (2018). WHO TRS 996 Anexo 5 — Guidance on good data and record management practices (2016). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-009" class="ensayo" data-id="SW-DQ-COM-009" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-009 — Requisitos de seguridad, accesos y firmas electrónicas</h3>
+  <p><strong>Objetivo:</strong><br>Definir autenticación, autorización, segregación de funciones, firmas electrónicas y controles de seguridad.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir roles, permisos y segregación de funciones<br>
+  2) Definir autenticación, sesión, bloqueo y gestión de secretos<br>
+  3) Definir firmas electrónicas y su ligadura a registros<br>
+  4) Definir requisitos de seguridad de la plataforma y monitoreo<br>
+  5) Aprobar la matriz de accesos y los requisitos</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La matriz de roles y SoD está aprobada.<br>
+  Los requisitos de firmas cumplen Part 11/Annex 11.<br>
+  Los controles de seguridad están trazados a pruebas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Matriz de roles y SoD<br>
+  - Requisitos de seguridad y firmas</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-010" class="ensayo" data-id="SW-DQ-COM-010" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-010 — Requisitos de interfaces, migración y reportes</h3>
+  <p><strong>Objetivo:</strong><br>Definir interfaces, migración de datos, reportes y salidas, con criterios de integridad y reconciliación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Inventariar interfaces, formatos, frecuencia y responsables<br>
+  2) Definir estrategia de migración, corte y reconciliación<br>
+  3) Definir reportes, consultas y salidas reguladas<br>
+  4) Definir manejo de errores y reproceso<br>
+  5) Aprobar los requisitos y criterios de aceptación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de las interfaces y reportes críticos está inventariado.<br>
+  La migración y reconciliación están definidas.<br>
+  Los criterios de aceptación son verificables.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Inventario de interfaces<br>
+  - Plan de migración y reconciliación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-011" class="ensayo" data-id="SW-DQ-COM-011" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-011 — Requisitos de infraestructura, backup y continuidad</h3>
+  <p><strong>Objetivo:</strong><br>Definir la infraestructura, el respaldo, la restauración y la continuidad necesarios para el uso previsto.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir servidores, almacenamiento, red y servicios<br>
+  2) Definir backup, retención y restauración<br>
+  3) Definir RTO/RPO y plan de continuidad<br>
+  4) Definir monitoreo, alarmas y sincronización horaria<br>
+  5) Aprobar los requisitos de infraestructura</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La infraestructura cumple los requisitos del sistema.<br>
+  Backup, restauración y continuidad están definidos.<br>
+  RTO/RPO y monitoreo están aprobados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Requisitos de infraestructura<br>
+  - Plan de backup y continuidad</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-DQ-COM-012" class="ensayo" data-id="SW-DQ-COM-012" data-fase="DQ" data-cond="ambas">
+  <h3>SW-DQ-COM-012 — Plan de cambio, revisión periódica y retiro</h3>
+  <p><strong>Objetivo:</strong><br>Definir cómo se mantendrá el estado validado y cómo se retirará o transferirá el sistema.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir control de cambios y evaluación de impacto<br>
+  2) Definir revisión periódica y criterios de revalidación<br>
+  3) Definir gestión de parches y actualizaciones<br>
+  4) Definir retiro, archivo y transferencia de datos<br>
+  5) Aprobar el plan con calidad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El control de cambios y la revisión periódica están definidos.<br>
+  Los criterios de revalidación son proporcionales al riesgo.<br>
+  El retiro y la retención de datos están aprobados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de cambio y revisión<br>
+  - Plan de retiro y archivo</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. ICH Q10 — Pharmaceutical Quality System.</p>
+  </article>
+  </section>
+
+  <section id="fase-iq" data-fase="IQ">
+  <h2>IQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-IQ-COM-001" class="ensayo" data-id="SW-IQ-COM-001" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-001 — Infraestructura y entorno</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la infraestructura instalada coincide con la especificación aprobada y soporta el sistema.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Inventariar servidores, almacenamiento, red y servicios<br>
+  2) Verificar capacidad, redundancia y aislamiento<br>
+  3) Verificar sistema operativo, base de datos y middleware<br>
+  4) Registrar versiones y configuración<br>
+  5) Aprobar el entorno instalado</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La infraestructura coincide con la especificación.<br>
+  Las versiones y configuración están registradas.<br>
+  La capacidad y redundancia son suficientes.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Inventario de infraestructura<br>
+  - Registro de configuración</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-002" class="ensayo" data-id="SW-IQ-COM-002" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-002 — Instalación, versión y build</h3>
+  <p><strong>Objetivo:</strong><br>Confirmar que la versión, build, instalador y hash corresponden a la versión aprobada.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Registrar versión, build, instalador y hash<br>
+  2) Cotejar contra la especificación aprobada<br>
+  3) Verificar el procedimiento de instalación<br>
+  4) Registrar el entorno y los componentes instalados<br>
+  5) Aprobar la instalación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La versión y el build coinciden con la aprobada.<br>
+  El hash o instalador coincide cuando aplica.<br>
+  La instalación siguió el procedimiento aprobado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de instalación y versión<br>
+  - Evidencia de hash o instalador</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. 21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-003" class="ensayo" data-id="SW-IQ-COM-003" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-003 — Línea base de configuración</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la configuración instalada coincide con la línea base aprobada y está bajo control.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Exportar o registrar la configuración<br>
+  2) Comparar con la línea base aprobada<br>
+  3) Registrar diferencias y su disposición<br>
+  4) Verificar el control de versiones de configuración<br>
+  5) Aprobar la línea base</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La configuración coincide con la línea base.<br>
+  Las diferencias están justificadas y aprobadas.<br>
+  La configuración está bajo control de cambios.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Línea base de configuración<br>
+  - Comparación y diferencias</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-004" class="ensayo" data-id="SW-IQ-COM-004" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-004 — Identidades, roles y mínimo privilegio</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la gestión de identidades, roles, permisos y segregación de funciones instalada.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Listar usuarios, roles y permisos<br>
+  2) Verificar la matriz de accesos aprobada<br>
+  3) Verificar autenticación, sesión y bloqueo<br>
+  4) Verificar la segregación de funciones<br>
+  5) Aprobar la configuración de accesos</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los roles y permisos coinciden con la matriz aprobada.<br>
+  La autenticación, sesión y bloqueo están configurados.<br>
+  La segregación de funciones se aplica.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Matriz de accesos<br>
+  - Configuración de autenticación</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-005" class="ensayo" data-id="SW-IQ-COM-005" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-005 — Audit trail y sincronización horaria</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que el audit trail está activo, es inmutable y usa una hora confiable.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar la configuración del audit trail<br>
+  2) Verificar usuario, fecha/hora, valor anterior y nuevo<br>
+  3) Verificar la inmutabilidad y la retención<br>
+  4) Verificar la sincronización horaria y zona horaria<br>
+  5) Aprobar la configuración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El audit trail está activo y registra los atributos requeridos.<br>
+  El registro es inmutable y tiene retención definida.<br>
+  La hora es confiable y sincronizada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Configuración del audit trail<br>
+  - Evidencia de sincronización horaria</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-006" class="ensayo" data-id="SW-IQ-COM-006" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-006 — Firmas electrónicas</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que las firmas electrónicas están configuradas con los atributos y la ligadura requeridos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar usuarios y roles autorizados para firmar<br>
+  2) Verificar nombre, fecha/hora y significado de la firma<br>
+  3) Verificar la ligadura al registro firmado<br>
+  4) Verificar que no se puede reutilizar ni transferir<br>
+  5) Aprobar la configuración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las firmas incluyen nombre, fecha/hora y significado.<br>
+  La firma está ligada al registro.<br>
+  No se puede reutilizar ni transferir.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Configuración de firmas<br>
+  - Evidencia de ligadura</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-007" class="ensayo" data-id="SW-IQ-COM-007" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-007 — Interfaces y conectividad</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que las interfaces y la conectividad instaladas coinciden con la especificación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar cada interfaz, protocolo y credencial<br>
+  2) Verificar conectividad y manejo de errores<br>
+  3) Verificar logs y monitoreo de interfaces<br>
+  4) Registrar parámetros y versiones<br>
+  5) Aprobar las interfaces</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las interfaces coinciden con la especificación.<br>
+  La conectividad y el manejo de errores funcionan.<br>
+  Los logs y el monitoreo están activos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de interfaces<br>
+  - Prueba de conectividad</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-008" class="ensayo" data-id="SW-IQ-COM-008" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-008 — Migración y carga de datos</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la carga o migración de datos, su reconciliación y la integridad de los datos migrados.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar el plan de migración y el corte<br>
+  2) Cargar o migrar los datos<br>
+  3) Reconciliar conteos, totales y valores críticos<br>
+  4) Verificar la integridad y el audit trail de la migración<br>
+  5) Aprobar la migración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los datos migrados están completos y reconciliados.<br>
+  La integridad se mantiene en valor y significado.<br>
+  La migración está documentada y aprobada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de migración<br>
+  - Reconciliación de datos</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. MHRA — GxP Data Integrity Guidance and Definitions (2018). GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-009" class="ensayo" data-id="SW-IQ-COM-009" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-009 — Backup, restauración y continuidad</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el respaldo, la restauración y la continuidad instalados.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar la programación y retención de respaldos<br>
+  2) Ejecutar una restauración de prueba<br>
+  3) Verificar la integridad de los datos restaurados<br>
+  4) Verificar el plan de continuidad y las alarmas<br>
+  5) Aprobar el backup y la restauración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La restauración de prueba es exitosa.<br>
+  Los datos restaurados son íntegros.<br>
+  La continuidad y las alarmas están configuradas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de backup y restauración<br>
+  - Plan de continuidad</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-010" class="ensayo" data-id="SW-IQ-COM-010" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-010 — Hardening, parches y seguridad de la plataforma</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el endurecimiento, los parches y los controles de seguridad de la plataforma.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar el hardening del sistema operativo y servicios<br>
+  2) Verificar parches y versiones de seguridad<br>
+  3) Verificar antivirus, firewall y monitoreo<br>
+  4) Verificar la gestión de secretos y cuentas de servicio<br>
+  5) Aprobar la configuración de seguridad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La plataforma está endurecida según la especificación.<br>
+  Los parches de seguridad están aplicados o evaluados.<br>
+  Los controles de seguridad están activos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de hardening<br>
+  - Evidencia de parches y monitoreo</p>
+  <p><strong>Referencia:</strong><br>ISO/IEC 27001 — Information security management (si aplica). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-011" class="ensayo" data-id="SW-IQ-COM-011" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-011 — Documentación, SOPs y capacitación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la documentación, los procedimientos y la capacitación están disponibles antes de la operación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar manuales, guías y documentación técnica<br>
+  2) Verificar SOPs de operación, backup, incidentes y cambio<br>
+  3) Verificar la capacitación de usuarios y administradores<br>
+  4) Verificar el registro de lectura y competencia<br>
+  5) Aprobar la documentación y la capacitación</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La documentación cubre instalación, operación y soporte.<br>
+  Los SOPs están aprobados y disponibles.<br>
+  La capacitación está registrada y es competente.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Expediente de documentación<br>
+  - Registro de capacitación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-IQ-COM-012" class="ensayo" data-id="SW-IQ-COM-012" data-fase="IQ" data-cond="ambas">
+  <h3>SW-IQ-COM-012 — Registros de instalación y trazabilidad</h3>
+  <p><strong>Objetivo:</strong><br>Consolidar la evidencia de instalación, configuración y verificación con trazabilidad completa.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Reunir registros de instalación, versión y configuración<br>
+  2) Verificar la firma y fecha de cada registro<br>
+  3) Verificar la trazabilidad a la URS y al plan<br>
+  4) Verificar la gestión de desviaciones de IQ<br>
+  5) Aprobar el cierre de IQ</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los registros está completo y firmado.<br>
+  La trazabilidad a URS y plan está completa.<br>
+  Las desviaciones de IQ están cerradas o aprobadas.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Legajo de IQ<br>
+  - Matriz de trazabilidad de IQ</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+  <section id="fase-oq" data-fase="OQ">
+  <h2>OQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-OQ-COM-001" class="ensayo" data-id="SW-OQ-COM-001" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-001 — Pruebas funcionales críticas</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que las funciones críticas del sistema cumplen la URS y la especificación funcional.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar los casos de prueba trazados a los requisitos críticos<br>
+  2) Registrar datos de entrada, resultado esperado y obtenido<br>
+  3) Verificar cálculos, reglas de negocio y validaciones<br>
+  4) Registrar desviaciones y su disposición<br>
+  5) Aprobar los resultados</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los casos críticos pasa.<br>
+  Los cálculos y reglas de negocio coinciden con la especificación.<br>
+  Las desviaciones tienen evaluación y disposición.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Casos y resultados de prueba<br>
+  - Evidencia de ejecución</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-002" class="ensayo" data-id="SW-OQ-COM-002" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-002 — Segregación de funciones y roles</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que cada rol solo accede a las funciones autorizadas y que la segregación de funciones se cumple.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar pruebas por cada rol definido<br>
+  2) Intentar acciones no autorizadas<br>
+  3) Verificar la segregación de funciones en procesos críticos<br>
+  4) Verificar la auto-asignación y aprobaciones<br>
+  5) Registrar resultados y desviaciones</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los accesos no autorizados se bloquea.<br>
+  La segregación de funciones se cumple.<br>
+  Las aprobaciones y auto-asignaciones se controlan.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Matriz de pruebas por rol<br>
+  - Evidencia de bloqueos</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-003" class="ensayo" data-id="SW-OQ-COM-003" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-003 — Audit trail: completitud e inmutabilidad</h3>
+  <p><strong>Objetivo:</strong><br>Demostrar que toda acción regulada queda registrada y no puede alterarse.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar crear, modificar, eliminar y firmar<br>
+  2) Revisar usuario, fecha/hora, valor anterior y nuevo<br>
+  3) Intentar editar o borrar el registro<br>
+  4) Verificar la verificación criptográfica si existe<br>
+  5) Aprobar el audit trail</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de las acciones reguladas queda registrado.<br>
+  La edición y el borrado son imposibles.<br>
+  La integridad es verificable cuando aplica.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de prueba del audit trail</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). MHRA — GxP Data Integrity Guidance and Definitions (2018). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-004" class="ensayo" data-id="SW-OQ-COM-004" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-004 — Firmas electrónicas: atributos y ligadura</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que las firmas electrónicas cumplen Part 11/Annex 11 y quedan ligadas al registro.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Firmar registros con usuarios autorizados<br>
+  2) Verificar nombre, fecha/hora y significado<br>
+  3) Intentar reutilizar o transferir la firma<br>
+  4) Verificar la ligadura y la invalidación por cambio<br>
+  5) Aprobar las firmas</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las firmas incluyen nombre, fecha/hora y significado.<br>
+  La firma está ligada al registro y se invalida si cambia.<br>
+  No se puede reutilizar ni transferir.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de prueba de firmas</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-005" class="ensayo" data-id="SW-OQ-COM-005" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-005 — Integridad de datos y cálculos</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la integridad de los datos (ALCOA+) y que los cálculos coinciden con la especificación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Probar alta, edición, cálculo y borrado lógico<br>
+  2) Comparar los cálculos con un cálculo independiente<br>
+  3) Probar entradas inválidas y límites<br>
+  4) Revisar el audit trail de las operaciones<br>
+  5) Aprobar la integridad y los cálculos</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los cálculos coinciden con el resultado independiente.<br>
+  Las entradas inválidas se rechazan o señalizan.<br>
+  Los datos cumplen ALCOA+.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Verificación de cálculos<br>
+  - Reporte de integridad de datos</p>
+  <p><strong>Referencia:</strong><br>MHRA — GxP Data Integrity Guidance and Definitions (2018). WHO TRS 996 Anexo 5 — Guidance on good data and record management practices (2016). 21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-006" class="ensayo" data-id="SW-OQ-COM-006" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-006 — Interfaces e intercambio de datos</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que las interfaces intercambian datos completos, íntegros y en el formato esperado.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar pruebas de cada interfaz<br>
+  2) Verificar formato, contenido y frecuencia<br>
+  3) Probar errores, reintentos y reproceso<br>
+  4) Reconciliar datos de origen y destino<br>
+  5) Aprobar las interfaces</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de las interfaces críticas funciona.<br>
+  Los datos llegan completos e íntegros.<br>
+  Los errores se manejan y reprocesan.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de pruebas de interfaz<br>
+  - Reconciliación origen-destino</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-007" class="ensayo" data-id="SW-OQ-COM-007" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-007 — Migración y reconciliación de datos</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la migración conserva valor, significado y completitud de los datos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar la migración con el volumen definido<br>
+  2) Reconciliar conteos, totales y campos críticos<br>
+  3) Verificar valores nulos, duplicados y truncamientos<br>
+  4) Revisar el audit trail de la migración<br>
+  5) Aprobar la migración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los datos migrados están completos y reconciliados.<br>
+  No hay pérdida ni alteración de valor o significado.<br>
+  La migración está documentada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de migración<br>
+  - Reconciliación y evidencia</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-008" class="ensayo" data-id="SW-OQ-COM-008" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-008 — Reportes, consultas y salidas</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los reportes, consultas y salidas reguladas son completos, correctos y reproducibles.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar cada reporte y salida crítica<br>
+  2) Verificar filtros, orden, totales y formato<br>
+  3) Comparar con la fuente o cálculo independiente<br>
+  4) Verificar la fecha/hora y la versión del reporte<br>
+  5) Aprobar los reportes</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los reportes coinciden con la fuente.<br>
+  Los filtros y totales son correctos.<br>
+  La salida es reproducible y trazable.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reportes de prueba<br>
+  - Comparación con la fuente</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. MHRA — GxP Data Integrity Guidance and Definitions (2018).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-009" class="ensayo" data-id="SW-OQ-COM-009" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-009 — Errores, límites y recuperación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el manejo de errores, límites y recuperación ante fallas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Probar entradas inválidas, nulas y fuera de rango<br>
+  2) Probar límites y volúmenes definidos<br>
+  3) Provocar fallas de interfaz, red o servicio<br>
+  4) Verificar la recuperación y la integridad de los datos<br>
+  5) Aprobar el manejo de errores</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Las entradas inválidas se rechazan o señalizan.<br>
+  El sistema se recupera sin pérdida de datos.<br>
+  Los errores quedan registrados.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de pruebas de error<br>
+  - Evidencia de recuperación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-010" class="ensayo" data-id="SW-OQ-COM-010" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-010 — Seguridad, sesión y bloqueo</h3>
+  <p><strong>Objetivo:</strong><br>Verificar los controles de seguridad de acceso, sesión, bloqueo y protección de datos.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Probar autenticación y política de contraseñas<br>
+  2) Probar sesión, expiración y bloqueo<br>
+  3) Intentar accesos no autorizados y elevación de privilegios<br>
+  4) Verificar el cifrado y la protección de datos en tránsito/reposo<br>
+  5) Aprobar la seguridad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los controles de acceso y sesión funcionan.<br>
+  Los intentos no autorizados se bloquean.<br>
+  Los datos están protegidos según la especificación.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Resultados de pruebas de seguridad</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-011" class="ensayo" data-id="SW-OQ-COM-011" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-011 — Desempeño, carga y estabilidad</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que el sistema cumple los requisitos de desempeño y estabilidad con la carga esperada.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar pruebas con el volumen y concurrencia definidos<br>
+  2) Medir tiempos de respuesta y throughput<br>
+  3) Verificar estabilidad y uso de recursos<br>
+  4) Probar la degradación y recuperación<br>
+  5) Aprobar el desempeño</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los tiempos y el throughput cumplen la URS.<br>
+  El sistema es estable con la carga esperada.<br>
+  La degradación y recuperación son aceptables.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de performance<br>
+  - Evidencia de estabilidad</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-OQ-COM-012" class="ensayo" data-id="SW-OQ-COM-012" data-fase="OQ" data-cond="ambas">
+  <h3>SW-OQ-COM-012 — Regresión y pruebas negativas</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los cambios no rompen funciones existentes y que los casos negativos se manejan.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Identificar las funciones afectadas por el cambio<br>
+  2) Ejecutar la regresión definida<br>
+  3) Ejecutar casos negativos y de abuso<br>
+  4) Registrar resultados y desviaciones<br>
+  5) Aprobar la regresión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La regresión cubre las funciones afectadas.<br>
+  No hay regresiones no justificadas.<br>
+  Los casos negativos se manejan según la especificación.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan y resultados de regresión</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+  <section id="fase-pq" data-fase="PQ">
+  <h2>PQ — Ensayos</h2>
+  <article data-bloque="3" id="art-SW-PQ-COM-001" class="ensayo" data-id="SW-PQ-COM-001" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-001 — Uso rutinario con usuarios reales</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el desempeño del sistema con usuarios, datos y procesos reales durante el período definido.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Operar con usuarios entrenados y datos reales<br>
+  2) Registrar incidentes, tiempos y capacidad<br>
+  3) Verificar la integridad de los datos y las firmas<br>
+  4) Revisar la satisfacción y las desviaciones<br>
+  5) Concluir el PQ</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El desempeño cumple la URS.<br>
+  No hay pérdida de datos.<br>
+  Los incidentes tienen evaluación y disposición.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de PQ<br>
+  - Registro de incidentes</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-002" class="ensayo" data-id="SW-PQ-COM-002" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-002 — Integridad de datos en producción</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los datos de producción mantienen ALCOA+ y que el audit trail se revisa.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Muestrear registros de producción<br>
+  2) Verificar atributos ALCOA+ y audit trail<br>
+  3) Revisar cambios, borrados y firmas<br>
+  4) Verificar la retención y la recuperación<br>
+  5) Aprobar la integridad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los registros cumplen ALCOA+.<br>
+  El audit trail se revisa y está completo.<br>
+  La retención y recuperación funcionan.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión de datos de producción<br>
+  - Reporte de audit trail</p>
+  <p><strong>Referencia:</strong><br>MHRA — GxP Data Integrity Guidance and Definitions (2018). WHO TRS 996 Anexo 5 — Guidance on good data and record management practices (2016). 21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-003" class="ensayo" data-id="SW-PQ-COM-003" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-003 — Backup y restauración en producción</h3>
+  <p><strong>Objetivo:</strong><br>Verificar el respaldo, la restauración y la recuperación con datos de producción.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar el respaldo según el procedimiento<br>
+  2) Restaurar en un entorno de prueba<br>
+  3) Verificar la integridad de los datos restaurados<br>
+  4) Registrar RTO/RPO y el resultado<br>
+  5) Aprobar el backup y la restauración</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La restauración es exitosa.<br>
+  Los datos restaurados son íntegros.<br>
+  El RTO/RPO cumple la URS.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de backup y restauración<br>
+  - Evidencia de recuperación</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-004" class="ensayo" data-id="SW-PQ-COM-004" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-004 — Desempeño y capacidad en producción</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que el desempeño y la capacidad se mantienen durante el uso rutinario.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Monitorear tiempos de respuesta y capacidad<br>
+  2) Registrar picos y periodos críticos<br>
+  3) Verificar la estabilidad y los recursos<br>
+  4) Evaluar tendencias y capacidad futura<br>
+  5) Aprobar el desempeño</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El desempeño cumple la URS.<br>
+  No hay degradación no justificada.<br>
+  La capacidad es suficiente para el uso previsto.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de performance de producción</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. FDA — Computer Software Assurance for Production and Quality System Software (2022).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-005" class="ensayo" data-id="SW-PQ-COM-005" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-005 — Revisión periódica</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la revisión periódica mantiene el sistema validado y actualizado.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar desempeño, incidentes y cambios del período<br>
+  2) Revisar accesos, audit trail y backups<br>
+  3) Revisar versiones, parches y avisos del proveedor<br>
+  4) Definir acciones y revalidación<br>
+  5) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La revisión cubre todos los aspectos requeridos.<br>
+  Las acciones tienen responsable y plazo.<br>
+  La necesidad de revalidación está evaluada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión periódica<br>
+  - Plan de acciones</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. ICH Q10 — Pharmaceutical Quality System.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-006" class="ensayo" data-id="SW-PQ-COM-006" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-006 — Control de cambios y regresión</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los cambios se controlan, prueban y aprueban sin romper el estado validado.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Registrar y evaluar el cambio<br>
+  2) Definir el impacto y la regresión<br>
+  3) Ejecutar la regresión<br>
+  4) Actualizar la documentación y la trazabilidad<br>
+  5) Aprobar el cambio</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los cambios tiene evaluación y aprobación.<br>
+  La regresión se ejecutó y pasó.<br>
+  La documentación está actualizada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de cambios<br>
+  - Resultados de regresión</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-007" class="ensayo" data-id="SW-PQ-COM-007" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-007 — Incidentes, desviaciones y CAPA</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los incidentes y desviaciones se registran, evalúan y cierran con CAPA.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar el registro de incidentes y desviaciones<br>
+  2) Evaluar el impacto en calidad y datos<br>
+  3) Verificar la CAPA y su eficacia<br>
+  4) Registrar la conclusión<br>
+  5) Aprobar el cierre</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los incidentes tiene evaluación de impacto.<br>
+  Las CAPA están cerradas y son eficaces.<br>
+  La conclusión está aprobada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de incidentes y CAPA<br>
+  - Verificación de eficacia</p>
+  <p><strong>Referencia:</strong><br>ICH Q10 — Pharmaceutical Quality System. GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-008" class="ensayo" data-id="SW-PQ-COM-008" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-008 — Revisión de accesos y usuarios</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los accesos y usuarios se revisan periódicamente y que los roles siguen vigentes.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Listar usuarios y roles activos<br>
+  2) Verificar altas, bajas y cambios<br>
+  3) Revisar privilegios y segregación de funciones<br>
+  4) Retirar accesos innecesarios<br>
+  5) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los usuarios activos están justificados.<br>
+  Los privilegios y SoD son correctos.<br>
+  Los accesos innecesarios se retiraron.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión de accesos<br>
+  - Registro de cambios de usuarios</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-009" class="ensayo" data-id="SW-PQ-COM-009" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-009 — Revisión de audit trail y firmas</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que el audit trail y las firmas electrónicas se revisan y son completos en producción.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Muestrear registros y firmas<br>
+  2) Verificar atributos y ligadura<br>
+  3) Revisar acciones sensibles y cambios<br>
+  4) Verificar la retención y la inmutabilidad<br>
+  5) Aprobar la revisión</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El audit trail y las firmas están completos.<br>
+  Las acciones sensibles están revisadas.<br>
+  La retención e inmutabilidad se cumplen.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Revisión de audit trail y firmas</p>
+  <p><strong>Referencia:</strong><br>21 CFR Part 11 §§11.10, 11.50 y 11.70; FDA — Part 11 Scope and Application (2003). MHRA — GxP Data Integrity Guidance and Definitions (2018). EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-010" class="ensayo" data-id="SW-PQ-COM-010" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-010 — Continuidad y recuperación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar la continuidad del negocio y la recuperación ante fallas en producción.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Ejecutar el plan de continuidad<br>
+  2) Probar la recuperación ante fallas<br>
+  3) Verificar la integridad y disponibilidad<br>
+  4) Registrar tiempos y resultados<br>
+  5) Aprobar la continuidad</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La continuidad funciona según el plan.<br>
+  La recuperación es exitosa y sin pérdida de datos.<br>
+  Los tiempos cumplen el RTO/RPO.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Reporte de continuidad<br>
+  - Evidencia de recuperación</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. ISO/IEC 27001 — Information security management (si aplica).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-011" class="ensayo" data-id="SW-PQ-COM-011" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-011 — Retención, archivo y recuperación de datos</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los datos se retienen, archivan y recuperan durante el período requerido.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar la política y el período de retención<br>
+  2) Archivar datos y metadatos<br>
+  3) Recuperar y verificar la legibilidad e integridad<br>
+  4) Verificar el acceso y la trazabilidad<br>
+  5) Aprobar la retención</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La retención cumple la política.<br>
+  Los datos archivados son legibles e íntegros.<br>
+  La recuperación es posible y trazable.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Evidencia de retención<br>
+  - Prueba de recuperación</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17. MHRA — GxP Data Integrity Guidance and Definitions (2018). WHO TRS 996 Anexo 5 — Guidance on good data and record management practices (2016).</p>
+  </article>
+
+  <article data-bloque="3" id="art-SW-PQ-COM-012" class="ensayo" data-id="SW-PQ-COM-012" data-fase="PQ" data-cond="ambas">
+  <h3>SW-PQ-COM-012 — Retiro o transferencia del sistema</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que el retiro o la transferencia conserva los datos y el estado validado.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir el plan de retiro o transferencia<br>
+  2) Migrar o archivar los datos<br>
+  3) Verificar la integridad y la recuperación<br>
+  4) Actualizar la documentación y los accesos<br>
+  5) Aprobar el retiro</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Los datos se conservan y son recuperables.<br>
+  La documentación y los accesos están actualizados.<br>
+  El retiro está aprobado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de retiro<br>
+  - Evidencia de archivo y recuperación</p>
+  <p><strong>Referencia:</strong><br>GAMP 5 (2.ª ed., 2022), secciones 6-7 y Apéndice M4; ISPE. EU GMP Anexo 11 — Computerised Systems (2011; revisión 2025 en consulta), secciones 4-17.</p>
+  </article>
+  </section>
+
+</body>
+</html>
