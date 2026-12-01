@@ -1,7 +1,7 @@
 // Generado por scripts/extraer-banco.mjs equipos — NO EDITAR A MANO.
-// Fuente: docs/banco-ensayos/equipos-comun.html + docs/banco-ensayos/equipos/oq-comun.html + docs/banco-ensayos/equipos/pq-comun.html + docs/banco-ensayos/equipos/iq-autoclave.html + docs/banco-ensayos/equipos/iq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/iq-liofilizador.html + docs/banco-ensayos/equipos/iq-reactor.html + docs/banco-ensayos/equipos/iq-horno-vacio.html + docs/banco-ensayos/equipos/iq-llenadora.html + docs/banco-ensayos/equipos/oq-llenadora.html + docs/banco-ensayos/equipos/oq-llenadora-tubos.html + docs/banco-ensayos/equipos/pq-llenadora.html + docs/banco-ensayos/equipos/pq-llenadora-tubos.html + docs/banco-ensayos/equipos/iq-lecho-fluido.html + docs/banco-ensayos/equipos/iq-tableteadora.html + docs/banco-ensayos/equipos/iq-encapsuladora.html + docs/banco-ensayos/equipos/iq-granulador.html + docs/banco-ensayos/equipos/iq-recubridora.html + docs/banco-ensayos/equipos/iq-blistera.html + docs/banco-ensayos/equipos/iq-detector-metales.html + docs/banco-ensayos/equipos/iq-etiquetadora.html + docs/banco-ensayos/equipos/iq-mezclador.html + docs/banco-ensayos/equipos/iq-horno-secado.html + docs/banco-ensayos/equipos/iq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/iq-llenadora-tubos.html + docs/banco-ensayos/equipos/iq-secador-bandejas.html + docs/banco-ensayos/equipos/iq-secador-tambor.html + docs/banco-ensayos/equipos/iq-refrigerador-lab.html + docs/banco-ensayos/equipos/iq-congelador-lab.html + docs/banco-ensayos/equipos/iq-cabina-flujo.html + docs/banco-ensayos/equipos/iq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/oq-reactor.html + docs/banco-ensayos/equipos/pq-reactor.html + docs/banco-ensayos/equipos/oq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/pq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/oq-tableteadora.html + docs/banco-ensayos/equipos/pq-tableteadora.html + docs/banco-ensayos/equipos/oq-encapsuladora.html + docs/banco-ensayos/equipos/pq-encapsuladora.html + docs/banco-ensayos/equipos/oq-granulador.html + docs/banco-ensayos/equipos/pq-granulador.html + docs/banco-ensayos/equipos/oq-recubridora.html + docs/banco-ensayos/equipos/pq-recubridora.html + docs/banco-ensayos/equipos/oq-blistera.html + docs/banco-ensayos/equipos/pq-blistera.html + docs/banco-ensayos/equipos/oq-detector-metales.html + docs/banco-ensayos/equipos/pq-detector-metales.html + docs/banco-ensayos/equipos/oq-etiquetadora.html + docs/banco-ensayos/equipos/pq-etiquetadora.html + docs/banco-ensayos/equipos/oq-lecho-fluido.html + docs/banco-ensayos/equipos/oq-autoclave.html + docs/banco-ensayos/equipos/oq-mezclador.html + docs/banco-ensayos/equipos/oq-horno.html + docs/banco-ensayos/equipos/pq-lecho-fluido.html + docs/banco-ensayos/equipos/pq-autoclave.html + docs/banco-ensayos/equipos/pq-mezclador.html + docs/banco-ensayos/equipos/pq-horno.html + docs/banco-ensayos/equipos/pq-horno-vacio.html + docs/banco-ensayos/equipos/oq-horno-vacio.html + docs/banco-ensayos/equipos/oq-refrigerador-lab.html + docs/banco-ensayos/equipos/pq-refrigerador-lab.html + docs/banco-ensayos/equipos/oq-congelador-lab.html + docs/banco-ensayos/equipos/pq-congelador-lab.html + docs/banco-ensayos/equipos/oq-balanza.html + docs/banco-ensayos/equipos/oq-viscosimetro.html + docs/banco-ensayos/equipos/oq-liofilizador.html + docs/banco-ensayos/equipos/pq-liofilizador.html + docs/banco-ensayos/equipos/oq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/pq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/oq-secador-bandejas.html + docs/banco-ensayos/equipos/pq-secador-bandejas.html + docs/banco-ensayos/equipos/oq-secador-tambor.html + docs/banco-ensayos/equipos/pq-secador-tambor.html + docs/banco-ensayos/equipos/oq-cabina-flujo.html + docs/banco-ensayos/equipos/pq-cabina-flujo.html + docs/banco-ensayos/equipos/oq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/pq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/oq-phmetro.html + docs/banco-ensayos/equipos/oq-espectrofotometro.html + docs/banco-ensayos/equipos/oq-espectrofotometro-ir.html + docs/banco-ensayos/equipos/oq-espectrometro.html + docs/banco-ensayos/equipos/oq-hplc.html + docs/banco-ensayos/equipos/oq-gc.html + docs/banco-ensayos/equipos/oq-disolutor.html + docs/banco-ensayos/equipos/oq-desintegrador.html + docs/banco-ensayos/equipos/oq-friabilometro.html + docs/banco-ensayos/equipos/oq-durometro.html + docs/banco-ensayos/equipos/oq-karl-fischer.html + docs/banco-ensayos/equipos/oq-toc.html + docs/banco-ensayos/equipos/oq-incubadora.html + docs/banco-ensayos/equipos/oq-centrifuga.html + docs/banco-ensayos/equipos/oq-termometro.html (versión: EQ-COMUN 2026-11-04 v4 + EQ-OQ-COM 2026-11-04 v3 + EQ-PQ-COM 2026-11-04 v3 + EQ-IQ-AU 2026-10-07 v1 + EQ-IQ-TD 2026-10-07 v1 + EQ-IQ-LI 2026-10-07 v1 + EQ-IQ-RC 2026-10-21 v2 + EQ-IQ-VA 2026-10-21 v2 + EQ-IQ-LL 2026-10-29 v3 + EQ-OQ-LL 2026-10-29 v2 + EQ-OQ-LT 2026-10-29 v2 + EQ-PQ-LL 2026-10-29 v2 + EQ-PQ-LT 2026-10-29 v4 + EQ-IQ-LF 2026-10-07 v1 + EQ-IQ-TB 2026-10-08 v1 + EQ-IQ-EN 2026-10-08 v1 + EQ-IQ-GR 2026-10-08 v1 + EQ-IQ-RB 2026-10-09 v1 + EQ-IQ-BL 2026-10-09 v1 + EQ-IQ-DM 2026-10-11 v1 + EQ-IQ-ET 2026-10-11 v1 + EQ-IQ-MZ 2026-10-11 v1 + EQ-IQ-HO 2026-10-11 v1 + EQ-IQ-UC 2026-10-21 v2 + EQ-IQ-LT 2026-11-19 v1 + EQ-IQ-SB 2026-11-19 v1 + EQ-IQ-ST 2026-11-19 v1 + EQ-IQ-RF 2026-11-19 v1 + EQ-IQ-CG 2026-11-19 v1 + EQ-IQ-CF 2026-11-19 v1 + EQ-IQ-CB 2026-11-19 v1 + EQ-OQ-RC 2026-10-07 v1 + EQ-PQ-RC 2026-10-07 v1 + EQ-OQ-UC 2026-10-12 v1 + EQ-PQ-UC 2026-10-12 v1 + EQ-OQ-TB 2026-10-08 v1 + EQ-PQ-TB 2026-10-08 v1 + EQ-OQ-EN 2026-10-08 v1 + EQ-PQ-EN 2026-10-08 v1 + EQ-OQ-GR 2026-10-08 v1 + EQ-PQ-GR 2026-10-08 v1 + EQ-OQ-RB 2026-10-09 v1 + EQ-PQ-RB 2026-10-09 v1 + EQ-OQ-BL 2026-10-09 v1 + EQ-PQ-BL 2026-10-09 v1 + EQ-OQ-DM 2026-10-11 v1 + EQ-PQ-DM 2026-10-11 v1 + EQ-OQ-ET 2026-10-11 v1 + EQ-PQ-ET 2026-10-11 v1 + EQ-OQ-LF 2026-10-21 v3 + EQ-OQ-AU 2026-10-21 v3 + EQ-OQ-MZ 2026-10-21 v3 + EQ-OQ-HO 2026-10-21 v2 + EQ-PQ-LF 2026-10-21 v3 + EQ-PQ-AU 2026-10-21 v3 + EQ-PQ-MZ 2026-10-21 v3 + EQ-PQ-HO 2026-10-21 v2 + EQ-PQ-VA 2026-10-21 v2 + EQ-OQ-VA 2026-10-21 v2 + EQ-OQ-RF 2026-10-14 v1 + EQ-PQ-RF 2026-11-06 v2 + EQ-OQ-CG 2026-10-14 v1 + EQ-PQ-CG 2026-11-06 v2 + EQ-OQ-BA 2026-10-22 v1 + EQ-OQ-VS 2026-11-06 v1 + EQ-OQ-LI 2026-11-08 v1 + EQ-PQ-LI 2026-11-08 v1 + EQ-OQ-TD 2026-11-08 v1 + EQ-PQ-TD 2026-11-08 v1 + EQ-OQ-SB 2026-11-08 v1 + EQ-PQ-SB 2026-11-08 v1 + EQ-OQ-ST 2026-11-08 v1 + EQ-PQ-ST 2026-11-08 v1 + EQ-OQ-CF 2026-11-08 v1 + EQ-PQ-CF 2026-11-08 v1 + EQ-OQ-CB 2026-11-08 v1 + EQ-PQ-CB 2026-11-08 v1 + EQ-OQ-PH 2026-11-08 v1 + EQ-OQ-UV 2026-11-08 v1 + EQ-OQ-IR 2026-11-08 v1 + EQ-OQ-ES 2026-11-08 v1 + EQ-OQ-HL 2026-11-08 v1 + EQ-OQ-GC 2026-11-08 v1 + EQ-OQ-DS 2026-11-08 v1 + EQ-OQ-DI 2026-11-08 v1 + EQ-OQ-FR 2026-11-08 v1 + EQ-OQ-DU 2026-11-08 v1 + EQ-OQ-KF 2026-11-08 v1 + EQ-OQ-TO 2026-11-08 v1 + EQ-OQ-IN 2026-11-08 v1 + EQ-OQ-CE 2026-11-08 v1 + EQ-OQ-TE 2026-11-08 v1).
+// Fuente: docs/banco-ensayos/equipos-comun.html + docs/banco-ensayos/equipos/oq-comun.html + docs/banco-ensayos/equipos/pq-comun.html + docs/banco-ensayos/equipos/iq-autoclave.html + docs/banco-ensayos/equipos/iq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/iq-liofilizador.html + docs/banco-ensayos/equipos/iq-reactor.html + docs/banco-ensayos/equipos/iq-horno-vacio.html + docs/banco-ensayos/equipos/iq-llenadora.html + docs/banco-ensayos/equipos/oq-llenadora.html + docs/banco-ensayos/equipos/oq-llenadora-tubos.html + docs/banco-ensayos/equipos/pq-llenadora.html + docs/banco-ensayos/equipos/pq-llenadora-tubos.html + docs/banco-ensayos/equipos/iq-lecho-fluido.html + docs/banco-ensayos/equipos/iq-tableteadora.html + docs/banco-ensayos/equipos/iq-encapsuladora.html + docs/banco-ensayos/equipos/iq-granulador.html + docs/banco-ensayos/equipos/iq-recubridora.html + docs/banco-ensayos/equipos/iq-blistera.html + docs/banco-ensayos/equipos/iq-detector-metales.html + docs/banco-ensayos/equipos/iq-etiquetadora.html + docs/banco-ensayos/equipos/iq-mezclador.html + docs/banco-ensayos/equipos/iq-horno-secado.html + docs/banco-ensayos/equipos/iq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/iq-llenadora-tubos.html + docs/banco-ensayos/equipos/iq-secador-bandejas.html + docs/banco-ensayos/equipos/iq-secador-tambor.html + docs/banco-ensayos/equipos/iq-refrigerador-lab.html + docs/banco-ensayos/equipos/iq-congelador-lab.html + docs/banco-ensayos/equipos/iq-cabina-flujo.html + docs/banco-ensayos/equipos/iq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/oq-reactor.html + docs/banco-ensayos/equipos/pq-reactor.html + docs/banco-ensayos/equipos/oq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/pq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/oq-tableteadora.html + docs/banco-ensayos/equipos/pq-tableteadora.html + docs/banco-ensayos/equipos/oq-encapsuladora.html + docs/banco-ensayos/equipos/pq-encapsuladora.html + docs/banco-ensayos/equipos/oq-granulador.html + docs/banco-ensayos/equipos/pq-granulador.html + docs/banco-ensayos/equipos/oq-recubridora.html + docs/banco-ensayos/equipos/pq-recubridora.html + docs/banco-ensayos/equipos/oq-blistera.html + docs/banco-ensayos/equipos/pq-blistera.html + docs/banco-ensayos/equipos/oq-detector-metales.html + docs/banco-ensayos/equipos/pq-detector-metales.html + docs/banco-ensayos/equipos/oq-etiquetadora.html + docs/banco-ensayos/equipos/pq-etiquetadora.html + docs/banco-ensayos/equipos/oq-lecho-fluido.html + docs/banco-ensayos/equipos/oq-autoclave.html + docs/banco-ensayos/equipos/oq-mezclador.html + docs/banco-ensayos/equipos/oq-horno.html + docs/banco-ensayos/equipos/pq-lecho-fluido.html + docs/banco-ensayos/equipos/pq-autoclave.html + docs/banco-ensayos/equipos/pq-mezclador.html + docs/banco-ensayos/equipos/pq-horno.html + docs/banco-ensayos/equipos/pq-horno-vacio.html + docs/banco-ensayos/equipos/oq-horno-vacio.html + docs/banco-ensayos/equipos/oq-refrigerador-lab.html + docs/banco-ensayos/equipos/pq-refrigerador-lab.html + docs/banco-ensayos/equipos/oq-congelador-lab.html + docs/banco-ensayos/equipos/pq-congelador-lab.html + docs/banco-ensayos/equipos/oq-balanza.html + docs/banco-ensayos/equipos/oq-viscosimetro.html + docs/banco-ensayos/equipos/oq-liofilizador.html + docs/banco-ensayos/equipos/pq-liofilizador.html + docs/banco-ensayos/equipos/oq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/pq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/oq-secador-bandejas.html + docs/banco-ensayos/equipos/pq-secador-bandejas.html + docs/banco-ensayos/equipos/oq-secador-tambor.html + docs/banco-ensayos/equipos/pq-secador-tambor.html + docs/banco-ensayos/equipos/oq-cabina-flujo.html + docs/banco-ensayos/equipos/pq-cabina-flujo.html + docs/banco-ensayos/equipos/oq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/pq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/oq-compactadora-rodillos.html + docs/banco-ensayos/equipos/pq-compactadora-rodillos.html + docs/banco-ensayos/equipos/oq-molino.html + docs/banco-ensayos/equipos/pq-molino.html + docs/banco-ensayos/equipos/oq-phmetro.html + docs/banco-ensayos/equipos/oq-espectrofotometro.html + docs/banco-ensayos/equipos/oq-espectrofotometro-ir.html + docs/banco-ensayos/equipos/oq-espectrometro.html + docs/banco-ensayos/equipos/oq-hplc.html + docs/banco-ensayos/equipos/oq-gc.html + docs/banco-ensayos/equipos/oq-disolutor.html + docs/banco-ensayos/equipos/oq-desintegrador.html + docs/banco-ensayos/equipos/oq-friabilometro.html + docs/banco-ensayos/equipos/oq-durometro.html + docs/banco-ensayos/equipos/oq-karl-fischer.html + docs/banco-ensayos/equipos/oq-toc.html + docs/banco-ensayos/equipos/oq-incubadora.html + docs/banco-ensayos/equipos/oq-centrifuga.html + docs/banco-ensayos/equipos/oq-termometro.html (versión: EQ-COMUN 2026-11-04 v4 + EQ-OQ-COM 2026-11-04 v3 + EQ-PQ-COM 2026-11-04 v3 + EQ-IQ-AU 2026-10-07 v1 + EQ-IQ-TD 2026-10-07 v1 + EQ-IQ-LI 2026-10-07 v1 + EQ-IQ-RC 2026-10-21 v2 + EQ-IQ-VA 2026-10-21 v2 + EQ-IQ-LL 2026-10-29 v3 + EQ-OQ-LL 2026-10-29 v2 + EQ-OQ-LT 2026-10-29 v2 + EQ-PQ-LL 2026-10-29 v2 + EQ-PQ-LT 2026-10-29 v4 + EQ-IQ-LF 2026-10-07 v1 + EQ-IQ-TB 2026-10-08 v1 + EQ-IQ-EN 2026-10-08 v1 + EQ-IQ-GR 2026-10-08 v1 + EQ-IQ-RB 2026-10-09 v1 + EQ-IQ-BL 2026-10-09 v1 + EQ-IQ-DM 2026-10-11 v1 + EQ-IQ-ET 2026-10-11 v1 + EQ-IQ-MZ 2026-10-11 v1 + EQ-IQ-HO 2026-10-11 v1 + EQ-IQ-UC 2026-10-21 v2 + EQ-IQ-LT 2026-11-19 v1 + EQ-IQ-SB 2026-11-19 v1 + EQ-IQ-ST 2026-11-19 v1 + EQ-IQ-RF 2026-11-19 v1 + EQ-IQ-CG 2026-11-19 v1 + EQ-IQ-CF 2026-11-19 v1 + EQ-IQ-CB 2026-11-19 v1 + EQ-OQ-RC 2026-10-07 v1 + EQ-PQ-RC 2026-10-07 v1 + EQ-OQ-UC 2026-10-12 v1 + EQ-PQ-UC 2026-10-12 v1 + EQ-OQ-TB 2026-10-08 v1 + EQ-PQ-TB 2026-10-08 v1 + EQ-OQ-EN 2026-10-08 v1 + EQ-PQ-EN 2026-10-08 v1 + EQ-OQ-GR 2026-10-08 v1 + EQ-PQ-GR 2026-10-08 v1 + EQ-OQ-RB 2026-10-09 v1 + EQ-PQ-RB 2026-10-09 v1 + EQ-OQ-BL 2026-10-09 v1 + EQ-PQ-BL 2026-10-09 v1 + EQ-OQ-DM 2026-10-11 v1 + EQ-PQ-DM 2026-10-11 v1 + EQ-OQ-ET 2026-10-11 v1 + EQ-PQ-ET 2026-10-11 v1 + EQ-OQ-LF 2026-10-21 v3 + EQ-OQ-AU 2026-10-21 v3 + EQ-OQ-MZ 2026-10-21 v3 + EQ-OQ-HO 2026-10-21 v2 + EQ-PQ-LF 2026-10-21 v3 + EQ-PQ-AU 2026-10-21 v3 + EQ-PQ-MZ 2026-10-21 v3 + EQ-PQ-HO 2026-10-21 v2 + EQ-PQ-VA 2026-10-21 v2 + EQ-OQ-VA 2026-10-21 v2 + EQ-OQ-RF 2026-10-14 v1 + EQ-PQ-RF 2026-11-06 v2 + EQ-OQ-CG 2026-10-14 v1 + EQ-PQ-CG 2026-11-06 v2 + EQ-OQ-BA 2026-10-22 v1 + EQ-OQ-VS 2026-11-06 v1 + EQ-OQ-LI 2026-11-08 v1 + EQ-PQ-LI 2026-11-08 v1 + EQ-OQ-TD 2026-11-08 v1 + EQ-PQ-TD 2026-11-08 v1 + EQ-OQ-SB 2026-11-08 v1 + EQ-PQ-SB 2026-11-08 v1 + EQ-OQ-ST 2026-11-08 v1 + EQ-PQ-ST 2026-11-08 v1 + EQ-OQ-CF 2026-11-08 v1 + EQ-PQ-CF 2026-11-08 v1 + EQ-OQ-CB 2026-11-08 v1 + EQ-PQ-CB 2026-11-08 v1 + EQ-OQ-CR 2026-11-30 v1 + EQ-PQ-CR 2026-11-30 v1 + EQ-OQ-ML 2026-11-30 v1 + EQ-PQ-ML 2026-11-30 v1 + EQ-OQ-PH 2026-11-08 v1 + EQ-OQ-UV 2026-11-08 v1 + EQ-OQ-IR 2026-11-08 v1 + EQ-OQ-ES 2026-11-08 v1 + EQ-OQ-HL 2026-11-08 v1 + EQ-OQ-GC 2026-11-08 v1 + EQ-OQ-DS 2026-11-08 v1 + EQ-OQ-DI 2026-11-08 v1 + EQ-OQ-FR 2026-11-08 v1 + EQ-OQ-DU 2026-11-08 v1 + EQ-OQ-KF 2026-11-08 v1 + EQ-OQ-TO 2026-11-08 v1 + EQ-OQ-IN 2026-11-08 v1 + EQ-OQ-CE 2026-11-08 v1 + EQ-OQ-TE 2026-11-08 v1).
 var BancoEquipos = {
- "version": "EQ-COMUN 2026-11-04 v4 + EQ-OQ-COM 2026-11-04 v3 + EQ-PQ-COM 2026-11-04 v3 + EQ-IQ-AU 2026-10-07 v1 + EQ-IQ-TD 2026-10-07 v1 + EQ-IQ-LI 2026-10-07 v1 + EQ-IQ-RC 2026-10-21 v2 + EQ-IQ-VA 2026-10-21 v2 + EQ-IQ-LL 2026-10-29 v3 + EQ-OQ-LL 2026-10-29 v2 + EQ-OQ-LT 2026-10-29 v2 + EQ-PQ-LL 2026-10-29 v2 + EQ-PQ-LT 2026-10-29 v4 + EQ-IQ-LF 2026-10-07 v1 + EQ-IQ-TB 2026-10-08 v1 + EQ-IQ-EN 2026-10-08 v1 + EQ-IQ-GR 2026-10-08 v1 + EQ-IQ-RB 2026-10-09 v1 + EQ-IQ-BL 2026-10-09 v1 + EQ-IQ-DM 2026-10-11 v1 + EQ-IQ-ET 2026-10-11 v1 + EQ-IQ-MZ 2026-10-11 v1 + EQ-IQ-HO 2026-10-11 v1 + EQ-IQ-UC 2026-10-21 v2 + EQ-IQ-LT 2026-11-19 v1 + EQ-IQ-SB 2026-11-19 v1 + EQ-IQ-ST 2026-11-19 v1 + EQ-IQ-RF 2026-11-19 v1 + EQ-IQ-CG 2026-11-19 v1 + EQ-IQ-CF 2026-11-19 v1 + EQ-IQ-CB 2026-11-19 v1 + EQ-OQ-RC 2026-10-07 v1 + EQ-PQ-RC 2026-10-07 v1 + EQ-OQ-UC 2026-10-12 v1 + EQ-PQ-UC 2026-10-12 v1 + EQ-OQ-TB 2026-10-08 v1 + EQ-PQ-TB 2026-10-08 v1 + EQ-OQ-EN 2026-10-08 v1 + EQ-PQ-EN 2026-10-08 v1 + EQ-OQ-GR 2026-10-08 v1 + EQ-PQ-GR 2026-10-08 v1 + EQ-OQ-RB 2026-10-09 v1 + EQ-PQ-RB 2026-10-09 v1 + EQ-OQ-BL 2026-10-09 v1 + EQ-PQ-BL 2026-10-09 v1 + EQ-OQ-DM 2026-10-11 v1 + EQ-PQ-DM 2026-10-11 v1 + EQ-OQ-ET 2026-10-11 v1 + EQ-PQ-ET 2026-10-11 v1 + EQ-OQ-LF 2026-10-21 v3 + EQ-OQ-AU 2026-10-21 v3 + EQ-OQ-MZ 2026-10-21 v3 + EQ-OQ-HO 2026-10-21 v2 + EQ-PQ-LF 2026-10-21 v3 + EQ-PQ-AU 2026-10-21 v3 + EQ-PQ-MZ 2026-10-21 v3 + EQ-PQ-HO 2026-10-21 v2 + EQ-PQ-VA 2026-10-21 v2 + EQ-OQ-VA 2026-10-21 v2 + EQ-OQ-RF 2026-10-14 v1 + EQ-PQ-RF 2026-11-06 v2 + EQ-OQ-CG 2026-10-14 v1 + EQ-PQ-CG 2026-11-06 v2 + EQ-OQ-BA 2026-10-22 v1 + EQ-OQ-VS 2026-11-06 v1 + EQ-OQ-LI 2026-11-08 v1 + EQ-PQ-LI 2026-11-08 v1 + EQ-OQ-TD 2026-11-08 v1 + EQ-PQ-TD 2026-11-08 v1 + EQ-OQ-SB 2026-11-08 v1 + EQ-PQ-SB 2026-11-08 v1 + EQ-OQ-ST 2026-11-08 v1 + EQ-PQ-ST 2026-11-08 v1 + EQ-OQ-CF 2026-11-08 v1 + EQ-PQ-CF 2026-11-08 v1 + EQ-OQ-CB 2026-11-08 v1 + EQ-PQ-CB 2026-11-08 v1 + EQ-OQ-PH 2026-11-08 v1 + EQ-OQ-UV 2026-11-08 v1 + EQ-OQ-IR 2026-11-08 v1 + EQ-OQ-ES 2026-11-08 v1 + EQ-OQ-HL 2026-11-08 v1 + EQ-OQ-GC 2026-11-08 v1 + EQ-OQ-DS 2026-11-08 v1 + EQ-OQ-DI 2026-11-08 v1 + EQ-OQ-FR 2026-11-08 v1 + EQ-OQ-DU 2026-11-08 v1 + EQ-OQ-KF 2026-11-08 v1 + EQ-OQ-TO 2026-11-08 v1 + EQ-OQ-IN 2026-11-08 v1 + EQ-OQ-CE 2026-11-08 v1 + EQ-OQ-TE 2026-11-08 v1",
+ "version": "EQ-COMUN 2026-11-04 v4 + EQ-OQ-COM 2026-11-04 v3 + EQ-PQ-COM 2026-11-04 v3 + EQ-IQ-AU 2026-10-07 v1 + EQ-IQ-TD 2026-10-07 v1 + EQ-IQ-LI 2026-10-07 v1 + EQ-IQ-RC 2026-10-21 v2 + EQ-IQ-VA 2026-10-21 v2 + EQ-IQ-LL 2026-10-29 v3 + EQ-OQ-LL 2026-10-29 v2 + EQ-OQ-LT 2026-10-29 v2 + EQ-PQ-LL 2026-10-29 v2 + EQ-PQ-LT 2026-10-29 v4 + EQ-IQ-LF 2026-10-07 v1 + EQ-IQ-TB 2026-10-08 v1 + EQ-IQ-EN 2026-10-08 v1 + EQ-IQ-GR 2026-10-08 v1 + EQ-IQ-RB 2026-10-09 v1 + EQ-IQ-BL 2026-10-09 v1 + EQ-IQ-DM 2026-10-11 v1 + EQ-IQ-ET 2026-10-11 v1 + EQ-IQ-MZ 2026-10-11 v1 + EQ-IQ-HO 2026-10-11 v1 + EQ-IQ-UC 2026-10-21 v2 + EQ-IQ-LT 2026-11-19 v1 + EQ-IQ-SB 2026-11-19 v1 + EQ-IQ-ST 2026-11-19 v1 + EQ-IQ-RF 2026-11-19 v1 + EQ-IQ-CG 2026-11-19 v1 + EQ-IQ-CF 2026-11-19 v1 + EQ-IQ-CB 2026-11-19 v1 + EQ-OQ-RC 2026-10-07 v1 + EQ-PQ-RC 2026-10-07 v1 + EQ-OQ-UC 2026-10-12 v1 + EQ-PQ-UC 2026-10-12 v1 + EQ-OQ-TB 2026-10-08 v1 + EQ-PQ-TB 2026-10-08 v1 + EQ-OQ-EN 2026-10-08 v1 + EQ-PQ-EN 2026-10-08 v1 + EQ-OQ-GR 2026-10-08 v1 + EQ-PQ-GR 2026-10-08 v1 + EQ-OQ-RB 2026-10-09 v1 + EQ-PQ-RB 2026-10-09 v1 + EQ-OQ-BL 2026-10-09 v1 + EQ-PQ-BL 2026-10-09 v1 + EQ-OQ-DM 2026-10-11 v1 + EQ-PQ-DM 2026-10-11 v1 + EQ-OQ-ET 2026-10-11 v1 + EQ-PQ-ET 2026-10-11 v1 + EQ-OQ-LF 2026-10-21 v3 + EQ-OQ-AU 2026-10-21 v3 + EQ-OQ-MZ 2026-10-21 v3 + EQ-OQ-HO 2026-10-21 v2 + EQ-PQ-LF 2026-10-21 v3 + EQ-PQ-AU 2026-10-21 v3 + EQ-PQ-MZ 2026-10-21 v3 + EQ-PQ-HO 2026-10-21 v2 + EQ-PQ-VA 2026-10-21 v2 + EQ-OQ-VA 2026-10-21 v2 + EQ-OQ-RF 2026-10-14 v1 + EQ-PQ-RF 2026-11-06 v2 + EQ-OQ-CG 2026-10-14 v1 + EQ-PQ-CG 2026-11-06 v2 + EQ-OQ-BA 2026-10-22 v1 + EQ-OQ-VS 2026-11-06 v1 + EQ-OQ-LI 2026-11-08 v1 + EQ-PQ-LI 2026-11-08 v1 + EQ-OQ-TD 2026-11-08 v1 + EQ-PQ-TD 2026-11-08 v1 + EQ-OQ-SB 2026-11-08 v1 + EQ-PQ-SB 2026-11-08 v1 + EQ-OQ-ST 2026-11-08 v1 + EQ-PQ-ST 2026-11-08 v1 + EQ-OQ-CF 2026-11-08 v1 + EQ-PQ-CF 2026-11-08 v1 + EQ-OQ-CB 2026-11-08 v1 + EQ-PQ-CB 2026-11-08 v1 + EQ-OQ-CR 2026-11-30 v1 + EQ-PQ-CR 2026-11-30 v1 + EQ-OQ-ML 2026-11-30 v1 + EQ-PQ-ML 2026-11-30 v1 + EQ-OQ-PH 2026-11-08 v1 + EQ-OQ-UV 2026-11-08 v1 + EQ-OQ-IR 2026-11-08 v1 + EQ-OQ-ES 2026-11-08 v1 + EQ-OQ-HL 2026-11-08 v1 + EQ-OQ-GC 2026-11-08 v1 + EQ-OQ-DS 2026-11-08 v1 + EQ-OQ-DI 2026-11-08 v1 + EQ-OQ-FR 2026-11-08 v1 + EQ-OQ-DU 2026-11-08 v1 + EQ-OQ-KF 2026-11-08 v1 + EQ-OQ-TO 2026-11-08 v1 + EQ-OQ-IN 2026-11-08 v1 + EQ-OQ-CE 2026-11-08 v1 + EQ-OQ-TE 2026-11-08 v1",
  "fases": {
   "DQ": [],
   "IQ": [
@@ -27508,6 +27508,643 @@ var BancoEquipos = {
     "clase": "portada",
     "bloque": 1,
     "html": "<p><strong>PORTADA DEL PROTOCOLO OQ</strong></p>\n  <p><strong>Logo:</strong><br><img class=\"ent-logo\" alt=\"Logo de la entidad\"></p>\n  <p><strong>Calificación de Operación de <span class=\"equipo\">equipo</span>:</strong> <span class=\"ent-descripcion\">______</span></p>\n  <ol>\n    <li><strong>Marca:</strong> <span class=\"ent-marca\">______</span></li>\n    <li><strong>Modelo:</strong> <span class=\"ent-modelo\">______</span></li>\n    <li><strong>Código:</strong> <span class=\"ent-codigo\">______</span></li>\n  </ol>",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "div",
+    "clase": "firmas",
+    "bloque": 1,
+    "html": "<p><strong>FLUJO DE FIRMAS DEL PROTOCOLO:</strong></p>\n  <p>Este apartado establece que los responsables revisan y aprueban el presente protocolo, declarando que está apto para su ejecución. Cualquier cambio posterior a la firma obliga a reiniciar el flujo de firmas, con el fin de garantizar que todos los departamentos involucrados estén al tanto de los ensayos a ejecutar.</p>\n  <ol>\n    <li><strong>Elaborado Por:</strong> <br> Analista de validaciones — elabora / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Coordinador de validaciones — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Gerente de Área — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Aprobado por:</strong> <br> Gerente de gestión de calidad — aprueba / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n  </ol>",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "div",
+    "clase": "responsabilidades",
+    "bloque": 1,
+    "html": "<p><strong>RESPONSABILIDADES DEL PROTOCOLO:</strong></p>\n  <p><strong>Responsabilidad del Analista de validaciones:</strong></p>\n  <ol><li>Coordinar la ejecución de la Calificación de Operación con las áreas involucradas, asegurando personal, <span class=\"equipo\">equipo</span>, patrones, materiales e instrumentos y documentación.</li><li>Verificar que los instrumentos de medición estén identificados y con calibración vigente.</li><li>Ejecutar y/o supervisar los ensayos del protocolo según los criterios aprobados.</li><li>Registrar los datos de forma completa, legible y trazable (ALCOA+).</li><li>Documentar las desviaciones según los procedimientos internos vigentes.</li><li>Elaborar el informe de calificación con resultados, conclusiones y anexos.</li></ol>\n  <p><strong>Responsabilidad del Coordinador de validaciones:</strong></p>\n  <ol><li>Revisar técnicamente el protocolo antes de su ejecución.</li><li>Asignar al analista responsable y coordinar recursos.</li><li>Revisar las desviaciones, su tratamiento y las CAPA asociadas.</li><li>Revisar el informe final y autorizar la fase siguiente.</li></ol>\n  <p><strong>Responsabilidad del Gerente de Área:</strong></p>\n  <ol><li>Garantizar la disponibilidad del <span class=\"equipo\">equipo</span> y los accesos para la ejecución.</li><li>Facilitar la documentación técnica del fabricante y del proveedor.</li><li>Implementar las acciones operativas derivadas de desviaciones y CAPA.</li></ol>\n  <p><strong>Responsabilidad del Gerente de gestión de calidad:</strong></p>\n  <ol><li>Aprobar el protocolo y sus criterios de aceptación.</li><li>Aprobar las desviaciones y sus evaluaciones de impacto.</li><li>Emitir el dictamen final del estado de calificación.</li></ol>",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "div",
+    "clase": "alcance",
+    "bloque": 1,
+    "html": "<p><strong>ALCANCE</strong></p>\n  <p>Esta calificación aplica a <span class=\"equipo\">equipo</span>, de la compactadora de rodillos, según protocolo OQ, y cubre los 6 ensayos listados en el índice. Los setpoints, tolerancias y criterios de aceptación se toman de la URS aprobada y del manual del fabricante; la norma específica de la familia permanece como PENDIENTE DEL RESPONSABLE.</p>",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-CR-001",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-CR-001 — Verificación de componentes, rodillos y sentidos de giro",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que los componentes principales de la compactadora están instalados y que los rodillos y el tornillo de alimentación giran en el sentido definido."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar contra el P&amp;ID y el manual: tornillo de alimentación, rodillos, unidad hidráulica, descarga y guardas<br>\n  2) Verificar el sentido de giro de los rodillos y del tornillo de alimentación<br>\n  3) Verificar que las guardas, tapas y enclavamientos asociados están instalados<br>\n  4) Registrar tags, estado y observaciones"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Los componentes coinciden con el P&amp;ID y el manual del fabricante.<br>\n  El sentido de giro es el definido por el fabricante.<br>\n  Las guardas y tapas están instaladas y los enclavamientos asociados operativos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de componentes y sentidos de giro<br>\n  - Checklist de guardas y tapas"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada."
+     }
+    ],
+    "tabla": null,
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-CR-002",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-CR-002 — Presión hidráulica y fuerza de compactación",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la presión o fuerza de compactación responde a la consigna y coincide con el patrón en el rango de uso."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Conectar el manómetro o patrón de presión en el puerto definido por el fabricante<br>\n  2) Ajustar al menos tres setpoints de presión o fuerza definidos en la URS<br>\n  3) Registrar la lectura del equipo y del patrón en cada setpoint<br>\n  4) Calcular la diferencia y la estabilidad durante el período de observación<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La diferencia entre la indicación y el patrón está dentro de la tolerancia de la URS aprobada.<br>\n  La presión o fuerza se mantiene estable en cada setpoint."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de presión o fuerza por setpoint<br>\n  - Certificado de calibración del patrón<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-CR-003",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-CR-003 — Gap entre rodillos y espesor de cinta",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el gap entre rodillos y el espesor de la cinta corresponden a la consigna en el rango de operación."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ajustar al menos tres setpoints de gap definidos en la URS<br>\n  2) Medir el gap con calibre o patrón en los puntos definidos<br>\n  3) Producir cinta en cada setpoint y medir el espesor en inicio, medio y final<br>\n  4) Calcular la diferencia respecto de la consigna y la uniformidad<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  El gap y el espesor están dentro de la tolerancia de la URS aprobada.<br>\n  La uniformidad del espesor está dentro del criterio aprobado."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de gap y espesor por setpoint<br>\n  - Data cruda de las mediciones<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-CR-004",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-CR-004 — Velocidad de rodillos y de alimentación",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la velocidad de los rodillos y del tornillo de alimentación responde a la consigna y se mantiene estable."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ajustar al menos tres setpoints de velocidad definidos en la URS<br>\n  2) Medir la velocidad con tacómetro o encoder patrón<br>\n  3) Registrar la variación durante el período de observación<br>\n  4) Comparar la velocidad medida con la consigna<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La velocidad medida está dentro de la tolerancia de la URS aprobada.<br>\n  La variación es estable en cada setpoint."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de velocidad por setpoint<br>\n  - Certificado del tacómetro o encoder patrón<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-CR-005",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-CR-005 — Temperatura de rodillos y sistema de enfriamiento",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar, cuando el equipo tiene control térmico, que los rodillos alcanzan el setpoint y que la temperatura es uniforme."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Llevar los rodillos al setpoint definido en la URS y estabilizar<br>\n  2) Registrar la temperatura en los puntos definidos de cada rodillo<br>\n  3) Calcular la diferencia entre puntos y la estabilidad en el tiempo<br>\n  4) Verificar las alarmas de temperatura disponibles<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La temperatura alcanza el setpoint y se mantiene dentro de la tolerancia aprobada.<br>\n  La diferencia entre puntos está dentro del criterio de la URS aprobada."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de temperatura por punto y setpoint<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-CR-006",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-CR-006 — Alarmas, enclavamientos, paro de emergencia y control de datos",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que las alarmas, los enclavamientos y el paro de emergencia actúan según el manual, y que el registro de datos es trazable."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar cada alarma disponible: presión, gap, velocidad, guarda abierta y falla hidráulica<br>\n  2) Accionar el paro de emergencia y verificar la detención segura<br>\n  3) Verificar el registro de fecha, hora, usuario y parámetros, y la transferencia o impresión si aplica<br>\n  4) Registrar la recuperación del equipo tras cada condición"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Cada alarma y enclavamiento actúa según el manual del fabricante.<br>\n  El paro de emergencia detiene el equipo en condición segura.<br>\n  Los registros son trazables y no modificables por el usuario operativo (si aplica)."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas, enclavamientos y paro de emergencia<br>\n  - Evidencia de registros y transferencia"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; 21 CFR Part 11 / EU GMP Anexo 11 (si aplica)."
+     }
+    ],
+    "tabla": null,
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "resumen",
+    "id": "EQ-OQ-CR-RES",
+    "bloque": 4,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-CR-RES — Tabla resumen de los ensayos del OQ",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Consolidar el listado de ensayos del OQ para la tabla resumen del protocolo."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EQ-OQ-CR-001 a EQ-OQ-CR-006 están incluidos en el índice del protocolo"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Los 6 ensayos aparecen en la tabla resumen con su veredicto."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>EU GMP Anexo 15."
+     }
+    ],
+    "tabla": null,
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "tabla",
+    "id": "EQ-OQ-CR-REF",
+    "bloque": 6,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-CR-REF — Referencias del OQ de Compactadora de rodillos",
+    "secciones": [],
+    "tabla": {
+     "headers": [
+      "SECCIÓN",
+      "TÍTULO",
+      "ESTADO"
+     ],
+     "rows": [
+      [
+       "6.1",
+       "Manual del fabricante del equipo — Rodillos, presión, gap, velocidades, temperatura y límites de diseño",
+       "VIGENTE"
+      ],
+      [
+       "6.2",
+       "URS aprobada — Rango de operación, densidad de cinta, granulometría y criterios de aceptación",
+       "VIGENTE"
+      ],
+      [
+       "6.3",
+       "EU GMP Anexo 15 — Calificación y validación: el OQ y el PQ demuestran operación según especificaciones aprobadas",
+       "VIGENTE"
+      ],
+      [
+       "6.4",
+       "GAMP 5, 2.ª ed. y 21 CFR Part 11 / EU GMP Anexo 11 — Ciclo de vida y registros electrónicos",
+       "VIGENTE"
+      ],
+      [
+       "6.5",
+       "ISPE Baseline Guide Vol. 5 — Commissioning and Qualification de equipos de producción",
+       "VIGENTE"
+      ],
+      [
+       "6.6",
+       "21 CFR 211.110; FDA — Process Validation (2011); ICH Q8(R2) — Control de parámetros críticos del proceso",
+       "VIGENTE"
+      ],
+      [
+       "6.7",
+       "Norma específica de compactación por rodillos — PENDIENTE DEL RESPONSABLE",
+       "PENDIENTE"
+      ]
+     ]
+    },
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "div",
+    "clase": "anexos",
+    "bloque": 8,
+    "html": "<p><strong>ANEXOS:</strong></p>\n  <table>\n  <tbody><tr><th>SECCIÓN</th><th>TÍTULO</th></tr>\n<tr><td>8.1</td><td>Anexo A — Registros de presión, gap, velocidades, temperatura, densidad de cinta, granulometría y rendimiento</td></tr>\n<tr><td>8.2</td><td>Anexo B — Certificados de calibración de manómetros, calibres, tacómetros, balanzas y analizador de densidad</td></tr>\n<tr><td>8.3</td><td>Anexo C — Registros de alarmas, desviaciones, CAPA y disposición de lote</td></tr>\n<tr><td>8.4</td><td>Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión</td></tr>\n  </tbody></table>",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "div",
+    "clase": "portada",
+    "bloque": 1,
+    "html": "<p><strong>PORTADA DEL PROTOCOLO OQ</strong></p>\n  <p><strong>Logo:</strong><br><img class=\"ent-logo\" alt=\"Logo de la entidad\"></p>\n  <p><strong>Calificación de Operación de <span class=\"equipo\">equipo</span>:</strong> <span class=\"ent-descripcion\">______</span></p>\n  <ol>\n    <li><strong>Marca:</strong> <span class=\"ent-marca\">______</span></li>\n    <li><strong>Modelo:</strong> <span class=\"ent-modelo\">______</span></li>\n    <li><strong>Código:</strong> <span class=\"ent-codigo\">______</span></li>\n  </ol>",
+    "familia": "molino"
+   },
+   {
+    "kind": "div",
+    "clase": "firmas",
+    "bloque": 1,
+    "html": "<p><strong>FLUJO DE FIRMAS DEL PROTOCOLO:</strong></p>\n  <p>Este apartado establece que los responsables revisan y aprueban el presente protocolo, declarando que está apto para su ejecución. Cualquier cambio posterior a la firma obliga a reiniciar el flujo de firmas, con el fin de garantizar que todos los departamentos involucrados estén al tanto de los ensayos a ejecutar.</p>\n  <ol>\n    <li><strong>Elaborado Por:</strong> <br> Analista de validaciones — elabora / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Coordinador de validaciones — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Gerente de Área — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Aprobado por:</strong> <br> Gerente de gestión de calidad — aprueba / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n  </ol>",
+    "familia": "molino"
+   },
+   {
+    "kind": "div",
+    "clase": "responsabilidades",
+    "bloque": 1,
+    "html": "<p><strong>RESPONSABILIDADES DEL PROTOCOLO:</strong></p>\n  <p><strong>Responsabilidad del Analista de validaciones:</strong></p>\n  <ol><li>Coordinar la ejecución de la Calificación de Operación con las áreas involucradas, asegurando personal, <span class=\"equipo\">equipo</span>, patrones, materiales e instrumentos y documentación.</li><li>Verificar que los instrumentos de medición estén identificados y con calibración vigente.</li><li>Ejecutar y/o supervisar los ensayos del protocolo según los criterios aprobados.</li><li>Registrar los datos de forma completa, legible y trazable (ALCOA+).</li><li>Documentar las desviaciones según los procedimientos internos vigentes.</li><li>Elaborar el informe de calificación con resultados, conclusiones y anexos.</li></ol>\n  <p><strong>Responsabilidad del Coordinador de validaciones:</strong></p>\n  <ol><li>Revisar técnicamente el protocolo antes de su ejecución.</li><li>Asignar al analista responsable y coordinar recursos.</li><li>Revisar las desviaciones, su tratamiento y las CAPA asociadas.</li><li>Revisar el informe final y autorizar la fase siguiente.</li></ol>\n  <p><strong>Responsabilidad del Gerente de Área:</strong></p>\n  <ol><li>Garantizar la disponibilidad del <span class=\"equipo\">equipo</span> y los accesos para la ejecución.</li><li>Facilitar la documentación técnica del fabricante y del proveedor.</li><li>Implementar las acciones operativas derivadas de desviaciones y CAPA.</li></ol>\n  <p><strong>Responsabilidad del Gerente de gestión de calidad:</strong></p>\n  <ol><li>Aprobar el protocolo y sus criterios de aceptación.</li><li>Aprobar las desviaciones y sus evaluaciones de impacto.</li><li>Emitir el dictamen final del estado de calificación.</li></ol>",
+    "familia": "molino"
+   },
+   {
+    "kind": "div",
+    "clase": "alcance",
+    "bloque": 1,
+    "html": "<p><strong>ALCANCE</strong></p>\n  <p>Esta calificación aplica a <span class=\"equipo\">equipo</span>, del molino / tamiz oscilante, según protocolo OQ, y cubre los 6 ensayos listados en el índice. Los setpoints, tolerancias y criterios de aceptación se toman de la URS aprobada y del manual del fabricante; la norma específica de la familia permanece como PENDIENTE DEL RESPONSABLE.</p>",
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-ML-001",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-ML-001 — Verificación de componentes, tamiz y sentido de giro",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que los componentes principales del molino están instalados, que el tamiz corresponde al definido y que el rotor gira en el sentido correcto."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar contra el P&amp;ID y el manual: tolva, rotor o impulsor, tamiz, descarga y guardas<br>\n  2) Verificar el tipo, la malla y el montaje del tamiz contra la orden de trabajo<br>\n  3) Verificar el sentido de giro del rotor o impulsor<br>\n  4) Verificar que las guardas y tapas están instaladas y los enclavamientos asociados operativos"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Los componentes coinciden con el P&amp;ID y el manual del fabricante.<br>\n  El tamiz instalado corresponde al definido y está íntegro.<br>\n  El sentido de giro es el correcto y las guardas están instaladas."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de componentes y tamiz<br>\n  - Checklist de guardas y tapas"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada."
+     }
+    ],
+    "tabla": null,
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-ML-002",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-ML-002 — Velocidad del rotor y estabilidad",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la velocidad del rotor o impulsor responde a la consigna y se mantiene estable en el rango de uso."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ajustar al menos tres setpoints de velocidad definidos en la URS<br>\n  2) Medir la velocidad con tacómetro o encoder patrón<br>\n  3) Registrar la variación durante el período de observación<br>\n  4) Comparar la velocidad medida con la consigna<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La velocidad medida está dentro de la tolerancia de la URS aprobada.<br>\n  La variación es estable en cada setpoint."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de velocidad por setpoint<br>\n  - Certificado del tacómetro o encoder patrón<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-ML-003",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-ML-003 — Cambio e integridad del tamiz",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el cambio de tamiz se ejecuta según el procedimiento y que el tamiz queda íntegro, tenso y correctamente identificado."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Retirar el tamiz según el procedimiento del fabricante<br>\n  2) Inspeccionar el tamiz: identificación, apertura, tensión, bordes y ausencia de roturas<br>\n  3) Instalar el tamiz definido para el producto y verificar el asentamiento<br>\n  4) Registrar el número de lote o identificación del tamiz y la inspección"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  El tamiz instalado corresponde a la especificación y está íntegro.<br>\n  El montaje y la tensión cumplen el manual del fabricante.<br>\n  El tamiz queda identificado y trazable."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de cambio e inspección del tamiz<br>\n  - Identificación del tamiz instalado"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; especificación del producto."
+     }
+    ],
+    "tabla": null,
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-ML-004",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-ML-004 — Vibración, ruido y alineación",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la vibración, el ruido y la alineación del conjunto están dentro de los límites del fabricante."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la vibración en los puntos definidos por el fabricante a la velocidad de operación<br>\n  2) Registrar el nivel de ruido en los puntos definidos<br>\n  3) Verificar la alineación y el estado de acoplamientos y soportes<br>\n  4) Comparar con los límites del manual del fabricante<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La vibración y el ruido están dentro de los límites del manual del fabricante.<br>\n  No se observan holguras, desalineación ni ruidos anormales."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de vibración, ruido y alineación<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-ML-005",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-ML-005 — Temperatura del producto y del equipo",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar, cuando el proceso lo requiere, que la temperatura del producto y del equipo se mantiene dentro del criterio aprobado."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar el molino con la carga y la configuración definidas en la URS<br>\n  2) Registrar la temperatura del producto y del equipo en los puntos definidos<br>\n  3) Verificar la estabilidad durante el período de operación<br>\n  4) Comparar con el criterio de la URS aprobada<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La temperatura está dentro del criterio de la URS aprobada.<br>\n  No se observa calentamiento anormal del producto ni del equipo."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de temperatura durante la operación<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-ML-006",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-ML-006 — Alarmas, enclavamientos, paro de emergencia y control de datos",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que las alarmas, los enclavamientos y el paro de emergencia actúan según el manual, y que el registro de datos es trazable."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar cada alarma disponible: sobrecarga, tamiz ausente, guarda abierta y falla del rotor<br>\n  2) Accionar el paro de emergencia y verificar la detención segura<br>\n  3) Verificar el registro de fecha, hora, usuario y parámetros, y la transferencia o impresión si aplica<br>\n  4) Registrar la recuperación del equipo tras cada condición"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Cada alarma y enclavamiento actúa según el manual del fabricante.<br>\n  El paro de emergencia detiene el equipo en condición segura.<br>\n  Los registros son trazables y no modificables por el usuario operativo (si aplica)."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas, enclavamientos y paro de emergencia<br>\n  - Evidencia de registros y transferencia"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; 21 CFR Part 11 / EU GMP Anexo 11 (si aplica)."
+     }
+    ],
+    "tabla": null,
+    "familia": "molino"
+   },
+   {
+    "kind": "resumen",
+    "id": "EQ-OQ-ML-RES",
+    "bloque": 4,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-ML-RES — Tabla resumen de los ensayos del OQ",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Consolidar el listado de ensayos del OQ para la tabla resumen del protocolo."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EQ-OQ-ML-001 a EQ-OQ-ML-006 están incluidos en el índice del protocolo"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Los 6 ensayos aparecen en la tabla resumen con su veredicto."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>EU GMP Anexo 15."
+     }
+    ],
+    "tabla": null,
+    "familia": "molino"
+   },
+   {
+    "kind": "tabla",
+    "id": "EQ-OQ-ML-REF",
+    "bloque": 6,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-ML-REF — Referencias del OQ de Molino / tamiz oscilante",
+    "secciones": [],
+    "tabla": {
+     "headers": [
+      "SECCIÓN",
+      "TÍTULO",
+      "ESTADO"
+     ],
+     "rows": [
+      [
+       "6.1",
+       "Manual del fabricante del equipo — Rotor, malla, velocidad, vibración, temperatura y límites de diseño",
+       "VIGENTE"
+      ],
+      [
+       "6.2",
+       "URS aprobada — Rango de operación, granulometría, rendimiento y criterios de aceptación",
+       "VIGENTE"
+      ],
+      [
+       "6.3",
+       "EU GMP Anexo 15 — Calificación y validación: el OQ y el PQ demuestran operación según especificaciones aprobadas",
+       "VIGENTE"
+      ],
+      [
+       "6.4",
+       "GAMP 5, 2.ª ed. y 21 CFR Part 11 / EU GMP Anexo 11 — Ciclo de vida y registros electrónicos",
+       "VIGENTE"
+      ],
+      [
+       "6.5",
+       "ISPE Baseline Guide Vol. 5 — Commissioning and Qualification de equipos de producción",
+       "VIGENTE"
+      ],
+      [
+       "6.6",
+       "USP <786> — Distribución de tamaño de partícula (si aplica)",
+       "VIGENTE"
+      ],
+      [
+       "6.7",
+       "Norma específica de molienda y tamizado — PENDIENTE DEL RESPONSABLE",
+       "PENDIENTE"
+      ]
+     ]
+    },
+    "familia": "molino"
+   },
+   {
+    "kind": "div",
+    "clase": "anexos",
+    "bloque": 8,
+    "html": "<p><strong>ANEXOS:</strong></p>\n  <table>\n  <tbody><tr><th>SECCIÓN</th><th>TÍTULO</th></tr>\n<tr><td>8.1</td><td>Anexo A — Registros de velocidad, vibración, ruido, temperatura, granulometría y rendimiento</td></tr>\n<tr><td>8.2</td><td>Anexo B — Certificados de calibración de tacómetro, vibrómetro, sonómetro, balanzas y equipos de granulometría</td></tr>\n<tr><td>8.3</td><td>Anexo C — Registros de alarmas, desviaciones, CAPA y disposición de lote</td></tr>\n<tr><td>8.4</td><td>Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión</td></tr>\n  </tbody></table>",
+    "familia": "molino"
+   },
+   {
+    "kind": "div",
+    "clase": "portada",
+    "bloque": 1,
+    "html": "<p><strong>PORTADA DEL PROTOCOLO OQ</strong></p>\n  <p><strong>Logo:</strong><br><img class=\"ent-logo\" alt=\"Logo de la entidad\"></p>\n  <p><strong>Calificación de Operación de <span class=\"equipo\">equipo</span>:</strong> <span class=\"ent-descripcion\">______</span></p>\n  <ol>\n    <li><strong>Marca:</strong> <span class=\"ent-marca\">______</span></li>\n    <li><strong>Modelo:</strong> <span class=\"ent-modelo\">______</span></li>\n    <li><strong>Código:</strong> <span class=\"ent-codigo\">______</span></li>\n  </ol>",
     "familia": "phmetro"
    },
    {
@@ -49624,6 +50261,658 @@ var BancoEquipos = {
     "bloque": 8,
     "html": "<p><strong>ANEXOS:</strong></p>\n  <table>\n  <tbody><tr><th>SECCIÓN</th><th>TÍTULO</th></tr>\n<tr><td>8.1</td><td>Anexo A — Registros de integridad de filtros, velocidades, presión, contención y partículas</td></tr>\n<tr><td>8.2</td><td>Anexo B — Certificados de calibración de anemómetros, manómetros y contadores de partículas</td></tr>\n<tr><td>8.3</td><td>Anexo C — Registros de alarmas, perturbaciones, desviaciones y CAPA</td></tr>\n<tr><td>8.4</td><td>Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión</td></tr>\n  </tbody></table>",
     "familia": "cabina-bioseguridad"
+   },
+   {
+    "kind": "div",
+    "clase": "portada",
+    "bloque": 1,
+    "html": "<p><strong>PORTADA DEL PROTOCOLO PQ</strong></p>\n  <p><strong>Logo:</strong><br><img class=\"ent-logo\" alt=\"Logo de la entidad\"></p>\n  <p><strong>Calificación de Desempeño de <span class=\"equipo\">equipo</span>:</strong> <span class=\"ent-descripcion\">______</span></p>\n  <ol>\n    <li><strong>Marca:</strong> <span class=\"ent-marca\">______</span></li>\n    <li><strong>Modelo:</strong> <span class=\"ent-modelo\">______</span></li>\n    <li><strong>Código:</strong> <span class=\"ent-codigo\">______</span></li>\n  </ol>",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "div",
+    "clase": "firmas",
+    "bloque": 1,
+    "html": "<p><strong>FLUJO DE FIRMAS DEL PROTOCOLO:</strong></p>\n  <p>Este apartado establece que los responsables revisan y aprueban el presente protocolo, declarando que está apto para su ejecución. Cualquier cambio posterior a la firma obliga a reiniciar el flujo de firmas, con el fin de garantizar que todos los departamentos involucrados estén al tanto de los ensayos a ejecutar.</p>\n  <ol>\n    <li><strong>Elaborado Por:</strong> <br> Analista de validaciones — elabora / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Coordinador de validaciones — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Gerente de Área — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Aprobado por:</strong> <br> Gerente de gestión de calidad — aprueba / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n  </ol>",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "div",
+    "clase": "responsabilidades",
+    "bloque": 1,
+    "html": "<p><strong>RESPONSABILIDADES DEL PROTOCOLO:</strong></p>\n  <p><strong>Responsabilidad del Analista de validaciones:</strong></p>\n  <ol><li>Coordinar la ejecución de la Calificación de Desempeño con las áreas involucradas, asegurando personal, <span class=\"equipo\">equipo</span>, patrones, materiales e instrumentos y documentación.</li><li>Verificar que los instrumentos de medición estén identificados y con calibración vigente.</li><li>Ejecutar y/o supervisar los ensayos del protocolo según los criterios aprobados.</li><li>Registrar los datos de forma completa, legible y trazable (ALCOA+).</li><li>Documentar las desviaciones según los procedimientos internos vigentes.</li><li>Elaborar el informe de calificación con resultados, conclusiones y anexos.</li></ol>\n  <p><strong>Responsabilidad del Coordinador de validaciones:</strong></p>\n  <ol><li>Revisar técnicamente el protocolo antes de su ejecución.</li><li>Asignar al analista responsable y coordinar recursos.</li><li>Revisar las desviaciones, su tratamiento y las CAPA asociadas.</li><li>Revisar el informe final y autorizar la fase siguiente.</li></ol>\n  <p><strong>Responsabilidad del Gerente de Área:</strong></p>\n  <ol><li>Garantizar la disponibilidad del <span class=\"equipo\">equipo</span> y los accesos para la ejecución.</li><li>Facilitar la documentación técnica del fabricante y del proveedor.</li><li>Implementar las acciones operativas derivadas de desviaciones y CAPA.</li></ol>\n  <p><strong>Responsabilidad del Gerente de gestión de calidad:</strong></p>\n  <ol><li>Aprobar el protocolo y sus criterios de aceptación.</li><li>Aprobar las desviaciones y sus evaluaciones de impacto.</li><li>Emitir el dictamen final del estado de calificación.</li></ol>",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "div",
+    "clase": "alcance",
+    "bloque": 1,
+    "html": "<p><strong>ALCANCE</strong></p>\n  <p>Esta calificación aplica a <span class=\"equipo\">equipo</span>, de la compactadora de rodillos, según protocolo PQ, y cubre los 6 ensayos listados en el índice. Los setpoints, tolerancias y criterios de aceptación se toman de la URS aprobada y del manual del fabricante; la norma específica de la familia permanece como PENDIENTE DEL RESPONSABLE.</p>",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-CR-001",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-CR-001 — Densidad y espesor de cinta en el rango de CPP",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la cinta producida en el rango de parámetros críticos cumple la densidad y el espesor aprobados."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar al menos tres condiciones de presión, gap y velocidad definidas en la URS<br>\n  2) Muestrear la cinta al inicio, medio y final de cada condición<br>\n  3) Determinar densidad y espesor por el método definido en la especificación<br>\n  4) Calcular media, desviación estándar y RSD por condición<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La densidad y el espesor están dentro de la especificación aprobada.<br>\n  No hay diferencia no justificada entre condiciones o posiciones de muestreo."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de CPP y resultados de densidad y espesor<br>\n  - Data cruda y reporte estadístico<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>URS aprobada; especificación del producto; PRO-PQ-CMP-020."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-CR-002",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-CR-002 — Granulometría y finos tras la molienda",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el granulado obtenido después de la molienda cumple la distribución de tamaño y el límite de finos aprobados."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Moler o tamizar la cinta con la configuración definida en la URS<br>\n  2) Muestrear el granulado en los puntos definidos<br>\n  3) Determinar la distribución de tamaño por el método validado<br>\n  4) Calcular D10, D50, D90 y el porcentaje de finos<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La distribución de tamaño está dentro de la especificación aprobada.<br>\n  El porcentaje de finos está dentro del criterio de la URS."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de granulometría y finos<br>\n  - Data cruda y reporte estadístico<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>URS aprobada; especificación del producto; PRO-PQ-CMP-020."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-CR-003",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-CR-003 — Densidad aparente y flujo del granulado",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la densidad aparente y la fluidez del granulado cumplen la especificación aprobada."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Determinar la densidad aparente por el método validado<br>\n  2) Determinar la fluidez por el método definido en la especificación<br>\n  3) Repetir al menos por triplicado<br>\n  4) Comparar los resultados con la URS y la especificación<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La densidad aparente y la fluidez están dentro de la especificación aprobada.<br>\n  La repetibilidad está dentro del criterio de la URS."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de densidad aparente y fluidez<br>\n  - Data cruda y reporte estadístico<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>URS aprobada; especificación del producto; USP &lt;1174&gt; (si aplica)."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-CR-004",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-CR-004 — Rendimiento y balance de masa por lote",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el rendimiento y el balance de masa de la compactación y la molienda cumplen lo definido para el producto."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar la masa de entrada, la masa de cinta, la masa de granulado y los rechazos<br>\n  2) Calcular el rendimiento y el balance de masa por lote<br>\n  3) Identificar y explicar las pérdidas<br>\n  4) Comparar con el criterio de la URS aprobada<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  El rendimiento está dentro de lo definido en la URS aprobada.<br>\n  Las pérdidas están explicadas y registradas."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Balance de masa y rendimiento por lote<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>URS aprobada; especificación del producto."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-CR-005",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-CR-005 — Repetibilidad entre lotes",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la densidad de cinta, la granulometría y el rendimiento son repetibles entre lotes independientes."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar al menos tres lotes con la misma configuración y carga<br>\n  2) Registrar los CPP y los IPC de cada lote<br>\n  3) Calcular la diferencia entre lotes y el RSD<br>\n  4) Evaluar la tendencia y registrar cualquier desviación<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La diferencia entre lotes está dentro del criterio de la URS aprobada.<br>\n  Todos los lotes cumplen la especificación aprobada."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de los lotes de repetibilidad<br>\n  - Comparación entre lotes<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>URS aprobada."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-CR-006",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-CR-006 — Revisión de registros y datos del PQ",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que los registros del PQ están completos, trazables y revisados conforme a ALCOA+, y que la data cruda coincide con el informe."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar que cada ensayo tenga registro con fecha, hora, equipo, lote, setpoint y responsable<br>\n  2) Verificar la evaluación de impacto de cada desviación<br>\n  3) Verificar que la data cruda y los reportes estén anexados y sean consistentes"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  El 100 % de los ensayos tiene registro completo y trazable.<br>\n  Toda desviación tiene evaluación de impacto y disposición.<br>\n  La data cruda y los reportes coinciden con el informe."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Lista de verificación de registros por ensayo<br>\n  - Registro de revisión de data cruda y desviaciones"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>EU GMP Anexo 15; 21 CFR Part 11 / EU GMP Anexo 11; ALCOA+."
+     }
+    ],
+    "tabla": null,
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "resumen",
+    "id": "EQ-PQ-CR-RES",
+    "bloque": 4,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-CR-RES — Tabla resumen de los ensayos del PQ",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Consolidar el listado de ensayos del PQ para la tabla resumen del protocolo."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EQ-PQ-CR-001 a EQ-PQ-CR-006 están incluidos en el índice del protocolo"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Los 6 ensayos aparecen en la tabla resumen con su veredicto."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>EU GMP Anexo 15."
+     }
+    ],
+    "tabla": null,
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "tabla",
+    "id": "EQ-PQ-CR-REF",
+    "bloque": 6,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-CR-REF — Referencias del PQ de Compactadora de rodillos",
+    "secciones": [],
+    "tabla": {
+     "headers": [
+      "SECCIÓN",
+      "TÍTULO",
+      "ESTADO"
+     ],
+     "rows": [
+      [
+       "6.1",
+       "Manual del fabricante del equipo — Rodillos, presión, gap, velocidades, temperatura y límites de diseño",
+       "VIGENTE"
+      ],
+      [
+       "6.2",
+       "URS aprobada — Rango de operación, densidad de cinta, granulometría y criterios de aceptación",
+       "VIGENTE"
+      ],
+      [
+       "6.3",
+       "EU GMP Anexo 15 — Calificación y validación: el OQ y el PQ demuestran operación según especificaciones aprobadas",
+       "VIGENTE"
+      ],
+      [
+       "6.4",
+       "GAMP 5, 2.ª ed. y 21 CFR Part 11 / EU GMP Anexo 11 — Ciclo de vida y registros electrónicos",
+       "VIGENTE"
+      ],
+      [
+       "6.5",
+       "ISPE Baseline Guide Vol. 5 — Commissioning and Qualification de equipos de producción",
+       "VIGENTE"
+      ],
+      [
+       "6.6",
+       "21 CFR 211.110; FDA — Process Validation (2011); ICH Q8(R2) — Control de parámetros críticos del proceso",
+       "VIGENTE"
+      ],
+      [
+       "6.7",
+       "Norma específica de compactación por rodillos — PENDIENTE DEL RESPONSABLE",
+       "PENDIENTE"
+      ]
+     ]
+    },
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "div",
+    "clase": "anexos",
+    "bloque": 8,
+    "html": "<p><strong>ANEXOS:</strong></p>\n  <table>\n  <tbody><tr><th>SECCIÓN</th><th>TÍTULO</th></tr>\n<tr><td>8.1</td><td>Anexo A — Registros de presión, gap, velocidades, temperatura, densidad de cinta, granulometría y rendimiento</td></tr>\n<tr><td>8.2</td><td>Anexo B — Certificados de calibración de manómetros, calibres, tacómetros, balanzas y analizador de densidad</td></tr>\n<tr><td>8.3</td><td>Anexo C — Registros de alarmas, desviaciones, CAPA y disposición de lote</td></tr>\n<tr><td>8.4</td><td>Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión</td></tr>\n  </tbody></table>",
+    "familia": "compactadora-rodillos"
+   },
+   {
+    "kind": "div",
+    "clase": "portada",
+    "bloque": 1,
+    "html": "<p><strong>PORTADA DEL PROTOCOLO PQ</strong></p>\n  <p><strong>Logo:</strong><br><img class=\"ent-logo\" alt=\"Logo de la entidad\"></p>\n  <p><strong>Calificación de Desempeño de <span class=\"equipo\">equipo</span>:</strong> <span class=\"ent-descripcion\">______</span></p>\n  <ol>\n    <li><strong>Marca:</strong> <span class=\"ent-marca\">______</span></li>\n    <li><strong>Modelo:</strong> <span class=\"ent-modelo\">______</span></li>\n    <li><strong>Código:</strong> <span class=\"ent-codigo\">______</span></li>\n  </ol>",
+    "familia": "molino"
+   },
+   {
+    "kind": "div",
+    "clase": "firmas",
+    "bloque": 1,
+    "html": "<p><strong>FLUJO DE FIRMAS DEL PROTOCOLO:</strong></p>\n  <p>Este apartado establece que los responsables revisan y aprueban el presente protocolo, declarando que está apto para su ejecución. Cualquier cambio posterior a la firma obliga a reiniciar el flujo de firmas, con el fin de garantizar que todos los departamentos involucrados estén al tanto de los ensayos a ejecutar.</p>\n  <ol>\n    <li><strong>Elaborado Por:</strong> <br> Analista de validaciones — elabora / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Coordinador de validaciones — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Gerente de Área — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Aprobado por:</strong> <br> Gerente de gestión de calidad — aprueba / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n  </ol>",
+    "familia": "molino"
+   },
+   {
+    "kind": "div",
+    "clase": "responsabilidades",
+    "bloque": 1,
+    "html": "<p><strong>RESPONSABILIDADES DEL PROTOCOLO:</strong></p>\n  <p><strong>Responsabilidad del Analista de validaciones:</strong></p>\n  <ol><li>Coordinar la ejecución de la Calificación de Desempeño con las áreas involucradas, asegurando personal, <span class=\"equipo\">equipo</span>, patrones, materiales e instrumentos y documentación.</li><li>Verificar que los instrumentos de medición estén identificados y con calibración vigente.</li><li>Ejecutar y/o supervisar los ensayos del protocolo según los criterios aprobados.</li><li>Registrar los datos de forma completa, legible y trazable (ALCOA+).</li><li>Documentar las desviaciones según los procedimientos internos vigentes.</li><li>Elaborar el informe de calificación con resultados, conclusiones y anexos.</li></ol>\n  <p><strong>Responsabilidad del Coordinador de validaciones:</strong></p>\n  <ol><li>Revisar técnicamente el protocolo antes de su ejecución.</li><li>Asignar al analista responsable y coordinar recursos.</li><li>Revisar las desviaciones, su tratamiento y las CAPA asociadas.</li><li>Revisar el informe final y autorizar la fase siguiente.</li></ol>\n  <p><strong>Responsabilidad del Gerente de Área:</strong></p>\n  <ol><li>Garantizar la disponibilidad del <span class=\"equipo\">equipo</span> y los accesos para la ejecución.</li><li>Facilitar la documentación técnica del fabricante y del proveedor.</li><li>Implementar las acciones operativas derivadas de desviaciones y CAPA.</li></ol>\n  <p><strong>Responsabilidad del Gerente de gestión de calidad:</strong></p>\n  <ol><li>Aprobar el protocolo y sus criterios de aceptación.</li><li>Aprobar las desviaciones y sus evaluaciones de impacto.</li><li>Emitir el dictamen final del estado de calificación.</li></ol>",
+    "familia": "molino"
+   },
+   {
+    "kind": "div",
+    "clase": "alcance",
+    "bloque": 1,
+    "html": "<p><strong>ALCANCE</strong></p>\n  <p>Esta calificación aplica a <span class=\"equipo\">equipo</span>, del molino / tamiz oscilante, según protocolo PQ, y cubre los 6 ensayos listados en el índice. Los setpoints, tolerancias y criterios de aceptación se toman de la URS aprobada y del manual del fabricante; la norma específica de la familia permanece como PENDIENTE DEL RESPONSABLE.</p>",
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-ML-001",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-ML-001 — Distribución de tamaño de partícula",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el granulado molido cumple la distribución de tamaño de partícula aprobada."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Moler el granulado con la configuración definida en la URS<br>\n  2) Muestrear en los puntos definidos del lote<br>\n  3) Determinar la distribución de tamaño por el método validado<br>\n  4) Calcular D10, D50, D90 y el porcentaje de finos<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La distribución de tamaño está dentro de la especificación aprobada.<br>\n  El porcentaje de finos está dentro del criterio de la URS."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de granulometría y finos<br>\n  - Data cruda y reporte estadístico<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>URS aprobada; especificación del producto; USP &lt;786&gt; (si aplica)."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-ML-002",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-ML-002 — Rendimiento y balance de masa por lote",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el rendimiento y el balance de masa de la molienda cumplen lo definido para el producto."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar la masa de entrada, la masa de salida y los rechazos<br>\n  2) Calcular el rendimiento y el balance de masa por lote<br>\n  3) Identificar y explicar las pérdidas<br>\n  4) Comparar con el criterio de la URS aprobada<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  El rendimiento está dentro de lo definido en la URS aprobada.<br>\n  Las pérdidas están explicadas y registradas."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Balance de masa y rendimiento por lote<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>URS aprobada; especificación del producto."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-ML-003",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-ML-003 — Repetibilidad entre lotes",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la granulometría y el rendimiento son repetibles entre lotes independientes."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar al menos tres lotes con la misma configuración y carga<br>\n  2) Registrar la granulometría y el rendimiento de cada lote<br>\n  3) Calcular la diferencia entre lotes y el RSD<br>\n  4) Evaluar la tendencia y registrar cualquier desviación<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La diferencia entre lotes está dentro del criterio de la URS aprobada.<br>\n  Todos los lotes cumplen la especificación aprobada."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de los lotes de repetibilidad<br>\n  - Comparación entre lotes<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>URS aprobada."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-ML-004",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-ML-004 — Efecto de la malla y la velocidad en la granulometría",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la combinación de malla y velocidad definida para el producto produce la distribución de tamaño aprobada y que los cambios de configuración son controlados."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar al menos dos combinaciones de malla y velocidad dentro del rango aprobado<br>\n  2) Muestrear y determinar la granulometría de cada combinación<br>\n  3) Comparar los resultados con la especificación del producto<br>\n  4) Registrar la configuración y los cambios autorizados<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La configuración definida cumple la especificación aprobada.<br>\n  Los cambios de malla o velocidad están autorizados y registrados."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de configuración y granulometría por combinación<br>\n  - Data cruda y reporte estadístico<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>URS aprobada; especificación del producto; PRO-PQ-CMP-020."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-ML-005",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-ML-005 — Temperatura y tiempo de residencia del producto",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la temperatura y el tiempo de residencia del producto durante la molienda se mantienen dentro del criterio aprobado."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar con la carga y la configuración definidas en la URS<br>\n  2) Registrar la temperatura del producto y el tiempo de residencia<br>\n  3) Verificar la estabilidad durante el lote<br>\n  4) Comparar con el criterio de la URS aprobada<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia"
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; criterio = el especificado en el criterio de aceptación de este ensayo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La temperatura y el tiempo de residencia están dentro del criterio de la URS aprobada.<br>\n  No se observa degradación ni calentamiento anormal del producto."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de temperatura y tiempo de residencia<br>\n  - Data cruda y reporte estadístico<br>\n  - Data cruda y reporte estadístico del análisis correspondiente"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>URS aprobada; especificación del producto."
+     }
+    ],
+    "tabla": null,
+    "analisis": "si",
+    "familia": "molino"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-PQ-ML-006",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-ML-006 — Revisión de registros y datos del PQ",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que los registros del PQ están completos, trazables y revisados conforme a ALCOA+, y que la data cruda coincide con el informe."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar que cada ensayo tenga registro con fecha, hora, equipo, lote, configuración y responsable<br>\n  2) Verificar la evaluación de impacto de cada desviación<br>\n  3) Verificar que la data cruda y los reportes estén anexados y sean consistentes"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  El 100 % de los ensayos tiene registro completo y trazable.<br>\n  Toda desviación tiene evaluación de impacto y disposición.<br>\n  La data cruda y los reportes coinciden con el informe."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Lista de verificación de registros por ensayo<br>\n  - Registro de revisión de data cruda y desviaciones"
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>EU GMP Anexo 15; 21 CFR Part 11 / EU GMP Anexo 11; ALCOA+."
+     }
+    ],
+    "tabla": null,
+    "familia": "molino"
+   },
+   {
+    "kind": "resumen",
+    "id": "EQ-PQ-ML-RES",
+    "bloque": 4,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-ML-RES — Tabla resumen de los ensayos del PQ",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Consolidar el listado de ensayos del PQ para la tabla resumen del protocolo."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EQ-PQ-ML-001 a EQ-PQ-ML-006 están incluidos en el índice del protocolo"
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Los 6 ensayos aparecen en la tabla resumen con su veredicto."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>EU GMP Anexo 15."
+     }
+    ],
+    "tabla": null,
+    "familia": "molino"
+   },
+   {
+    "kind": "tabla",
+    "id": "EQ-PQ-ML-REF",
+    "bloque": 6,
+    "cond": "ambas",
+    "titulo": "EQ-PQ-ML-REF — Referencias del PQ de Molino / tamiz oscilante",
+    "secciones": [],
+    "tabla": {
+     "headers": [
+      "SECCIÓN",
+      "TÍTULO",
+      "ESTADO"
+     ],
+     "rows": [
+      [
+       "6.1",
+       "Manual del fabricante del equipo — Rotor, malla, velocidad, vibración, temperatura y límites de diseño",
+       "VIGENTE"
+      ],
+      [
+       "6.2",
+       "URS aprobada — Rango de operación, granulometría, rendimiento y criterios de aceptación",
+       "VIGENTE"
+      ],
+      [
+       "6.3",
+       "EU GMP Anexo 15 — Calificación y validación: el OQ y el PQ demuestran operación según especificaciones aprobadas",
+       "VIGENTE"
+      ],
+      [
+       "6.4",
+       "GAMP 5, 2.ª ed. y 21 CFR Part 11 / EU GMP Anexo 11 — Ciclo de vida y registros electrónicos",
+       "VIGENTE"
+      ],
+      [
+       "6.5",
+       "ISPE Baseline Guide Vol. 5 — Commissioning and Qualification de equipos de producción",
+       "VIGENTE"
+      ],
+      [
+       "6.6",
+       "USP <786> — Distribución de tamaño de partícula (si aplica)",
+       "VIGENTE"
+      ],
+      [
+       "6.7",
+       "Norma específica de molienda y tamizado — PENDIENTE DEL RESPONSABLE",
+       "PENDIENTE"
+      ]
+     ]
+    },
+    "familia": "molino"
+   },
+   {
+    "kind": "div",
+    "clase": "anexos",
+    "bloque": 8,
+    "html": "<p><strong>ANEXOS:</strong></p>\n  <table>\n  <tbody><tr><th>SECCIÓN</th><th>TÍTULO</th></tr>\n<tr><td>8.1</td><td>Anexo A — Registros de velocidad, vibración, ruido, temperatura, granulometría y rendimiento</td></tr>\n<tr><td>8.2</td><td>Anexo B — Certificados de calibración de tacómetro, vibrómetro, sonómetro, balanzas y equipos de granulometría</td></tr>\n<tr><td>8.3</td><td>Anexo C — Registros de alarmas, desviaciones, CAPA y disposición de lote</td></tr>\n<tr><td>8.4</td><td>Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión</td></tr>\n  </tbody></table>",
+    "familia": "molino"
    }
   ]
  }
