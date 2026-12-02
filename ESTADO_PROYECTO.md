@@ -90,6 +90,33 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-01 (376): Diseño — Ola 0.5: tipografía SF y modales unificados
+
+**Qué:** se cierra la armonía visual del módulo Estadística: tipografía del sistema (SF en macOS vía `-apple-system`, Plex como fallback) y todos los modales con el mismo lenguaje que el shell grafito (radios 12/6, hairlines, labels en sentence case, un solo primario, sin emojis). Login, selector de área, Validaciones y el documento del reporte quedan intactos.
+
+- **Tipografía:** scope a `.titlebar`, `.app`, `.modal-overlay` y `.fbandeja-overlay` (`css/core/indexx.css:2797+`). No cruza iframes ni el reporte; auth y Validaciones no usan esas capas.
+- **Modales compartidos:** capa en `css/core/indexx.css:2816+` con `.modal-head`, `.modal-sub`, `.modal-close`, `.modal-form`, `.modal-field`, `.modal-notice`, `.modal-actions`, `.modal-err`, `.modal-form-grid`, `.modal-list`. `box-sizing:border-box`, ancho 480 px y scroll interno solo cuando hace falta.
+- **Perfil:** overrides grafito en `css/core/perfil-modal.css:423+`, sin hero azul ni labels uppercase; chips Activo/Inactivo sin ✓/✕ y host/sesión sin emojis. El bloque móvil se movió al final para ganar a los overrides de escritorio; a 390 px se compactó sin scroll (`overflow:hidden`, 0 px recortados).
+- **Ayuda/Acerca de/Configuración:** reescritos en `js/core/indexx-trabajo.js:84+` con `.modal-head`, atajos en grid, switch de tema y sin estilos inline/emojis.
+- **Usuarios:** crear/editar/resetear/2FA pasan a `.modal-box`; formulario a dos columnas en desktop (`modal-form-grid`), reset con `usr-modal-visible`, mensajes 2FA con tokens y `a11yModal()` en todos.
+- **Firma:** publicar (Firma y ReporteManager) usa el modal del sistema con notice y campos; bandeja de firmas sin glow/uppercase/símbolos; verificar/reiniciar/eliminar sin emojis y sin padding duplicado; post-firma sin ✅.
+- **Datos/Análisis:** pegar con header y cierre; títulos de filtro/exportar sin 🔍/↓; configurar test sin ⚙️; textarea de pegado en mono.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `css/core/indexx.css` | Font scope + capa de modales + overrides de bandeja de firmas |
+| `css/core/perfil-modal.css` | Perfil grafito, chips/labels y ajuste móvil sin scroll |
+| `js/core/indexx-trabajo.js` | Help/About/Settings reescritos |
+| `js/core/indexx-ui.js` | Perfil sin emojis (host, sesión, chips) |
+| `js/core/indexx-datos.js` | Pegar con head/cierre; títulos sin emojis |
+| `js/core/indexx-firma.js` | Publicar/verificar/reiniciar/eliminar/bandeja unificados |
+| `js/managers/ReporteManager.js` | Publicar y selector de gráficos sin emojis |
+| `js/managers/UsuariosManager.js` | Modales crear/editar/reset/2FA al sistema; form en 2 columnas |
+| `js/core/indexx-analysis.js` | Títulos de configuración sin ⚙️ |
+
+**Verificación:** `npm test` **1315/1315**; `npm run preflight` OK con **18/18** E2E; capturas a 1440×900, 1024×768, 720×900 y 390×844 (perfil sin scroll). Rama `design/unslop-ola01`; PR pendiente de crear.
+
 ### 2026-12-01 (375): Diseño — Ola 0/1 (unslop): shell grafito + Datos/Análisis/Visualización
 
 **Qué:** se aplicó la primera ola de la auditoría de diseño (unslop) para llevar la app a una dirección de instrumento de laboratorio: grafito, un solo acento y los datos como protagonistas.

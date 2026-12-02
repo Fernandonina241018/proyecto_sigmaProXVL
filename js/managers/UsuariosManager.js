@@ -484,27 +484,23 @@ function _generateSecurePassword(length) {
 
         const modal = document.createElement('div');
         modal.id = 'usr-reset-modal';
-        modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:99999;display:flex;align-items:center;justify-content:center;';
         modal.innerHTML = `
-            <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);" id="usr-reset-overlay"></div>
-            <div style="position:relative;background:white;border-radius:16px;padding:24px;max-width:380px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.4);text-align:center;">
-                <button id="usr-reset-close" style="position:absolute;top:12px;right:12px;background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
-                <div style="font-size:3rem;margin-bottom:12px;">🔑</div>
-                <h2 style="margin:0 0 8px 0;color:#1e293b;">Resetear contraseña</h2>
-                <p style="margin:0 0 20px 0;color:#64748b;font-size:0.9rem;">Usuario: <strong>${escapeHtml(username)}</strong></p>
-                
-                <button type="button" id="usr-reset-quick" style="margin-bottom:16px;padding:16px 20px;background:linear-gradient(135deg,var(--warn),#d97706);color:white;border:none;border-radius:12px;cursor:pointer;font-weight:600;width:100%;font-size:1rem;">
-                    ⚡ Generar nueva contraseña segura
-                </button>
-                
-                <p style="margin:0;color:#64748b;font-size:0.8rem;">El usuario podrá iniciar sesión con esta contraseña y deberá cambiarla al primer acceso.</p>
-                
-                <div id="usr-reset-msg" style="display:none;"></div>
-                
-                <button id="usr-reset-cancel" style="margin-top:20px;padding:12px;border:none;background:none;color:#64748b;font-size:0.9rem;cursor:pointer;width:100%;">Cancelar</button>
+            <div class="modal-overlay" id="usr-reset-overlay">
+              <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="usr-reset-title" onclick="event.stopPropagation()">
+                <div class="modal-head">
+                  <div><h2 class="modal-title" id="usr-reset-title">Resetear contraseña</h2><p class="modal-sub">Usuario: <strong>${escapeHtml(username)}</strong></p></div>
+                  <button type="button" class="modal-close" id="usr-reset-close" aria-label="Cerrar">×</button>
+                </div>
+                <button type="button" id="usr-reset-quick" class="btn btn-primary" style="width:100%">Generar nueva contraseña segura</button>
+                <p class="modal-hint" style="margin:0">El usuario podrá iniciar sesión con esta contraseña y deberá cambiarla en el primer acceso.</p>
+                <div id="usr-reset-msg" style="display:none"></div>
+                <div class="modal-actions"><button type="button" id="usr-reset-cancel" class="btn btn-secondary">Cancelar</button></div>
+              </div>
             </div>`;
-
+        
         document.body.appendChild(modal);
+        modal.classList.add('usr-modal-visible');
+        if (typeof a11yModal === 'function') a11yModal(modal);
 
         const close = () => document.getElementById('usr-reset-modal')?.remove();
 
@@ -521,16 +517,16 @@ function _generateSecurePassword(length) {
             genBtn.style.display = 'none';
             if (infoP && infoP.tagName === 'P') infoP.style.display = 'none';
 
-            msgEl.style.cssText = 'display:block;margin-top:12px;';
+            msgEl.style.cssText = 'display:block;margin-top:2px;';
             msgEl.innerHTML = `
-                <div style="background:var(--bg-input,#f8fafc);border:2px solid var(--border-color,#e2e8f0);border-radius:10px;padding:12px;margin-bottom:12px;">
-                    <div style="font-size:0.75rem;font-weight:600;color:var(--text-secondary,#64748b);margin-bottom:4px;">CONTRASEÑA GENERADA</div>
+                <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:10px;">
+                    <div style="font-size:10.5px;color:var(--text-faint);margin-bottom:5px;">Contraseña generada</div>
                     <div style="display:flex;gap:8px;align-items:center;">
-                        <input type="text" readonly value="${escapeHtml(newPwd)}" id="usr-reset-pwd-display" style="flex:1;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-family:monospace;font-size:0.9rem;background:#fff;color:#111827;">
-                        <button id="usr-reset-copy-btn" style="padding:10px 14px;background:var(--bg-input,#e2e8f0);border:none;border-radius:8px;cursor:pointer;font-size:1.1rem;" title="Copiar">📋</button>
+                        <input type="text" readonly value="${escapeHtml(newPwd)}" id="usr-reset-pwd-display" style="flex:1;font-family:var(--font-mono);font-size:12px;">
+                        <button id="usr-reset-copy-btn" class="btn btn-secondary" title="Copiar">Copiar</button>
                     </div>
                 </div>
-                <button id="usr-reset-send" style="padding:14px 20px;background:linear-gradient(135deg,var(--warn),#d97706);color:white;border:none;border-radius:12px;cursor:pointer;font-weight:600;width:100%;font-size:1rem;">📤 Enviar contraseña</button>
+                <button id="usr-reset-send" class="btn btn-primary" style="width:100%">Enviar contraseña</button>
             `;
 
             document.getElementById('usr-reset-copy-btn').addEventListener('click', () => {
@@ -550,7 +546,7 @@ function _generateSecurePassword(length) {
                     close();
                     showToast('✅ Contraseña de "' + username + '" reseteada');
                 } else {
-                    msgEl.innerHTML = '<div style="color:#dc2626;background:#fef2f2;padding:12px;border-radius:10px;font-size:0.85rem;margin-bottom:12px;">❌ ' + escapeHtml(result.error) + '</div>' + msgEl.innerHTML;
+                    msgEl.innerHTML = '<div class="modal-err" style="margin-bottom:8px">' + escapeHtml(result.error) + '</div>' + msgEl.innerHTML;
                 }
             });
         });
@@ -563,71 +559,46 @@ function _generateSecurePassword(length) {
         const modal = document.createElement('div');
         modal.id = 'usr-edit-modal';
         modal.innerHTML = `
-            <div class="usr-modal-overlay" id="usr-edit-overlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;"></div>
-            <div class="usr-modal-card" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;border-radius:16px;padding:24px;max-width:500px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);z-index:10000;max-height:90vh;overflow-y:auto;">
-                <button class="usr-modal-close" id="usr-edit-close" style="position:absolute;top:12px;right:12px;background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
-                <h2 style="margin:0 0 20px 0;color:#1e293b;">✏️ Editar Usuario</h2>
-                
+            <div class="modal-overlay" id="usr-edit-overlay">
+              <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="usr-edit-title" onclick="event.stopPropagation()">
+                <div class="modal-head">
+                  <div><h2 class="modal-title" id="usr-edit-title">Editar usuario</h2><p class="modal-sub">Cuenta, contacto y firma electrónica</p></div>
+                  <button type="button" class="modal-close" id="usr-edit-close" aria-label="Cerrar">×</button>
+                </div>
                 <form id="usr-edit-form">
-                    <div style="display:grid;gap:16px;">
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">👤 USUARIO</label>
-                            <input type="text" id="usr-edit-username" value="${escapeHtml(usuario.username)}" disabled style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;background:#f1f5f9;color:#64748b;">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">🎭 ROL</label>
-                            <select id="usr-edit-role" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                                <option value="user"        ${usuario.role==='user'        ?'selected':''}>👤 Usuario</option>
-                                <option value="admin"       ${usuario.role==='admin'       ?'selected':''}>🔴 Admin</option>
-                                <option value="supervisor"  ${usuario.role==='supervisor'  ?'selected':''}>🟡 Supervisor</option>
-                                <option value="analista"    ${usuario.role==='analista'    ?'selected':''}>🔵 Analista</option>
-                                <option value="gerente"     ${usuario.role==='gerente'     ?'selected':''}>🟣 Gerente</option>
-                                <option value="coordinador" ${usuario.role==='coordinador' ?'selected':''}>🟠 Coordinador</option>
-                                <option value="readonly"    ${usuario.role==='readonly'    ?'selected':''}>👁 Solo lectura</option>
-                            </select>
-                        </div>
-                        <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0;">
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">👤 NOMBRE</label>
-                            <input type="text" id="usr-edit-nombre" value="${escapeHtml(usuario.nombre || '')}" readonly style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;background:#f1f5f9;color:#64748b;cursor:not-allowed;" title="El nombre no puede ser modificado">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">👤 APELLIDO</label>
-                            <input type="text" id="usr-edit-apellido" value="${escapeHtml(usuario.apellido || '')}" readonly style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;background:#f1f5f9;color:#64748b;cursor:not-allowed;" title="El apellido no puede ser modificado">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">📧 EMAIL</label>
-                            <input type="email" id="usr-edit-email" value="${escapeHtml(usuario.email || '')}" placeholder="juan@empresa.com" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">📱 TELÉFONO</label>
-                            <input type="tel" id="usr-edit-telefono" value="${escapeHtml(usuario.telefono || '')}" placeholder="+1234567890" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                        </div>
-                        <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0;">
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">💼 CARGO</label>
-                            <input type="text" id="usr-edit-cargo" value="${escapeHtml(usuario.cargo || '')}" placeholder="Director de Laboratorio" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">✍️ FIRMA</label>
-                            <input type="text" id="usr-edit-signature" value="${escapeHtml(usuario.signature || '')}" placeholder="Nombre completo como firma" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                            <div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;">Firma electrónica que aparecerá en los reportes</div>
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">🔑 CÓDIGO DE FIRMA</label>
-                            <input type="text" id="usr-edit-signaturecode" value="${escapeHtml(usuario.signatureCode || '')}" placeholder="Ej: ABC-123" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                            <div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;">Código único para firmar reportes electrónicos</div>
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:12px;margin-top:24px;">
-                        <button type="button" id="usr-edit-cancel" style="flex:1;padding:14px;border:2px solid #e2e8f0;border-radius:10px;background:#f1f5f9;color:#64748b;font-weight:600;cursor:pointer;">Cancelar</button>
-                        <button type="submit" id="usr-edit-save" style="flex:1;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,#3046ac,#4338ca);color:white;font-weight:600;cursor:pointer;">✓ Guardar Cambios</button>
-                    </div>
-                    <div id="usr-edit-msg" style="margin-top:12px;display:none;"></div>
+                  <div class="modal-form modal-form-grid">
+                    <p class="modal-section-title">Cuenta</p>
+                    <div class="modal-field"><label for="usr-edit-username">Usuario</label><input type="text" id="usr-edit-username" value="${escapeHtml(usuario.username)}" disabled></div>
+                    <div class="modal-field"><label for="usr-edit-role">Rol</label><select id="usr-edit-role">
+                      <option value="user"        ${usuario.role==='user'        ?'selected':''}>Usuario</option>
+                      <option value="admin"       ${usuario.role==='admin'       ?'selected':''}>Administrador</option>
+                      <option value="supervisor"  ${usuario.role==='supervisor'  ?'selected':''}>Supervisor</option>
+                      <option value="analista"    ${usuario.role==='analista'    ?'selected':''}>Analista</option>
+                      <option value="gerente"     ${usuario.role==='gerente'     ?'selected':''}>Gerente</option>
+                      <option value="coordinador" ${usuario.role==='coordinador' ?'selected':''}>Coordinador</option>
+                      <option value="readonly"    ${usuario.role==='readonly'    ?'selected':''}>Solo lectura</option>
+                    </select></div>
+                    <p class="modal-section-title" style="margin-top:4px">Datos</p>
+                    <div class="modal-field"><label for="usr-edit-nombre">Nombre</label><input type="text" id="usr-edit-nombre" value="${escapeHtml(usuario.nombre || '')}" readonly title="El nombre no puede ser modificado"></div>
+                    <div class="modal-field"><label for="usr-edit-apellido">Apellido</label><input type="text" id="usr-edit-apellido" value="${escapeHtml(usuario.apellido || '')}" readonly title="El apellido no puede ser modificado"></div>
+                    <div class="modal-field"><label for="usr-edit-email">Email</label><input type="email" id="usr-edit-email" value="${escapeHtml(usuario.email || '')}" placeholder="juan@empresa.com"></div>
+                    <div class="modal-field"><label for="usr-edit-telefono">Teléfono</label><input type="tel" id="usr-edit-telefono" value="${escapeHtml(usuario.telefono || '')}" placeholder="+1234567890"></div>
+                    <p class="modal-section-title" style="margin-top:4px">Firma y cargo</p>
+                    <div class="modal-field"><label for="usr-edit-cargo">Cargo</label><input type="text" id="usr-edit-cargo" value="${escapeHtml(usuario.cargo || '')}" placeholder="Director de Laboratorio"></div>
+                    <div class="modal-field"><label for="usr-edit-signature">Firma</label><input type="text" id="usr-edit-signature" value="${escapeHtml(usuario.signature || '')}" placeholder="Nombre completo como firma"><span class="modal-hint">Firma electrónica que aparecerá en los reportes</span></div>
+                    <div class="modal-field modal-field-full"><label for="usr-edit-signaturecode">Código de firma</label><input type="text" id="usr-edit-signaturecode" value="${escapeHtml(usuario.signatureCode || '')}" placeholder="Ej: ABC-123"><span class="modal-hint">Código único para firmar reportes electrónicos</span></div>
+                  </div>
+                  <div class="modal-actions" style="margin-top:16px">
+                    <button type="button" class="btn btn-secondary" id="usr-edit-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="usr-edit-save">Guardar cambios</button>
+                  </div>
+                  <div id="usr-edit-msg" style="margin-top:10px;display:none"></div>
                 </form>
+              </div>
             </div>`;
 
         document.body.appendChild(modal);
+        if (typeof a11yModal === 'function') a11yModal(modal);
 
         const close = () => document.getElementById('usr-edit-modal')?.remove();
 
@@ -724,81 +695,50 @@ function _generateSecurePassword(length) {
         const modal = document.createElement('div');
         modal.id = 'usr-test-modal';
         modal.innerHTML = `
-            <div class="usr-modal-overlay" onclick="cerrarModalCrearUsuarioTest()" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;"></div>
-            <div class="usr-modal-card" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;border-radius:16px;padding:24px;max-width:500px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);z-index:10000;max-height:90vh;overflow-y:auto;">
-                <button class="usr-modal-close" onclick="cerrarModalCrearUsuarioTest()" style="position:absolute;top:12px;right:12px;background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
-                <h2 style="margin:0 0 20px 0;color:#1e293b;">➕ Crear Nuevo Usuario</h2>
-                
+            <div class="modal-overlay" onclick="cerrarModalCrearUsuarioTest()">
+              <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="usr-modal-title" onclick="event.stopPropagation()">
+                <div class="modal-head">
+                  <div><h2 class="modal-title" id="usr-modal-title">Crear usuario</h2><p class="modal-sub">Alta de cuenta y firma electrónica</p></div>
+                  <button type="button" class="modal-close" aria-label="Cerrar" onclick="cerrarModalCrearUsuarioTest()">×</button>
+                </div>
                 <form id="usr-form-modal" onsubmit="guardarUsuarioModal(event)">
-                    <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:12px;margin-bottom:16px;font-size:0.8rem;color:#166534;">
-                        🔐 Se asignará una <strong>contraseña temporal</strong>. El usuario deberá cambiarla en su primer inicio de sesión.
+                  <div class="modal-notice">Se asignará una contraseña temporal. El usuario deberá cambiarla en su primer inicio de sesión.</div>
+                  <div class="modal-form modal-form-grid">
+                    <p class="modal-section-title">Cuenta</p>
+                    <div class="modal-field"><label for="usr-modal-username">Usuario *</label><input type="text" id="usr-modal-username" required placeholder="usuario123"></div>
+                    <div class="modal-field"><label for="usr-modal-role">Rol *</label><select id="usr-modal-role">
+                      <option value="user">Usuario</option>
+                      <option value="admin">Administrador</option>
+                      <option value="supervisor">Supervisor</option>
+                      <option value="analista">Analista</option>
+                      <option value="gerente">Gerente</option>
+                      <option value="coordinador">Coordinador</option>
+                      <option value="readonly">Solo lectura</option>
+                    </select></div>
+                    <p class="modal-section-title" style="margin-top:4px">Datos</p>
+                    <div class="modal-field"><label for="usr-modal-nombre">Nombre</label><input type="text" id="usr-modal-nombre" placeholder="Juan"></div>
+                    <div class="modal-field"><label for="usr-modal-apellido">Apellido</label><input type="text" id="usr-modal-apellido" placeholder="Pérez"></div>
+                    <div class="modal-field"><label for="usr-modal-email">Email</label><input type="email" id="usr-modal-email" placeholder="juan@empresa.com"></div>
+                    <div class="modal-field"><label for="usr-modal-telefono">Teléfono</label><input type="tel" id="usr-modal-telefono" placeholder="+1234567890"></div>
+                    <p class="modal-section-title" style="margin-top:4px">Firma y cargo</p>
+                    <div class="modal-field"><label for="usr-modal-cargo">Cargo</label><input type="text" id="usr-modal-cargo" placeholder="Director de Laboratorio"></div>
+                    <div class="modal-field"><label for="usr-modal-signature">Firma</label><input type="text" id="usr-modal-signature" placeholder="Nombre completo como firma"><span class="modal-hint">Firma electrónica que aparecerá en los reportes</span></div>
+                    <label class="modal-check"><input type="checkbox" id="usr-modal-auto-signature" checked onchange="document.getElementById('usr-modal-signaturecode-wrap').style.display=this.checked?'none':'block'"> Autogenerar código de firma</label>
+                    <div id="usr-modal-signaturecode-wrap" class="modal-field-full" style="display:none">
+                      <div class="modal-field"><label for="usr-modal-signaturecode">Código de firma</label><input type="text" id="usr-modal-signaturecode" placeholder="Ej: ABC-123"><span class="modal-hint">Código único para firmar reportes electrónicos</span></div>
                     </div>
-                    <div style="display:grid;gap:16px;">
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">👤 USUARIO *</label>
-                            <input type="text" id="usr-modal-username" required placeholder="usuario123" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">🎭 ROL *</label>
-                            <select id="usr-modal-role" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                                <option value="user">👤 Usuario</option>
-                                <option value="admin">🔴 Admin</option>
-                                <option value="supervisor">🟡 Supervisor</option>
-                                <option value="analista">🔵 Analista</option>
-                                <option value="gerente">🟣 Gerente</option>
-                                <option value="coordinador">🟠 Coordinador</option>
-                                <option value="readonly">👁 Solo lectura</option>
-                            </select>
-                        </div>
-                        <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0;">
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">👤 NOMBRE</label>
-                            <input type="text" id="usr-modal-nombre" placeholder="Juan" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">👤 APELLIDO</label>
-                            <input type="text" id="usr-modal-apellido" placeholder="Pérez" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">📧 EMAIL</label>
-                            <input type="email" id="usr-modal-email" placeholder="juan@empresa.com" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">📱 TELÉFONO</label>
-                            <input type="tel" id="usr-modal-telefono" placeholder="+1234567890" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                        </div>
-                        <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0;">
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">💼 CARGO</label>
-                            <input type="text" id="usr-modal-cargo" placeholder="Director de Laboratorio" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">✍️ FIRMA</label>
-                            <input type="text" id="usr-modal-signature" placeholder="Nombre completo como firma" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                            <div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;">Firma electrónica que aparecerá en los reportes</div>
-                        </div>
-                        <div>
-                            <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:500;color:#475569;cursor:pointer;">
-                                <input type="checkbox" id="usr-modal-auto-signature" checked onchange="document.getElementById('usr-modal-signaturecode-wrap').style.display=this.checked?'none':'block'">
-                                ☑ Autogenerar código de firma
-                            </label>
-                            <div id="usr-modal-signaturecode-wrap" style="display:none;margin-top:8px;">
-                                <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">🔑 CÓDIGO DE FIRMA</label>
-                                <input type="text" id="usr-modal-signaturecode" placeholder="Ej: ABC-123" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;">
-                                <div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;">Código único para firmar reportes electrónicos</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:12px;margin-top:24px;">
-                        <button type="button" onclick="cerrarModalCrearUsuarioTest()" style="flex:1;padding:14px;border:2px solid #e2e8f0;border-radius:10px;background:#f1f5f9;color:#64748b;font-weight:600;cursor:pointer;">Cancelar</button>
-                        <button type="submit" style="flex:1;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,#3046ac,#4338ca);color:white;font-weight:600;cursor:pointer;">✓ Crear Usuario</button>
-                    </div>
-                    <div id="usr-modal-msg" style="margin-top:12px;display:none;"></div>
+                  </div>
+                  <div class="modal-actions" style="margin-top:16px">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModalCrearUsuarioTest()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Crear usuario</button>
+                  </div>
+                  <div id="usr-modal-msg" style="margin-top:10px;display:none"></div>
                 </form>
-            </div>
-        `;
+              </div>
+            </div>`;
         
         document.body.appendChild(modal);
+        if (typeof a11yModal === 'function') a11yModal(modal);
     }
     
     window.cerrarModalCrearUsuarioTest = function() {
@@ -868,29 +808,31 @@ function _generateSecurePassword(length) {
         const modal = document.createElement('div');
         modal.id = 'usr-2fa-modal';
         modal.innerHTML = `
-            <div class="usr-modal-overlay" id="usr-2fa-overlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;"></div>
-            <div class="usr-modal-card" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;border-radius:16px;padding:24px;max-width:460px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);z-index:10000;max-height:90vh;overflow-y:auto;">
-                <button class="usr-modal-close" id="usr-2fa-close" style="position:absolute;top:12px;right:12px;background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
-                <h2 style="margin:0 0 8px 0;color:#1e293b;">🔐 Activar 2FA</h2>
-                <p style="margin:0 0 16px 0;color:#64748b;font-size:0.9rem;">Usuario: <strong>${escapeHtml(username)}</strong></p>
-                <div id="usr-2fa-loading" style="text-align:center;padding:20px;color:#64748b;">Generando código QR...</div>
-                <div id="usr-2fa-content" style="display:none;">
-                    <div class="usr-2fa-modal-qr" id="usr-2fa-qr"></div>
-                    <p style="font-size:0.85rem;color:#64748b;text-align:center;margin:8px 0;">O ingresa este secreto manualmente en tu app autenticadora:</p>
-                    <div class="usr-2fa-modal-secret" id="usr-2fa-secret"></div>
-                    <div style="margin-top:16px;">
-                        <label style="display:block;font-size:0.75rem;font-weight:600;color:#64748b;margin-bottom:4px;">CÓDIGO DE VERIFICACIÓN</label>
-                        <input type="text" id="usr-2fa-totp" maxlength="6" placeholder="000000" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:1.2rem;text-align:center;letter-spacing:6px;font-weight:700;box-sizing:border-box;">
-                    </div>
-                    <div id="usr-2fa-msg" style="margin-top:8px;display:none;"></div>
-                    <div style="display:flex;gap:12px;margin-top:16px;">
-                        <button type="button" id="usr-2fa-cancel" style="flex:1;padding:14px;border:2px solid #e2e8f0;border-radius:10px;background:#f1f5f9;color:#64748b;font-weight:600;cursor:pointer;">Cancelar</button>
-                        <button type="button" id="usr-2fa-activate" style="flex:1;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-weight:600;cursor:pointer;">✓ Activar 2FA</button>
-                    </div>
+            <div class="modal-overlay" id="usr-2fa-overlay">
+              <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="usr-2fa-title" onclick="event.stopPropagation()">
+                <div class="modal-head">
+                  <div><h2 class="modal-title" id="usr-2fa-title">Activar 2FA</h2><p class="modal-sub">Usuario: <strong>${escapeHtml(username)}</strong></p></div>
+                  <button type="button" class="modal-close" id="usr-2fa-close" aria-label="Cerrar">×</button>
                 </div>
+                <div id="usr-2fa-loading" style="padding:16px;text-align:center;color:var(--text-muted);font-size:12px;">Generando código QR…</div>
+                <div id="usr-2fa-content" style="display:none;">
+                  <div class="usr-2fa-modal-qr" id="usr-2fa-qr" style="text-align:center"></div>
+                  <p style="font-size:11.5px;color:var(--text-muted);text-align:center;margin:8px 0;">O ingresa este secreto manualmente en tu app autenticadora:</p>
+                  <div class="usr-2fa-modal-secret" id="usr-2fa-secret" style="font-family:var(--font-mono);font-size:12px;text-align:center;color:var(--text-primary);padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-primary);overflow-wrap:anywhere"></div>
+                  <div class="modal-form" style="margin-top:14px">
+                    <div class="modal-field"><label for="usr-2fa-totp">Código de verificación</label><input type="text" id="usr-2fa-totp" maxlength="6" placeholder="000000" inputmode="numeric" style="text-align:center;letter-spacing:6px;font-weight:500"></div>
+                  </div>
+                  <div id="usr-2fa-msg" style="margin-top:8px;display:none"></div>
+                  <div class="modal-actions" style="margin-top:14px">
+                    <button type="button" id="usr-2fa-cancel" class="btn btn-secondary">Cancelar</button>
+                    <button type="button" id="usr-2fa-activate" class="btn btn-primary">Activar 2FA</button>
+                  </div>
+                </div>
+              </div>
             </div>`;
-
+        
         document.body.appendChild(modal);
+        if (typeof a11yModal === 'function') a11yModal(modal);
 
         const close = () => document.getElementById('usr-2fa-modal')?.remove();
         document.getElementById('usr-2fa-close').addEventListener('click', close);
@@ -909,7 +851,7 @@ function _generateSecurePassword(length) {
                 document.getElementById('usr-2fa-secret').textContent = data.secret;
             } catch (err) {
                 document.getElementById('usr-2fa-loading').innerHTML =
-                    `<div style="color:#dc2626;">❌ ${escapeHtml(err.message)}</div>`;
+                    `<div class="modal-err">${escapeHtml(err.message)}</div>`;
             }
         })();
 
@@ -917,39 +859,40 @@ function _generateSecurePassword(length) {
             const totp = document.getElementById('usr-2fa-totp').value.trim();
             if (!totp || totp.length !== 6) {
                 const msg = document.getElementById('usr-2fa-msg');
-                msg.textContent = '❌ Ingresa el código de 6 dígitos';
+                msg.textContent = 'Ingresa el código de 6 dígitos';
                 msg.style.display = 'block';
-                msg.style.color = '#dc2626';
+                msg.style.color = 'var(--danger)';
                 return;
             }
             const btn = document.getElementById('usr-2fa-activate');
             btn.disabled = true;
-            btn.textContent = '⏳ Verificando...';
+            btn.textContent = 'Verificando…';
             try {
                 const result = await apiPost(`/api/users/${userId}/2fa/enable`, { token: totp });
                 const msg = document.getElementById('usr-2fa-msg');
                 if (result.ok) {
-                    msg.textContent = '✅ 2FA activado correctamente';
-                    msg.style.color = '#10b981';
-                    msg.style.background = '#f0fdf4';
+                    msg.textContent = '2FA activado correctamente';
+                    msg.style.color = 'var(--ok)';
+                    msg.style.background = 'var(--ok-bg)';
+                    msg.style.border = '1px solid var(--ok-border)';
                     msg.style.padding = '8px';
                     msg.style.borderRadius = '6px';
                     msg.style.display = 'block';
                     setTimeout(() => { close(); _loadAndRender(); }, 1500);
                 } else {
-                    msg.textContent = '❌ ' + (result.error || 'Error');
-                    msg.style.color = '#dc2626';
+                    msg.textContent = (result.error || 'Error');
+                    msg.style.color = 'var(--danger)';
                     msg.style.display = 'block';
                     btn.disabled = false;
-                    btn.textContent = '✓ Activar 2FA';
+                    btn.textContent = 'Activar 2FA';
                 }
             } catch (err) {
                 const msg = document.getElementById('usr-2fa-msg');
-                msg.textContent = '❌ Error de conexión';
-                msg.style.color = '#dc2626';
+                msg.textContent = 'Error de conexión';
+                msg.style.color = 'var(--danger)';
                 msg.style.display = 'block';
                 btn.disabled = false;
-                btn.textContent = '✓ Activar 2FA';
+                btn.textContent = 'Activar 2FA';
             }
         });
     }
@@ -961,22 +904,23 @@ function _generateSecurePassword(length) {
         const modal = document.createElement('div');
         modal.id = 'usr-2fa-modal';
         modal.innerHTML = `
-            <div class="usr-modal-overlay" id="usr-2fa-overlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;"></div>
-            <div class="usr-modal-card" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;border-radius:16px;padding:24px;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);z-index:10000;">
-                <button class="usr-modal-close" id="usr-2fa-close" style="position:absolute;top:12px;right:12px;background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
-                <div style="text-align:center;font-size:3rem;margin-bottom:12px;">🔓</div>
-                <h2 style="margin:0 0 8px 0;color:#1e293b;text-align:center;">Desactivar 2FA</h2>
-                <p style="margin:0 0 20px 0;color:#64748b;font-size:0.9rem;text-align:center;">
-                    ¿Estás seguro de desactivar la autenticación de dos factores para <strong>${escapeHtml(username)}</strong>?
-                </p>
-                <div id="usr-2fa-msg" style="display:none;"></div>
-                <div style="display:flex;gap:12px;">
-                    <button type="button" id="usr-2fa-cancel" style="flex:1;padding:14px;border:2px solid #e2e8f0;border-radius:10px;background:#f1f5f9;color:#64748b;font-weight:600;cursor:pointer;">Cancelar</button>
-                    <button type="button" id="usr-2fa-disable-btn" style="flex:1;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,#dc2626,var(--danger));color:white;font-weight:600;cursor:pointer;">✓ Desactivar</button>
+            <div class="modal-overlay" id="usr-2fa-overlay">
+              <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="usr-2fa-title" onclick="event.stopPropagation()">
+                <div class="modal-head">
+                  <div><h2 class="modal-title" id="usr-2fa-title">Desactivar 2FA</h2><p class="modal-sub">Usuario: <strong>${escapeHtml(username)}</strong></p></div>
+                  <button type="button" class="modal-close" id="usr-2fa-close" aria-label="Cerrar">×</button>
                 </div>
+                <p class="modal-hint" style="margin:0">¿Seguro que querés desactivar la autenticación de dos factores? El usuario podrá iniciar sesión solo con contraseña.</p>
+                <div id="usr-2fa-msg" style="display:none"></div>
+                <div class="modal-actions">
+                  <button type="button" id="usr-2fa-cancel" class="btn btn-secondary">Cancelar</button>
+                  <button type="button" id="usr-2fa-disable-btn" class="btn btn-danger">Desactivar</button>
+                </div>
+              </div>
             </div>`;
-
+        
         document.body.appendChild(modal);
+        if (typeof a11yModal === 'function') a11yModal(modal);
 
         const close = () => document.getElementById('usr-2fa-modal')?.remove();
         document.getElementById('usr-2fa-close').addEventListener('click', close);
@@ -986,32 +930,33 @@ function _generateSecurePassword(length) {
         document.getElementById('usr-2fa-disable-btn').addEventListener('click', async () => {
             const btn = document.getElementById('usr-2fa-disable-btn');
             btn.disabled = true;
-            btn.textContent = '⏳ Desactivando...';
+            btn.textContent = 'Desactivando…';
             try {
                 const result = await apiPost(`/api/users/${userId}/2fa/disable`, {});
                 const msg = document.getElementById('usr-2fa-msg');
                 if (result.ok) {
-                    msg.textContent = '✅ 2FA desactivado correctamente';
-                    msg.style.color = '#10b981';
-                    msg.style.background = '#f0fdf4';
+                    msg.textContent = '2FA desactivado correctamente';
+                    msg.style.color = 'var(--ok)';
+                    msg.style.background = 'var(--ok-bg)';
+                    msg.style.border = '1px solid var(--ok-border)';
                     msg.style.padding = '8px';
                     msg.style.borderRadius = '6px';
                     msg.style.display = 'block';
                     setTimeout(() => { close(); _loadAndRender(); }, 1500);
                 } else {
-                    msg.textContent = '❌ ' + (result.error || 'Error');
-                    msg.style.color = '#dc2626';
+                    msg.textContent = (result.error || 'Error');
+                    msg.style.color = 'var(--danger)';
                     msg.style.display = 'block';
                     btn.disabled = false;
-                    btn.textContent = '✓ Desactivar';
+                    btn.textContent = 'Desactivar';
                 }
             } catch (err) {
                 const msg = document.getElementById('usr-2fa-msg');
-                msg.textContent = '❌ Error de conexión';
-                msg.style.color = '#dc2626';
+                msg.textContent = 'Error de conexión';
+                msg.style.color = 'var(--danger)';
                 msg.style.display = 'block';
                 btn.disabled = false;
-                btn.textContent = '✓ Desactivar';
+                btn.textContent = 'Desactivar';
             }
         });
     }

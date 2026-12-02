@@ -396,11 +396,11 @@ function renderPerfil(box, u, opts) {
           + '<p>' + escapeHtml(u.email || '—') + '</p>'
           + '<div class="perfil-chips">'
             + '<span class="perfil-chip">' + escapeHtml(rolLabel) + '</span>'
-            + '<span class="perfil-chip ' + (activo ? 'ok' : 'off') + '">' + (activo ? '✓ Activo' : '✕ Inactivo') + '</span>'
+            + '<span class="perfil-chip ' + (activo ? 'ok' : 'off') + '">' + (activo ? 'Activo' : 'Inactivo') + '</span>'
           + '</div>'
         + '</div>'
       + '</div>'
-      + (host ? '<div class="perfil-host">🌐 ' + escapeHtml(host) + '</div>' : '')
+      + (host ? '<div class="perfil-host">' + escapeHtml(host) + '</div>' : '')
     + '</aside>'
     + '<div class="perfil-main">'
       + '<section>'
@@ -440,7 +440,7 @@ function renderPerfil(box, u, opts) {
             + campo('Último acceso', lastLogin)
             + campo('Ingresos', u.login_count != null ? String(u.login_count) : '—')
           + '</div>'
-          + '<div class="perfil-session"><span>🕐 Sesión activa</span><span>' + (opts.fallback ? 'sin conexión' : 'API') + '</span></div>'
+          + '<div class="perfil-session"><span>Sesión activa</span><span>' + (opts.fallback ? 'sin conexión' : 'API') + '</span></div>'
         + '</section>'
         + '<section>'
           + '<p class="perfil-section-title">Seguridad</p>'

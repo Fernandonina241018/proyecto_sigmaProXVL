@@ -1,7 +1,7 @@
 # Mapa de diseño — StatAnalyzer Pro
 
 Estado del sistema visual y reglas para que los módulos se vean iguales sin romper
-comportamientos. Última actualización: 2026-11-28 (P1-A…P1-J).
+comportamientos. Última actualización: 2026-12-01 (Ola 0/1 + Ola 0.5).
 
 ## 1. Tokens (fuente única)
 
@@ -195,3 +195,13 @@ Estados iniciales: Trabajo solo "Hoja de Trabajo" colapsada; Reportes solo
 - **Pendiente:** olas 2–4 (Reportes/Firma, ML/Auditoría/Usuarios/Dispositivos, Auth/área/Validaciones).
 
 Cada fase va en commit propio y con `npx vitest run` + `backend npm test` verdes.
+
+## 12. Ola 0.5 — tipografía SF y modales unificados (2026-12-01)
+
+- **Tipografía:** SF vía `-apple-system` (sin bundlear SF Pro), Plex como fallback. Scope: `.titlebar`, `.app`, `.modal-overlay`, `.fbandeja-overlay`; el reporte va en iframe y queda fuera. Login, área y Validaciones no se tocan.
+- **Modales:** una sola anatomía (`modal-head`, `modal-title`, `modal-sub`, `modal-close`, `modal-form`, `modal-field`, `modal-notice`, `modal-actions`, `modal-err`). Radios 12 en el contenedor y 6 en controles; labels 11.5 px en sentence case; un solo primario (`--accent-fill`); sin emojis ni uppercase legacy.
+- **Formularios largos:** `modal-form-grid` a dos columnas en desktop y una en ≤720 px; el modal scrollea internamente solo si no cabe.
+- **Perfil:** grafito, chips con dot (sin ✓/✕), sin host/sesión con emoji. `overflow:hidden` se conserva y el layout móvil se compacta para no recortar contenido.
+- **Bandeja de firmas:** mismas superficies/radios; métricas y tabs sin glow; un primario (Cerrar) y acciones neutras.
+- **Regla:** cualquier modal nuevo dentro de Estadística debe usar estas clases; no reintroducir emojis en títulos ni estilos inline de color.
+- **Pendiente:** olas 2–4 (Reportes/Firma, ML/Auditoría/Usuarios/Dispositivos, Auth/área/Validaciones).

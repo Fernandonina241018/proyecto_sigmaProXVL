@@ -2793,3 +2793,238 @@ body > .sigma-notch:hover { height: 30px; background: var(--item-bg); color: var
 [data-theme="light"] .datos .rr .tp-xls { color: var(--text-faint); }
 [data-theme="light"] .btn-primary:disabled { background: var(--item-bg); color: var(--text-faint); }
 [data-theme="light"] .data-table .mono { color: var(--text-faint); }
+
+/* ── Ola 0.5 (mínima): tipografía del módulo Estadística ──────────
+   SF en macOS vía -apple-system; Plex como fallback.
+   No aplica a auth, selector de área, Validaciones ni al documento
+   del reporte (que se renderiza en su propio iframe/ventana). */
+.titlebar,
+.app,
+.modal-overlay {
+  --font-display: -apple-system, 'SF Pro Display', 'SF Pro Text', 'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: -apple-system, 'SF Pro Text', 'SF Pro Display', 'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: -apple-system, 'SF Pro Text', 'SF Pro Display', 'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.titlebar *,
+.app *,
+.modal-overlay * {
+  font-family: var(--font-body) !important;
+}
+
+/* ── Ola 0.5: modales coherentes con el módulo Estadística ──────── */
+.modal-overlay {
+  padding: 18px;
+  background: rgba(5, 7, 9, .74);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.modal-box {
+  box-sizing: border-box;
+  width: min(92vw, 480px);
+  max-width: 480px;
+  padding: 20px;
+  gap: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-1);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-primary);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+}
+.modal-box:focus, .modal-box:focus-visible { outline: none; }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-primary);
+}
+.modal-sub { margin: -6px 0 2px; font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+.modal-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal-close:hover { background: var(--item-bg); color: var(--text-primary); }
+.modal-label, .modal-row label {
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-faint);
+}
+.modal-box input:not([type="checkbox"]):not([type="radio"]),
+.modal-box select,
+.modal-box textarea,
+.modal-box .modal-select {
+  font-family: var(--font-body) !important;
+  font-size: 13px !important;
+  padding: 7px 9px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  box-sizing: border-box;
+}
+.modal-box input:not([type="checkbox"]):not([type="radio"]):focus,
+.modal-box select:focus,
+.modal-box textarea:focus,
+.modal-box .modal-select:focus { outline: none; border-color: var(--accent) !important; }
+.modal-box textarea { line-height: 1.5; }
+.modal-box .btn { min-height: 30px; padding: 6px 12px; border-radius: 6px; font-size: 12.5px; }
+.modal-section { margin-top: 2px; padding-top: 12px; border-top: 1px solid var(--border); }
+.modal-section-title { margin: 0 0 8px; font-size: 11px; font-weight: 500; color: var(--text-faint); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.shortcut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
+.shortcut-row { display: flex; align-items: center; gap: 8px; min-height: 28px; font-size: 12px; color: var(--text-muted); }
+.shortcut-row kbd {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--item-bg);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+.settings-row:last-of-type { border-bottom: 0; }
+.settings-row small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--text-faint); }
+.pv-switch { position: relative; display: inline-flex; width: 36px; height: 20px; flex: none; cursor: pointer; }
+.pv-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.pv-switch span { position: absolute; inset: 0; border-radius: 10px; background: var(--item-bg); border: 1px solid var(--border); transition: background .15s, border-color .15s; }
+.pv-switch span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-faint); transition: transform .15s, background .15s; }
+.pv-switch input:checked + span { background: var(--bg-accent); border-color: var(--accent); }
+.pv-switch input:checked + span::after { transform: translateX(16px); background: var(--accent); }
+.pv-switch input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Usuarios: el modal hereda el sistema, no el blanco/gradiente legacy */
+.usr-modal-overlay { background: rgba(5, 7, 9, .74) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.usr-modal-card {
+  background: var(--surface-1) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  padding: 20px !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-lg) !important;
+  max-width: 480px !important;
+}
+.usr-modal-card h3, .usr-modal-card h4 { font-size: 15px !important; font-weight: 600 !important; color: var(--text-primary) !important; letter-spacing: 0 !important; }
+.usr-modal-card label {
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--text-faint) !important;
+}
+.usr-modal-card input, .usr-modal-card select, .usr-modal-card textarea {
+  font-family: var(--font-body) !important;
+  font-size: 13px !important;
+  padding: 7px 9px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+.usr-modal-card .usr-btn-confirm { background: var(--accent-fill) !important; border-radius: 6px !important; font-size: 12.5px !important; font-weight: 500 !important; transform: none !important; box-shadow: none !important; }
+.usr-modal-card .usr-btn-cancel { border-radius: 6px !important; font-size: 12.5px !important; }
+.usr-modal-close { color: var(--text-muted) !important; }
+.usr-modal-header { background: transparent !important; color: var(--text-primary) !important; border-bottom: 1px solid var(--border) !important; }
+.usr-modal-header h3 { font-size: 15px !important; font-weight: 600 !important; }
+
+/* La bandeja de firmas también es un modal del módulo */
+.fbandeja-overlay {
+  --font-display: -apple-system, 'SF Pro Display', 'SF Pro Text', 'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: -apple-system, 'SF Pro Text', 'SF Pro Display', 'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: -apple-system, 'SF Pro Text', 'SF Pro Display', 'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.fbandeja-overlay * { font-family: var(--font-body) !important; }
+.modal-list { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.7; color: var(--text-muted); }
+.settings-row b { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+
+.modal-form { display: flex; flex-direction: column; gap: 12px; }
+.modal-field { display: flex; flex-direction: column; gap: 5px; }
+.modal-field label { font-size: 11.5px; color: var(--text-faint); }
+.modal-field .modal-hint { margin-top: 1px; font-size: 10.5px; color: var(--text-faint); }
+.modal-notice {
+  padding: 10px 12px;
+  border: 1px solid var(--warn-border);
+  border-radius: 6px;
+  background: var(--warn-bg);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.modal-check { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-muted); }
+.modal-check input { accent-color: var(--accent); }
+.modal-actions { padding-top: 4px; }
+
+/* Bandeja de firmas: mismo sistema que el resto de modales */
+.fbandeja-overlay { padding: 18px; background: rgba(5, 7, 9, .74); }
+.fbandeja-modal { border-radius: 12px; background: var(--surface-1); box-shadow: var(--shadow-lg); }
+.fbandeja-head { padding: 20px 20px 16px; align-items: center; }
+.fbandeja-eyebrow { text-transform: none; letter-spacing: 0; font-size: 10.5px; font-weight: 500; color: var(--text-faint); }
+.fbandeja-dot { display: none; }
+.fbandeja-title { margin-top: 3px; font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+.fbandeja-subtitle { margin-top: 3px; font-size: 12px; }
+.fbandeja-close { width: 28px; height: 28px; border-radius: 6px; font-size: 16px; background: transparent; }
+.fbandeja-metrics { gap: 8px; padding: 14px 20px 2px; }
+.fbandeja-metric { padding: 9px 11px; border-radius: 6px; background: var(--bg-primary); }
+.fbandeja-metric-label { font-size: 11px; font-weight: 400; color: var(--text-faint); }
+.fbandeja-metric-num { margin-top: 1px; font-size: 18px; font-weight: 600; letter-spacing: 0; }
+.fbandeja-metric-hint { margin-top: 1px; font-size: 10px; }
+.fbandeja-tools { gap: 8px; padding: 12px 20px 10px; }
+.fbandeja-search input, .fbandeja-tools select { padding: 7px 9px; border-radius: 6px; background: var(--bg-primary); font-size: 12px; }
+.fbandeja-search input:focus, .fbandeja-tools select:focus { outline: none; border-color: var(--accent); }
+.fbandeja-tabs { gap: 8px; padding: 0 20px; }
+.fbandeja-tab { padding: 7px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 500; }
+.fbandeja-tab.active { background: var(--item-bg); border-color: var(--border); color: var(--text-primary); }
+.fbandeja-tabcount { min-width: 18px; height: 18px; border-radius: 4px; }
+.fbandeja-tab.active .fbandeja-tabcount { background: var(--bg-primary); }
+.fbandeja-list { padding: 8px 20px 16px; }
+.fbandeja-record { padding: 12px; border-radius: 8px; background: var(--bg-primary); }
+.fbandeja-record:hover { transform: none; border-color: var(--border); }
+.fbandeja-recordtitle { font-size: 12px; font-weight: 500; }
+.fbandeja-tag { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.fbandeja-action { width: 28px; height: 28px; border-radius: 6px; }
+.fbandeja-foot { padding: 12px 20px; background: transparent; }
+.fbandeja-btn { padding: 6px 12px; border-radius: 6px; font-weight: 500; }
+.fbandeja-btn-primary { background: var(--accent-fill); border-color: var(--accent-fill); }
+.fbandeja-btn-primary:hover { background: var(--accent-fill-hover); }
+.modal-err { min-height: 16px; font-size: 11px; color: var(--danger); }
+.fbandeja-modal:focus, .fbandeja-modal:focus-visible { outline: none; }
+.modal-box .modal-textarea { width: 100%; resize: vertical; font-family: var(--font-mono) !important; font-size: 12px !important; line-height: 1.5; }
+.modal-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.modal-form-grid .modal-section-title,
+.modal-form-grid .modal-check,
+.modal-form-grid .modal-field-full { grid-column: 1 / -1; }
+@media (max-width: 720px) { .modal-form-grid { grid-template-columns: 1fr; } }

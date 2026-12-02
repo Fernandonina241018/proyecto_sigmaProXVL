@@ -366,10 +366,14 @@ function detectColTypes(headers, rows) {
 
 function showPasteModal() {
   var modal = document.createElement('div'); modal.className = 'modal-overlay';
-  modal.innerHTML = '<div class="modal-box"><div class="modal-title">Pegar datos</div><div style="font-size:11px;color:var(--text-faint)">Desde Excel, Google Sheets, etc. (tabulaciones o comas)</div><textarea id="pasteTA" style="min-height:200px;background:var(--bg-primary);border:1px solid var(--border);border-radius:6px;padding:10px;color:var(--text-primary);font-family:monospace;font-size:12px;resize:vertical;width:100%" placeholder="Encabezado1\tEncabezado2\nValor1\tValor2"></textarea><div class="modal-actions"><button class="btn btn-secondary" id="pasteCancel">Cancelar</button><button class="btn btn-primary" id="pasteConfirm">Cargar</button></div></div>';
+  modal.innerHTML = '<div class="modal-box">' +
+    '<div class="modal-head"><div><h2 class="modal-title">Pegar datos</h2><p class="modal-sub">Desde Excel, Google Sheets, etc. (tabulaciones o comas)</p></div><button type="button" class="modal-close" aria-label="Cerrar" data-paste-close>×</button></div>' +
+    '<textarea id="pasteTA" class="modal-textarea" style="min-height:200px" placeholder="Encabezado1\tEncabezado2\nValor1\tValor2"></textarea>' +
+    '<div class="modal-actions"><button class="btn btn-secondary" id="pasteCancel">Cancelar</button><button class="btn btn-primary" id="pasteConfirm">Cargar</button></div></div>';
   document.body.appendChild(modal);
   if (typeof a11yModal === 'function') a11yModal(modal);
   document.getElementById('pasteCancel').addEventListener('click', function(){ modal.remove(); });
+  modal.querySelector('[data-paste-close]').addEventListener('click', function(){ modal.remove(); });
   document.getElementById('pasteConfirm').addEventListener('click', function(){
     var text = document.getElementById('pasteTA').value;
     if (!text.trim()) { showToast('⚠️ No hay datos'); return; }
@@ -399,7 +403,7 @@ function showFilterModal() {
   if (!datosCurrentData) { showToast('⚠️ Carga un dataset primero.'); return; }
   var modal = document.createElement('div'); modal.className = 'modal-overlay';
   var colOpts = datosCurrentData.headers.map(function(h,i){ return '<option value="' + i + '">' + escapeHtml(h) + '</option>'; }).join('');
-  modal.innerHTML = '<div class="modal-box"><div class="modal-title">🔍 Agregar filtro</div>' +
+  modal.innerHTML = '<div class="modal-box"><div class="modal-title">Agregar filtro</div>' +
     '<div class="modal-row"><span class="modal-label">Columna</span><select class="modal-select" id="fltCol">' + colOpts + '</select></div>' +
     '<div class="modal-row"><span class="modal-label">Operador</span><select class="modal-select" id="fltOp"><option value="contains">Contiene</option><option value="equals">Igual a</option><option value="gt">Mayor que</option><option value="lt">Menor que</option><option value="notempty">No vacío</option></select></div>' +
     '<div class="modal-row"><span class="modal-label">Valor</span><input id="fltVal" style="flex:1;background:var(--bg-primary);border:1px solid var(--border);border-radius:5px;color:var(--text-primary);font-size:12px;padding:5px 8px" placeholder="valor..."></div>' +
@@ -561,7 +565,7 @@ function showExportModal() {
   var colChecks = datosCurrentData.headers.map(function(h,i){
     return '<label class="col-toggle"><input type="checkbox" checked data-ci="' + i + '"> ' + escapeHtml(h) + '</label>';
   }).join('');
-  modal.innerHTML = '<div class="modal-box"><div class="modal-title">↓ Exportar dataset</div>' +
+  modal.innerHTML = '<div class="modal-box"><div class="modal-title">Exportar dataset</div>' +
     '<div class="modal-row"><span class="modal-label">Formato</span><select class="modal-select" id="expFmt"><option value="csv">CSV</option><option value="json">JSON</option><option value="tsv">TSV</option></select></div>' +
     '<div class="modal-row" style="align-items:flex-start"><span class="modal-label" style="padding-top:4px">Columnas</span><div class="modal-cols" id="expCols">' + colChecks + '</div></div>' +
     '<div class="modal-actions"><button class="btn btn-secondary" id="expCancel">Cancelar</button><button class="btn btn-primary" id="expGo">Exportar</button></div></div>';
