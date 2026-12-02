@@ -539,7 +539,7 @@ function _V_galleryKeydown(e) {
 function _V_observeTheme() {
   var html = document.documentElement;
   var observer = new MutationObserver(function() {
-    if (_V.chart && _V.chart.canvas) {
+    if (_V.chart && _V.chart.canvas && document.contains(_V.chart.canvas)) {
       if (_V._galleryMode && _V._activeGalleryId) {
         var activeG = null;
         for (var gi = 0; gi < _V.gallery.length; gi++) {
