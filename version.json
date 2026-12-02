@@ -1,1 +1,1 @@
-{"v":"6dafbb2","t":"2026-12-02T21:46:31Z","m":"fix(ui): quitar la lupa decorativa duplicada del sidebar (#440)","b":[]}
+{"v":"bb6462d","t":"2026-12-02T23:08:32Z","m":"feat(ui): pestañas con notch, inactivas planas y sin azul (#442)","b":["Pestañas superiores y hojas con notch, inactivas planas y sin azul; fallback de overflow y ajuste móvil. Tests 1317/1317, preflight 18/18 E2E."]}
