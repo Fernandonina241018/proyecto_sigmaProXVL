@@ -90,6 +90,18 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-02 (379): Diseño — tipografía SF fuera del shell + labels del sidebar +1px
+
+**Qué:** se completa el alcance tipográfico de la Ola 0.5. La UI que se monta directamente en `body` también usa el stack Apple (`-apple-system`, SF en macOS; Plex como fallback): toasts, tooltips de columna/dataset, autocompletado, rail tip, notch, skip link y banner de error. Se suman el modal de predicción ML (`.pd-overlay`) y el de umbrales (`#threshold-config-modal`), que antes heredaban Plex. Login, selector de área, Validaciones y el documento del reporte siguen fuera. Los labels del sidebar (`.snav-tx b`) suben de 12.5 a 13.5 px; los títulos de sección quedan en 11 px.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `css/core/indexx.css:2801-2818` | `:is()` con raíces de nivel `body`, `.pd-overlay` y `#threshold-config-modal`; `#app-error-global` con `!important` para vencer su inline; `.skip-link` limitado a `body > .skip-link` para no tocar Validaciones |
+| `css/core/indexx.css:2261` | `.snav-card .snav-tx b`: `font-size` 12.5 → 13.5 px |
+
+**Verificación:** Playwright (computed styles): raíces del módulo con stack Apple; `body` conserva Plex y `#validaciones-app` mantiene su stack propio; label del sidebar 13.5 px. `npm test` **1317/1317**; `npm run preflight` OK con **18/18** E2E.
+
 ### 2026-12-01 (378): Visualización — “canvas no encontrado” al cambiar tema fuera de la vista
 
 **Problema:** el observer de `data-theme` re-renderizaba el gráfico cuando `_V.chart` seguía en memoria, aunque el canvas ya se hubiera desmontado al navegar a otra página. `vizRenderChart()` no encontraba `#vizMainChart` y mostraba `Error: canvas no encontrado` al cambiar de tema.
