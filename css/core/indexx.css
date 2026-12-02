@@ -2258,7 +2258,7 @@ body > .sigma-notch:hover { height: 30px; background: var(--item-bg); color: var
 .snav-card .nav-icon svg { width: 18px; height: 18px; stroke-width: 1.6; }
 .snav-card.active .nav-icon { filter: none; transform: none; color: var(--accent); }
 .snav-card.active .nav-icon svg { stroke-width: 1.8; }
-.snav-card .snav-tx b { font-size: 12.5px; font-weight: 500; letter-spacing: 0; color: inherit; }
+.snav-card .snav-tx b { font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: inherit; }
 .snav-card .snav-tx span { display: none; }
 .snav-card .snav-chev { display: none; }
 .snav-card .firma-nav-badge { margin-left: auto; }
@@ -2798,18 +2798,21 @@ body > .sigma-notch:hover { height: 30px; background: var(--item-bg); color: var
    SF en macOS vía -apple-system; Plex como fallback.
    No aplica a auth, selector de área, Validaciones ni al documento
    del reporte (que se renderiza en su propio iframe/ventana). */
-.titlebar,
-.app,
-.modal-overlay {
+:is(.titlebar, .app, .modal-overlay,
+    #undoToast, #colStatsTooltip, #datasetTooltipEl, #autocompleteList,
+    .datos-toast, .rail-tip, .sigma-notch, body > .skip-link, #app-error-global,
+    .pd-overlay, #threshold-config-modal) {
   --font-display: -apple-system, 'SF Pro Display', 'SF Pro Text', 'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-body: -apple-system, 'SF Pro Text', 'SF Pro Display', 'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: -apple-system, 'SF Pro Text', 'SF Pro Display', 'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
 }
-.titlebar *,
-.app *,
-.modal-overlay * {
+:is(.titlebar, .app, .modal-overlay,
+    #undoToast, #colStatsTooltip, #datasetTooltipEl, #autocompleteList,
+    .datos-toast, .rail-tip, .sigma-notch, body > .skip-link, .pd-overlay,
+    #threshold-config-modal) *,
+#app-error-global {
   font-family: var(--font-body) !important;
 }
 
