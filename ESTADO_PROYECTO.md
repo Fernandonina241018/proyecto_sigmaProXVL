@@ -90,6 +90,18 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-02 (380): Sidebar — quitar la lupa decorativa duplicada
+
+**Qué:** había dos lupas visibles: el botón de comandos del ribbon (funcional, abre `#cmdModal`) y la lupa dentro del campo “Comandos...” del sidebar, que era un `<span>` decorativo y no respondía al clic. Se oculta la segunda en el sidebar expandido; en modo rail se conserva porque ahí el cuadro colapsado se reconoce y se expande haciendo clic en esa lupa.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `css/core/indexx.css:225` | `.search-icon`: `display:none` en sidebar expandido |
+| `css/core/indexx.css:212` | `.sidebar.rail .search-box .search-icon`: `display:inline-flex` para conservar la affordance del rail |
+
+**Verificación:** Playwright (1440×900): expandido muestra una sola lupa, el botón del ribbon abre el paleta; en rail la lupa sigue visible y al hacer clic expande y enfoca `#sidebarSearch`; sin errores de consola. `npm test` 1317/1317; `npm run preflight` OK con **18/18** E2E.
+
 ### 2026-12-02 (379): Diseño — tipografía SF fuera del shell + labels del sidebar +1px
 
 **Qué:** se completa el alcance tipográfico de la Ola 0.5. La UI que se monta directamente en `body` también usa el stack Apple (`-apple-system`, SF en macOS; Plex como fallback): toasts, tooltips de columna/dataset, autocompletado, rail tip, notch, skip link y banner de error. Se suman el modal de predicción ML (`.pd-overlay`) y el de umbrales (`#threshold-config-modal`), que antes heredaban Plex. Login, selector de área, Validaciones y el documento del reporte siguen fuera. Los labels del sidebar (`.snav-tx b`) suben de 12.5 a 13.5 px; los títulos de sección quedan en 11 px.
