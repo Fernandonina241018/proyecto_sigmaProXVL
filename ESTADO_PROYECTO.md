@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-01 (378): Visualización — “canvas no encontrado” al cambiar tema fuera de la vista
+
+**Problema:** el observer de `data-theme` re-renderizaba el gráfico cuando `_V.chart` seguía en memoria, aunque el canvas ya se hubiera desmontado al navegar a otra página. `vizRenderChart()` no encontraba `#vizMainChart` y mostraba `Error: canvas no encontrado` al cambiar de tema.
+
+**Fix:** el observer solo re-renderiza si el canvas del chart sigue montado (`document.contains(_V.chart.canvas)`). Al volver a Visualización, `vizInit` reconstruye el gráfico con el tema actual. Test de regresión en `tests/viz-render.test.js`.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `js/core/indexx-viz.js:559` | Guard `document.contains(_V.chart.canvas)` en `_V_observeTheme` |
+| `tests/viz-render.test.js` | Harness con observers/contains + 2 tests del cambio de tema |
+
+**Verificación:** repro Playwright (gráfico → Datos → tema: sin toast; volver a Visualización: gráfico montado); `npx vitest run tests/viz-render.test.js` 6/6; suite completa y preflight verdes.
+
 ### 2026-12-01 (377): Trabajo — separar “Nueva hoja” y papelera del resumen
 
 **Qué:** la barra inferior de Hoja de Trabajo tenía las acciones pegadas al label “N filas · N cols · N faltantes”. Se agregó `margin-right:12px` a `.sheet-footer-actions`, lo que mueve ambos botones (papelera y “Nueva hoja”) 12 px a la izquierda sin tocar handlers ni el layout de pestañas.

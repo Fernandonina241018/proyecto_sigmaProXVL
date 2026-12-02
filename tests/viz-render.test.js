@@ -21,13 +21,15 @@ function makeEl(extra = {}) {
   );
 }
 
-function loadVizHarness() {
+function loadVizHarness(options = {}) {
   const els = {};
+  const observers = [];
   const stats = { constructed: 0, updated: 0, destroyed: 0 };
   function FakeChart(ctx, config) {
     stats.constructed++;
     this.ctx = ctx;
     this.config = config;
+    this.canvas = els.vizMainChart;
     this.destroyed = false;
   }
   FakeChart.prototype.destroy = function () { stats.destroyed++; this.destroyed = true; };
@@ -39,8 +41,13 @@ function loadVizHarness() {
     console,
     Chart: FakeChart,
     sessionStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+    MutationObserver: function (cb) {
+      this.observe = () => {};
+      observers.push(cb);
+    },
     document: {
       documentElement: { getAttribute: () => null },
+      contains: options.contains || (() => true),
       getElementById: (id) => {
         if (!els[id]) els[id] = makeEl();
         return els[id];
@@ -49,7 +56,7 @@ function loadVizHarness() {
       addEventListener: () => {},
       head: { appendChild: () => {} },
     },
-    showToast: () => {},
+    showToast: options.showToast || (() => {}),
     escapeHtml: (s) => String(s),
     structuredClone: (o) => JSON.parse(JSON.stringify(o)),
   };
@@ -58,7 +65,7 @@ function loadVizHarness() {
   sandbox.self = sandbox;
   vm.createContext(sandbox);
   vm.runInContext(readFileSync(join(core, 'indexx-viz.js'), 'utf-8'), sandbox);
-  return { sandbox, stats, els };
+  return { sandbox, stats, els, observers };
 }
 
 const SHEET = `{name:'T',headers:['Cat','Val'],rows:[['a','1'],['b','2'],['c','3']]}`;
@@ -98,5 +105,32 @@ describe('vizRenderChart — reutilización de instancia (OPT-5)', () => {
     expect(vm.runInContext('_V.chart', sandbox)).toBeNull();
     vm.runInContext(`vizRenderChart();`, sandbox);
     expect(stats.constructed).toBe(2); // no reutiliza tras destroy
+  });
+});
+
+describe('_V_observeTheme — cambio de tema sin la vista montada', () => {
+  test('no re-renderiza ni avisa si el canvas ya no está en el DOM', () => {
+    const toasts = [];
+    const { sandbox, observers, stats } = loadVizHarness({
+      contains: () => false,
+      showToast: (msg) => toasts.push(msg),
+    });
+    vm.runInContext(`_V.chart = { canvas: {} }; _V_observeTheme();`, sandbox);
+    observers.forEach((cb) => cb());
+    expect(stats.constructed).toBe(0);
+    expect(stats.updated).toBe(0);
+    expect(toasts).toEqual([]);
+  });
+
+  test('re-renderiza el gráfico cuando el canvas sigue montado', () => {
+    const { sandbox, observers, stats } = loadVizHarness();
+    vm.runInContext(
+      `_V.type='barras'; _V.vals={x:'Cat',y:'Val'}; _V._sheetOverride=${SHEET}; vizRenderChart(); _V_observeTheme();`,
+      sandbox
+    );
+    expect(stats.constructed).toBe(1);
+    observers.forEach((cb) => cb());
+    expect(stats.constructed).toBe(1);
+    expect(stats.updated).toBe(1);
   });
 });
