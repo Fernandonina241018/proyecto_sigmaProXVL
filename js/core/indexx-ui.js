@@ -676,10 +676,20 @@ function renderPerfilSimple(box, session, opts) {
 
 // ── Tab management ──
 var tabbar = document.getElementById('tabbar');
+function syncTabOverflow(el) {
+  if (!el) return;
+  el.classList.toggle('is-overflowing', el.scrollWidth > el.clientWidth + 1);
+}
+function syncTabbarOverflow() { syncTabOverflow(tabbar); }
+function syncSheetTabsOverflow() { syncTabOverflow(document.getElementById('sheetTabsScroll')); }
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('resize', function(){ syncTabbarOverflow(); syncSheetTabsOverflow(); });
+}
 function makeTabActive(tab) {
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
   tab.classList.add('active');
   tab.setAttribute('aria-selected','true');
+  syncTabbarOverflow();
 }
 function initTabEl(t) {
   t.setAttribute('role','tab');
@@ -1159,9 +1169,9 @@ var rightPanels = {
           '<tbody id="trabajoTableBody" style="font-family:monospace">' + bodyRows + '</tbody>' +
         '</table>' +
       '</div>' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 14px;border-top:1px solid var(--border);flex-shrink:0;background:var(--card-bg);color:var(--text-muted);font-size:12px">' +
-        '<div style="display:flex;align-items:center;gap:0;flex:1;min-width:0">' +
-          '<div style="overflow-x:auto;flex:1;min-width:0;display:flex;gap:0;align-items:stretch">' +
+      '<div class="sheet-footer">' +
+        '<div class="sheet-footer-main">' +
+          '<div class="sheet-tabs-scroll" id="sheetTabsScroll">' +
             getTrabajoTabsHTML() +
           '</div>' +
           '<div class="sheet-footer-actions">' +
@@ -1446,6 +1456,10 @@ function loadPage(name, _retry) {
   } catch (_e) {}
   var rightFn = rightPanels[name];
   try { rightPaneBody.innerHTML = rightFn ? rightFn() : '<div class="page-body"><div style="color:var(--text-faint)">Página no encontrada</div></div>'; } catch(e) { rightPaneBody.innerHTML = '<div class="page-body"><div style="padding:20px;color:#f87171;font-size:13px">Error al cargar página: ' + escapeHtml(e.message) + '</div></div>'; }
+  if (name === 'trabajo') {
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(syncSheetTabsOverflow);
+    else setTimeout(syncSheetTabsOverflow, 0);
+  }
   if (name === 'datos' || name === 'trabajo') rightPaneBody.classList.add('flush');
   else rightPaneBody.classList.remove('flush');
 

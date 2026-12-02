@@ -90,6 +90,23 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-02 (379): Diseño — pestañas con notch, inactivas planas y sin azul
+
+**Qué:** las pestañas superiores de páginas y las hojas de Trabajo ahora marcan la activa con un efecto notch (hombros cóncavos), dejan las inactivas planas y eliminan el tinte/línea azul. En la barra de hojas el notch apunta hacia arriba y la activa se funde con la grilla; en la barra superior apunta hacia abajo.
+
+- **CSS:** `css/core/indexx.css:449-465` (hojas y footer) y `2299-2335` (tabbar). Radios 8, fondos `--bg-panel`/`--item-bg` y hairlines; sin acento azul en pestañas.
+- **Overflow:** `syncTabOverflow()` agrega `.is-overflowing` cuando la tira no cabe; ahí cae a pestaña redondeada plana y conserva el scroll horizontal. Se recalcula al activar/cerrar pestañas, al cargar Trabajo y en `resize`.
+- **Móvil:** a ≤720 px se oculta el resumen “filas · cols” del footer para devolverle ancho a las hojas.
+- **Markup:** el footer de Trabajo pasa a `.sheet-footer` / `.sheet-tabs-scroll` (`js/core/indexx-ui.js:1172`), con `id="sheetTabsScroll"`.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `css/core/indexx.css` | Notch de tabbar y hojas, footer, fallback overflow y ajuste móvil |
+| `js/core/indexx-ui.js` | `syncTabOverflow`, recálculo en tabs/load/resize y markup del footer |
+
+**Verificación:** Playwright 1440×900 dark/light con 3 hojas; 11 pestañas fuerzan el fallback de overflow; 390×844 con hojas visibles; sin errores de consola. `npm test` **1317/1317**; `npm run preflight` OK con **18/18** E2E.
+
 ### 2026-12-02 (380): Sidebar — quitar la lupa decorativa duplicada
 
 **Qué:** había dos lupas visibles: el botón de comandos del ribbon (funcional, abre `#cmdModal`) y la lupa dentro del campo “Comandos...” del sidebar, que era un `<span>` decorativo y no respondía al clic. Se oculta la segunda en el sidebar expandido; en modo rail se conserva porque ahí el cuadro colapsado se reconoce y se expande haciendo clic en esa lupa.
