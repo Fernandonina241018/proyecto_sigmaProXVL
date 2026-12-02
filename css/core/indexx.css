@@ -448,7 +448,7 @@
   .sheet-tab:hover { background:var(--item-hover); color:var(--text-muted); }
   .sheet-tab.active { color:var(--text-primary); border-top-color:var(--accent); background:rgba(47,129,247,.10); }
   .sheet-tab-name { max-width:160px; overflow:hidden; text-overflow:ellipsis; }
-  .sheet-footer-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; padding-left:8px; }
+  .sheet-footer-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; padding-left:8px; margin-right:12px; }
   .sheet-add-btn { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 13px; border-radius:8px; border:1px solid rgba(47,129,247,.5); background:rgba(47,129,247,.16); color:var(--accent-hover); font-family:inherit; font-size:11px; font-weight:700; letter-spacing:.2px; cursor:pointer; white-space:nowrap; transition:background .15s,border-color .15s,transform .15s; }
   .sheet-add-btn:hover { background:rgba(47,129,247,.3); border-color:var(--accent); transform:translateY(-1px); }
   .sheet-add-btn:active { transform:translateY(0); }

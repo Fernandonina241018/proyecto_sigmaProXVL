@@ -90,6 +90,17 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-01 (377): Trabajo — separar “Nueva hoja” y papelera del resumen
+
+**Qué:** la barra inferior de Hoja de Trabajo tenía las acciones pegadas al label “N filas · N cols · N faltantes”. Se agregó `margin-right:12px` a `.sheet-footer-actions`, lo que mueve ambos botones (papelera y “Nueva hoja”) 12 px a la izquierda sin tocar handlers ni el layout de pestañas.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `css/core/indexx.css:451` | `.sheet-footer-actions`: `margin-right:12px` |
+
+**Verificación:** 1440×900 con 2 hojas: gap real de 12 px entre el botón y el label; sin cambios de comportamiento. `npm test` y `npm run preflight` verdes.
+
 ### 2026-12-01 (376): Diseño — Ola 0.5: tipografía SF y modales unificados
 
 **Qué:** se cierra la armonía visual del módulo Estadística: tipografía del sistema (SF en macOS vía `-apple-system`, Plex como fallback) y todos los modales con el mismo lenguaje que el shell grafito (radios 12/6, hairlines, labels en sentence case, un solo primario, sin emojis). Login, selector de área, Validaciones y el documento del reporte quedan intactos.
