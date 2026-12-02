@@ -1,1 +1,1 @@
-{"v":"8d93079","t":"2026-12-01T22:47:35Z","m":"feat(validaciones): marcar URS/riesgo al generar y avisar borradores sin codigo (#432)","b":["genReq muestra * en URS/riesgo sin bloquear Guardar borrador","Aviso al cargar borrador software sin codigo","Test de regresion sobre genReq y HTML"]}
+{"v":"f0c5781","t":"2026-12-02T03:07:10Z","m":"feat(design): ola 0.5 — tipografía SF y modales unificados (#434)","b":["Une la Ola 0.5: tipografía SF y modales unificados del módulo Estadística. Tests 1315/1315, preflight 18/18 E2E."]}
