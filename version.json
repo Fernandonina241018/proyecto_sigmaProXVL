@@ -1,1 +1,1 @@
-{"v":"9cf2e7a","t":"2026-12-02T03:34:48Z","m":"fix(ui): espaciado de acciones de hojas y canvas al cambiar tema (#436)","b":["Dos fixes de UI: separación de acciones de hojas y guard del observer de tema para no renderizar sin canvas. Tests 1317/1317, preflight 18/18 E2E."]}
+{"v":"b83f177","t":"2026-12-02T21:24:57Z","m":"fix(ui): completar tipografía SF del módulo y subir labels del sidebar 1px (#438)","b":[]}
