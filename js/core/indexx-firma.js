@@ -554,19 +554,20 @@ async function firmaPublishLoaded() {
   var overlay = document.createElement('div');
   overlay.className = 'modal-overlay';
   overlay.innerHTML =
-    '<div class="modal-box" style="max-width:420px">' +
-    '<div class="modal-title">📤 Publicar a bandeja de firmas</div>' +
-    '<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px">' +
-    '<div style="font-size:11px;color:var(--text-faint)">El archivo se publica con tu firma de <b>elaboración</b>. Si trae firmas de revisión/aprobación, se rechaza (no verificables en servidor).</div>' +
-    '<label style="font-size:11px">Código de firma<input id="fpub-code" type="password" style="width:100%;padding:8px;border:1.5px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary);box-sizing:border-box"></label>' +
-    '<label style="font-size:11px">Contraseña<input id="fpub-pass" type="password" style="width:100%;padding:8px;border:1.5px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary);box-sizing:border-box"></label>' +
-    '<label style="font-size:11px">Revisor (obligatorio)<select id="fpub-reviewer" style="width:100%;padding:8px;border:1.5px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary);box-sizing:border-box"><option value="">Cargando…</option></select></label>' +
-    '<label style="font-size:11px">Aprobador (obligatorio)<select id="fpub-approver" style="width:100%;padding:8px;border:1.5px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary);box-sizing:border-box"><option value="">— Seleccionar —</option></select></label>' +
-    '<div id="fpub-err" style="font-size:11px;color:#e53e3e;min-height:16px"></div>' +
-    '<div style="display:flex;gap:8px;justify-content:flex-end">' +
+    '<div class="modal-box">' +
+    '<div class="modal-head"><div><h2 class="modal-title">Publicar a bandeja de firmas</h2><p class="modal-sub">El archivo se firma con tu firma de elaboración.</p></div><button type="button" class="modal-close" data-pub-close aria-label="Cerrar">×</button></div>' +
+    '<p class="modal-notice">Si el archivo ya trae firmas de revisión o aprobación, se rechaza: no son verificables en el servidor.</p>' +
+    '<div class="modal-form">' +
+    '<div class="modal-field"><label for="fpub-code">Código de firma</label><input id="fpub-code" type="password" autocomplete="off"></div>' +
+    '<div class="modal-field"><label for="fpub-pass">Contraseña</label><input id="fpub-pass" type="password" autocomplete="current-password"></div>' +
+    '<div class="modal-field"><label for="fpub-reviewer">Revisor</label><select id="fpub-reviewer"><option value="">Cargando…</option></select></div>' +
+    '<div class="modal-field"><label for="fpub-approver">Aprobador</label><select id="fpub-approver"><option value="">— Seleccionar —</option></select></div>' +
+    '</div>' +
+    '<div id="fpub-err" class="modal-err"></div>' +
+    '<div class="modal-actions">' +
     '<button id="fpub-cancel" class="btn btn-secondary">Cancelar</button>' +
     '<button id="fpub-ok" class="btn btn-primary">Publicar y firmar</button>' +
-    '</div></div></div>';
+    '</div></div>';
   document.body.appendChild(overlay);
   if (typeof a11yModal === 'function') a11yModal(overlay);
   var selR = overlay.querySelector('#fpub-reviewer');
@@ -593,6 +594,8 @@ async function firmaPublishLoaded() {
     selR.innerHTML = '<option value="">(sin conexión)</option>';
   }
   overlay.querySelector('#fpub-cancel').onclick = function() { overlay.remove(); };
+  var fpubClose = overlay.querySelector('[data-pub-close]');
+  if (fpubClose) fpubClose.onclick = function() { overlay.remove(); };
   var fpubAcceptReplace = false;
   overlay.querySelector('#fpub-ok').onclick = async function() {
     var errEl = overlay.querySelector('#fpub-err');
@@ -869,11 +872,11 @@ function firmaRequestPassword(role) {
 
   var title = document.createElement('div');
   title.className = 'modal-title';
-  title.textContent = '\uD83D\uDD10 Verificar firma';
+  title.textContent = 'Verificar firma';
   box.appendChild(title);
 
   var content = document.createElement('div');
-  content.style.cssText = 'padding:12px 16px;display:flex;flex-direction:column;gap:10px';
+  content.style.cssText = 'display:flex;flex-direction:column;gap:10px';
 
   var sd = null;
   if (_firmaSignatureData) {
@@ -885,7 +888,7 @@ function firmaRequestPassword(role) {
   var signerLabel = sd ? sd.label : role;
   var signerInfo = document.createElement('div');
   signerInfo.style.cssText = 'font-size:11px;color:var(--text-faint);display:flex;align-items:center;gap:6px';
-  signerInfo.innerHTML = '\u270D\uFE0F Firmando como: <strong>' + escapeHtml(signerName || signerLabel) + '</strong>' + (signerName ? ' <span style="opacity:.7">(' + escapeHtml(signerLabel) + ')</span>' : '');
+  signerInfo.innerHTML = 'Firmando como: <strong>' + escapeHtml(signerName || signerLabel) + '</strong>' + (signerName ? ' <span style="opacity:.7">(' + escapeHtml(signerLabel) + ')</span>' : '');
   content.appendChild(signerInfo);
 
   var pwLabel = document.createElement('label');
@@ -972,7 +975,7 @@ function firmaShowPostSignModal(session, role) {
       : 'Sesión #' + session.id + ' · ' + n + '/3 firmas. Sigue visible para <b>' + escapeHtml(session.assigned_approver || 'el aprobador') + '</b>. Ya no aparecerá en tus pendientes.';
     overlay.innerHTML =
       '<div class="modal-box" style="max-width:380px">' +
-      '<div class="modal-title">' + (isComplete ? '✅ Reporte completo' : '✅ ' + (role === 'reviewed' ? 'Revisión' : 'Firma') + ' registrada') + '</div>' +
+      '<div class="modal-title">' + (isComplete ? 'Reporte completo' : (role === 'reviewed' ? 'Revisión' : 'Firma') + ' registrada') + '</div>' +
       '<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px">' +
       '<div style="font-size:12px;color:var(--text-primary)">' + escapeHtml(session.name || '') + '</div>' +
       '<div style="font-size:11px;color:var(--text-faint)">' + detail + '</div>' +
@@ -1089,11 +1092,11 @@ function firmaRequestReset(role) {
 
   var title = document.createElement('div');
   title.className = 'modal-title';
-  title.textContent = '\uD83D\uDD12 Reiniciar firma';
+  title.textContent = 'Reiniciar firma';
   box.appendChild(title);
 
   var content = document.createElement('div');
-  content.style.cssText = 'padding:12px 16px;display:flex;flex-direction:column;gap:10px';
+  content.style.cssText = 'display:flex;flex-direction:column;gap:10px';
 
   var info = document.createElement('div');
   info.style.cssText = 'font-size:11px;color:var(--text-faint)';
@@ -1641,7 +1644,7 @@ function firmaOpenBandejaModal() {
         '<div class="fbandeja-metric" data-tone="muted"><div class="fbandeja-metric-label">Canceladas</div><div class="fbandeja-metric-num" id="fbandejaM-cancelled">—</div><div class="fbandeja-metric-hint">Historial archivado</div></div>' +
       '</div>' +
       '<div class="fbandeja-tools">' +
-        '<label class="fbandeja-search"><input id="fbandejaSearch" type="search" placeholder="⌕  Buscar informe, código o usuario…" aria-label="Buscar firmas"></label>' +
+        '<label class="fbandeja-search"><input id="fbandejaSearch" type="search" placeholder="Buscar informe, código o usuario…" aria-label="Buscar firmas"></label>' +
         '<select id="fbandejaFilter" aria-label="Filtrar estado">' +
           '<option value="all">Todos los estados</option>' +
           '<option value="pending">Pendientes</option>' +
@@ -1655,8 +1658,8 @@ function firmaOpenBandejaModal() {
       '<footer class="fbandeja-foot">' +
         '<div class="fbandeja-footnote"><span class="fbandeja-live"></span><span id="fbandejaResultNote">Cargando…</span></div>' +
         '<div class="fbandeja-footactions">' +
-          '<button type="button" class="fbandeja-btn" id="firmaModalRefresh">↻ Refrescar</button>' +
-          '<button type="button" class="fbandeja-btn fbandeja-btn-primary" id="firmaModalClose2">Cerrar →</button>' +
+          '<button type="button" class="fbandeja-btn" id="firmaModalRefresh">Refrescar</button>' +
+          '<button type="button" class="fbandeja-btn fbandeja-btn-primary" id="firmaModalClose2">Cerrar</button>' +
         '</div>' +
       '</footer>' +
     '</div>';
@@ -2267,10 +2270,10 @@ function firmaDeleteComplete(id, name) {
   box.style.cssText = 'max-width:380px';
   var title = document.createElement('div');
   title.className = 'modal-title';
-  title.textContent = '🗑 Eliminar reporte completo';
+  title.textContent = 'Eliminar reporte completo';
   box.appendChild(title);
   var content = document.createElement('div');
-  content.style.cssText = 'padding:12px 16px;display:flex;flex-direction:column;gap:10px';
+  content.style.cssText = 'display:flex;flex-direction:column;gap:10px';
   var info = document.createElement('div');
   info.style.cssText = 'font-size:11px;color:var(--text-primary)';
   info.innerHTML = 'Se eliminará del servidor <b>definitivamente</b>:<br>“' +

@@ -90,6 +90,61 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-01 (376): Diseño — Ola 0.5: tipografía SF y modales unificados
+
+**Qué:** se cierra la armonía visual del módulo Estadística: tipografía del sistema (SF en macOS vía `-apple-system`, Plex como fallback) y todos los modales con el mismo lenguaje que el shell grafito (radios 12/6, hairlines, labels en sentence case, un solo primario, sin emojis). Login, selector de área, Validaciones y el documento del reporte quedan intactos.
+
+- **Tipografía:** scope a `.titlebar`, `.app`, `.modal-overlay` y `.fbandeja-overlay` (`css/core/indexx.css:2797+`). No cruza iframes ni el reporte; auth y Validaciones no usan esas capas.
+- **Modales compartidos:** capa en `css/core/indexx.css:2816+` con `.modal-head`, `.modal-sub`, `.modal-close`, `.modal-form`, `.modal-field`, `.modal-notice`, `.modal-actions`, `.modal-err`, `.modal-form-grid`, `.modal-list`. `box-sizing:border-box`, ancho 480 px y scroll interno solo cuando hace falta.
+- **Perfil:** overrides grafito en `css/core/perfil-modal.css:423+`, sin hero azul ni labels uppercase; chips Activo/Inactivo sin ✓/✕ y host/sesión sin emojis. El bloque móvil se movió al final para ganar a los overrides de escritorio; a 390 px se compactó sin scroll (`overflow:hidden`, 0 px recortados).
+- **Ayuda/Acerca de/Configuración:** reescritos en `js/core/indexx-trabajo.js:84+` con `.modal-head`, atajos en grid, switch de tema y sin estilos inline/emojis.
+- **Usuarios:** crear/editar/resetear/2FA pasan a `.modal-box`; formulario a dos columnas en desktop (`modal-form-grid`), reset con `usr-modal-visible`, mensajes 2FA con tokens y `a11yModal()` en todos.
+- **Firma:** publicar (Firma y ReporteManager) usa el modal del sistema con notice y campos; bandeja de firmas sin glow/uppercase/símbolos; verificar/reiniciar/eliminar sin emojis y sin padding duplicado; post-firma sin ✅.
+- **Datos/Análisis:** pegar con header y cierre; títulos de filtro/exportar sin 🔍/↓; configurar test sin ⚙️; textarea de pegado en mono.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `css/core/indexx.css` | Font scope + capa de modales + overrides de bandeja de firmas |
+| `css/core/perfil-modal.css` | Perfil grafito, chips/labels y ajuste móvil sin scroll |
+| `js/core/indexx-trabajo.js` | Help/About/Settings reescritos |
+| `js/core/indexx-ui.js` | Perfil sin emojis (host, sesión, chips) |
+| `js/core/indexx-datos.js` | Pegar con head/cierre; títulos sin emojis |
+| `js/core/indexx-firma.js` | Publicar/verificar/reiniciar/eliminar/bandeja unificados |
+| `js/managers/ReporteManager.js` | Publicar y selector de gráficos sin emojis |
+| `js/managers/UsuariosManager.js` | Modales crear/editar/reset/2FA al sistema; form en 2 columnas |
+| `js/core/indexx-analysis.js` | Títulos de configuración sin ⚙️ |
+
+**Verificación:** `npm test` **1315/1315**; `npm run preflight` OK con **18/18** E2E; capturas a 1440×900, 1024×768, 720×900 y 390×844 (perfil sin scroll). Rama `design/unslop-ola01`; PR **#434**.
+
+### 2026-12-01 (375): Diseño — Ola 0/1 (unslop): shell grafito + Datos/Análisis/Visualización
+
+**Qué:** se aplicó la primera ola de la auditoría de diseño (unslop) para llevar la app a una dirección de instrumento de laboratorio: grafito, un solo acento y los datos como protagonistas.
+- **Tipografía y tokens:** IBM Plex Sans (variable) + IBM Plex Mono self-hosted en `fonts/` (OFL), tokens de grafito, texto y estados semánticos tonificados. Un solo acento azul; sin degradados ni glows en el shell.
+- **Shell:** barra superior de 40 px, menús visibles en español (se conservan `data-menu`/`data-submenu`), sidebar densa de 34 px con iconos SVG del sprite y sin descripciones truncadas, pestañas planas con scroll, un solo título de página, barra inferior como regla graduada de pasos, perfil compacto a la derecha y banner de espacio de datos oculto.
+- **Datos:** tabla con números alineados a la derecha y figuras tabulares, marca de tipo solo para columnas numéricas, toolbar con un único botón primario y estado vacío útil.
+- **Análisis:** resumen n / p / α / decisión como certificado, estado vacío nuevo y EDA con header, KPIs y tablas en tokens; se retiró el título duplicado del EDA dentro del resultado.
+- **Visualización:** miniaturas SVG neutras (el acento aparece solo al seleccionar), barra de galería sobria, toolbar sin emoji, acciones secundarias neutras y corrección del overflow en móvil.
+- **Copy:** sin emoji en el shell; se retiró “Statistical Analysis” de la UI visible y se normalizó el español.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `fonts/*` | IBM Plex Sans/Mono + licencia OFL |
+| `css/core/indexx.css` | +720 líneas: tokens, tipografía, shell, Datos, certificado de Análisis, Visualización y tema claro |
+| `css/core/eda-dashboard.css` | Overrides EDA en tokens |
+| `indexx.html` | Sprite de iconos, marca, menús en español, footer SVG y tema SVG |
+| `js/core/indexx-ui.js` | Iconos de página SVG, tabs sin emoji, perfil a la derecha, paneles Datos/Análisis/Visualización |
+| `js/core/indexx-datos.js` | Tabla: tipos discretos, columnas numéricas alineadas, badge neutro |
+| `js/core/indexx-viz.js` | Miniaturas en `currentColor`, toolbar sin emoji y media query móvil |
+| `js/core/indexx-trabajo.js` | Copy de ayuda: menú Análisis |
+
+No se renombraron IDs ni `data-*`; los contratos de test y `docs/MAPA_DISENO.md` se mantienen.
+
+**Verificación:** `npm run preflight` OK: frontend 75 archivos / 1315 tests, backend 154 tests y E2E 18/18. Capturas before/after en `/tmp/opencode/audit/v2` (login, Datos, Análisis, Visualización, tema claro y móvil).
+
+**Pendiente:** Olas 2–4 (Reportes/Firma, ML/Auditoría/Usuarios/Dispositivos, Auth/área/Validaciones), el crash de Modelo Stats (`n_rows`) y el ancho de 160 px de ML quedan fuera de esta ola.
+
 ### 2026-12-01 (374): UX de URS/riesgo y aviso de borradores software sin Código
 
 **Qué:** se completan los pendientes de UX del schema.

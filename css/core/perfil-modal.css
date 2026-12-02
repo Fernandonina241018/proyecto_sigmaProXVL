@@ -414,6 +414,125 @@
 }
 
 /* ── Móvil: hoja completa, sin scroll ── */
+
+
+@media (prefers-reduced-motion: reduce) {
+  .sigma-notch, .perfil-overlay, .perfil-overlay * { transition: none !important; animation: none !important; }
+}
+
+/* ── Ola 0.5: perfil dentro del sistema grafito ─────────────────── */
+.perfil-overlay {
+  background: rgba(5, 7, 9, .74);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.perfil-modal {
+  border-radius: 12px;
+  background: var(--surface-1);
+}
+@media (min-width: 721px) { .perfil-grid { grid-template-columns: 250px 1fr; } }
+.perfil-hero {
+  background: var(--surface-2);
+  color: var(--text-primary);
+  border-right: 1px solid var(--border);
+}
+.perfil-hero-body { padding: 28px 18px 14px; justify-content: flex-start; }
+.perfil-avatar {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 12px;
+  background: var(--item-bg);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.perfil-hero h2 { font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.perfil-hero p { margin-top: 4px; font-size: 11.5px; color: var(--text-faint); }
+.perfil-chips { justify-content: flex-start; gap: 10px; margin-top: 12px; }
+.perfil-chip {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.perfil-chip.ok, .perfil-chip.off { background: none; border: 0; color: var(--text-muted); }
+.perfil-chip.ok::before, .perfil-chip.off::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--ok);
+  vertical-align: 1px;
+}
+.perfil-chip.off::before { background: var(--text-faint); }
+.perfil-host { padding: 0 18px 16px; text-align: left; font-size: 10.5px; color: var(--text-faint); }
+.perfil-main { padding: 20px 22px; gap: 14px; }
+.perfil-section-title {
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-faint);
+}
+.perfil-module { padding: 8px; border-radius: 8px; background: var(--surface-1); }
+.perfil-seg { border-radius: 6px; padding: 3px; }
+.perfil-seg button { padding: 6px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 500; }
+.perfil-seg button[aria-selected="true"] { background: var(--item-bg); color: var(--text-primary); border: 1px solid var(--border); }
+.perfil-note { font-size: 10.5px; }
+.perfil-note b { font-weight: 500; color: var(--text-muted); }
+.perfil-theme { padding: 10px 12px; border-radius: 8px; background: var(--surface-1); }
+.perfil-theme-copy strong { font-size: 11.5px; font-weight: 500; }
+.perfil-theme-copy span { font-size: 10.5px; color: var(--text-faint); }
+.perfil-theme-toggle { font-size: 10.5px; font-weight: 500; }
+.perfil-theme-track { width: 30px; height: 16px; }
+.perfil-theme-track i { width: 12px; height: 12px; }
+.perfil-theme-toggle[aria-pressed="true"] .perfil-theme-track i { transform: translateX(14px); }
+.perfil-fields { gap: 8px; }
+.perfil-field { padding: 8px 10px; border-radius: 6px; background: var(--surface-1); }
+.perfil-field span { font-size: 10.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-faint); }
+.perfil-field b { font-size: 12px; font-weight: 500; }
+.perfil-session { font-size: 10.5px; color: var(--text-faint); }
+.perfil-sec-line { padding: 8px 10px; border-radius: 6px; background: var(--surface-1); font-size: 11.5px; }
+.perfil-sec-line small { font-size: 10px; color: var(--text-faint); }
+.perfil-passkey-count {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--item-bg);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+.perfil-sec-btn { padding: 7px; border-radius: 6px; font-size: 11.5px; font-weight: 500; }
+.perfil-btn { height: 34px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+.perfil-logout { border-radius: 6px; font-size: 11.5px; font-weight: 500; }
+.perfil-close {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--item-bg);
+  color: var(--text-muted);
+}
+.perfil-close:hover { background: var(--item-hover); color: var(--text-primary); }
+.perfil-passkeys-overlay {
+  background: rgba(5, 7, 9, .74);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.perfil-passkeys-box {
+  border-radius: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+
+/* Móvil al final: gana sobre los overrides de escritorio */
 @media (max-width: 720px) {
   .perfil-overlay { padding: 0; }
   .perfil-modal { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
@@ -434,10 +553,6 @@
   .perfil-chips { justify-content: flex-start; margin-top: 5px; gap: 5px; }
   .perfil-chip { font-size: var(--text-2xs); padding: 2px 8px; }
   .perfil-host { display: none; }
-  .perfil-main { padding: 14px 16px; gap: 10px; }
+  .perfil-main { padding: 10px 16px; gap: 8px; }
   .perfil-duo { grid-template-columns: 1fr; gap: 10px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sigma-notch, .perfil-overlay, .perfil-overlay * { transition: none !important; animation: none !important; }
 }

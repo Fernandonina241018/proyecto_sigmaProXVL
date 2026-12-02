@@ -86,29 +86,30 @@ function showHelpModal() {
   if (existing) existing.remove();
   var modal = document.createElement('div');
   modal.id = 'helpModal';
-  modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center';
+  modal.className = 'modal-overlay';
   modal.onclick = function(){ modal.remove(); };
-  modal.innerHTML = '<div style="background:var(--bg-panel);border-radius:14px;padding:24px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.5);color:var(--text-primary)" onclick="event.stopPropagation()">' +
-    '<h2 style="margin:0 0 16px;font-size:1.1rem;display:flex;align-items:center;gap:8px">⌨️ Atajos de teclado</h2>' +
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:0.85rem">' +
-    '<span style="color:var(--text-muted)">Ctrl+Shift+D</span><span>Cambiar tema</span>' +
-    '<span style="color:var(--text-muted)">Ctrl+Shift+A</span><span>Asistente IA</span>' +
-    '<span style="color:var(--text-muted)">Ctrl+Z / Ctrl+Shift+Z</span><span>Deshacer / Rehacer</span>' +
-    '<span style="color:var(--text-muted)">Ctrl+O</span><span>Cargar dataset</span>' +
-    '<span style="color:var(--text-muted)">Ctrl+S</span><span>Guardar sesión</span>' +
-    '<span style="color:var(--text-muted)">Ctrl+B</span><span>Toggle Sidebar</span>' +
+  modal.innerHTML = '<div class="modal-box" role="dialog" aria-modal="true" aria-label="Atajos de teclado" onclick="event.stopPropagation()">' +
+    '<div class="modal-head"><div><h2 class="modal-title">Atajos de teclado</h2><p class="modal-sub">Accesos rápidos del módulo</p></div><button class="modal-close" type="button" aria-label="Cerrar" data-modal-close>×</button></div>' +
+    '<div class="shortcut-grid">' +
+      '<span class="shortcut-row"><kbd>Ctrl+Shift+D</kbd>Cambiar tema</span>' +
+      '<span class="shortcut-row"><kbd>Ctrl+Shift+A</kbd>Asistente IA</span>' +
+      '<span class="shortcut-row"><kbd>Ctrl+Z</kbd>Deshacer</span>' +
+      '<span class="shortcut-row"><kbd>Ctrl+Shift+Z</kbd>Rehacer</span>' +
+      '<span class="shortcut-row"><kbd>Ctrl+O</kbd>Cargar dataset</span>' +
+      '<span class="shortcut-row"><kbd>Ctrl+S</kbd>Guardar sesión</span>' +
+      '<span class="shortcut-row"><kbd>Ctrl+B</kbd>Mostrar barra lateral</span>' +
+      '<span class="shortcut-row"><kbd>Esc</kbd>Cerrar diálogos</span>' +
     '</div>' +
-    '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">' +
-    '<p style="margin:0 0 6px;font-size:0.85rem;font-weight:600">📖 Uso básico</p>' +
-    '<ol style="margin:0;padding-left:18px;font-size:0.8rem;color:var(--text-muted);line-height:1.7">' +
-    '<li>Carga un dataset (CSV, JSON, Excel, o pégalo)</li>' +
-    '<li>Trabaja los datos en la hoja de cálculo</li>' +
-    '<li>Ejecuta análisis estadísticos desde Statistical Analysis</li>' +
-    '<li>Visualiza resultados con gráficos Chart.js</li>' +
-    '<li>Genera reportes en PDF/DOCX/HTML</li>' +
+    '<div class="modal-section"><p class="modal-section-title">Uso básico</p><ol class="modal-list">' +
+      '<li>Cargá un dataset (CSV, JSON, Excel o pegalo)</li>' +
+      '<li>Trabajá los datos en la hoja de cálculo</li>' +
+      '<li>Ejecutá análisis estadísticos desde el menú Análisis</li>' +
+      '<li>Visualizá resultados con gráficos</li>' +
+      '<li>Generá reportes en PDF, DOCX o HTML</li>' +
     '</ol></div>' +
-    '<button class="btn btn-primary" style="margin-top:16px;width:100%;justify-content:center" onclick="this.closest(\'#helpModal\').remove()">Cerrar</button></div>';
+    '<div class="modal-actions"><button class="btn btn-primary" type="button" data-modal-close>Cerrar</button></div></div>';
   document.body.appendChild(modal);
+  modal.querySelectorAll('[data-modal-close]').forEach(function (b) { b.addEventListener('click', function () { modal.remove(); }); });
   if (typeof a11yModal === 'function') a11yModal(modal);
 }
 
@@ -117,20 +118,28 @@ function showAboutModal() {
   if (existing) existing.remove();
   var modal = document.createElement('div');
   modal.id = 'aboutModal';
-  modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center';
+  modal.className = 'modal-overlay';
   modal.onclick = function(){ modal.remove(); };
-  modal.innerHTML = '<div style="background:var(--bg-panel);border-radius:14px;padding:24px;max-width:380px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.5);color:var(--text-primary)" onclick="event.stopPropagation()">' +
-    '<div style="font-size:2.5rem;margin-bottom:8px">📊</div>' +
-    '<h2 style="margin:0 0 4px;font-size:1.2rem">StatAnalyzer Pro</h2>' +
-    '<p style="margin:0 0 2px;font-size:0.85rem;color:var(--text-muted)">Versión 2.6</p>' +
-    '<p style="margin:0 0 14px;font-size:0.8rem;color:var(--text-faint)">Análisis estadístico vanilla JS</p>' +
-    '<div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:14px">' +
-    'Plataforma de análisis de datos con:' +
-    '<br>• 20+ pruebas estadísticas<br>• Gráficos Chart.js<br>• Reportes PDF/DOCX/HTML<br>• Gestión de usuarios y roles' +
-    '</div>' +
-    '<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="this.closest(\'#aboutModal\').remove()">Cerrar</button></div>';
+  modal.innerHTML = '<div class="modal-box" role="dialog" aria-modal="true" aria-label="Acerca de" onclick="event.stopPropagation()">' +
+    '<div class="modal-head"><div><h2 class="modal-title">StatAnalyzer Pro</h2><p class="modal-sub">Versión 2.6 · Análisis estadístico</p></div><button class="modal-close" type="button" aria-label="Cerrar" data-modal-close>×</button></div>' +
+    '<div class="modal-section"><p class="modal-section-title">Plataforma</p><ul class="modal-list">' +
+      '<li>Más de 20 pruebas estadísticas</li>' +
+      '<li>Gráficos y visualizaciones</li>' +
+      '<li>Reportes PDF, DOCX y HTML</li>' +
+      '<li>Gestión de usuarios y roles</li>' +
+    '</ul></div>' +
+    '<div class="modal-actions"><button class="btn btn-primary" type="button" data-modal-close>Cerrar</button></div></div>';
   document.body.appendChild(modal);
+  modal.querySelectorAll('[data-modal-close]').forEach(function (b) { b.addEventListener('click', function () { modal.remove(); }); });
   if (typeof a11yModal === 'function') a11yModal(modal);
+}
+
+function settingsClearData() {
+  if (!confirm('¿Limpiar tus datos guardados?\nSolo se borra tu espacio (no el de otras cuentas).\nEsto cerrará la sesión actual.')) return;
+  if (typeof StorageScope !== 'undefined' && StorageScope) StorageScope.clearMine();
+  else localStorage.clear();
+  sessionStorage.clear();
+  location.reload();
 }
 
 function showSettingsModal() {
@@ -138,39 +147,43 @@ function showSettingsModal() {
   if (existing) existing.remove();
   var modal = document.createElement('div');
   modal.id = 'settingsModal';
-  modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center';
+  modal.className = 'modal-overlay';
   modal.onclick = function(){ modal.remove(); };
   var fontSize = parseFloat(getComputedStyle(document.body).fontSize);
   var fontSizeLabel = fontSize <= 13 ? 'Pequeño' : fontSize >= 16 ? 'Grande' : 'Medio';
-  modal.innerHTML = '<div style="background:var(--bg-panel);border-radius:14px;padding:24px;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.5);color:var(--text-primary)" onclick="event.stopPropagation()">' +
-    '<h2 style="margin:0 0 16px;font-size:1.1rem;display:flex;align-items:center;gap:8px">⚙️ Configuración</h2>' +
-    '<div style="display:flex;flex-direction:column;gap:14px;font-size:0.9rem">' +
-    '<div class="settings-row" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-base);border-radius:8px">' +
-      '<span>🌙 Tema oscuro</span>' +
-      '<label style="position:relative;display:inline-block;width:40px;height:22px;cursor:pointer">' +
-        '<input type="checkbox" id="settingsThemeToggle" ' + (document.documentElement.getAttribute('data-theme') !== 'light' ? 'checked' : '') +
-        ' style="opacity:0;width:0;height:0" onchange="document.getElementById(\'themeToggle\').click();document.getElementById(\'settingsThemeToggle\').checked=document.documentElement.getAttribute(\'data-theme\')!==\'light\'">' +
-        '<span style="position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:var(--text-faint);border-radius:11px;transition:.3s"></span>' +
-        '<span style="position:absolute;content:\'\';height:18px;width:18px;left:2px;bottom:2px;background:var(--bg-panel);border-radius:50%;transition:.3s;' + (document.documentElement.getAttribute('data-theme') !== 'light' ? 'transform:translateX(18px)' : '') + '"></span>' +
-      '</label>' +
-    '</div>' +
-    '<div class="settings-row" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-base);border-radius:8px">' +
-      '<span>🔤 Tamaño de fuente</span>' +
-      '<div style="display:flex;gap:6px;align-items:center">' +
-        '<span id="settingsFontSizeLabel" style="font-size:0.8rem;color:var(--text-muted);min-width:60px;text-align:center">' + fontSizeLabel + '</span>' +
-        '<button class="btn btn-sm" style="padding:2px 10px;font-size:0.8rem" onclick="var fs=parseFloat(getComputedStyle(document.body).fontSize);if(fs>11){document.body.style.fontSize=(fs-1)+\'px\';updateSettingsFontLabel()}">−</button>' +
-        '<button class="btn btn-sm" style="padding:2px 10px;font-size:0.8rem" onclick="var fs=parseFloat(getComputedStyle(document.body).fontSize);if(fs<20){document.body.style.fontSize=(fs+1)+\'px\';updateSettingsFontLabel()}">+</button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="settings-row" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-base);border-radius:8px">' +
-      '<span>🗑️ Datos guardados</span>' +
-      '<button class="btn btn-sm" style="padding:2px 10px;font-size:0.8rem;color:var(--danger)" onclick="if(confirm(\'¿Limpiar tus datos guardados?\\nSolo se borra tu espacio (no el de otras cuentas).\\nEsto cerrará la sesión actual.\')){if(typeof StorageScope!==\'undefined\'&&StorageScope){StorageScope.clearMine();}else{localStorage.clear();}sessionStorage.clear();location.reload()}">Limpiar</button>' +
-    '</div>' +
-    '</div>' +
-    '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:0.75rem;color:var(--text-faint)">' +
-    'StatAnalyzer Pro 2.6</div>' +
-    '<button class="btn btn-primary" style="margin-top:12px;width:100%;justify-content:center" onclick="this.closest(\'#settingsModal\').remove()">Cerrar</button></div>';
+  var esOscuro = document.documentElement.getAttribute('data-theme') !== 'light';
+  modal.innerHTML = '<div class="modal-box" role="dialog" aria-modal="true" aria-label="Configuración" onclick="event.stopPropagation()">' +
+    '<div class="modal-head"><div><h2 class="modal-title">Configuración</h2><p class="modal-sub">Preferencias de esta sesión</p></div><button class="modal-close" type="button" aria-label="Cerrar" data-modal-close>×</button></div>' +
+    '<div class="settings-row"><div><b>Tema</b><small>Claro u oscuro, sin salir del módulo</small></div>' +
+      '<label class="pv-switch"><input type="checkbox" id="settingsThemeToggle"' + (esOscuro ? ' checked' : '') + ' aria-label="Tema oscuro"><span></span></label></div>' +
+    '<div class="settings-row"><div><b>Tamaño de fuente</b><small>Ajusta el texto de la aplicación</small></div>' +
+      '<div style="display:flex;align-items:center;gap:6px">' +
+        '<span id="settingsFontSizeLabel" style="font-size:10.5px;color:var(--text-faint);min-width:54px;text-align:right">' + fontSizeLabel + '</span>' +
+        '<button class="btn btn-secondary btn-sm" type="button" data-settings-font="-1" aria-label="Reducir fuente">−</button>' +
+        '<button class="btn btn-secondary btn-sm" type="button" data-settings-font="1" aria-label="Aumentar fuente">+</button>' +
+      '</div></div>' +
+    '<div class="settings-row"><div><b>Datos guardados</b><small>Solo tu espacio, no el de otras cuentas</small></div>' +
+      '<button class="btn btn-secondary btn-sm" type="button" style="color:var(--danger)" onclick="settingsClearData()">Limpiar</button></div>' +
+    '<p style="margin:0;font-size:10.5px;color:var(--text-faint)">StatAnalyzer Pro 2.6</p>' +
+    '<div class="modal-actions"><button class="btn btn-primary" type="button" data-modal-close>Cerrar</button></div></div>';
   document.body.appendChild(modal);
+  modal.querySelectorAll('[data-modal-close]').forEach(function (b) { b.addEventListener('click', function () { modal.remove(); }); });
+  var themeInput = modal.querySelector('#settingsThemeToggle');
+  if (themeInput) themeInput.addEventListener('change', function () {
+    var sidebarToggle = document.getElementById('themeToggle');
+    if (sidebarToggle) sidebarToggle.click();
+    this.checked = document.documentElement.getAttribute('data-theme') !== 'light';
+  });
+  modal.querySelectorAll('[data-settings-font]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var fs = parseFloat(getComputedStyle(document.body).fontSize);
+      var delta = parseInt(b.getAttribute('data-settings-font'), 10);
+      if ((delta > 0 && fs < 20) || (delta < 0 && fs > 11)) {
+        document.body.style.fontSize = (fs + delta) + 'px';
+        updateSettingsFontLabel();
+      }
+    });
+  });
   if (typeof a11yModal === 'function') a11yModal(modal);
 }
 function updateSettingsFontLabel() {

@@ -2619,24 +2619,24 @@ tr:hover td{background:#f7faff}
             return '<option value="' + escapeHtml(u.username) + '">' + escapeHtml(nm) + ' (' + escapeHtml(u.username) + (u.cargo ? ' · ' + escapeHtml(u.cargo) : '') + ')</option>';
         };
         overlay.innerHTML =
-            '<div class="modal-box" style="max-width:420px">' +
-            '<div class="modal-title">📤 Publicar a bandeja de firmas</div>' +
-            '<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px">' +
-            '<div style="font-size:11px;color:var(--text-faint)">Tu firma de <b>elaboración</b> queda registrada al publicar. El revisor lo verá en su bandeja sin descargar nada.</div>' +
-            '<label style="font-size:11px">Código de firma<input id="pub-code" type="password" style="width:100%;padding:8px;border:1.5px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary);box-sizing:border-box" placeholder="Ej: ABC-123"></label>' +
-            '<label style="font-size:11px">Contraseña<input id="pub-pass" type="password" style="width:100%;padding:8px;border:1.5px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary);box-sizing:border-box"></label>' +
-            '<label style="font-size:11px">Revisor (obligatorio)<select id="pub-reviewer" style="width:100%;padding:8px;border:1.5px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary);box-sizing:border-box">' +
-            '<option value="">— Seleccionar —</option>' + reviewerOpts.map(opt).join('') + '</select></label>' +
-            '<label style="font-size:11px">Aprobador (obligatorio)<select id="pub-approver" style="width:100%;padding:8px;border:1.5px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary);box-sizing:border-box">' +
-            '<option value="">— Seleccionar —</option>' + approverOpts.map(opt).join('') + '</select></label>' +
-            '<div id="pub-err" style="font-size:11px;color:#e53e3e;min-height:16px"></div>' +
-            '<div style="display:flex;gap:8px;justify-content:flex-end">' +
+            '<div class="modal-box">' +
+            '<div class="modal-head"><div><h2 class="modal-title">Publicar a bandeja de firmas</h2><p class="modal-sub">El revisor lo verá en su bandeja sin descargar nada.</p></div><button type="button" class="modal-close" data-pub-close aria-label="Cerrar">×</button></div>' +
+            '<p class="modal-notice">Tu firma de elaboración queda registrada al publicar.</p>' +
+            '<div class="modal-form">' +
+            '<div class="modal-field"><label for="pub-code">Código de firma</label><input id="pub-code" type="password" autocomplete="off" placeholder="Ej: ABC-123"></div>' +
+            '<div class="modal-field"><label for="pub-pass">Contraseña</label><input id="pub-pass" type="password" autocomplete="current-password"></div>' +
+            '<div class="modal-field"><label for="pub-reviewer">Revisor</label><select id="pub-reviewer"><option value="">— Seleccionar —</option>' + reviewerOpts.map(opt).join('') + '</select></div>' +
+            '<div class="modal-field"><label for="pub-approver">Aprobador</label><select id="pub-approver"><option value="">— Seleccionar —</option>' + approverOpts.map(opt).join('') + '</select></div>' +
+            '</div>' +
+            '<div id="pub-err" class="modal-err"></div>' +
+            '<div class="modal-actions">' +
             '<button id="pub-cancel" class="btn btn-secondary">Cancelar</button>' +
             '<button id="pub-ok" class="btn btn-primary">Publicar y firmar</button>' +
-            '</div></div></div>';
+            '</div></div>';
         document.body.appendChild(overlay);
         const close = function(){ overlay.remove(); };
         overlay.querySelector('#pub-cancel').onclick = close;
+        overlay.querySelector('[data-pub-close]').onclick = close;
         let pubAcceptReplace = false;
         overlay.querySelector('#pub-ok').onclick = async function(){
             const errEl = overlay.querySelector('#pub-err');
@@ -2662,7 +2662,7 @@ tr:hover td{background:#f7faff}
                 });
                 if (data && data.code === 'quota') {
                     pubAcceptReplace = true;
-                    overlay.querySelector('#pub-ok').textContent = '⚠️ Cancelar los más antiguos y publicar';
+                    overlay.querySelector('#pub-ok').textContent = 'Cancelar los más antiguos y publicar';
                     errEl.innerHTML = (typeof firmaQuotaWarnHtml === 'function')
                         ? firmaQuotaWarnHtml(data)
                         : ('⚠️ ' + (data.error || ''));
@@ -2905,7 +2905,7 @@ tr:hover td{background:#f7faff}
       var selected = (_V._selectedForReport && _V._selectedForReport.length > 0) ? _V._selectedForReport.slice() : [];
       var html = '<div class="modal-overlay" id="rep-selector-graf-modal" onclick="if(event.target===this)this.remove()">' +
         '<div class="modal-box" style="max-width:600px;max-height:80vh;overflow-y:auto;padding:16px">' +
-        '<div class="modal-title" style="margin-bottom:12px">🎯 Seleccionar gráficos para el reporte</div>' +
+        '<div class="modal-title" style="margin-bottom:12px">Seleccionar gráficos para el reporte</div>' +
         '<div style="display:flex;gap:8px;margin-bottom:12px">' +
           '<button class="btn btn-secondary" style="flex:1;font-size:11px;padding:6px" onclick="ReporteManager.seleccionarTodosGraficos()">Seleccionar todos</button>' +
           '<button class="btn btn-secondary" style="flex:1;font-size:11px;padding:6px" onclick="ReporteManager.deseleccionarTodosGraficos()">Deseleccionar todos</button>' +

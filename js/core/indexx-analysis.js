@@ -487,7 +487,7 @@ function _mostrarModalConfigTest(nombre, callback, existingConfig) {
   var modal = document.createElement('div'); modal.className = 'modal-overlay';
   modal.innerHTML =
     '<div class="modal-box" style="max-width:480px">' +
-      '<div class="modal-title">\u2699\uFE0F Configurar: ' + escapeHtml(nombre) + '</div>' +
+      '<div class="modal-title">Configurar: ' + escapeHtml(nombre) + '</div>' +
       _cfgDataCheckHTML(data, tipos, cfg) +
       headerInfo +
       modalContent +
@@ -672,7 +672,7 @@ function _mostrarModalParamConfig(nombre, callback, existingConfig) {
   var modal = document.createElement('div'); modal.className = 'modal-overlay';
   modal.innerHTML =
     '<div class="modal-box" style="max-width:480px">' +
-      '<div class="modal-title">\u2699\uFE0F Configurar par\u00E1metros: ' + escapeHtml(nombre) + '</div>' +
+      '<div class="modal-title">Configurar par\u00E1metros: ' + escapeHtml(nombre) + '</div>' +
       _cfgDataCheckHTML(data, tipos, cfg) +
       descHTML +
       colHTML +

@@ -689,3 +689,91 @@
         font-size: 0.90rem;
     }
 }
+
+/* ── Ola 1 (unslop): EDA dentro de la dirección grafito ───────── */
+.eda-dashboard {
+  --eda-bg-card: var(--surface-1);
+  --eda-bg-section: transparent;
+  --eda-bg-hover: var(--item-bg);
+  --eda-border: var(--border);
+  --eda-text: var(--text-primary);
+  --eda-text-secondary: var(--text-muted);
+  --eda-text-faint: var(--text-faint);
+  --eda-accent: var(--accent);
+  --eda-accent-hover: var(--accent-hover);
+  --eda-gradient: var(--accent-fill);
+  margin-top: 0;
+  border-radius: 12px;
+}
+.eda-header { padding: 14px 18px; background: transparent; }
+.eda-header-title { gap: 9px; font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.eda-header-title .eda-icon { width: 18px; height: 18px; color: var(--text-faint); }
+.eda-header-info { margin-top: 4px; font-size: 11.5px; color: var(--text-faint); }
+.eda-btn-export {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.eda-btn-export:hover { background: var(--item-bg); border-color: var(--border); color: var(--text-primary); }
+.eda-summary-kpi { padding: 14px 10px; }
+.eda-summary-kpi .eda-kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 500; }
+.eda-summary-kpi .eda-kpi-label {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-faint);
+}
+.eda-summary-kpi.eda-kpi-warn .eda-kpi-val { color: var(--danger); }
+.eda-summary-kpi.eda-kpi-ok .eda-kpi-val { color: var(--ok); }
+.eda-summary-kpi.eda-kpi-info .eda-kpi-val { color: var(--text-primary); }
+.eda-section-header { padding: 11px 18px; background: transparent; border-top: 1px solid var(--border); }
+.eda-section-header:hover { background: var(--item-bg); }
+.eda-section-title { font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.eda-section-icon .eda-icon { color: var(--text-faint); }
+.eda-section-badge {
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--item-bg);
+  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.eda-section-content { padding: 12px 18px; }
+.eda-stats-table { font-size: 11.5px; }
+.eda-stats-table th {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.eda-stats-table th:first-child { background: transparent; }
+.eda-stats-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.eda-stats-table td:first-child { background: transparent; font-family: inherit; font-weight: 500; }
+.eda-stats-table tr:hover td { background: var(--item-bg); }
+.eda-normality-card { padding: 12px 14px; border-width: 1px; border-color: var(--border); border-left-width: 3px; border-left-color: var(--border); background: transparent; }
+.eda-normality-card.eda-normal { border-color: var(--border); border-left-color: var(--ok); background: transparent; }
+.eda-normality-card.eda-not-normal { border-color: var(--border); border-left-color: var(--danger); background: transparent; }
+.eda-normality-col { font-size: 12px; font-weight: 600; }
+.eda-trigger-btn { background: var(--accent-fill); box-shadow: none; }
+.eda-trigger-btn:hover { background: var(--accent-fill-hover); box-shadow: none; }
+.eda-kpi-icon .eda-icon { color: var(--text-faint); }
+.anl-result-card .eda-header { padding: 10px 18px; }
+.anl-result-card .eda-header-title { display: none; }
+.eda-stats-table th { font-size: 11px; }
