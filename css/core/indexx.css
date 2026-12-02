@@ -446,11 +446,23 @@
   .active-sheet { color:var(--text-primary) !important; border-top:2px solid var(--accent) !important; }
 
   /* ── Barra inferior de hojas: pestañas + acción "Nueva hoja" ── */
-  .sheet-tab { display:flex; align-items:center; gap:5px; padding:6px 11px; font-size:11px; line-height:1; border-right:1px solid var(--border); cursor:pointer; color:var(--text-faint); white-space:nowrap; border-top:2px solid transparent; transition:background .12s,color .12s,border-color .12s; }
-  .sheet-tab:hover { background:var(--item-hover); color:var(--text-muted); }
-  .sheet-tab.active { color:var(--text-primary); border-top-color:var(--accent); background:rgba(47,129,247,.10); }
+  .sheet-tab { display:flex; align-items:center; gap:5px; height:38px; padding:0 10px; font-size:11px; line-height:1; border:0; border-radius:0; background:transparent; cursor:pointer; color:var(--text-faint); white-space:nowrap; position:relative; margin-top:-1px; transition:color .12s; }
+  .sheet-tab:hover { background:transparent; color:var(--text-muted); }
+  .sheet-tab.active { color:var(--text-primary); background:var(--item-bg); border:1px solid var(--border); border-top:0; border-radius:0 0 8px 8px; }
+  .sheet-tab.active::before { content:''; position:absolute; left:-8px; top:0; width:8px; height:8px; background:transparent; border-top-right-radius:8px; box-shadow:4px -4px 0 0 var(--card-bg); }
+  .sheet-tab.active::after { content:''; position:absolute; right:-8px; top:0; width:8px; height:8px; background:transparent; border-top-left-radius:8px; box-shadow:-4px -4px 0 0 var(--card-bg); }
   .sheet-tab-name { max-width:160px; overflow:hidden; text-overflow:ellipsis; }
   .sheet-footer-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; padding-left:8px; margin-right:12px; }
+  .sheet-footer { display:flex; align-items:stretch; justify-content:space-between; padding:0 14px; border-top:1px solid var(--border); flex-shrink:0; background:var(--card-bg); color:var(--text-muted); font-size:12px; }
+  .sheet-footer-main { display:flex; align-items:stretch; gap:0; flex:1; min-width:0; }
+  .sheet-tabs-scroll { flex:1; min-width:0; display:flex; gap:2px; align-items:stretch; overflow-x:auto; scrollbar-width:thin; }
+  .sheet-tabs-scroll:not(.is-overflowing) { overflow:visible; }
+  .tabbar.is-overflowing .tab.active { border-bottom:1px solid var(--border); border-radius:8px; box-shadow:none; }
+  .tabbar.is-overflowing .tab.active::before,
+  .tabbar.is-overflowing .tab.active::after { display:none; }
+  .sheet-tabs-scroll.is-overflowing .sheet-tab.active { margin-top:0; border-top:1px solid var(--border); border-radius:8px; }
+  .sheet-tabs-scroll.is-overflowing .sheet-tab.active::before,
+  .sheet-tabs-scroll.is-overflowing .sheet-tab.active::after { display:none; }
   .sheet-add-btn { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 13px; border-radius:8px; border:1px solid rgba(47,129,247,.5); background:rgba(47,129,247,.16); color:var(--accent-hover); font-family:inherit; font-size:11px; font-weight:700; letter-spacing:.2px; cursor:pointer; white-space:nowrap; transition:background .15s,border-color .15s,transform .15s; }
   .sheet-add-btn:hover { background:rgba(47,129,247,.3); border-color:var(--accent); transform:translateY(-1px); }
   .sheet-add-btn:active { transform:translateY(0); }
@@ -2287,28 +2299,48 @@ body > .sigma-notch:hover { height: 30px; background: var(--item-bg); color: var
 /* ── Pestañas ── */
 .tabbar {
   height: 38px;
+  padding: 0 8px;
+  gap: 2px;
   background: var(--bg-primary);
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
 }
+.tabbar:not(.is-overflowing) { overflow: visible; }
 .tabbar::-webkit-scrollbar { display: none; }
 .tab {
   height: 38px;
-  padding: 0 14px;
+  padding: 0 12px;
   border: 0;
-  border-right: 1px solid var(--border);
+  border-right: 0;
+  border-radius: 8px 8px 0 0;
   min-width: 0;
   max-width: 220px;
   gap: 6px;
   font-size: 12.5px;
-  color: var(--text-muted);
-  transition: background .15s ease, color .15s ease;
+  color: var(--text-faint);
+  background: transparent;
+  transition: color .15s ease;
 }
-.tab:hover { background: var(--item-bg); color: var(--text-primary); }
-.tab.active { background: var(--bg-secondary); color: var(--text-primary); }
-.tab.active::after { height: 1px; background: var(--accent); }
+.tab:hover { background: transparent; color: var(--text-muted); }
+.tab.active {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  box-shadow: 0 1px 0 0 var(--bg-panel);
+}
+.tab.active::before {
+  content: ''; position: absolute; left: -8px; bottom: 0; width: 8px; height: 8px;
+  background: transparent; border-bottom-right-radius: 8px;
+  box-shadow: 4px 4px 0 0 var(--bg-panel);
+}
+.tab.active::after {
+  content: ''; position: absolute; right: -8px; left: auto; bottom: 0; width: 8px; height: 8px;
+  background: transparent; border-bottom-left-radius: 8px;
+  box-shadow: -4px 4px 0 0 var(--bg-panel);
+}
 .tab-icon { display: none; }
 .tab-close { font-size: 13px; color: var(--text-faint); padding: 0 2px; border-radius: 4px; }
 .tab-close:hover { background: var(--item-bg); color: var(--text-muted); }
@@ -3033,3 +3065,8 @@ body > .sigma-notch:hover { height: 30px; background: var(--item-bg); color: var
 .modal-form-grid .modal-check,
 .modal-form-grid .modal-field-full { grid-column: 1 / -1; }
 @media (max-width: 720px) { .modal-form-grid { grid-template-columns: 1fr; } }
+
+/* En móvil, el resumen de filas/columnas deja lugar a las hojas */
+@media (max-width: 720px) {
+  .sheet-footer > div:last-child > span:first-child { display: none; }
+}

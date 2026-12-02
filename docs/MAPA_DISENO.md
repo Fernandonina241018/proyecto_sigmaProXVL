@@ -192,6 +192,7 @@ Estados iniciales: Trabajo solo "Hoja de Trabajo" colapsada; Reportes solo
 - **Análisis:** `.anl-result-summary` es un certificado de 4 celdas (n / p / α / decisión); `.anl-empty` reemplaza el emoji y el borde punteado. El EDA conserva su lógica y toma tokens desde `eda-dashboard.css`; el título interno se oculta dentro del resultado para no duplicar.
 - **Visualización:** `.viz-gallery-bar`; miniaturas SVG en `currentColor` (acento solo en la opción seleccionada); toolbar con acciones neutras y sin emoji.
 - **Reglas:** no renombrar IDs ni `data-*`; mantener ambos temas; no volver a introducir emoji en el shell; las descripciones de la nav se ocultan (siguen en el DOM para el tooltip del rail).
+- **Pestañas (2026-12-02):** la activa usa un notch (hombros cóncavos) y fondo grafito; las inactivas son planas. Sin acento azul. La tabbar y las hojas caen a pestaña redondeada plana cuando hay overflow (`is-overflowing`) para no perder el scroll horizontal.
 - **Pendiente:** olas 2–4 (Reportes/Firma, ML/Auditoría/Usuarios/Dispositivos, Auth/área/Validaciones).
 
 Cada fase va en commit propio y con `npx vitest run` + `backend npm test` verdes.
@@ -204,4 +205,5 @@ Cada fase va en commit propio y con `npx vitest run` + `backend npm test` verdes
 - **Perfil:** grafito, chips con dot (sin ✓/✕), sin host/sesión con emoji. `overflow:hidden` se conserva y el layout móvil se compacta para no recortar contenido.
 - **Bandeja de firmas:** mismas superficies/radios; métricas y tabs sin glow; un primario (Cerrar) y acciones neutras.
 - **Regla:** cualquier modal nuevo dentro de Estadística debe usar estas clases; no reintroducir emojis en títulos ni estilos inline de color.
+- **Pestañas (2026-12-02):** la activa usa un notch (hombros cóncavos) y fondo grafito; las inactivas son planas. Sin acento azul. La tabbar y las hojas caen a pestaña redondeada plana cuando hay overflow (`is-overflowing`) para no perder el scroll horizontal.
 - **Pendiente:** olas 2–4 (Reportes/Firma, ML/Auditoría/Usuarios/Dispositivos, Auth/área/Validaciones).
