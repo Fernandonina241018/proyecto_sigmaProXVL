@@ -115,7 +115,7 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 | `js/managers/UsuariosManager.js` | Modales crear/editar/reset/2FA al sistema; form en 2 columnas |
 | `js/core/indexx-analysis.js` | Títulos de configuración sin ⚙️ |
 
-**Verificación:** `npm test` **1315/1315**; `npm run preflight` OK con **18/18** E2E; capturas a 1440×900, 1024×768, 720×900 y 390×844 (perfil sin scroll). Rama `design/unslop-ola01`; PR pendiente de crear.
+**Verificación:** `npm test` **1315/1315**; `npm run preflight` OK con **18/18** E2E; capturas a 1440×900, 1024×768, 720×900 y 390×844 (perfil sin scroll). Rama `design/unslop-ola01`; PR **#434**.
 
 ### 2026-12-01 (375): Diseño — Ola 0/1 (unslop): shell grafito + Datos/Análisis/Visualización
 
