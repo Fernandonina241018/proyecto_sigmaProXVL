@@ -1,1 +1,1 @@
-{"v":"4accd04","t":"2026-12-03T01:32:49Z","m":"feat(trabajo): limitar datasets a 10 y 4 MB con FIFO (#446)","b":["Límite FIFO de 10 datasets importados y 4 MB; fallback de cuota al más antiguo; tests 1324/1324 y preflight 18/18 E2E."]}
+{"v":"a0b0c03","t":"2026-12-03T01:52:43Z","m":"fix(datos): ocultar tooltip de dataset al cambiar de hoja (#448)","b":["Tooltip de dataset oculto al re-renderizar y supresión de 250 ms; test de regresión. Tests 1326/1326, preflight 18/18 E2E."]}
