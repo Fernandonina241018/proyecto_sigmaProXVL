@@ -720,6 +720,53 @@ function _nombreHojaLibre(base) {
   return base + ' (' + n + ')';
 }
 
+// Límite de datasets importados en Hoja de Trabajo. Las hojas manuales y
+// Hoja1 no cuentan; el presupuesto se mide como bytes UTF-16 del JSON que se
+// guarda en localStorage (deja margen bajo la cuota típica de ~5 MB).
+var MAX_DATASET_SHEETS = 10;
+var MAX_DATASET_STORAGE_BYTES = 4 * 1024 * 1024;
+
+function _datasetSheetsCount() {
+  var n = 0;
+  for (var i = 0; i < trabajoSheets.length; i++) {
+    if (trabajoSheets[i] && trabajoSheets[i].sourceName) n++;
+  }
+  return n;
+}
+
+function _trabajoSheetsBytes() {
+  try { return JSON.stringify(trabajoSheets).length * 2; } catch (e) { return 0; }
+}
+
+// FIFO: elimina la dataset importada más antigua, nunca la hoja activa.
+function _evictOldestDatasetSheet() {
+  var active = trabajoSheets[trabajoActiveSheetIndex];
+  for (var i = 0; i < trabajoSheets.length; i++) {
+    var sh = trabajoSheets[i];
+    if (sh && sh.sourceName && sh !== active) {
+      trabajoSheets.splice(i, 1);
+      if (i < trabajoActiveSheetIndex) trabajoActiveSheetIndex--;
+      return sh;
+    }
+  }
+  return null;
+}
+
+function _trimDatasetSheets() {
+  var removed = [];
+  while (_datasetSheetsCount() > MAX_DATASET_SHEETS) {
+    var r = _evictOldestDatasetSheet();
+    if (!r) break;
+    removed.push(r.name);
+  }
+  while (_trabajoSheetsBytes() > MAX_DATASET_STORAGE_BYTES) {
+    var r2 = _evictOldestDatasetSheet();
+    if (!r2) break;
+    removed.push(r2.name);
+  }
+  return { removed: removed, bytes: _trabajoSheetsBytes(), over: _trabajoSheetsBytes() > MAX_DATASET_STORAGE_BYTES };
+}
+
 // ¿La hoja nació de un envío de este dataset? Acepta "base" y "base (2)",
 // "base (3)"… para que un segundo envío idéntico reutilice la hoja y no
 // siga creando sufijos.
@@ -767,6 +814,13 @@ function sendToTrabajo() {
   trabajoActiveCell = {row:0,col:0};
   trabajoPage = 0;
   if (typeof invalidarAnalisisPorCambioDeFoco === 'function') invalidarAnalisisPorCambioDeFoco();
+  var _trim = _trimDatasetSheets();
+  if (_trim.removed.length) {
+    showToast('⚠️ Se eliminó ' + (_trim.removed.length === 1 ? 'la hoja "' + _trim.removed[0] + '"' : _trim.removed.length + ' hojas antiguas') + ' para liberar espacio.', true);
+  }
+  if (_trim.over) {
+    showToast('⚠️ Las hojas superan el límite de 4 MB; puede que no se restauren al recargar.', true);
+  }
   _persistAllData();
   // _persistAllData puede descartar hojas al quedarse sin cuota. Si la recién
   // enviada fue la descartada, se conserva en memoria para no perder el envío
