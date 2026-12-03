@@ -1392,6 +1392,8 @@ _PAGES.forEach(function(p) {
 function loadPage(name, _retry) {
   if (typeof hideColStatsForRender === 'function') hideColStatsForRender();
   else if (typeof hideColStats === 'function') hideColStats();
+  if (typeof hideDatasetPreviewForRender === 'function') hideDatasetPreviewForRender();
+  else if (typeof hideDatasetPreview === 'function') hideDatasetPreview();
   try {
   if (name !== 'login' && typeof _getAllowedPages === 'function') {
     var allowed = _getAllowedPages();

@@ -31,6 +31,7 @@ function loadDatosHarness() {
     '<span class="lk" id="borrarTodo" role="button" tabindex="0" data-act="borrar-todo"><span>Borrar todo</span></span>' +
     '<div id="listaRec"></div>' +
     '</div>' +
+    '<div class="dataset-preview-tooltip" id="datasetTooltipEl"></div>' +
     '<button id="btnSendToTrabajo"></button>' +
     '<button id="btnFilterRows"></button>' +
     '<button id="btnExport"></button>';
@@ -269,4 +270,26 @@ describe('Panel datos F1: sync de estado', () => {
     expect(fila.classList.contains('dis')).toBe(false);
     expect(fila.tabIndex).toBe(0);
   });
+
+describe('tooltip de dataset al cambiar de página', () => {
+  test('renderRecentFiles lo oculta y suprime el reingreso inmediato', () => {
+    const { sandbox, document } = loadDatosHarness();
+    sandbox.datosRecentFiles = [{ name: 'x.csv', headers: ['A'], rows: [['1']], totalRows: 1 }];
+    sandbox.__evt = { target: { getBoundingClientRect: () => ({ right: 20, top: 20, left: 0 }) } };
+    vm.runInContext('showDatasetPreview(__evt, 0)', sandbox);
+    const tt = document.getElementById('datasetTooltipEl');
+    expect(tt.classList.contains('visible')).toBe(true);
+    vm.runInContext('renderRecentFiles()', sandbox);
+    expect(tt.classList.contains('visible')).toBe(false);
+    vm.runInContext('showDatasetPreview(__evt, 0)', sandbox);
+    expect(tt.classList.contains('visible')).toBe(false);
+  });
+
+  test('loadPage oculta el tooltip de dataset antes de re-renderizar', () => {
+    const ui = readFileSync(join(core, 'indexx-ui.js'), 'utf-8');
+    const start = ui.indexOf('function loadPage(');
+    expect(start).toBeGreaterThan(-1);
+    expect(ui.slice(start, start + 800)).toContain('hideDatasetPreviewForRender()');
+  });
+});
 });

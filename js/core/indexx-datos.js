@@ -617,6 +617,7 @@ function clearRecentFiles(skipConfirm) {
 }
 // F3 — render al formato .rr del diseño (con sprite, sin emoji).
 function renderRecentFiles() {
+  hideDatasetPreviewForRender();
   var container = document.getElementById('listaRec');
   if (!container) return;
   if (!datosRecentFiles.length) {
@@ -659,7 +660,9 @@ function indiceReciente(name) {
 }
 
 var _tooltipEl = document.getElementById('datasetTooltipEl');
+var _datasetPreviewSuppressUntil = 0;
 function showDatasetPreview(event, index) {
+  if (Date.now() < _datasetPreviewSuppressUntil) return;
   var file = datosRecentFiles[index];
   if (!file || !file.headers || !file.rows || !file.rows.length) return;
   var rows = file.rows.slice(0, 8);
@@ -676,7 +679,14 @@ function showDatasetPreview(event, index) {
   _tooltipEl.style.left = Math.max(10, left) + 'px'; _tooltipEl.style.top = Math.max(10, top) + 'px';
   _tooltipEl.classList.add('visible');
 }
-function hideDatasetPreview() { _tooltipEl.classList.remove('visible'); }
+function hideDatasetPreview() { if (_tooltipEl) _tooltipEl.classList.remove('visible'); }
+// Mismo patrón que el tooltip de columnas: al re-renderizar la página, el
+// mouseout del elemento eliminado puede no llegar y el nuevo elemento bajo el
+// mouse puede reabrir el tooltip. Se oculta y se ignora ese primer reingreso.
+function hideDatasetPreviewForRender() {
+  _datasetPreviewSuppressUntil = Date.now() + 250;
+  hideDatasetPreview();
+}
 
 function loadRecentFile(index) {
   var file = datosRecentFiles[index];
