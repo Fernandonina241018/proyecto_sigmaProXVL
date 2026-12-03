@@ -129,4 +129,47 @@ describe('sendToTrabajo', () => {
     expect(h.getPage()).toBe(null);
     expect(h.toasts.some((t) => t.includes('No hay datos para enviar'))).toBe(true);
   });
+
+  test('máximo 10 datasets: elimina el más antiguo y conserva el activo', () => {
+    const h = loadSendHarness();
+    for (let i = 1; i <= 11; i++) {
+      seed(h, `d${i}.csv`, [[String(i), 'x']]);
+      h.send();
+    }
+    const names = h.sandbox.trabajoSheets.map((s) => s.name);
+    expect(names).toContain('Hoja1');
+    expect(names).toContain('d11');
+    expect(names).not.toContain('d1');
+    expect(names.filter((n) => /^d\d+$/.test(n))).toHaveLength(10);
+    expect(h.sandbox.trabajoActiveSheetIndex).toBe(10);
+    expect(h.toasts.some((t) => t.includes('d1') && t.includes('liberar'))).toBe(true);
+  });
+
+  test('las hojas manuales no cuentan para el tope y no se borran', () => {
+    const h = loadSendHarness();
+    h.sandbox.trabajoSheets.push({ name: 'Manual', headers: ['X'], rows: [['1']], locked: false });
+    for (let i = 1; i <= 11; i++) {
+      seed(h, `m${i}.csv`, [[String(i), 'x']]);
+      h.send();
+    }
+    const names = h.sandbox.trabajoSheets.map((s) => s.name);
+    expect(names).toContain('Manual');
+    expect(names).toContain('Hoja1');
+    expect(names).not.toContain('m1');
+    expect(names.filter((n) => /^m\d+$/.test(n))).toHaveLength(10);
+  });
+
+  test('el presupuesto de 4 MB expulsa la dataset más antigua', () => {
+    const h = loadSendHarness();
+    const big = 'x'.repeat(2 * 1024 * 1024 + 100);
+    seed(h, 'big.csv', [[big, '1']]);
+    h.send();
+    expect(h.sandbox.trabajoSheets.some((s) => s.name === 'big')).toBe(true);
+    expect(h.toasts.some((t) => t.includes('4 MB'))).toBe(true);
+
+    seed(h, 'small.csv', [['1', '2']]);
+    h.send();
+    expect(h.sandbox.trabajoSheets.some((s) => s.name === 'big')).toBe(false);
+    expect(h.sandbox.trabajoSheets.some((s) => s.name === 'small')).toBe(true);
+  });
 });

@@ -90,6 +90,26 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-02 (381): Trabajo — límite FIFO de 10 datasets y 4 MB
+
+**Qué:** se limita la acumulación de datasets importados en Hoja de Trabajo para no llenar `localStorage`:
+
+- **Máximo 10 datasets importados** (`sourceName`). Las hojas manuales y `Hoja1` no cuentan ni se borran.
+- **Presupuesto de 4 MB** medido como UTF-16 (`JSON.stringify(trabajoSheets).length * 2`), conservador frente a la cuota típica de ~5 MB.
+- Al superar cualquiera de los dos límites, `sendToTrabajo()` elimina la dataset importada **más antigua no activa** (FIFO) y avisa. La dataset recién enviada y la activa quedan protegidas.
+- Si una única dataset supera los 4 MB, se conserva en memoria y se avisa que no se restaurará al recargar.
+- **Fallback de cuota:** `_persistAllData()` ahora detecta `StorageScope.sSet() === false` (antes lo ignoraba) y, en el paso 3, elimina la dataset más antigua en lugar de la más nueva.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `js/core/indexx-datos.js:726-817` | Constantes, `_trimDatasetSheets()`, FIFO y llamada en `sendToTrabajo()` |
+| `js/core/indexx-globals.js:80-115` | Detección de cuota y fallback al dataset más antiguo |
+| `tests/datos-send.test.js` | Tope de 10, hojas manuales y presupuesto de 4 MB |
+| `tests/persist.test.js` | Fallback FIFO ante `QuotaExceededError` |
+
+**Verificación:** Playwright con 11 envíos reales → `d1` eliminado, 10 datasets + `Hoja1`, activo `d11`, persistido en localStorage; sin errores de consola. `npm test` **1324/1324**; `npm run preflight` OK con **18/18** E2E.
+
 ### 2026-12-02 (380): Trabajo — el tooltip de columna no sobrevive al cambio de hoja
 
 **Problema:** el tooltip de estadísticas de columna (`#colStatsTooltip`) es un elemento fijo global. Al cambiar de hoja se re-renderiza la tabla y el `<th>` que tenía el `mouseleave` desaparece; el tooltip quedaba visible con los datos de la hoja anterior sobre las demás hojas.

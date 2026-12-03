@@ -75,7 +75,14 @@ function _persistAllData() {
   var SS = _storageScope();
   while (quotaStep < maxSteps) {
     try {
-      SS.sSet('sigmaPro_trabajoSheets', JSON.stringify(trabajoSheets));
+      // StorageScope.sSet devuelve false cuando localStorage lanza quota;
+      // sin este chequeo el fallback progresivo nunca se activaba.
+      var sheetsSaved = SS.sSet('sigmaPro_trabajoSheets', JSON.stringify(trabajoSheets));
+      if (sheetsSaved === false) {
+        var quotaErr = new Error('QuotaExceededError');
+        quotaErr.name = 'QuotaExceededError';
+        throw quotaErr;
+      }
       SS.sSet('sigmaPro_trabajoLimits', JSON.stringify({ limits: trabajoLimits, mode: trabajoLimitsMode }));
       // FIX: Remover datosCurrentData de localStorage para evitar duplicación con 19K+ filas
       // datosCurrentData ya está incluido en trabajoSheets, guardarla por separado era redundante
@@ -103,9 +110,9 @@ function _persistAllData() {
         SS.sRemove('sigmaPro_datosCurrentData');
         SS.sRemove('sigmaPro_datosSourceType');
       } else if (quotaStep === 3) {
-        if (trabajoSheets && trabajoSheets.length > 1) {
-          var removed = trabajoSheets.pop();
-          showToast('⚠️ Cuota de almacenamiento excedida. Se eliminó la hoja "' + removed.name + '" para liberar espacio.', true);
+        var removed = (typeof _evictOldestDatasetSheet === 'function') ? _evictOldestDatasetSheet() : null;
+        if (removed) {
+          showToast('⚠️ Cuota de almacenamiento excedida. Se eliminó el dataset más antiguo "' + removed.name + '" para liberar espacio.', true);
         }
       }
     }

@@ -71,4 +71,36 @@ describe('_undoLimitForCells (undo adaptativo)', () => {
     expect(vm.runInContext('_undoLimitForCells(200001)', sandbox)).toBe(8);
     expect(vm.runInContext('_undoLimitForCells(1000000)', sandbox)).toBe(8);
   });
+
+describe('_persistAllData — fallback de cuota FIFO', () => {
+  test('si la cuota falla, delega en el evictor de la dataset más antigua', () => {
+    const { sandbox } = loadGlobalsHarness();
+    vm.runInContext(`trabajoSheets = [
+      {name:'Hoja1', headers:['A'], rows:[['']], locked:false},
+      {name:'old', sourceName:'old', headers:['A'], rows:[['1']], locked:true},
+      {name:'new', sourceName:'new', headers:['A'], rows:[['2']], locked:true}
+    ];`, sandbox);
+    vm.runInContext(`function _evictOldestDatasetSheet() {
+      var i = trabajoSheets.findIndex(function (sh) { return sh && sh.sourceName && sh.name === 'old'; });
+      if (i < 0) return null;
+      return trabajoSheets.splice(i, 1)[0];
+    }`, sandbox);
+    let attempts = 0;
+    const originalSet = sandbox.localStorage.setItem;
+    sandbox.localStorage.setItem = (k, v) => {
+      if (k === 'sigmaPro_trabajoSheets' && attempts++ < 3) {
+        const e = new Error('quota');
+        e.name = 'QuotaExceededError';
+        throw e;
+      }
+      originalSet(k, v);
+    };
+    sandbox.showToast = () => {};
+    vm.runInContext('_persistAllData()', sandbox);
+    const names = sandbox.trabajoSheets.map((s) => s.name);
+    expect(names).toContain('new');
+    expect(names).not.toContain('old');
+    expect(names).toContain('Hoja1');
+  });
+});
 });
