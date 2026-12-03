@@ -1,1 +1,1 @@
-{"v":"2b0cbb9","t":"2026-12-03T01:01:54Z","m":"fix(trabajo): ocultar tooltip de columna al cambiar de hoja (#444)","b":["El tooltip de columna queda oculto al re-renderizar la hoja y no se reabre por el mouseenter del nuevo th; test de regresión. Tests 1320/1320, preflight 18/18 E2E."]}
+{"v":"4accd04","t":"2026-12-03T01:32:49Z","m":"feat(trabajo): limitar datasets a 10 y 4 MB con FIFO (#446)","b":["Límite FIFO de 10 datasets importados y 4 MB; fallback de cuota al más antiguo; tests 1324/1324 y preflight 18/18 E2E."]}
