@@ -220,7 +220,9 @@ function getCFClass(val, colIdx) {
 // ════════════════════════════════════════════════════════════════
 // TRABAJO — COLUMN STATS TOOLTIP
 // ════════════════════════════════════════════════════════════════
+var _colStatsSuppressUntil = 0;
 function showColStats(event, colIdx) {
+  if (Date.now() < _colStatsSuppressUntil) return;
   var sheet = getCurrentSheet();
   if (!sheet) return;
   var vals = sheet.rows.map(function(r){ return r[colIdx]; });
@@ -249,6 +251,12 @@ function showColStats(event, colIdx) {
 }
 function hideColStats() {
   document.getElementById('colStatsTooltip').classList.remove('visible');
+}
+// Al re-renderizar la hoja, el nuevo th bajo el mouse puede disparar
+// mouseenter y reabrir el tooltip. Se oculta y se ignora ese primer enter.
+function hideColStatsForRender() {
+  _colStatsSuppressUntil = Date.now() + 250;
+  hideColStats();
 }
 function getColumnType(colIdx) {
   var sheet = getCurrentSheet();

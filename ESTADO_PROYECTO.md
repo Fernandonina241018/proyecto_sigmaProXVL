@@ -90,6 +90,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-02 (380): Trabajo — el tooltip de columna no sobrevive al cambio de hoja
+
+**Problema:** el tooltip de estadísticas de columna (`#colStatsTooltip`) es un elemento fijo global. Al cambiar de hoja se re-renderiza la tabla y el `<th>` que tenía el `mouseleave` desaparece; el tooltip quedaba visible con los datos de la hoja anterior sobre las demás hojas.
+
+**Fix:** `loadPage()` llama a `hideColStatsForRender()` antes de re-renderizar. Esa función oculta el tooltip y suprime `showColStats()` durante 250 ms para que el `mouseenter` del nuevo `<th>` bajo el mouse no lo reabra. Después del cambio de hoja, al mover el mouse a otro encabezado vuelve a mostrarse con los datos correctos.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `js/core/indexx-ui.js:1393` | `loadPage()` oculta el tooltip antes del render |
+| `js/core/indexx-trabajo.js:224-262` | Supresión de 250 ms + `hideColStatsForRender()` |
+| `tests/trabajo-tooltip.test.js` | Regresión: loadPage oculta y show/hide mantiene el contrato |
+
+**Verificación:** Playwright: hover en Columna4 → cambio a hoja de 2 y 4 columnas → tooltip oculto; hover posterior en otro encabezado → tooltip con datos nuevos. `npm test` **1320/1320**; `npm run preflight` OK con **18/18** E2E.
+
 ### 2026-12-02 (379): Diseño — pestañas con notch, inactivas planas y sin azul
 
 **Qué:** las pestañas superiores de páginas y las hojas de Trabajo ahora marcan la activa con un efecto notch (hombros cóncavos), dejan las inactivas planas y eliminan el tinte/línea azul. En la barra de hojas el notch apunta hacia arriba y la activa se funde con la grilla; en la barra superior apunta hacia abajo.
