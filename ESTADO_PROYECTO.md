@@ -90,6 +90,24 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-02 (382): Datos — el tooltip de dataset no sobrevive al cambio de hoja
+
+**Problema:** el preview flotante de un dataset reciente (`#datasetTooltipEl`) es un elemento fijo global. Al cambiar de hoja/página se re-renderiza el panel, el `mouseout` del elemento eliminado puede no llegar y el tooltip quedaba visible sobre la otra hoja.
+
+**Fix:** se reutiliza el patrón del tooltip de columnas:
+- `loadPage()` llama a `hideDatasetPreviewForRender()` antes de re-renderizar.
+- `renderRecentFiles()` también lo oculta al reconstruir la lista.
+- La función oculta el tooltip y suprime `showDatasetPreview()` durante 250 ms para que el nuevo elemento bajo el mouse no lo reabra. Al volver a Datos y mover el mouse, el preview funciona normal.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `js/core/indexx-datos.js:620,663-687` | Ocultar/suprimir en render y en la lista de recientes |
+| `js/core/indexx-ui.js:1395` | `loadPage()` oculta el tooltip de dataset |
+| `tests/datos-panel.test.js` | Pruebas de ocultado y reingreso suprimido |
+
+**Verificación:** Playwright: hover en dataset reciente → cambio a Hoja de Trabajo → tooltip oculto; volver a Datos y hover → preview visible. `npm test` **1326/1326**; `npm run preflight` OK con **18/18** E2E.
+
 ### 2026-12-02 (381): Trabajo — límite FIFO de 10 datasets y 4 MB
 
 **Qué:** se limita la acumulación de datasets importados en Hoja de Trabajo para no llenar `localStorage`:
