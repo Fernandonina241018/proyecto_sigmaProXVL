@@ -90,6 +90,17 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-03 (387): Análisis Mac — scope por tokens de panel
+
+**Qué:** la regla `#panelAnalisis *` no vencía al `font-family: var(--font-body) !important` global de `.app *`. Se reemplazó por tokens en los paneles de Análisis:
+- `#paneLeft:has(#panelAnalisis)` y `#paneRight:has(#analisis-content-wrapper)` setean `--font-body`, `--font-display` y `--font-mono` a `var(--font-mac)`.
+- Así el título del panel y todo el contenido heredan Mac; el resto del sistema conserva IBM Plex Sans.
+- El login sigue usando `--av2-font: var(--font-mac)`.
+
+**Archivos:** `css/core/indexx.css`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** Playwright dentro del DOM real: login, títulos izquierdo/derecho, paneles e hijos computan Mac (BlinkMacSystemFont/SF Pro); `.titlebar` sigue con IBM Plex Sans. `npm run preflight` OK (vitest **1327**, backend **154**, E2E **18**).
+
 ### 2026-12-03 (386): Tipografía Mac en login y Análisis estadístico
 
 **Qué:** se agregó el token `--font-mac` (`-apple-system`, SF Pro Text/Display, Helvetica) y se aplicó solo a:

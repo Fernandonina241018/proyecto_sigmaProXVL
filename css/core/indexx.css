@@ -1680,11 +1680,11 @@ details.gl > .gl-body{padding:0 14px 14px}
 /* ── Análisis: panel (F1) y resultados (F2) ───────────────────
    Todo con scope propio (.anl-*): no altera reglas globales. */
 /* Login y Análisis estadístico usan la pila Mac; el resto conserva sus tokens. */
-#panelAnalisis,
-#panelAnalisis *,
-#analisis-content-wrapper,
-#analisis-content-wrapper * {
-  font-family: var(--font-mac);
+#paneLeft:has(#panelAnalisis),
+#paneRight:has(#analisis-content-wrapper) {
+  --font-body: var(--font-mac);
+  --font-display: var(--font-mac);
+  --font-mono: var(--font-mac);
 }
 
 .anl-panel .side-card.grow{flex:1;min-height:0;display:flex;flex-direction:column}
