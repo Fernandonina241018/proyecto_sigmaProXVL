@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-03 (384): Login claro — autofill y elementos negros
+
+**Problema:** al escribir/autocompletar la contraseña, el navegador pinta un fondo opaco en el input y tapaba la etiqueta `CONTRASEÑA` y el candado; en tema claro solo quedaban visibles los puntos y el ojo.
+
+**Fix:** en `css/core/auth-v2.css`:
+- `label` y `.f-ic` con `z-index:2` para quedar por encima del fondo del input.
+- Reglas `input:-webkit-autofill` que reemplazan el fondo por `--surface-2`/`--surface-3` y el texto por `var(--text)`.
+- En tema claro, `label`, candado y ojo usan `var(--text-primary)` (negro).
+- El hover del ojo ya no usa `#fff` fijo; usa el token del tema.
+
+**Verificación:** Playwright con fondo de autofill simulado: etiqueta, candado y ojo en `rgb(28,31,34)`, visibles sobre el campo; captura revisada. `npm run preflight` OK (vitest **1327**, backend **154**, E2E **18**).
+
+**Pendiente:** no hay E2E permanente que fuerce el autofill real del navegador; se validó con autofill simulado.
+
 ### 2026-12-03 (383): Punto final normalizado en los seis bancos
 
 **Qué:** se diagnosticaron **10.492 líneas** de ensayo sin punto final (procedimientos y entregables; 1 criterio). Se normaliza en `scripts/extraer-banco.mjs`: cada línea separada por `<br>` recibe punto final salvo encabezados que terminan en `:`/`;`, listas solas (`a)`, `-`), URLs y signos `?`/`!`/`…`.

@@ -371,7 +371,7 @@
 #auth-overlay.auth-v2 .remembered.entering{animation:av2-remIn .34s ease-out}
 @keyframes av2-remIn{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}
 #auth-overlay.auth-v2 .field.stacked label{
-  position:absolute;left:40px;top:7px;margin:0;pointer-events:none;
+  position:absolute;left:40px;top:7px;margin:0;pointer-events:none;z-index:2;
   font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);
 }
 #auth-overlay.auth-v2 .field.stacked:focus-within label{color:var(--accent)}
@@ -384,7 +384,20 @@
 #auth-overlay.auth-v2 .field.stacked input:focus{background:transparent;border:0;box-shadow:none}
 #auth-overlay.auth-v2 .field.stacked input:focus-visible{outline:none}
 #auth-overlay.auth-v2 .field.stacked input[aria-invalid=true]{border:0;box-shadow:none}
-#auth-overlay.auth-v2 .field.stacked .f-ic{position:absolute;left:13px;top:18px;color:var(--text-faint);pointer-events:none}
+/* Autofill del navegador: el fondo opaco tapaba la etiqueta y el candado.
+   Se eleva el label/icono (z-index) y se reemplaza el fondo por el surface. */
+#auth-overlay.auth-v2 .field.stacked input:-webkit-autofill,
+#auth-overlay.auth-v2 .field.stacked input:-webkit-autofill:hover,
+#auth-overlay.auth-v2 .field.stacked input:-webkit-autofill:focus{
+  -webkit-box-shadow:0 0 0 1000px var(--surface-2) inset;
+  -webkit-text-fill-color:var(--text);
+  caret-color:var(--text);
+  transition:background-color 9999s ease-out 0s;
+}
+#auth-overlay.auth-v2 .field.stacked:focus-within input:-webkit-autofill{
+  -webkit-box-shadow:0 0 0 1000px var(--surface-3) inset;
+}
+#auth-overlay.auth-v2 .field.stacked .f-ic{position:absolute;left:13px;top:18px;z-index:2;color:var(--text-faint);pointer-events:none}
 #auth-overlay.auth-v2 .field.stacked:focus-within .f-ic{color:var(--accent)}
 #auth-overlay.auth-v2 .field.stacked.pw input{padding-right:46px}
 #auth-overlay.auth-v2 .field.stacked .eye{top:9px;right:6px;width:36px;height:36px}
@@ -868,3 +881,18 @@
 }
 .auth-warn-btn:hover { filter: brightness(1.08); }
 #auth-overlay.auth-v2 .auth-field .auth-error { margin-top: 10px; }
+
+/* Tema claro: label, candado y ojo en negro para que se lean sobre el surface. */
+[data-theme="light"] #auth-overlay.auth-v2 .field.stacked label,
+[data-theme="light"] #auth-overlay.auth-v2 .field.stacked .f-ic,
+[data-theme="light"] #auth-overlay.auth-v2 .field.stacked .eye {
+  color: var(--text-primary);
+}
+[data-theme="light"] #auth-overlay.auth-v2 .field.stacked:focus-within label,
+[data-theme="light"] #auth-overlay.auth-v2 .field.stacked:focus-within .f-ic {
+  color: var(--text-primary);
+}
+[data-theme="light"] #auth-overlay.auth-v2 .field.stacked .eye:hover {
+  color: var(--text-primary);
+  background: var(--surface-2);
+}
