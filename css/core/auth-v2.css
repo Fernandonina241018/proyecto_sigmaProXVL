@@ -27,6 +27,7 @@
   --border-color: var(--border);
   --bg-panel: var(--surface-1);
   --bg-card: var(--bg-primary);
+  --av2-font: var(--font-mac);
 }
 
 
@@ -42,7 +43,7 @@
 #auth-overlay.auth-v2,#auth-overlay.auth-v2{min-height:100%}
 #auth-overlay.auth-v2{
   margin:0;min-height:100vh;min-height:100dvh;color:var(--text);
-  font:14px/1.5 var(--font-body);
+  font:14px/1.5 var(--av2-font);
   background:
     radial-gradient(ellipse at 16% 10%,var(--bg-accent) 0,transparent 38%),
     radial-gradient(ellipse at 88% 90%,var(--surface-2) 0,transparent 40%),
@@ -564,7 +565,7 @@
   transform: none;
   display: block;
   margin-bottom: 7px;
-  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-family: var(--av2-font);
   font-size: 10.5px;
   font-weight: 400;
   letter-spacing: 0.06em;
@@ -583,7 +584,7 @@
   padding: 0 4px;
   background: transparent;
   color: var(--av2-text-2);
-  font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--av2-font);
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: normal;
@@ -600,7 +601,7 @@
   padding: 0 4px;
   background: var(--av2-surface);
   color: var(--av2-accent);
-  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-family: var(--av2-font);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.8px;
@@ -635,7 +636,7 @@
   border-radius: 8px;
   outline: none;
   color: var(--av2-text-1);
-  font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--av2-font);
   font-size: 14px;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -772,7 +773,7 @@
   border: none;
   border-radius: 8px;
   color: #fff;
-  font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--av2-font);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: normal;
@@ -840,7 +841,7 @@
   border: 1px solid var(--av2-border);
   border-radius: 8px;
   color: var(--av2-text-2);
-  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-family: var(--av2-font);
   font-size: 0.85rem;
   line-height: 2;
 }
