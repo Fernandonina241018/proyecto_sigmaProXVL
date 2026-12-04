@@ -17,7 +17,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar el sistema, sus componentes, interfaces y proveedores<br>\n  2) Clasificar cada componente como Cat 1, 3, 4 o 5 y registrar la justificación<br>\n  3) Evaluar el impacto en seguridad del paciente, calidad del producto y integridad de datos<br>\n  4) Definir la criticidad y el nivel de rigor de validación proporcional al riesgo<br>\n  5) Aprobar el inventario y la clasificación con el responsable técnico"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar el sistema, sus componentes, interfaces y proveedores.<br>\n  2) Clasificar cada componente como Cat 1, 3, 4 o 5 y registrar la justificación.<br>\n  3) Evaluar el impacto en seguridad del paciente, calidad del producto y integridad de datos.<br>\n  4) Definir la criticidad y el nivel de rigor de validación proporcional al riesgo.<br>\n  5) Aprobar el inventario y la clasificación con el responsable técnico."
      },
      {
       "et": "Criterio de aceptación",
@@ -25,7 +25,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario y clasificación GAMP<br>\n  - Matriz de criticidad y justificación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario y clasificación GAMP.<br>\n  - Matriz de criticidad y justificación."
      },
      {
       "et": "Referencia",
@@ -47,7 +47,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Relevar los requisitos funcionales, de datos, seguridad, interfaces y desempeño<br>\n  2) Asignar identificador único y prioridad a cada requisito<br>\n  3) Definir criterios de aceptación medibles y verificables para cada requisito<br>\n  4) Identificar requisitos regulados y su impacto en Part 11/Annex 11<br>\n  5) Aprobar la URS con el process owner y calidad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Relevar los requisitos funcionales, de datos, seguridad, interfaces y desempeño.<br>\n  2) Asignar identificador único y prioridad a cada requisito.<br>\n  3) Definir criterios de aceptación medibles y verificables para cada requisito.<br>\n  4) Identificar requisitos regulados y su impacto en Part 11/Annex 11.<br>\n  5) Aprobar la URS con el process owner y calidad."
      },
      {
       "et": "Criterio de aceptación",
@@ -55,7 +55,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - URS aprobada<br>\n  - Matriz de criterios de aceptación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - URS aprobada.<br>\n  - Matriz de criterios de aceptación."
      },
      {
       "et": "Referencia",
@@ -77,7 +77,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar funciones, datos e interfaces que impactan en GxP<br>\n  2) Evaluar severidad, probabilidad y detectabilidad con el método aprobado<br>\n  3) Definir controles técnicos y de proceso para cada riesgo<br>\n  4) Trazar cada control a una prueba o evidencia<br>\n  5) Aprobar el riesgo residual y su aceptación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar funciones, datos e interfaces que impactan en GxP.<br>\n  2) Evaluar severidad, probabilidad y detectabilidad con el método aprobado.<br>\n  3) Definir controles técnicos y de proceso para cada riesgo.<br>\n  4) Trazar cada control a una prueba o evidencia.<br>\n  5) Aprobar el riesgo residual y su aceptación."
      },
      {
       "et": "Criterio de aceptación",
@@ -85,7 +85,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Evaluación de riesgo<br>\n  - Matriz de controles y pruebas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Evaluación de riesgo.<br>\n  - Matriz de controles y pruebas."
      },
      {
       "et": "Referencia",
@@ -107,7 +107,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el sistema de calidad, certificaciones y proceso de desarrollo<br>\n  2) Revisar seguridad, soporte, SLA, gestión de versiones y avisos<br>\n  3) Para desarrollo interno, revisar el SDLC, revisión de código y pruebas<br>\n  4) Registrar brechas y controles compensatorios<br>\n  5) Aprobar la evaluación y el nivel de auditoría"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el sistema de calidad, certificaciones y proceso de desarrollo.<br>\n  2) Revisar seguridad, soporte, SLA, gestión de versiones y avisos.<br>\n  3) Para desarrollo interno, revisar el SDLC, revisión de código y pruebas.<br>\n  4) Registrar brechas y controles compensatorios.<br>\n  5) Aprobar la evaluación y el nivel de auditoría."
      },
      {
       "et": "Criterio de aceptación",
@@ -115,7 +115,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Cuestionario o auditoría de proveedor<br>\n  - Evidencia del proceso de desarrollo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Cuestionario o auditoría de proveedor.<br>\n  - Evidencia del proceso de desarrollo."
      },
      {
       "et": "Referencia",
@@ -137,7 +137,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Elaborar la especificación funcional a partir de la URS<br>\n  2) Elaborar la especificación de diseño para componentes Cat 4/5<br>\n  3) Documentar reglas de negocio, cálculos, datos e interfaces<br>\n  4) Revisar y aprobar con los responsables funcionales y técnicos<br>\n  5) Registrar decisiones de diseño y desviaciones"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Elaborar la especificación funcional a partir de la URS.<br>\n  2) Elaborar la especificación de diseño para componentes Cat 4/5.<br>\n  3) Documentar reglas de negocio, cálculos, datos e interfaces.<br>\n  4) Revisar y aprobar con los responsables funcionales y técnicos.<br>\n  5) Registrar decisiones de diseño y desviaciones."
      },
      {
       "et": "Criterio de aceptación",
@@ -145,7 +145,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Especificación funcional<br>\n  - Especificación de diseño"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Especificación funcional.<br>\n  - Especificación de diseño."
      },
      {
       "et": "Referencia",
@@ -167,7 +167,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Construir la matriz URS → FS → DS → prueba<br>\n  2) Identificar requisitos sin especificación o pruebas sin requisito<br>\n  3) Registrar brechas y cerrarlas antes de configurar o desarrollar<br>\n  4) Verificar la cobertura de requisitos regulados y críticos<br>\n  5) Aprobar la matriz con el responsable técnico"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Construir la matriz URS → FS → DS → prueba.<br>\n  2) Identificar requisitos sin especificación o pruebas sin requisito.<br>\n  3) Registrar brechas y cerrarlas antes de configurar o desarrollar.<br>\n  4) Verificar la cobertura de requisitos regulados y críticos.<br>\n  5) Aprobar la matriz con el responsable técnico."
      },
      {
       "et": "Criterio de aceptación",
@@ -175,7 +175,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de trazabilidad<br>\n  - Lista de brechas y cierre"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de trazabilidad.<br>\n  - Lista de brechas y cierre."
      },
      {
       "et": "Referencia",
@@ -197,7 +197,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir alcance, fases y criterios de entrada/salida<br>\n  2) Definir estrategia de pruebas por riesgo y categoría<br>\n  3) Asignar roles, responsabilidades y aprobadores<br>\n  4) Definir manejo de desviaciones, cambios y evidencia<br>\n  5) Aprobar el plan antes de la ejecución"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir alcance, fases y criterios de entrada/salida.<br>\n  2) Definir estrategia de pruebas por riesgo y categoría.<br>\n  3) Asignar roles, responsabilidades y aprobadores.<br>\n  4) Definir manejo de desviaciones, cambios y evidencia.<br>\n  5) Aprobar el plan antes de la ejecución."
      },
      {
       "et": "Criterio de aceptación",
@@ -205,7 +205,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de validación<br>\n  - Matriz de roles y entregables"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de validación.<br>\n  - Matriz de roles y entregables."
      },
      {
       "et": "Referencia",
@@ -227,7 +227,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar datos GxP, metadatos y registros requeridos<br>\n  2) Definir reglas ALCOA+ y controles de integridad<br>\n  3) Definir retención, archivo, recuperación y disposición<br>\n  4) Definir revisión de datos y audit trail<br>\n  5) Aprobar los requisitos con calidad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar datos GxP, metadatos y registros requeridos.<br>\n  2) Definir reglas ALCOA+ y controles de integridad.<br>\n  3) Definir retención, archivo, recuperación y disposición.<br>\n  4) Definir revisión de datos y audit trail.<br>\n  5) Aprobar los requisitos con calidad."
      },
      {
       "et": "Criterio de aceptación",
@@ -235,7 +235,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de datos<br>\n  - Requisitos de integridad y retención"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de datos.<br>\n  - Requisitos de integridad y retención."
      },
      {
       "et": "Referencia",
@@ -257,7 +257,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir roles, permisos y segregación de funciones<br>\n  2) Definir autenticación, sesión, bloqueo y gestión de secretos<br>\n  3) Definir firmas electrónicas y su ligadura a registros<br>\n  4) Definir requisitos de seguridad de la plataforma y monitoreo<br>\n  5) Aprobar la matriz de accesos y los requisitos"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir roles, permisos y segregación de funciones.<br>\n  2) Definir autenticación, sesión, bloqueo y gestión de secretos.<br>\n  3) Definir firmas electrónicas y su ligadura a registros.<br>\n  4) Definir requisitos de seguridad de la plataforma y monitoreo.<br>\n  5) Aprobar la matriz de accesos y los requisitos."
      },
      {
       "et": "Criterio de aceptación",
@@ -265,7 +265,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de roles y SoD<br>\n  - Requisitos de seguridad y firmas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de roles y SoD.<br>\n  - Requisitos de seguridad y firmas."
      },
      {
       "et": "Referencia",
@@ -287,7 +287,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar interfaces, formatos, frecuencia y responsables<br>\n  2) Definir estrategia de migración, corte y reconciliación<br>\n  3) Definir reportes, consultas y salidas reguladas<br>\n  4) Definir manejo de errores y reproceso<br>\n  5) Aprobar los requisitos y criterios de aceptación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar interfaces, formatos, frecuencia y responsables.<br>\n  2) Definir estrategia de migración, corte y reconciliación.<br>\n  3) Definir reportes, consultas y salidas reguladas.<br>\n  4) Definir manejo de errores y reproceso.<br>\n  5) Aprobar los requisitos y criterios de aceptación."
      },
      {
       "et": "Criterio de aceptación",
@@ -295,7 +295,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de interfaces<br>\n  - Plan de migración y reconciliación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de interfaces.<br>\n  - Plan de migración y reconciliación."
      },
      {
       "et": "Referencia",
@@ -317,7 +317,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir servidores, almacenamiento, red y servicios<br>\n  2) Definir backup, retención y restauración<br>\n  3) Definir RTO/RPO y plan de continuidad<br>\n  4) Definir monitoreo, alarmas y sincronización horaria<br>\n  5) Aprobar los requisitos de infraestructura"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir servidores, almacenamiento, red y servicios.<br>\n  2) Definir backup, retención y restauración.<br>\n  3) Definir RTO/RPO y plan de continuidad.<br>\n  4) Definir monitoreo, alarmas y sincronización horaria.<br>\n  5) Aprobar los requisitos de infraestructura."
      },
      {
       "et": "Criterio de aceptación",
@@ -325,7 +325,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Requisitos de infraestructura<br>\n  - Plan de backup y continuidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Requisitos de infraestructura.<br>\n  - Plan de backup y continuidad."
      },
      {
       "et": "Referencia",
@@ -347,7 +347,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir control de cambios y evaluación de impacto<br>\n  2) Definir revisión periódica y criterios de revalidación<br>\n  3) Definir gestión de parches y actualizaciones<br>\n  4) Definir retiro, archivo y transferencia de datos<br>\n  5) Aprobar el plan con calidad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir control de cambios y evaluación de impacto.<br>\n  2) Definir revisión periódica y criterios de revalidación.<br>\n  3) Definir gestión de parches y actualizaciones.<br>\n  4) Definir retiro, archivo y transferencia de datos.<br>\n  5) Aprobar el plan con calidad."
      },
      {
       "et": "Criterio de aceptación",
@@ -355,7 +355,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de cambio y revisión<br>\n  - Plan de retiro y archivo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de cambio y revisión.<br>\n  - Plan de retiro y archivo."
      },
      {
       "et": "Referencia",
@@ -377,7 +377,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Cotejar la URS contra la documentación y las funciones estándar<br>\n  2) Identificar funciones no cubiertas y workarounds<br>\n  3) Evaluar el impacto de cada brecha en GxP<br>\n  4) Definir controles o cambios de proceso<br>\n  5) Aprobar la adecuación del producto"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Cotejar la URS contra la documentación y las funciones estándar.<br>\n  2) Identificar funciones no cubiertas y workarounds.<br>\n  3) Evaluar el impacto de cada brecha en GxP.<br>\n  4) Definir controles o cambios de proceso.<br>\n  5) Aprobar la adecuación del producto."
      },
      {
       "et": "Criterio de aceptación",
@@ -385,7 +385,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Gap analysis URS vs producto<br>\n  - Lista de brechas y controles"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Gap analysis URS vs producto.<br>\n  - Lista de brechas y controles."
      },
      {
       "et": "Referencia",
@@ -408,7 +408,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar manuales, release notes y documentación de validación<br>\n  2) Verificar certificaciones y sistema de calidad del proveedor<br>\n  3) Verificar el canal de avisos de seguridad y parches<br>\n  4) Registrar el SLA y los contactos de soporte<br>\n  5) Aprobar el expediente del proveedor"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar manuales, release notes y documentación de validación.<br>\n  2) Verificar certificaciones y sistema de calidad del proveedor.<br>\n  3) Verificar el canal de avisos de seguridad y parches.<br>\n  4) Registrar el SLA y los contactos de soporte.<br>\n  5) Aprobar el expediente del proveedor."
      },
      {
       "et": "Criterio de aceptación",
@@ -416,7 +416,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Expediente del proveedor<br>\n  - SLA y contactos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Expediente del proveedor.<br>\n  - SLA y contactos."
      },
      {
       "et": "Referencia",
@@ -439,7 +439,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la versión y la fecha de fin de soporte<br>\n  2) Revisar la política de actualizaciones y compatibilidad<br>\n  3) Evaluar el riesgo de obsolescencia<br>\n  4) Definir el plan de actualización o reemplazo<br>\n  5) Aprobar el ciclo de vida"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la versión y la fecha de fin de soporte.<br>\n  2) Revisar la política de actualizaciones y compatibilidad.<br>\n  3) Evaluar el riesgo de obsolescencia.<br>\n  4) Definir el plan de actualización o reemplazo.<br>\n  5) Aprobar el ciclo de vida."
      },
      {
       "et": "Criterio de aceptación",
@@ -447,7 +447,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Evaluación de ciclo de vida<br>\n  - Plan de actualización"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Evaluación de ciclo de vida.<br>\n  - Plan de actualización."
      },
      {
       "et": "Referencia",
@@ -470,7 +470,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar firmware, PLC, HMI y controladores<br>\n  2) Definir requisitos de I/O, sensores, actuadores y lazos<br>\n  3) Definir requisitos de alarmas, interlocks y seguridad<br>\n  4) Definir requisitos de datos, hora y comunicaciones<br>\n  5) Aprobar los requisitos del software de equipo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar firmware, PLC, HMI y controladores.<br>\n  2) Definir requisitos de I/O, sensores, actuadores y lazos.<br>\n  3) Definir requisitos de alarmas, interlocks y seguridad.<br>\n  4) Definir requisitos de datos, hora y comunicaciones.<br>\n  5) Aprobar los requisitos del software de equipo."
      },
      {
       "et": "Criterio de aceptación",
@@ -478,7 +478,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario embebido<br>\n  - Requisitos de software de equipo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario embebido.<br>\n  - Requisitos de software de equipo."
      },
      {
       "et": "Referencia",
@@ -501,7 +501,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar las funciones estándar relevantes<br>\n  2) Trazar cada función a la URS y al proceso<br>\n  3) Identificar funciones no usadas y su justificación<br>\n  4) Definir las pruebas de aceptación<br>\n  5) Aprobar la matriz"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar las funciones estándar relevantes.<br>\n  2) Trazar cada función a la URS y al proceso.<br>\n  3) Identificar funciones no usadas y su justificación.<br>\n  4) Definir las pruebas de aceptación.<br>\n  5) Aprobar la matriz."
      },
      {
       "et": "Criterio de aceptación",
@@ -509,7 +509,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz función-requisito<br>\n  - Plan de pruebas de aceptación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz función-requisito.<br>\n  - Plan de pruebas de aceptación."
      },
      {
       "et": "Referencia",
@@ -532,7 +532,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el canal de recepción de parches y avisos<br>\n  2) Definir la evaluación de impacto y la regresión<br>\n  3) Definir el respaldo y la reinstalación<br>\n  4) Definir la aprobación y la comunicación<br>\n  5) Aprobar el plan"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el canal de recepción de parches y avisos.<br>\n  2) Definir la evaluación de impacto y la regresión.<br>\n  3) Definir el respaldo y la reinstalación.<br>\n  4) Definir la aprobación y la comunicación.<br>\n  5) Aprobar el plan."
      },
      {
       "et": "Criterio de aceptación",
@@ -540,7 +540,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de parches<br>\n  - Matriz de impacto y regresión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de parches.<br>\n  - Matriz de impacto y regresión."
      },
      {
       "et": "Referencia",
@@ -563,7 +563,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar los ítems de configuración (customizing, parámetros, reglas)<br>\n  2) Trazar URS → configuración → prueba<br>\n  3) Documentar valores, tablas y dependencias<br>\n  4) Registrar decisiones y desviaciones<br>\n  5) Aprobar la especificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar los ítems de configuración (customizing, parámetros, reglas).<br>\n  2) Trazar URS → configuración → prueba.<br>\n  3) Documentar valores, tablas y dependencias.<br>\n  4) Registrar decisiones y desviaciones.<br>\n  5) Aprobar la especificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -571,7 +571,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Especificación de configuración<br>\n  - Matriz de trazabilidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Especificación de configuración.<br>\n  - Matriz de trazabilidad."
      },
      {
       "et": "Referencia",
@@ -594,7 +594,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar los procesos y módulos afectados (FI/CO, MM, SD, PP, QM, etc.)<br>\n  2) Documentar el flujo actual y el flujo en el sistema<br>\n  3) Definir controles, aprobaciones y puntos críticos<br>\n  4) Definir los casos de prueba end-to-end<br>\n  5) Aprobar el diseño de procesos"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar los procesos y módulos afectados (FI/CO, MM, SD, PP, QM, etc.).<br>\n  2) Documentar el flujo actual y el flujo en el sistema.<br>\n  3) Definir controles, aprobaciones y puntos críticos.<br>\n  4) Definir los casos de prueba end-to-end.<br>\n  5) Aprobar el diseño de procesos."
      },
      {
       "et": "Criterio de aceptación",
@@ -602,7 +602,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Diseño de procesos<br>\n  - Matriz de controles"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Diseño de procesos.<br>\n  - Matriz de controles."
      },
      {
       "et": "Referencia",
@@ -625,7 +625,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar funciones y transacciones críticas<br>\n  2) Diseñar roles y autorizaciones por puesto<br>\n  3) Detectar conflictos de segregación de funciones<br>\n  4) Definir controles compensatorios<br>\n  5) Aprobar la matriz de roles"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar funciones y transacciones críticas.<br>\n  2) Diseñar roles y autorizaciones por puesto.<br>\n  3) Detectar conflictos de segregación de funciones.<br>\n  4) Definir controles compensatorios.<br>\n  5) Aprobar la matriz de roles."
      },
      {
       "et": "Criterio de aceptación",
@@ -633,7 +633,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de roles y autorizaciones<br>\n  - Análisis de SoD"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de roles y autorizaciones.<br>\n  - Análisis de SoD."
      },
      {
       "et": "Referencia",
@@ -656,7 +656,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar datos maestros y tablas<br>\n  2) Definir reglas de calidad y valores permitidos<br>\n  3) Definir la estrategia de migración y corte<br>\n  4) Definir la reconciliación y los criterios de aceptación<br>\n  5) Aprobar los datos y la migración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar datos maestros y tablas.<br>\n  2) Definir reglas de calidad y valores permitidos.<br>\n  3) Definir la estrategia de migración y corte.<br>\n  4) Definir la reconciliación y los criterios de aceptación.<br>\n  5) Aprobar los datos y la migración."
      },
      {
       "et": "Criterio de aceptación",
@@ -664,7 +664,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de datos maestros<br>\n  - Plan de migración y reconciliación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de datos maestros.<br>\n  - Plan de migración y reconciliación."
      },
      {
       "et": "Referencia",
@@ -687,7 +687,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar interfaces, IDocs, APIs y archivos<br>\n  2) Definir formatos, frecuencia y responsables<br>\n  3) Definir reportes y salidas reguladas<br>\n  4) Definir manejo de errores y reproceso<br>\n  5) Aprobar el diseño"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar interfaces, IDocs, APIs y archivos.<br>\n  2) Definir formatos, frecuencia y responsables.<br>\n  3) Definir reportes y salidas reguladas.<br>\n  4) Definir manejo de errores y reproceso.<br>\n  5) Aprobar el diseño."
      },
      {
       "et": "Criterio de aceptación",
@@ -695,7 +695,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de interfaces<br>\n  - Especificación de reportes"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de interfaces.<br>\n  - Especificación de reportes."
      },
      {
       "et": "Referencia",
@@ -718,7 +718,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el flujo de transportes y ambientes<br>\n  2) Definir la evaluación de impacto y aprobación<br>\n  3) Definir la regresión por cambio<br>\n  4) Definir el rollback y la evidencia<br>\n  5) Aprobar el plan"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el flujo de transportes y ambientes.<br>\n  2) Definir la evaluación de impacto y aprobación.<br>\n  3) Definir la regresión por cambio.<br>\n  4) Definir el rollback y la evidencia.<br>\n  5) Aprobar el plan."
      },
      {
       "et": "Criterio de aceptación",
@@ -726,7 +726,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de transportes<br>\n  - Matriz de cambios y regresión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de transportes.<br>\n  - Matriz de cambios y regresión."
      },
      {
       "et": "Referencia",
@@ -749,7 +749,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Elaborar la especificación funcional (FS)<br>\n  2) Elaborar la especificación de diseño (DS) y arquitectura<br>\n  3) Trazar URS → FS → DS<br>\n  4) Registrar decisiones de diseño<br>\n  5) Aprobar las especificaciones"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Elaborar la especificación funcional (FS).<br>\n  2) Elaborar la especificación de diseño (DS) y arquitectura.<br>\n  3) Trazar URS → FS → DS.<br>\n  4) Registrar decisiones de diseño.<br>\n  5) Aprobar las especificaciones."
      },
      {
       "et": "Criterio de aceptación",
@@ -757,7 +757,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - FS/DS<br>\n  - Matriz de trazabilidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - FS/DS.<br>\n  - Matriz de trazabilidad."
      },
      {
       "et": "Referencia",
@@ -780,7 +780,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir la arquitectura y los componentes<br>\n  2) Inventariar librerías, servicios y dependencias<br>\n  3) Evaluar el impacto de las dependencias en GxP y seguridad<br>\n  4) Definir los controles de versiones y licencias<br>\n  5) Aprobar la arquitectura"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir la arquitectura y los componentes.<br>\n  2) Inventariar librerías, servicios y dependencias.<br>\n  3) Evaluar el impacto de las dependencias en GxP y seguridad.<br>\n  4) Definir los controles de versiones y licencias.<br>\n  5) Aprobar la arquitectura."
      },
      {
       "et": "Criterio de aceptación",
@@ -788,7 +788,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Documento de arquitectura<br>\n  - Inventario de dependencias"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Documento de arquitectura.<br>\n  - Inventario de dependencias."
      },
      {
       "et": "Referencia",
@@ -811,7 +811,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el alcance y los criterios de revisión<br>\n  2) Ejecutar la revisión de código<br>\n  3) Ejecutar el análisis estático<br>\n  4) Registrar hallazgos y correcciones<br>\n  5) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el alcance y los criterios de revisión.<br>\n  2) Ejecutar la revisión de código.<br>\n  3) Ejecutar el análisis estático.<br>\n  4) Registrar hallazgos y correcciones.<br>\n  5) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -819,7 +819,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de revisión de código<br>\n  - Resultados de análisis estático"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de revisión de código.<br>\n  - Resultados de análisis estático."
      },
      {
       "et": "Referencia",
@@ -842,7 +842,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir la estrategia por nivel de prueba<br>\n  2) Definir los casos unitarios, de integración y de sistema<br>\n  3) Definir los datos y criterios de aceptación<br>\n  4) Definir la cobertura de funciones críticas<br>\n  5) Aprobar el plan de pruebas"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir la estrategia por nivel de prueba.<br>\n  2) Definir los casos unitarios, de integración y de sistema.<br>\n  3) Definir los datos y criterios de aceptación.<br>\n  4) Definir la cobertura de funciones críticas.<br>\n  5) Aprobar el plan de pruebas."
      },
      {
       "et": "Criterio de aceptación",
@@ -850,7 +850,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de pruebas<br>\n  - Matriz de cobertura"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de pruebas.<br>\n  - Matriz de cobertura."
      },
      {
       "et": "Referencia",
@@ -873,7 +873,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir autenticación, autorización y sesión<br>\n  2) Definir la gestión de secretos y credenciales<br>\n  3) Definir el cifrado y la protección de datos<br>\n  4) Definir el registro y monitoreo de seguridad<br>\n  5) Aprobar el diseño de seguridad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir autenticación, autorización y sesión.<br>\n  2) Definir la gestión de secretos y credenciales.<br>\n  3) Definir el cifrado y la protección de datos.<br>\n  4) Definir el registro y monitoreo de seguridad.<br>\n  5) Aprobar el diseño de seguridad."
      },
      {
       "et": "Criterio de aceptación",
@@ -881,7 +881,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Diseño de seguridad<br>\n  - Matriz de controles"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Diseño de seguridad.<br>\n  - Matriz de controles."
      },
      {
       "et": "Referencia",
@@ -904,7 +904,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el pipeline de build y sus dependencias<br>\n  2) Definir el versionado y los artefactos<br>\n  3) Definir el despliegue y la configuración<br>\n  4) Definir la reproducibilidad y la firma de artefactos<br>\n  5) Aprobar el plan"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el pipeline de build y sus dependencias.<br>\n  2) Definir el versionado y los artefactos.<br>\n  3) Definir el despliegue y la configuración.<br>\n  4) Definir la reproducibilidad y la firma de artefactos.<br>\n  5) Aprobar el plan."
      },
      {
       "et": "Criterio de aceptación",
@@ -912,7 +912,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de build y despliegue<br>\n  - Inventario de artefactos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de build y despliegue.<br>\n  - Inventario de artefactos."
      },
      {
       "et": "Referencia",
@@ -935,7 +935,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el propósito y el alcance<br>\n  2) Identificar usuarios, datos y decisiones afectadas<br>\n  3) Evaluar el riesgo de error e impacto GxP<br>\n  4) Definir controles y criterios de aceptación<br>\n  5) Aprobar el diseño"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el propósito y el alcance.<br>\n  2) Identificar usuarios, datos y decisiones afectadas.<br>\n  3) Evaluar el riesgo de error e impacto GxP.<br>\n  4) Definir controles y criterios de aceptación.<br>\n  5) Aprobar el diseño."
      },
      {
       "et": "Criterio de aceptación",
@@ -943,7 +943,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Diseño de la hoja<br>\n  - Análisis de riesgo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Diseño de la hoja.<br>\n  - Análisis de riesgo."
      },
      {
       "et": "Referencia",
@@ -966,7 +966,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar entradas y salidas<br>\n  2) Documentar cada fórmula y su fuente<br>\n  3) Identificar celdas críticas y dependencias<br>\n  4) Definir los datos de prueba<br>\n  5) Aprobar el diseño"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar entradas y salidas.<br>\n  2) Documentar cada fórmula y su fuente.<br>\n  3) Identificar celdas críticas y dependencias.<br>\n  4) Definir los datos de prueba.<br>\n  5) Aprobar el diseño."
      },
      {
       "et": "Criterio de aceptación",
@@ -974,7 +974,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Especificación de entradas/salidas<br>\n  - Inventario de fórmulas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Especificación de entradas/salidas.<br>\n  - Inventario de fórmulas."
      },
      {
       "et": "Referencia",
@@ -997,7 +997,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Documentar cada cálculo y su base<br>\n  2) Definir unidades, redondeos y tolerancias<br>\n  3) Definir la fuente y vigencia de los datos<br>\n  4) Definir la reconciliación con el cálculo independiente<br>\n  5) Aprobar la especificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Documentar cada cálculo y su base.<br>\n  2) Definir unidades, redondeos y tolerancias.<br>\n  3) Definir la fuente y vigencia de los datos.<br>\n  4) Definir la reconciliación con el cálculo independiente.<br>\n  5) Aprobar la especificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -1005,7 +1005,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Especificación de cálculos<br>\n  - Matriz de fuentes"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Especificación de cálculos.<br>\n  - Matriz de fuentes."
      },
      {
       "et": "Referencia",
@@ -1028,7 +1028,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar celdas de entrada y cálculo<br>\n  2) Definir protecciones y contraseñas<br>\n  3) Definir validaciones, listas y rangos<br>\n  4) Definir el control de cambios de la hoja<br>\n  5) Aprobar las protecciones"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar celdas de entrada y cálculo.<br>\n  2) Definir protecciones y contraseñas.<br>\n  3) Definir validaciones, listas y rangos.<br>\n  4) Definir el control de cambios de la hoja.<br>\n  5) Aprobar las protecciones."
      },
      {
       "et": "Criterio de aceptación",
@@ -1036,7 +1036,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de protecciones<br>\n  - Especificación de validaciones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de protecciones.<br>\n  - Especificación de validaciones."
      },
      {
       "et": "Referencia",
@@ -1059,7 +1059,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el esquema de versiones<br>\n  2) Definir la ubicación y el respaldo<br>\n  3) Definir los permisos de acceso<br>\n  4) Definir el canal de distribución<br>\n  5) Aprobar el control"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el esquema de versiones.<br>\n  2) Definir la ubicación y el respaldo.<br>\n  3) Definir los permisos de acceso.<br>\n  4) Definir el canal de distribución.<br>\n  5) Aprobar el control."
      },
      {
       "et": "Criterio de aceptación",
@@ -1067,7 +1067,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Esquema de versiones<br>\n  - Matriz de accesos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Esquema de versiones.<br>\n  - Matriz de accesos."
      },
      {
       "et": "Referencia",
@@ -1090,7 +1090,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir los casos de verificación<br>\n  2) Definir datos de entrada y resultados esperados<br>\n  3) Definir el cálculo independiente<br>\n  4) Definir los criterios y la evidencia<br>\n  5) Aprobar el plan"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir los casos de verificación.<br>\n  2) Definir datos de entrada y resultados esperados.<br>\n  3) Definir el cálculo independiente.<br>\n  4) Definir los criterios y la evidencia.<br>\n  5) Aprobar el plan."
      },
      {
       "et": "Criterio de aceptación",
@@ -1098,7 +1098,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de verificación<br>\n  - Casos y criterios"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de verificación.<br>\n  - Casos y criterios."
      },
      {
       "et": "Referencia",
@@ -1123,7 +1123,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar servidores, almacenamiento, red y servicios<br>\n  2) Verificar capacidad, redundancia y aislamiento<br>\n  3) Verificar sistema operativo, base de datos y middleware<br>\n  4) Registrar versiones y configuración<br>\n  5) Aprobar el entorno instalado"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar servidores, almacenamiento, red y servicios.<br>\n  2) Verificar capacidad, redundancia y aislamiento.<br>\n  3) Verificar sistema operativo, base de datos y middleware.<br>\n  4) Registrar versiones y configuración.<br>\n  5) Aprobar el entorno instalado."
      },
      {
       "et": "Criterio de aceptación",
@@ -1131,7 +1131,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de infraestructura<br>\n  - Registro de configuración"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de infraestructura.<br>\n  - Registro de configuración."
      },
      {
       "et": "Referencia",
@@ -1153,7 +1153,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar versión, build, instalador y hash<br>\n  2) Cotejar contra la especificación aprobada<br>\n  3) Verificar el procedimiento de instalación<br>\n  4) Registrar el entorno y los componentes instalados<br>\n  5) Aprobar la instalación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar versión, build, instalador y hash.<br>\n  2) Cotejar contra la especificación aprobada.<br>\n  3) Verificar el procedimiento de instalación.<br>\n  4) Registrar el entorno y los componentes instalados.<br>\n  5) Aprobar la instalación."
      },
      {
       "et": "Criterio de aceptación",
@@ -1161,7 +1161,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de instalación y versión<br>\n  - Evidencia de hash o instalador"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de instalación y versión.<br>\n  - Evidencia de hash o instalador."
      },
      {
       "et": "Referencia",
@@ -1183,7 +1183,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Exportar o registrar la configuración<br>\n  2) Comparar con la línea base aprobada<br>\n  3) Registrar diferencias y su disposición<br>\n  4) Verificar el control de versiones de configuración<br>\n  5) Aprobar la línea base"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Exportar o registrar la configuración.<br>\n  2) Comparar con la línea base aprobada.<br>\n  3) Registrar diferencias y su disposición.<br>\n  4) Verificar el control de versiones de configuración.<br>\n  5) Aprobar la línea base."
      },
      {
       "et": "Criterio de aceptación",
@@ -1191,7 +1191,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Línea base de configuración<br>\n  - Comparación y diferencias"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Línea base de configuración.<br>\n  - Comparación y diferencias."
      },
      {
       "et": "Referencia",
@@ -1213,7 +1213,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar usuarios, roles y permisos<br>\n  2) Verificar la matriz de accesos aprobada<br>\n  3) Verificar autenticación, sesión y bloqueo<br>\n  4) Verificar la segregación de funciones<br>\n  5) Aprobar la configuración de accesos"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar usuarios, roles y permisos.<br>\n  2) Verificar la matriz de accesos aprobada.<br>\n  3) Verificar autenticación, sesión y bloqueo.<br>\n  4) Verificar la segregación de funciones.<br>\n  5) Aprobar la configuración de accesos."
      },
      {
       "et": "Criterio de aceptación",
@@ -1221,7 +1221,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de accesos<br>\n  - Configuración de autenticación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de accesos.<br>\n  - Configuración de autenticación."
      },
      {
       "et": "Referencia",
@@ -1243,7 +1243,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la configuración del audit trail<br>\n  2) Verificar usuario, fecha/hora, valor anterior y nuevo<br>\n  3) Verificar la inmutabilidad y la retención<br>\n  4) Verificar la sincronización horaria y zona horaria<br>\n  5) Aprobar la configuración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la configuración del audit trail.<br>\n  2) Verificar usuario, fecha/hora, valor anterior y nuevo.<br>\n  3) Verificar la inmutabilidad y la retención.<br>\n  4) Verificar la sincronización horaria y zona horaria.<br>\n  5) Aprobar la configuración."
      },
      {
       "et": "Criterio de aceptación",
@@ -1251,7 +1251,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración del audit trail<br>\n  - Evidencia de sincronización horaria"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración del audit trail.<br>\n  - Evidencia de sincronización horaria."
      },
      {
       "et": "Referencia",
@@ -1273,7 +1273,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar usuarios y roles autorizados para firmar<br>\n  2) Verificar nombre, fecha/hora y significado de la firma<br>\n  3) Verificar la ligadura al registro firmado<br>\n  4) Verificar que no se puede reutilizar ni transferir<br>\n  5) Aprobar la configuración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar usuarios y roles autorizados para firmar.<br>\n  2) Verificar nombre, fecha/hora y significado de la firma.<br>\n  3) Verificar la ligadura al registro firmado.<br>\n  4) Verificar que no se puede reutilizar ni transferir.<br>\n  5) Aprobar la configuración."
      },
      {
       "et": "Criterio de aceptación",
@@ -1281,7 +1281,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración de firmas<br>\n  - Evidencia de ligadura"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración de firmas.<br>\n  - Evidencia de ligadura."
      },
      {
       "et": "Referencia",
@@ -1303,7 +1303,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada interfaz, protocolo y credencial<br>\n  2) Verificar conectividad y manejo de errores<br>\n  3) Verificar logs y monitoreo de interfaces<br>\n  4) Registrar parámetros y versiones<br>\n  5) Aprobar las interfaces"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada interfaz, protocolo y credencial.<br>\n  2) Verificar conectividad y manejo de errores.<br>\n  3) Verificar logs y monitoreo de interfaces.<br>\n  4) Registrar parámetros y versiones.<br>\n  5) Aprobar las interfaces."
      },
      {
       "et": "Criterio de aceptación",
@@ -1311,7 +1311,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interfaces<br>\n  - Prueba de conectividad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interfaces.<br>\n  - Prueba de conectividad."
      },
      {
       "et": "Referencia",
@@ -1333,7 +1333,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el plan de migración y el corte<br>\n  2) Cargar o migrar los datos<br>\n  3) Reconciliar conteos, totales y valores críticos<br>\n  4) Verificar la integridad y el audit trail de la migración<br>\n  5) Aprobar la migración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el plan de migración y el corte.<br>\n  2) Cargar o migrar los datos.<br>\n  3) Reconciliar conteos, totales y valores críticos.<br>\n  4) Verificar la integridad y el audit trail de la migración.<br>\n  5) Aprobar la migración."
      },
      {
       "et": "Criterio de aceptación",
@@ -1341,7 +1341,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de migración<br>\n  - Reconciliación de datos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de migración.<br>\n  - Reconciliación de datos."
      },
      {
       "et": "Referencia",
@@ -1363,7 +1363,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la programación y retención de respaldos<br>\n  2) Ejecutar una restauración de prueba<br>\n  3) Verificar la integridad de los datos restaurados<br>\n  4) Verificar el plan de continuidad y las alarmas<br>\n  5) Aprobar el backup y la restauración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la programación y retención de respaldos.<br>\n  2) Ejecutar una restauración de prueba.<br>\n  3) Verificar la integridad de los datos restaurados.<br>\n  4) Verificar el plan de continuidad y las alarmas.<br>\n  5) Aprobar el backup y la restauración."
      },
      {
       "et": "Criterio de aceptación",
@@ -1371,7 +1371,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de backup y restauración<br>\n  - Plan de continuidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de backup y restauración.<br>\n  - Plan de continuidad."
      },
      {
       "et": "Referencia",
@@ -1393,7 +1393,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el hardening del sistema operativo y servicios<br>\n  2) Verificar parches y versiones de seguridad<br>\n  3) Verificar antivirus, firewall y monitoreo<br>\n  4) Verificar la gestión de secretos y cuentas de servicio<br>\n  5) Aprobar la configuración de seguridad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el hardening del sistema operativo y servicios.<br>\n  2) Verificar parches y versiones de seguridad.<br>\n  3) Verificar antivirus, firewall y monitoreo.<br>\n  4) Verificar la gestión de secretos y cuentas de servicio.<br>\n  5) Aprobar la configuración de seguridad."
      },
      {
       "et": "Criterio de aceptación",
@@ -1401,7 +1401,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de hardening<br>\n  - Evidencia de parches y monitoreo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de hardening.<br>\n  - Evidencia de parches y monitoreo."
      },
      {
       "et": "Referencia",
@@ -1423,7 +1423,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar manuales, guías y documentación técnica<br>\n  2) Verificar SOPs de operación, backup, incidentes y cambio<br>\n  3) Verificar la capacitación de usuarios y administradores<br>\n  4) Verificar el registro de lectura y competencia<br>\n  5) Aprobar la documentación y la capacitación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar manuales, guías y documentación técnica.<br>\n  2) Verificar SOPs de operación, backup, incidentes y cambio.<br>\n  3) Verificar la capacitación de usuarios y administradores.<br>\n  4) Verificar el registro de lectura y competencia.<br>\n  5) Aprobar la documentación y la capacitación."
      },
      {
       "et": "Criterio de aceptación",
@@ -1431,7 +1431,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Expediente de documentación<br>\n  - Registro de capacitación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Expediente de documentación.<br>\n  - Registro de capacitación."
      },
      {
       "et": "Referencia",
@@ -1453,7 +1453,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Reunir registros de instalación, versión y configuración<br>\n  2) Verificar la firma y fecha de cada registro<br>\n  3) Verificar la trazabilidad a la URS y al plan<br>\n  4) Verificar la gestión de desviaciones de IQ<br>\n  5) Aprobar el cierre de IQ"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Reunir registros de instalación, versión y configuración.<br>\n  2) Verificar la firma y fecha de cada registro.<br>\n  3) Verificar la trazabilidad a la URS y al plan.<br>\n  4) Verificar la gestión de desviaciones de IQ.<br>\n  5) Aprobar el cierre de IQ."
      },
      {
       "et": "Criterio de aceptación",
@@ -1461,7 +1461,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Legajo de IQ<br>\n  - Matriz de trazabilidad de IQ"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Legajo de IQ.<br>\n  - Matriz de trazabilidad de IQ."
      },
      {
       "et": "Referencia",
@@ -1483,7 +1483,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar o revisar la instalación estándar<br>\n  2) Registrar versión, build y hash<br>\n  3) Verificar que no hay personalizaciones<br>\n  4) Registrar el entorno y los componentes<br>\n  5) Aprobar la instalación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar o revisar la instalación estándar.<br>\n  2) Registrar versión, build y hash.<br>\n  3) Verificar que no hay personalizaciones.<br>\n  4) Registrar el entorno y los componentes.<br>\n  5) Aprobar la instalación."
      },
      {
       "et": "Criterio de aceptación",
@@ -1491,7 +1491,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de instalación estándar<br>\n  - Evidencia de versión/hash"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de instalación estándar.<br>\n  - Evidencia de versión/hash."
      },
      {
       "et": "Referencia",
@@ -1514,7 +1514,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar la configuración aplicada<br>\n  2) Comparar con la configuración estándar aprobada<br>\n  3) Registrar desviaciones y justificación<br>\n  4) Verificar el control de cambios<br>\n  5) Aprobar la configuración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar la configuración aplicada.<br>\n  2) Comparar con la configuración estándar aprobada.<br>\n  3) Registrar desviaciones y justificación.<br>\n  4) Verificar el control de cambios.<br>\n  5) Aprobar la configuración."
      },
      {
       "et": "Criterio de aceptación",
@@ -1522,7 +1522,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de configuración<br>\n  - Desviaciones aprobadas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de configuración.<br>\n  - Desviaciones aprobadas."
      },
      {
       "et": "Referencia",
@@ -1545,7 +1545,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar hardware, firmware y versiones<br>\n  2) Verificar compatibilidad con el software<br>\n  3) Registrar números de serie y ubicación<br>\n  4) Verificar la documentación del fabricante<br>\n  5) Aprobar el inventario"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar hardware, firmware y versiones.<br>\n  2) Verificar compatibilidad con el software.<br>\n  3) Registrar números de serie y ubicación.<br>\n  4) Verificar la documentación del fabricante.<br>\n  5) Aprobar el inventario."
      },
      {
       "et": "Criterio de aceptación",
@@ -1553,7 +1553,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de hardware/firmware"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de hardware/firmware."
      },
      {
       "et": "Referencia",
@@ -1576,7 +1576,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada entrada y salida contra el plano<br>\n  2) Verificar sensores y su calibración<br>\n  3) Verificar actuadores y su respuesta<br>\n  4) Registrar puntos no conformes<br>\n  5) Aprobar la verificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada entrada y salida contra el plano.<br>\n  2) Verificar sensores y su calibración.<br>\n  3) Verificar actuadores y su respuesta.<br>\n  4) Registrar puntos no conformes.<br>\n  5) Aprobar la verificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -1584,7 +1584,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de I/O y sensores"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de I/O y sensores."
      },
      {
       "et": "Referencia",
@@ -1607,7 +1607,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar alarmas e interlocks críticos<br>\n  2) Provocar cada alarma e interlock<br>\n  3) Verificar la acción de seguridad y el registro<br>\n  4) Verificar la recuperación<br>\n  5) Aprobar la verificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar alarmas e interlocks críticos.<br>\n  2) Provocar cada alarma e interlock.<br>\n  3) Verificar la acción de seguridad y el registro.<br>\n  4) Verificar la recuperación.<br>\n  5) Aprobar la verificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -1615,7 +1615,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas e interlocks"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas e interlocks."
      },
      {
       "et": "Referencia",
@@ -1638,7 +1638,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar licencias y vencimientos<br>\n  2) Verificar la garantía y el SLA<br>\n  3) Verificar el acceso al portal de soporte<br>\n  4) Registrar contactos y escalamiento<br>\n  5) Aprobar el soporte"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar licencias y vencimientos.<br>\n  2) Verificar la garantía y el SLA.<br>\n  3) Verificar el acceso al portal de soporte.<br>\n  4) Registrar contactos y escalamiento.<br>\n  5) Aprobar el soporte."
      },
      {
       "et": "Criterio de aceptación",
@@ -1646,7 +1646,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de licencias<br>\n  - SLA y contactos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de licencias.<br>\n  - SLA y contactos."
      },
      {
       "et": "Referencia",
@@ -1669,7 +1669,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Exportar o registrar la configuración<br>\n  2) Comparar con la línea base aprobada<br>\n  3) Registrar diferencias y su disposición<br>\n  4) Verificar el control de versiones<br>\n  5) Aprobar la línea base"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Exportar o registrar la configuración.<br>\n  2) Comparar con la línea base aprobada.<br>\n  3) Registrar diferencias y su disposición.<br>\n  4) Verificar el control de versiones.<br>\n  5) Aprobar la línea base."
      },
      {
       "et": "Criterio de aceptación",
@@ -1677,7 +1677,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Línea base de configuración<br>\n  - Comparación y diferencias"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Línea base de configuración.<br>\n  - Comparación y diferencias."
      },
      {
       "et": "Referencia",
@@ -1700,7 +1700,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar roles y autorizaciones instaladas<br>\n  2) Comparar con la matriz aprobada<br>\n  3) Verificar conflictos de SoD<br>\n  4) Verificar usuarios y cuentas técnicas<br>\n  5) Aprobar la configuración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar roles y autorizaciones instaladas.<br>\n  2) Comparar con la matriz aprobada.<br>\n  3) Verificar conflictos de SoD.<br>\n  4) Verificar usuarios y cuentas técnicas.<br>\n  5) Aprobar la configuración."
      },
      {
       "et": "Criterio de aceptación",
@@ -1708,7 +1708,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de roles instalada<br>\n  - Reporte de SoD"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de roles instalada.<br>\n  - Reporte de SoD."
      },
      {
       "et": "Referencia",
@@ -1731,7 +1731,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Cargar los datos maestros según el plan<br>\n  2) Reconciliar conteos, totales y valores críticos<br>\n  3) Verificar duplicados, nulos y truncamientos<br>\n  4) Verificar el audit trail de la carga<br>\n  5) Aprobar la carga"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Cargar los datos maestros según el plan.<br>\n  2) Reconciliar conteos, totales y valores críticos.<br>\n  3) Verificar duplicados, nulos y truncamientos.<br>\n  4) Verificar el audit trail de la carga.<br>\n  5) Aprobar la carga."
      },
      {
       "et": "Criterio de aceptación",
@@ -1739,7 +1739,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de carga<br>\n  - Reconciliación de datos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de carga.<br>\n  - Reconciliación de datos."
      },
      {
       "et": "Referencia",
@@ -1762,7 +1762,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada interfaz y sus parámetros<br>\n  2) Verificar conectividad y credenciales<br>\n  3) Probar envío/recepción y errores<br>\n  4) Verificar logs y monitoreo<br>\n  5) Aprobar las interfaces"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada interfaz y sus parámetros.<br>\n  2) Verificar conectividad y credenciales.<br>\n  3) Probar envío/recepción y errores.<br>\n  4) Verificar logs y monitoreo.<br>\n  5) Aprobar las interfaces."
      },
      {
       "et": "Criterio de aceptación",
@@ -1770,7 +1770,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interfaces<br>\n  - Prueba de conectividad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interfaces.<br>\n  - Prueba de conectividad."
      },
      {
       "et": "Referencia",
@@ -1793,7 +1793,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar reportes, salidas y jobs críticos<br>\n  2) Verificar parámetros, filtros y formatos<br>\n  3) Verificar la programación y el monitoreo<br>\n  4) Verificar la gestión de errores<br>\n  5) Aprobar la configuración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar reportes, salidas y jobs críticos.<br>\n  2) Verificar parámetros, filtros y formatos.<br>\n  3) Verificar la programación y el monitoreo.<br>\n  4) Verificar la gestión de errores.<br>\n  5) Aprobar la configuración."
      },
      {
       "et": "Criterio de aceptación",
@@ -1801,7 +1801,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración de reportes y jobs"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración de reportes y jobs."
      },
      {
       "et": "Referencia",
@@ -1824,7 +1824,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la configuración del audit trail<br>\n  2) Verificar las firmas electrónicas y su ligadura<br>\n  3) Verificar autenticación, sesión y bloqueo<br>\n  4) Verificar la sincronización horaria<br>\n  5) Aprobar la configuración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la configuración del audit trail.<br>\n  2) Verificar las firmas electrónicas y su ligadura.<br>\n  3) Verificar autenticación, sesión y bloqueo.<br>\n  4) Verificar la sincronización horaria.<br>\n  5) Aprobar la configuración."
      },
      {
       "et": "Criterio de aceptación",
@@ -1832,7 +1832,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración de audit trail y firmas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración de audit trail y firmas."
      },
      {
       "et": "Referencia",
@@ -1855,7 +1855,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar o revisar el build<br>\n  2) Registrar versión y hash de los artefactos<br>\n  3) Verificar la reproducibilidad<br>\n  4) Cotejar con la versión aprobada<br>\n  5) Aprobar el build"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar o revisar el build.<br>\n  2) Registrar versión y hash de los artefactos.<br>\n  3) Verificar la reproducibilidad.<br>\n  4) Cotejar con la versión aprobada.<br>\n  5) Aprobar el build."
      },
      {
       "et": "Criterio de aceptación",
@@ -1863,7 +1863,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de build<br>\n  - Evidencia de hashes"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de build.<br>\n  - Evidencia de hashes."
      },
      {
       "et": "Referencia",
@@ -1886,7 +1886,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar o revisar el despliegue<br>\n  2) Verificar la configuración del entorno<br>\n  3) Verificar variables, secretos y permisos<br>\n  4) Registrar la versión desplegada<br>\n  5) Aprobar el despliegue"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar o revisar el despliegue.<br>\n  2) Verificar la configuración del entorno.<br>\n  3) Verificar variables, secretos y permisos.<br>\n  4) Registrar la versión desplegada.<br>\n  5) Aprobar el despliegue."
      },
      {
       "et": "Criterio de aceptación",
@@ -1894,7 +1894,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de despliegue<br>\n  - Configuración del entorno"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de despliegue.<br>\n  - Configuración del entorno."
      },
      {
       "et": "Referencia",
@@ -1917,7 +1917,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar dependencias y versiones<br>\n  2) Verificar licencias y restricciones<br>\n  3) Verificar vulnerabilidades conocidas<br>\n  4) Registrar excepciones y controles<br>\n  5) Aprobar las dependencias"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar dependencias y versiones.<br>\n  2) Verificar licencias y restricciones.<br>\n  3) Verificar vulnerabilidades conocidas.<br>\n  4) Registrar excepciones y controles.<br>\n  5) Aprobar las dependencias."
      },
      {
       "et": "Criterio de aceptación",
@@ -1925,7 +1925,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de dependencias<br>\n  - Reporte de vulnerabilidades"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de dependencias.<br>\n  - Reporte de vulnerabilidades."
      },
      {
       "et": "Referencia",
@@ -1948,7 +1948,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada componente y servicio<br>\n  2) Verificar APIs, contratos y credenciales<br>\n  3) Probar la integración y los errores<br>\n  4) Verificar logs y monitoreo<br>\n  5) Aprobar la integración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada componente y servicio.<br>\n  2) Verificar APIs, contratos y credenciales.<br>\n  3) Probar la integración y los errores.<br>\n  4) Verificar logs y monitoreo.<br>\n  5) Aprobar la integración."
      },
      {
       "et": "Criterio de aceptación",
@@ -1956,7 +1956,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de integración<br>\n  - Prueba de APIs"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de integración.<br>\n  - Prueba de APIs."
      },
      {
       "et": "Referencia",
@@ -1979,7 +1979,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar permisos del pipeline y repositorio<br>\n  2) Verificar la firma o integridad de artefactos<br>\n  3) Verificar la gestión de secretos<br>\n  4) Verificar el hardening del entorno<br>\n  5) Aprobar la seguridad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar permisos del pipeline y repositorio.<br>\n  2) Verificar la firma o integridad de artefactos.<br>\n  3) Verificar la gestión de secretos.<br>\n  4) Verificar el hardening del entorno.<br>\n  5) Aprobar la seguridad."
      },
      {
       "et": "Criterio de aceptación",
@@ -1987,7 +1987,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Evidencia de seguridad del pipeline"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Evidencia de seguridad del pipeline."
      },
      {
       "et": "Referencia",
@@ -2010,7 +2010,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar documentación de arquitectura y APIs<br>\n  2) Verificar el runbook de operación y recuperación<br>\n  3) Verificar el plan de soporte y escalamiento<br>\n  4) Verificar la capacitación<br>\n  5) Aprobar la documentación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar documentación de arquitectura y APIs.<br>\n  2) Verificar el runbook de operación y recuperación.<br>\n  3) Verificar el plan de soporte y escalamiento.<br>\n  4) Verificar la capacitación.<br>\n  5) Aprobar la documentación."
      },
      {
       "et": "Criterio de aceptación",
@@ -2018,7 +2018,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Documentación técnica<br>\n  - Runbook y plan de soporte"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Documentación técnica.<br>\n  - Runbook y plan de soporte."
      },
      {
       "et": "Referencia",
@@ -2041,7 +2041,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar versión y ubicación<br>\n  2) Calcular y registrar el hash<br>\n  3) Cotejar con la versión aprobada<br>\n  4) Verificar que no hay copias no controladas<br>\n  5) Aprobar la instalación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar versión y ubicación.<br>\n  2) Calcular y registrar el hash.<br>\n  3) Cotejar con la versión aprobada.<br>\n  4) Verificar que no hay copias no controladas.<br>\n  5) Aprobar la instalación."
      },
      {
       "et": "Criterio de aceptación",
@@ -2049,7 +2049,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de versión y hash<br>\n  - Evidencia de ubicación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de versión y hash.<br>\n  - Evidencia de ubicación."
      },
      {
       "et": "Referencia",
@@ -2072,7 +2072,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la protección de celdas y hojas<br>\n  2) Verificar contraseñas y permisos<br>\n  3) Verificar la segregación de funciones<br>\n  4) Registrar la configuración<br>\n  5) Aprobar las protecciones"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la protección de celdas y hojas.<br>\n  2) Verificar contraseñas y permisos.<br>\n  3) Verificar la segregación de funciones.<br>\n  4) Registrar la configuración.<br>\n  5) Aprobar las protecciones."
      },
      {
       "et": "Criterio de aceptación",
@@ -2080,7 +2080,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración de protecciones<br>\n  - Matriz de permisos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración de protecciones.<br>\n  - Matriz de permisos."
      },
      {
       "et": "Referencia",
@@ -2103,7 +2103,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada validación y lista<br>\n  2) Probar entradas válidas e inválidas<br>\n  3) Verificar mensajes y bloqueos<br>\n  4) Registrar la configuración<br>\n  5) Aprobar las validaciones"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada validación y lista.<br>\n  2) Probar entradas válidas e inválidas.<br>\n  3) Verificar mensajes y bloqueos.<br>\n  4) Registrar la configuración.<br>\n  5) Aprobar las validaciones."
      },
      {
       "et": "Criterio de aceptación",
@@ -2111,7 +2111,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de validaciones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de validaciones."
      },
      {
       "et": "Referencia",
@@ -2134,7 +2134,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar las fórmulas críticas<br>\n  2) Verificar los nombres definidos<br>\n  3) Verificar las macros y su firma<br>\n  4) Verificar que no hay fórmulas ocultas no documentadas<br>\n  5) Aprobar la configuración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar las fórmulas críticas.<br>\n  2) Verificar los nombres definidos.<br>\n  3) Verificar las macros y su firma.<br>\n  4) Verificar que no hay fórmulas ocultas no documentadas.<br>\n  5) Aprobar la configuración."
      },
      {
       "et": "Criterio de aceptación",
@@ -2142,7 +2142,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de fórmulas y macros"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de fórmulas y macros."
      },
      {
       "et": "Referencia",
@@ -2165,7 +2165,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la programación de respaldo<br>\n  2) Ejecutar una restauración de prueba<br>\n  3) Verificar la distribución y las copias<br>\n  4) Registrar la evidencia<br>\n  5) Aprobar el backup"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la programación de respaldo.<br>\n  2) Ejecutar una restauración de prueba.<br>\n  3) Verificar la distribución y las copias.<br>\n  4) Registrar la evidencia.<br>\n  5) Aprobar el backup."
      },
      {
       "et": "Criterio de aceptación",
@@ -2173,7 +2173,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de backup<br>\n  - Control de distribución"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de backup.<br>\n  - Control de distribución."
      },
      {
       "et": "Referencia",
@@ -2196,7 +2196,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el historial de versiones<br>\n  2) Verificar la aprobación de cada cambio<br>\n  3) Verificar la justificación y el impacto<br>\n  4) Verificar la comunicación a usuarios<br>\n  5) Aprobar el historial"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el historial de versiones.<br>\n  2) Verificar la aprobación de cada cambio.<br>\n  3) Verificar la justificación y el impacto.<br>\n  4) Verificar la comunicación a usuarios.<br>\n  5) Aprobar el historial."
      },
      {
       "et": "Criterio de aceptación",
@@ -2204,7 +2204,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Historial de cambios<br>\n  - Evidencia de aprobación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Historial de cambios.<br>\n  - Evidencia de aprobación."
      },
      {
       "et": "Referencia",
@@ -2229,7 +2229,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los casos de prueba trazados a los requisitos críticos<br>\n  2) Registrar datos de entrada, resultado esperado y obtenido<br>\n  3) Verificar cálculos, reglas de negocio y validaciones<br>\n  4) Registrar desviaciones y su disposición<br>\n  5) Aprobar los resultados"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los casos de prueba trazados a los requisitos críticos.<br>\n  2) Registrar datos de entrada, resultado esperado y obtenido.<br>\n  3) Verificar cálculos, reglas de negocio y validaciones.<br>\n  4) Registrar desviaciones y su disposición.<br>\n  5) Aprobar los resultados."
      },
      {
       "et": "Criterio de aceptación",
@@ -2237,7 +2237,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Casos y resultados de prueba<br>\n  - Evidencia de ejecución"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Casos y resultados de prueba.<br>\n  - Evidencia de ejecución."
      },
      {
       "et": "Referencia",
@@ -2259,7 +2259,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas por cada rol definido<br>\n  2) Intentar acciones no autorizadas<br>\n  3) Verificar la segregación de funciones en procesos críticos<br>\n  4) Verificar la auto-asignación y aprobaciones<br>\n  5) Registrar resultados y desviaciones"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas por cada rol definido.<br>\n  2) Intentar acciones no autorizadas.<br>\n  3) Verificar la segregación de funciones en procesos críticos.<br>\n  4) Verificar la auto-asignación y aprobaciones.<br>\n  5) Registrar resultados y desviaciones."
      },
      {
       "et": "Criterio de aceptación",
@@ -2267,7 +2267,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de pruebas por rol<br>\n  - Evidencia de bloqueos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de pruebas por rol.<br>\n  - Evidencia de bloqueos."
      },
      {
       "et": "Referencia",
@@ -2289,7 +2289,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar crear, modificar, eliminar y firmar<br>\n  2) Revisar usuario, fecha/hora, valor anterior y nuevo<br>\n  3) Intentar editar o borrar el registro<br>\n  4) Verificar la verificación criptográfica si existe<br>\n  5) Aprobar el audit trail"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar crear, modificar, eliminar y firmar.<br>\n  2) Revisar usuario, fecha/hora, valor anterior y nuevo.<br>\n  3) Intentar editar o borrar el registro.<br>\n  4) Verificar la verificación criptográfica si existe.<br>\n  5) Aprobar el audit trail."
      },
      {
       "et": "Criterio de aceptación",
@@ -2297,7 +2297,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de prueba del audit trail"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de prueba del audit trail."
      },
      {
       "et": "Referencia",
@@ -2319,7 +2319,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Firmar registros con usuarios autorizados<br>\n  2) Verificar nombre, fecha/hora y significado<br>\n  3) Intentar reutilizar o transferir la firma<br>\n  4) Verificar la ligadura y la invalidación por cambio<br>\n  5) Aprobar las firmas"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Firmar registros con usuarios autorizados.<br>\n  2) Verificar nombre, fecha/hora y significado.<br>\n  3) Intentar reutilizar o transferir la firma.<br>\n  4) Verificar la ligadura y la invalidación por cambio.<br>\n  5) Aprobar las firmas."
      },
      {
       "et": "Criterio de aceptación",
@@ -2327,7 +2327,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de prueba de firmas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de prueba de firmas."
      },
      {
       "et": "Referencia",
@@ -2349,7 +2349,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar alta, edición, cálculo y borrado lógico<br>\n  2) Comparar los cálculos con un cálculo independiente<br>\n  3) Probar entradas inválidas y límites<br>\n  4) Revisar el audit trail de las operaciones<br>\n  5) Aprobar la integridad y los cálculos"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar alta, edición, cálculo y borrado lógico.<br>\n  2) Comparar los cálculos con un cálculo independiente.<br>\n  3) Probar entradas inválidas y límites.<br>\n  4) Revisar el audit trail de las operaciones.<br>\n  5) Aprobar la integridad y los cálculos."
      },
      {
       "et": "Criterio de aceptación",
@@ -2357,7 +2357,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Verificación de cálculos<br>\n  - Reporte de integridad de datos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Verificación de cálculos.<br>\n  - Reporte de integridad de datos."
      },
      {
       "et": "Referencia",
@@ -2379,7 +2379,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas de cada interfaz<br>\n  2) Verificar formato, contenido y frecuencia<br>\n  3) Probar errores, reintentos y reproceso<br>\n  4) Reconciliar datos de origen y destino<br>\n  5) Aprobar las interfaces"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas de cada interfaz.<br>\n  2) Verificar formato, contenido y frecuencia.<br>\n  3) Probar errores, reintentos y reproceso.<br>\n  4) Reconciliar datos de origen y destino.<br>\n  5) Aprobar las interfaces."
      },
      {
       "et": "Criterio de aceptación",
@@ -2387,7 +2387,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de pruebas de interfaz<br>\n  - Reconciliación origen-destino"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de pruebas de interfaz.<br>\n  - Reconciliación origen-destino."
      },
      {
       "et": "Referencia",
@@ -2409,7 +2409,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar la migración con el volumen definido<br>\n  2) Reconciliar conteos, totales y campos críticos<br>\n  3) Verificar valores nulos, duplicados y truncamientos<br>\n  4) Revisar el audit trail de la migración<br>\n  5) Aprobar la migración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar la migración con el volumen definido.<br>\n  2) Reconciliar conteos, totales y campos críticos.<br>\n  3) Verificar valores nulos, duplicados y truncamientos.<br>\n  4) Revisar el audit trail de la migración.<br>\n  5) Aprobar la migración."
      },
      {
       "et": "Criterio de aceptación",
@@ -2417,7 +2417,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de migración<br>\n  - Reconciliación y evidencia"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de migración.<br>\n  - Reconciliación y evidencia."
      },
      {
       "et": "Referencia",
@@ -2439,7 +2439,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar cada reporte y salida crítica<br>\n  2) Verificar filtros, orden, totales y formato<br>\n  3) Comparar con la fuente o cálculo independiente<br>\n  4) Verificar la fecha/hora y la versión del reporte<br>\n  5) Aprobar los reportes"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar cada reporte y salida crítica.<br>\n  2) Verificar filtros, orden, totales y formato.<br>\n  3) Comparar con la fuente o cálculo independiente.<br>\n  4) Verificar la fecha/hora y la versión del reporte.<br>\n  5) Aprobar los reportes."
      },
      {
       "et": "Criterio de aceptación",
@@ -2447,7 +2447,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reportes de prueba<br>\n  - Comparación con la fuente"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reportes de prueba.<br>\n  - Comparación con la fuente."
      },
      {
       "et": "Referencia",
@@ -2469,7 +2469,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar entradas inválidas, nulas y fuera de rango<br>\n  2) Probar límites y volúmenes definidos<br>\n  3) Provocar fallas de interfaz, red o servicio<br>\n  4) Verificar la recuperación y la integridad de los datos<br>\n  5) Aprobar el manejo de errores"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar entradas inválidas, nulas y fuera de rango.<br>\n  2) Probar límites y volúmenes definidos.<br>\n  3) Provocar fallas de interfaz, red o servicio.<br>\n  4) Verificar la recuperación y la integridad de los datos.<br>\n  5) Aprobar el manejo de errores."
      },
      {
       "et": "Criterio de aceptación",
@@ -2477,7 +2477,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de pruebas de error<br>\n  - Evidencia de recuperación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de pruebas de error.<br>\n  - Evidencia de recuperación."
      },
      {
       "et": "Referencia",
@@ -2499,7 +2499,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar autenticación y política de contraseñas<br>\n  2) Probar sesión, expiración y bloqueo<br>\n  3) Intentar accesos no autorizados y elevación de privilegios<br>\n  4) Verificar el cifrado y la protección de datos en tránsito/reposo<br>\n  5) Aprobar la seguridad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar autenticación y política de contraseñas.<br>\n  2) Probar sesión, expiración y bloqueo.<br>\n  3) Intentar accesos no autorizados y elevación de privilegios.<br>\n  4) Verificar el cifrado y la protección de datos en tránsito/reposo.<br>\n  5) Aprobar la seguridad."
      },
      {
       "et": "Criterio de aceptación",
@@ -2507,7 +2507,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de pruebas de seguridad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de pruebas de seguridad."
      },
      {
       "et": "Referencia",
@@ -2529,7 +2529,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas con el volumen y concurrencia definidos<br>\n  2) Medir tiempos de respuesta y throughput<br>\n  3) Verificar estabilidad y uso de recursos<br>\n  4) Probar la degradación y recuperación<br>\n  5) Aprobar el desempeño"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas con el volumen y concurrencia definidos.<br>\n  2) Medir tiempos de respuesta y throughput.<br>\n  3) Verificar estabilidad y uso de recursos.<br>\n  4) Probar la degradación y recuperación.<br>\n  5) Aprobar el desempeño."
      },
      {
       "et": "Criterio de aceptación",
@@ -2537,7 +2537,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de performance<br>\n  - Evidencia de estabilidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de performance.<br>\n  - Evidencia de estabilidad."
      },
      {
       "et": "Referencia",
@@ -2559,7 +2559,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar las funciones afectadas por el cambio<br>\n  2) Ejecutar la regresión definida<br>\n  3) Ejecutar casos negativos y de abuso<br>\n  4) Registrar resultados y desviaciones<br>\n  5) Aprobar la regresión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar las funciones afectadas por el cambio.<br>\n  2) Ejecutar la regresión definida.<br>\n  3) Ejecutar casos negativos y de abuso.<br>\n  4) Registrar resultados y desviaciones.<br>\n  5) Aprobar la regresión."
      },
      {
       "et": "Criterio de aceptación",
@@ -2567,7 +2567,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan y resultados de regresión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan y resultados de regresión."
      },
      {
       "et": "Referencia",
@@ -2589,7 +2589,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los casos de las funciones estándar<br>\n  2) Verificar los resultados contra la documentación<br>\n  3) Registrar desviaciones<br>\n  4) Aprobar la verificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los casos de las funciones estándar.<br>\n  2) Verificar los resultados contra la documentación.<br>\n  3) Registrar desviaciones.<br>\n  4) Aprobar la verificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -2597,7 +2597,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Casos y resultados de funciones estándar"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Casos y resultados de funciones estándar."
      },
      {
       "et": "Referencia",
@@ -2620,7 +2620,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar alarmas e interlocks<br>\n  2) Provocar fallas de sensores y comunicaciones<br>\n  3) Verificar la acción de seguridad y el registro<br>\n  4) Verificar la recuperación<br>\n  5) Aprobar las pruebas"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar alarmas e interlocks.<br>\n  2) Provocar fallas de sensores y comunicaciones.<br>\n  3) Verificar la acción de seguridad y el registro.<br>\n  4) Verificar la recuperación.<br>\n  5) Aprobar las pruebas."
      },
      {
       "et": "Criterio de aceptación",
@@ -2628,7 +2628,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de alarmas e interlocks"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de alarmas e interlocks."
      },
      {
       "et": "Referencia",
@@ -2651,7 +2651,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el lazo en los setpoints definidos<br>\n  2) Medir la respuesta y el tiempo de estabilización<br>\n  3) Verificar la acción ante perturbaciones<br>\n  4) Registrar desviaciones<br>\n  5) Aprobar el lazo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el lazo en los setpoints definidos.<br>\n  2) Medir la respuesta y el tiempo de estabilización.<br>\n  3) Verificar la acción ante perturbaciones.<br>\n  4) Registrar desviaciones.<br>\n  5) Aprobar el lazo."
      },
      {
       "et": "Criterio de aceptación",
@@ -2659,7 +2659,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro del lazo de control"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro del lazo de control."
      },
      {
       "et": "Referencia",
@@ -2682,7 +2682,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el aviso y la evaluación de impacto<br>\n  2) Ejecutar la regresión definida<br>\n  3) Aplicar el parche en el entorno de prueba<br>\n  4) Verificar la versión y el rollback<br>\n  5) Aprobar la aplicación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el aviso y la evaluación de impacto.<br>\n  2) Ejecutar la regresión definida.<br>\n  3) Aplicar el parche en el entorno de prueba.<br>\n  4) Verificar la versión y el rollback.<br>\n  5) Aprobar la aplicación."
      },
      {
       "et": "Criterio de aceptación",
@@ -2690,7 +2690,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Evaluación de impacto<br>\n  - Registro de regresión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Evaluación de impacto.<br>\n  - Registro de regresión."
      },
      {
       "et": "Referencia",
@@ -2713,7 +2713,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas de cada interfaz<br>\n  2) Verificar formato y contenido<br>\n  3) Probar errores y reintentos<br>\n  4) Reconciliar origen y destino<br>\n  5) Aprobar las interfaces"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas de cada interfaz.<br>\n  2) Verificar formato y contenido.<br>\n  3) Probar errores y reintentos.<br>\n  4) Reconciliar origen y destino.<br>\n  5) Aprobar las interfaces."
      },
      {
       "et": "Criterio de aceptación",
@@ -2721,7 +2721,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de interfaces"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de interfaces."
      },
      {
       "et": "Referencia",
@@ -2744,7 +2744,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar con el volumen definido<br>\n  2) Medir tiempos y estabilidad<br>\n  3) Verificar la recuperación<br>\n  4) Registrar resultados<br>\n  5) Aprobar el desempeño"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar con el volumen definido.<br>\n  2) Medir tiempos y estabilidad.<br>\n  3) Verificar la recuperación.<br>\n  4) Registrar resultados.<br>\n  5) Aprobar el desempeño."
      },
      {
       "et": "Criterio de aceptación",
@@ -2752,7 +2752,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de desempeño"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de desempeño."
      },
      {
       "et": "Referencia",
@@ -2775,7 +2775,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los casos end-to-end por proceso<br>\n  2) Verificar entradas, aprobaciones y salidas<br>\n  3) Verificar cálculos y documentos generados<br>\n  4) Registrar desviaciones<br>\n  5) Aprobar los procesos"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los casos end-to-end por proceso.<br>\n  2) Verificar entradas, aprobaciones y salidas.<br>\n  3) Verificar cálculos y documentos generados.<br>\n  4) Registrar desviaciones.<br>\n  5) Aprobar los procesos."
      },
      {
       "et": "Criterio de aceptación",
@@ -2783,7 +2783,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Casos y resultados end-to-end"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Casos y resultados end-to-end."
      },
      {
       "et": "Referencia",
@@ -2806,7 +2806,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas por rol y transacción<br>\n  2) Intentar accesos y aprobaciones no autorizadas<br>\n  3) Verificar conflictos de SoD<br>\n  4) Registrar resultados<br>\n  5) Aprobar la operación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas por rol y transacción.<br>\n  2) Intentar accesos y aprobaciones no autorizadas.<br>\n  3) Verificar conflictos de SoD.<br>\n  4) Registrar resultados.<br>\n  5) Aprobar la operación."
      },
      {
       "et": "Criterio de aceptación",
@@ -2814,7 +2814,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados por rol<br>\n  - Evidencia de SoD"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados por rol.<br>\n  - Evidencia de SoD."
      },
      {
       "et": "Referencia",
@@ -2837,7 +2837,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Consultar y validar datos críticos<br>\n  2) Reconciliar con la fuente<br>\n  3) Verificar históricos y cambios<br>\n  4) Registrar desviaciones<br>\n  5) Aprobar los datos"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Consultar y validar datos críticos.<br>\n  2) Reconciliar con la fuente.<br>\n  3) Verificar históricos y cambios.<br>\n  4) Registrar desviaciones.<br>\n  5) Aprobar los datos."
      },
      {
       "et": "Criterio de aceptación",
@@ -2845,7 +2845,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Validación de datos maestros"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Validación de datos maestros."
      },
      {
       "et": "Referencia",
@@ -2868,7 +2868,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas de cada interfaz<br>\n  2) Verificar contenido, formato y secuencia<br>\n  3) Probar errores, reintentos y reproceso<br>\n  4) Reconciliar origen y destino<br>\n  5) Aprobar las interfaces"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas de cada interfaz.<br>\n  2) Verificar contenido, formato y secuencia.<br>\n  3) Probar errores, reintentos y reproceso.<br>\n  4) Reconciliar origen y destino.<br>\n  5) Aprobar las interfaces."
      },
      {
       "et": "Criterio de aceptación",
@@ -2876,7 +2876,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de interfaces<br>\n  - Reconciliación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de interfaces.<br>\n  - Reconciliación."
      },
      {
       "et": "Referencia",
@@ -2899,7 +2899,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar reportes y jobs críticos<br>\n  2) Verificar filtros, totales y formatos<br>\n  3) Comparar con la fuente<br>\n  4) Verificar la programación y el reproceso<br>\n  5) Aprobar las salidas"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar reportes y jobs críticos.<br>\n  2) Verificar filtros, totales y formatos.<br>\n  3) Comparar con la fuente.<br>\n  4) Verificar la programación y el reproceso.<br>\n  5) Aprobar las salidas."
      },
      {
       "et": "Criterio de aceptación",
@@ -2907,7 +2907,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reportes de prueba<br>\n  - Registro de jobs"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reportes de prueba.<br>\n  - Registro de jobs."
      },
      {
       "et": "Referencia",
@@ -2930,7 +2930,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar las funciones afectadas<br>\n  2) Ejecutar la regresión definida<br>\n  3) Verificar el transporte y el orden de aplicación<br>\n  4) Probar el rollback<br>\n  5) Aprobar la regresión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar las funciones afectadas.<br>\n  2) Ejecutar la regresión definida.<br>\n  3) Verificar el transporte y el orden de aplicación.<br>\n  4) Probar el rollback.<br>\n  5) Aprobar la regresión."
      },
      {
       "et": "Criterio de aceptación",
@@ -2938,7 +2938,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan y resultados de regresión<br>\n  - Evidencia de transporte"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan y resultados de regresión.<br>\n  - Evidencia de transporte."
      },
      {
       "et": "Referencia",
@@ -2961,7 +2961,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar las pruebas unitarias<br>\n  2) Verificar la cobertura de funciones críticas<br>\n  3) Registrar fallas y correcciones<br>\n  4) Aprobar los resultados"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar las pruebas unitarias.<br>\n  2) Verificar la cobertura de funciones críticas.<br>\n  3) Registrar fallas y correcciones.<br>\n  4) Aprobar los resultados."
      },
      {
       "et": "Criterio de aceptación",
@@ -2969,7 +2969,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de pruebas unitarias<br>\n  - Reporte de cobertura"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de pruebas unitarias.<br>\n  - Reporte de cobertura."
      },
      {
       "et": "Referencia",
@@ -2992,7 +2992,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los casos de integración<br>\n  2) Verificar contratos y datos<br>\n  3) Probar errores y reintentos<br>\n  4) Registrar resultados<br>\n  5) Aprobar la integración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los casos de integración.<br>\n  2) Verificar contratos y datos.<br>\n  3) Probar errores y reintentos.<br>\n  4) Registrar resultados.<br>\n  5) Aprobar la integración."
      },
      {
       "et": "Criterio de aceptación",
@@ -3000,7 +3000,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de integración"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de integración."
      },
      {
       "et": "Referencia",
@@ -3023,7 +3023,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los casos end-to-end<br>\n  2) Verificar entradas, procesos y salidas<br>\n  3) Probar escenarios alternativos y errores<br>\n  4) Registrar resultados<br>\n  5) Aprobar el sistema"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los casos end-to-end.<br>\n  2) Verificar entradas, procesos y salidas.<br>\n  3) Probar escenarios alternativos y errores.<br>\n  4) Registrar resultados.<br>\n  5) Aprobar el sistema."
      },
      {
       "et": "Criterio de aceptación",
@@ -3031,7 +3031,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de sistema"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de sistema."
      },
      {
       "et": "Referencia",
@@ -3054,7 +3054,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas de autenticación y autorización<br>\n  2) Probar inyección, sesión y exposición de datos<br>\n  3) Ejecutar análisis de vulnerabilidades<br>\n  4) Registrar hallazgos y correcciones<br>\n  5) Aprobar la seguridad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar pruebas de autenticación y autorización.<br>\n  2) Probar inyección, sesión y exposición de datos.<br>\n  3) Ejecutar análisis de vulnerabilidades.<br>\n  4) Registrar hallazgos y correcciones.<br>\n  5) Aprobar la seguridad."
      },
      {
       "et": "Criterio de aceptación",
@@ -3062,7 +3062,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de pruebas de seguridad<br>\n  - Análisis de vulnerabilidades"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de pruebas de seguridad.<br>\n  - Análisis de vulnerabilidades."
      },
      {
       "et": "Referencia",
@@ -3085,7 +3085,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar entradas inválidas y límites<br>\n  2) Provocar fallas de servicios y red<br>\n  3) Verificar la recuperación y la integridad<br>\n  4) Registrar resultados<br>\n  5) Aprobar la recuperación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar entradas inválidas y límites.<br>\n  2) Provocar fallas de servicios y red.<br>\n  3) Verificar la recuperación y la integridad.<br>\n  4) Registrar resultados.<br>\n  5) Aprobar la recuperación."
      },
      {
       "et": "Criterio de aceptación",
@@ -3093,7 +3093,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de errores y recuperación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de errores y recuperación."
      },
      {
       "et": "Referencia",
@@ -3116,7 +3116,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar las funciones afectadas<br>\n  2) Ejecutar la regresión<br>\n  3) Ejecutar pruebas de desempeño<br>\n  4) Registrar resultados<br>\n  5) Aprobar la regresión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar las funciones afectadas.<br>\n  2) Ejecutar la regresión.<br>\n  3) Ejecutar pruebas de desempeño.<br>\n  4) Registrar resultados.<br>\n  5) Aprobar la regresión."
      },
      {
       "et": "Criterio de aceptación",
@@ -3124,7 +3124,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de regresión y desempeño"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de regresión y desempeño."
      },
      {
       "et": "Referencia",
@@ -3147,7 +3147,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Seleccionar casos con resultado conocido<br>\n  2) Ingresar los datos y registrar el resultado<br>\n  3) Comparar con el resultado esperado<br>\n  4) Registrar desviaciones<br>\n  5) Aprobar la verificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Seleccionar casos con resultado conocido.<br>\n  2) Ingresar los datos y registrar el resultado.<br>\n  3) Comparar con el resultado esperado.<br>\n  4) Registrar desviaciones.<br>\n  5) Aprobar la verificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -3155,7 +3155,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Casos y resultados de cálculo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Casos y resultados de cálculo."
      },
      {
       "et": "Referencia",
@@ -3178,7 +3178,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Calcular los mismos casos por un método independiente<br>\n  2) Comparar resultados y diferencias<br>\n  3) Investigar diferencias fuera de tolerancia<br>\n  4) Documentar la reconciliación<br>\n  5) Aprobar la reconciliación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Calcular los mismos casos por un método independiente.<br>\n  2) Comparar resultados y diferencias.<br>\n  3) Investigar diferencias fuera de tolerancia.<br>\n  4) Documentar la reconciliación.<br>\n  5) Aprobar la reconciliación."
      },
      {
       "et": "Criterio de aceptación",
@@ -3186,7 +3186,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Cálculo independiente<br>\n  - Reconciliación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Cálculo independiente.<br>\n  - Reconciliación."
      },
      {
       "et": "Referencia",
@@ -3209,7 +3209,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar entradas vacías, texto y fuera de rango<br>\n  2) Probar los límites definidos<br>\n  3) Verificar mensajes y bloqueos<br>\n  4) Registrar resultados<br>\n  5) Aprobar las pruebas"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar entradas vacías, texto y fuera de rango.<br>\n  2) Probar los límites definidos.<br>\n  3) Verificar mensajes y bloqueos.<br>\n  4) Registrar resultados.<br>\n  5) Aprobar las pruebas."
      },
      {
       "et": "Criterio de aceptación",
@@ -3217,7 +3217,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de límites"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de límites."
      },
      {
       "et": "Referencia",
@@ -3240,7 +3240,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Intentar editar celdas protegidas<br>\n  2) Intentar desproteger sin autorización<br>\n  3) Verificar la segregación de funciones<br>\n  4) Registrar resultados<br>\n  5) Aprobar las protecciones"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Intentar editar celdas protegidas.<br>\n  2) Intentar desproteger sin autorización.<br>\n  3) Verificar la segregación de funciones.<br>\n  4) Registrar resultados.<br>\n  5) Aprobar las protecciones."
      },
      {
       "et": "Criterio de aceptación",
@@ -3248,7 +3248,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de protecciones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de protecciones."
      },
      {
       "et": "Referencia",
@@ -3271,7 +3271,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar cada macro crítica<br>\n  2) Verificar entradas, salidas y errores<br>\n  3) Verificar la firma y el control de versiones<br>\n  4) Registrar resultados<br>\n  5) Aprobar las macros"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar cada macro crítica.<br>\n  2) Verificar entradas, salidas y errores.<br>\n  3) Verificar la firma y el control de versiones.<br>\n  4) Registrar resultados.<br>\n  5) Aprobar las macros."
      },
      {
       "et": "Criterio de aceptación",
@@ -3279,7 +3279,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de macros"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Resultados de macros."
      },
      {
       "et": "Referencia",
@@ -3302,7 +3302,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Generar cada reporte crítico<br>\n  2) Verificar filtros, totales y formato<br>\n  3) Comparar con la fuente<br>\n  4) Registrar resultados<br>\n  5) Aprobar las salidas"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Generar cada reporte crítico.<br>\n  2) Verificar filtros, totales y formato.<br>\n  3) Comparar con la fuente.<br>\n  4) Registrar resultados.<br>\n  5) Aprobar las salidas."
      },
      {
       "et": "Criterio de aceptación",
@@ -3310,7 +3310,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reportes de prueba"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reportes de prueba."
      },
      {
       "et": "Referencia",
@@ -3335,7 +3335,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar con usuarios entrenados y datos reales<br>\n  2) Registrar incidentes, tiempos y capacidad<br>\n  3) Verificar la integridad de los datos y las firmas<br>\n  4) Revisar la satisfacción y las desviaciones<br>\n  5) Concluir el PQ"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar con usuarios entrenados y datos reales.<br>\n  2) Registrar incidentes, tiempos y capacidad.<br>\n  3) Verificar la integridad de los datos y las firmas.<br>\n  4) Revisar la satisfacción y las desviaciones.<br>\n  5) Concluir el PQ."
      },
      {
       "et": "Criterio de aceptación",
@@ -3343,7 +3343,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de PQ<br>\n  - Registro de incidentes"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de PQ.<br>\n  - Registro de incidentes."
      },
      {
       "et": "Referencia",
@@ -3365,7 +3365,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear registros de producción<br>\n  2) Verificar atributos ALCOA+ y audit trail<br>\n  3) Revisar cambios, borrados y firmas<br>\n  4) Verificar la retención y la recuperación<br>\n  5) Aprobar la integridad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear registros de producción.<br>\n  2) Verificar atributos ALCOA+ y audit trail.<br>\n  3) Revisar cambios, borrados y firmas.<br>\n  4) Verificar la retención y la recuperación.<br>\n  5) Aprobar la integridad."
      },
      {
       "et": "Criterio de aceptación",
@@ -3373,7 +3373,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de datos de producción<br>\n  - Reporte de audit trail"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de datos de producción.<br>\n  - Reporte de audit trail."
      },
      {
       "et": "Referencia",
@@ -3395,7 +3395,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el respaldo según el procedimiento<br>\n  2) Restaurar en un entorno de prueba<br>\n  3) Verificar la integridad de los datos restaurados<br>\n  4) Registrar RTO/RPO y el resultado<br>\n  5) Aprobar el backup y la restauración"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el respaldo según el procedimiento.<br>\n  2) Restaurar en un entorno de prueba.<br>\n  3) Verificar la integridad de los datos restaurados.<br>\n  4) Registrar RTO/RPO y el resultado.<br>\n  5) Aprobar el backup y la restauración."
      },
      {
       "et": "Criterio de aceptación",
@@ -3403,7 +3403,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de backup y restauración<br>\n  - Evidencia de recuperación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de backup y restauración.<br>\n  - Evidencia de recuperación."
      },
      {
       "et": "Referencia",
@@ -3425,7 +3425,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Monitorear tiempos de respuesta y capacidad<br>\n  2) Registrar picos y periodos críticos<br>\n  3) Verificar la estabilidad y los recursos<br>\n  4) Evaluar tendencias y capacidad futura<br>\n  5) Aprobar el desempeño"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Monitorear tiempos de respuesta y capacidad.<br>\n  2) Registrar picos y periodos críticos.<br>\n  3) Verificar la estabilidad y los recursos.<br>\n  4) Evaluar tendencias y capacidad futura.<br>\n  5) Aprobar el desempeño."
      },
      {
       "et": "Criterio de aceptación",
@@ -3433,7 +3433,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de performance de producción"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de performance de producción."
      },
      {
       "et": "Referencia",
@@ -3455,7 +3455,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar desempeño, incidentes y cambios del período<br>\n  2) Revisar accesos, audit trail y backups<br>\n  3) Revisar versiones, parches y avisos del proveedor<br>\n  4) Definir acciones y revalidación<br>\n  5) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar desempeño, incidentes y cambios del período.<br>\n  2) Revisar accesos, audit trail y backups.<br>\n  3) Revisar versiones, parches y avisos del proveedor.<br>\n  4) Definir acciones y revalidación.<br>\n  5) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -3463,7 +3463,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión periódica<br>\n  - Plan de acciones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión periódica.<br>\n  - Plan de acciones."
      },
      {
       "et": "Referencia",
@@ -3485,7 +3485,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar y evaluar el cambio<br>\n  2) Definir el impacto y la regresión<br>\n  3) Ejecutar la regresión<br>\n  4) Actualizar la documentación y la trazabilidad<br>\n  5) Aprobar el cambio"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar y evaluar el cambio.<br>\n  2) Definir el impacto y la regresión.<br>\n  3) Ejecutar la regresión.<br>\n  4) Actualizar la documentación y la trazabilidad.<br>\n  5) Aprobar el cambio."
      },
      {
       "et": "Criterio de aceptación",
@@ -3493,7 +3493,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de cambios<br>\n  - Resultados de regresión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de cambios.<br>\n  - Resultados de regresión."
      },
      {
       "et": "Referencia",
@@ -3515,7 +3515,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el registro de incidentes y desviaciones<br>\n  2) Evaluar el impacto en calidad y datos<br>\n  3) Verificar la CAPA y su eficacia<br>\n  4) Registrar la conclusión<br>\n  5) Aprobar el cierre"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el registro de incidentes y desviaciones.<br>\n  2) Evaluar el impacto en calidad y datos.<br>\n  3) Verificar la CAPA y su eficacia.<br>\n  4) Registrar la conclusión.<br>\n  5) Aprobar el cierre."
      },
      {
       "et": "Criterio de aceptación",
@@ -3523,7 +3523,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de incidentes y CAPA<br>\n  - Verificación de eficacia"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de incidentes y CAPA.<br>\n  - Verificación de eficacia."
      },
      {
       "et": "Referencia",
@@ -3545,7 +3545,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar usuarios y roles activos<br>\n  2) Verificar altas, bajas y cambios<br>\n  3) Revisar privilegios y segregación de funciones<br>\n  4) Retirar accesos innecesarios<br>\n  5) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar usuarios y roles activos.<br>\n  2) Verificar altas, bajas y cambios.<br>\n  3) Revisar privilegios y segregación de funciones.<br>\n  4) Retirar accesos innecesarios.<br>\n  5) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -3553,7 +3553,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de accesos<br>\n  - Registro de cambios de usuarios"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de accesos.<br>\n  - Registro de cambios de usuarios."
      },
      {
       "et": "Referencia",
@@ -3575,7 +3575,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear registros y firmas<br>\n  2) Verificar atributos y ligadura<br>\n  3) Revisar acciones sensibles y cambios<br>\n  4) Verificar la retención y la inmutabilidad<br>\n  5) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear registros y firmas.<br>\n  2) Verificar atributos y ligadura.<br>\n  3) Revisar acciones sensibles y cambios.<br>\n  4) Verificar la retención y la inmutabilidad.<br>\n  5) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -3583,7 +3583,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de audit trail y firmas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de audit trail y firmas."
      },
      {
       "et": "Referencia",
@@ -3605,7 +3605,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el plan de continuidad<br>\n  2) Probar la recuperación ante fallas<br>\n  3) Verificar la integridad y disponibilidad<br>\n  4) Registrar tiempos y resultados<br>\n  5) Aprobar la continuidad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el plan de continuidad.<br>\n  2) Probar la recuperación ante fallas.<br>\n  3) Verificar la integridad y disponibilidad.<br>\n  4) Registrar tiempos y resultados.<br>\n  5) Aprobar la continuidad."
      },
      {
       "et": "Criterio de aceptación",
@@ -3613,7 +3613,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de continuidad<br>\n  - Evidencia de recuperación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de continuidad.<br>\n  - Evidencia de recuperación."
      },
      {
       "et": "Referencia",
@@ -3635,7 +3635,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la política y el período de retención<br>\n  2) Archivar datos y metadatos<br>\n  3) Recuperar y verificar la legibilidad e integridad<br>\n  4) Verificar el acceso y la trazabilidad<br>\n  5) Aprobar la retención"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la política y el período de retención.<br>\n  2) Archivar datos y metadatos.<br>\n  3) Recuperar y verificar la legibilidad e integridad.<br>\n  4) Verificar el acceso y la trazabilidad.<br>\n  5) Aprobar la retención."
      },
      {
       "et": "Criterio de aceptación",
@@ -3643,7 +3643,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Evidencia de retención<br>\n  - Prueba de recuperación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Evidencia de retención.<br>\n  - Prueba de recuperación."
      },
      {
       "et": "Referencia",
@@ -3665,7 +3665,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el plan de retiro o transferencia<br>\n  2) Migrar o archivar los datos<br>\n  3) Verificar la integridad y la recuperación<br>\n  4) Actualizar la documentación y los accesos<br>\n  5) Aprobar el retiro"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el plan de retiro o transferencia.<br>\n  2) Migrar o archivar los datos.<br>\n  3) Verificar la integridad y la recuperación.<br>\n  4) Actualizar la documentación y los accesos.<br>\n  5) Aprobar el retiro."
      },
      {
       "et": "Criterio de aceptación",
@@ -3673,7 +3673,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de retiro<br>\n  - Evidencia de archivo y recuperación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de retiro.<br>\n  - Evidencia de archivo y recuperación."
      },
      {
       "et": "Referencia",
@@ -3695,7 +3695,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar durante el período definido<br>\n  2) Registrar incidentes y tiempos<br>\n  3) Revisar la integridad de los datos<br>\n  4) Concluir el PQ"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar durante el período definido.<br>\n  2) Registrar incidentes y tiempos.<br>\n  3) Revisar la integridad de los datos.<br>\n  4) Concluir el PQ."
      },
      {
       "et": "Criterio de aceptación",
@@ -3703,7 +3703,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de PQ del producto estándar"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de PQ del producto estándar."
      },
      {
       "et": "Referencia",
@@ -3726,7 +3726,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar avisos y versiones del período<br>\n  2) Evaluar el impacto en el uso previsto<br>\n  3) Definir acciones y regresión<br>\n  4) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar avisos y versiones del período.<br>\n  2) Evaluar el impacto en el uso previsto.<br>\n  3) Definir acciones y regresión.<br>\n  4) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -3734,7 +3734,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de avisos<br>\n  - Plan de acciones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de avisos.<br>\n  - Plan de acciones."
      },
      {
       "et": "Referencia",
@@ -3757,7 +3757,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el registro de alarmas<br>\n  2) Verificar la respuesta y la recuperación<br>\n  3) Evaluar alarmas repetitivas o falsas<br>\n  4) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el registro de alarmas.<br>\n  2) Verificar la respuesta y la recuperación.<br>\n  3) Evaluar alarmas repetitivas o falsas.<br>\n  4) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -3765,7 +3765,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de alarmas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de alarmas."
      },
      {
       "et": "Referencia",
@@ -3788,7 +3788,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el registro de incidentes<br>\n  2) Evaluar el impacto en calidad y datos<br>\n  3) Verificar la CAPA<br>\n  4) Aprobar el cierre"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el registro de incidentes.<br>\n  2) Evaluar el impacto en calidad y datos.<br>\n  3) Verificar la CAPA.<br>\n  4) Aprobar el cierre."
      },
      {
       "et": "Criterio de aceptación",
@@ -3796,7 +3796,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de incidentes y CAPA"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de incidentes y CAPA."
      },
      {
       "et": "Referencia",
@@ -3819,7 +3819,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar desempeño, incidentes y cambios<br>\n  2) Revisar licencias, soporte y versiones<br>\n  3) Revisar accesos y audit trail<br>\n  4) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar desempeño, incidentes y cambios.<br>\n  2) Revisar licencias, soporte y versiones.<br>\n  3) Revisar accesos y audit trail.<br>\n  4) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -3827,7 +3827,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión periódica"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión periódica."
      },
      {
       "et": "Referencia",
@@ -3850,7 +3850,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el plan de retiro o actualización<br>\n  2) Archivar o migrar los datos<br>\n  3) Verificar la integridad y la recuperación<br>\n  4) Aprobar el cierre"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el plan de retiro o actualización.<br>\n  2) Archivar o migrar los datos.<br>\n  3) Verificar la integridad y la recuperación.<br>\n  4) Aprobar el cierre."
      },
      {
       "et": "Criterio de aceptación",
@@ -3858,7 +3858,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de retiro/actualización<br>\n  - Evidencia de archivo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de retiro/actualización.<br>\n  - Evidencia de archivo."
      },
      {
       "et": "Referencia",
@@ -3881,7 +3881,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar durante el período definido<br>\n  2) Registrar incidentes y tiempos<br>\n  3) Revisar la integridad de los datos<br>\n  4) Concluir el PQ"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar durante el período definido.<br>\n  2) Registrar incidentes y tiempos.<br>\n  3) Revisar la integridad de los datos.<br>\n  4) Concluir el PQ."
      },
      {
       "et": "Criterio de aceptación",
@@ -3889,7 +3889,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de PQ de procesos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de PQ de procesos."
      },
      {
       "et": "Referencia",
@@ -3912,7 +3912,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar usuarios y roles activos<br>\n  2) Verificar conflictos de SoD<br>\n  3) Revisar altas, bajas y cambios<br>\n  4) Retirar accesos innecesarios<br>\n  5) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar usuarios y roles activos.<br>\n  2) Verificar conflictos de SoD.<br>\n  3) Revisar altas, bajas y cambios.<br>\n  4) Retirar accesos innecesarios.<br>\n  5) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -3920,7 +3920,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de roles y SoD"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de roles y SoD."
      },
      {
       "et": "Referencia",
@@ -3943,7 +3943,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear datos maestros críticos<br>\n  2) Verificar valores, duplicados y vigencia<br>\n  3) Reconciliar con la fuente<br>\n  4) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear datos maestros críticos.<br>\n  2) Verificar valores, duplicados y vigencia.<br>\n  3) Reconciliar con la fuente.<br>\n  4) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -3951,7 +3951,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de datos maestros"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de datos maestros."
      },
      {
       "et": "Referencia",
@@ -3974,7 +3974,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar logs y errores<br>\n  2) Verificar jobs y reportes críticos<br>\n  3) Reconciliar datos<br>\n  4) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar logs y errores.<br>\n  2) Verificar jobs y reportes críticos.<br>\n  3) Reconciliar datos.<br>\n  4) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -3982,7 +3982,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de interfaces y jobs"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de interfaces y jobs."
      },
      {
       "et": "Referencia",
@@ -4005,7 +4005,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar los transportes aplicados<br>\n  2) Verificar la aprobación y la regresión<br>\n  3) Verificar la documentación y la trazabilidad<br>\n  4) Aprobar el control"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar los transportes aplicados.<br>\n  2) Verificar la aprobación y la regresión.<br>\n  3) Verificar la documentación y la trazabilidad.<br>\n  4) Aprobar el control."
      },
      {
       "et": "Criterio de aceptación",
@@ -4013,7 +4013,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de transportes<br>\n  - Evidencia de regresión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de transportes.<br>\n  - Evidencia de regresión."
      },
      {
       "et": "Referencia",
@@ -4036,7 +4036,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar desempeño, incidentes y cambios<br>\n  2) Revisar versiones, parches y avisos del proveedor<br>\n  3) Evaluar el impacto y la regresión<br>\n  4) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar desempeño, incidentes y cambios.<br>\n  2) Revisar versiones, parches y avisos del proveedor.<br>\n  3) Evaluar el impacto y la regresión.<br>\n  4) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -4044,7 +4044,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión periódica<br>\n  - Plan de actualizaciones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión periódica.<br>\n  - Plan de actualizaciones."
      },
      {
       "et": "Referencia",
@@ -4067,7 +4067,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar durante el período definido<br>\n  2) Registrar incidentes y tiempos<br>\n  3) Revisar la integridad de los datos<br>\n  4) Concluir el PQ"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar durante el período definido.<br>\n  2) Registrar incidentes y tiempos.<br>\n  3) Revisar la integridad de los datos.<br>\n  4) Concluir el PQ."
      },
      {
       "et": "Criterio de aceptación",
@@ -4075,7 +4075,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de PQ"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de PQ."
      },
      {
       "et": "Referencia",
@@ -4098,7 +4098,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar logs y errores<br>\n  2) Verificar la recuperación<br>\n  3) Evaluar tendencias<br>\n  4) Aprobar la estabilidad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar logs y errores.<br>\n  2) Verificar la recuperación.<br>\n  3) Evaluar tendencias.<br>\n  4) Aprobar la estabilidad."
      },
      {
       "et": "Criterio de aceptación",
@@ -4106,7 +4106,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de estabilidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Reporte de estabilidad."
      },
      {
       "et": "Referencia",
@@ -4129,7 +4129,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la cobertura de logs<br>\n  2) Verificar retención y acceso<br>\n  3) Probar la búsqueda y correlación<br>\n  4) Aprobar la observabilidad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la cobertura de logs.<br>\n  2) Verificar retención y acceso.<br>\n  3) Probar la búsqueda y correlación.<br>\n  4) Aprobar la observabilidad."
      },
      {
       "et": "Criterio de aceptación",
@@ -4137,7 +4137,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración de logs<br>\n  - Prueba de investigación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración de logs.<br>\n  - Prueba de investigación."
      },
      {
       "et": "Referencia",
@@ -4160,7 +4160,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar accesos y secretos<br>\n  2) Revisar parches y vulnerabilidades<br>\n  3) Revisar monitoreo y alertas<br>\n  4) Aprobar la seguridad"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar accesos y secretos.<br>\n  2) Revisar parches y vulnerabilidades.<br>\n  3) Revisar monitoreo y alertas.<br>\n  4) Aprobar la seguridad."
      },
      {
       "et": "Criterio de aceptación",
@@ -4168,7 +4168,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de seguridad en producción"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de seguridad en producción."
      },
      {
       "et": "Referencia",
@@ -4191,7 +4191,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar las versiones desplegadas<br>\n  2) Verificar la aprobación y regresión<br>\n  3) Verificar la documentación y trazabilidad<br>\n  4) Aprobar el control"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar las versiones desplegadas.<br>\n  2) Verificar la aprobación y regresión.<br>\n  3) Verificar la documentación y trazabilidad.<br>\n  4) Aprobar el control."
      },
      {
       "et": "Criterio de aceptación",
@@ -4199,7 +4199,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de versiones<br>\n  - Evidencia de cambios"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de versiones.<br>\n  - Evidencia de cambios."
      },
      {
       "et": "Referencia",
@@ -4222,7 +4222,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el plan de retiro o transferencia<br>\n  2) Archivar o migrar los datos<br>\n  3) Verificar la recuperación y la integridad<br>\n  4) Aprobar el cierre"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el plan de retiro o transferencia.<br>\n  2) Archivar o migrar los datos.<br>\n  3) Verificar la recuperación y la integridad.<br>\n  4) Aprobar el cierre."
      },
      {
       "et": "Criterio de aceptación",
@@ -4230,7 +4230,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de retiro<br>\n  - Evidencia de archivo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de retiro.<br>\n  - Evidencia de archivo."
      },
      {
       "et": "Referencia",
@@ -4253,7 +4253,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Usar la hoja con datos reales<br>\n  2) Registrar errores e incidentes<br>\n  3) Revisar la integridad de los resultados<br>\n  4) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Usar la hoja con datos reales.<br>\n  2) Registrar errores e incidentes.<br>\n  3) Revisar la integridad de los resultados.<br>\n  4) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -4261,7 +4261,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de uso<br>\n  - Revisión de errores"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de uso.<br>\n  - Revisión de errores."
      },
      {
       "et": "Referencia",
@@ -4284,7 +4284,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar las fórmulas y su vigencia<br>\n  2) Revisar las fuentes de datos<br>\n  3) Revisar los cambios y versiones<br>\n  4) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar las fórmulas y su vigencia.<br>\n  2) Revisar las fuentes de datos.<br>\n  3) Revisar los cambios y versiones.<br>\n  4) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -4292,7 +4292,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión periódica"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión periódica."
      },
      {
       "et": "Referencia",
@@ -4315,7 +4315,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el historial de versiones<br>\n  2) Verificar la aprobación de cambios<br>\n  3) Verificar la distribución de la versión vigente<br>\n  4) Aprobar el control"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar el historial de versiones.<br>\n  2) Verificar la aprobación de cambios.<br>\n  3) Verificar la distribución de la versión vigente.<br>\n  4) Aprobar el control."
      },
      {
       "et": "Criterio de aceptación",
@@ -4323,7 +4323,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Historial de versiones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Historial de versiones."
      },
      {
       "et": "Referencia",
@@ -4346,7 +4346,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar usuarios y permisos<br>\n  2) Verificar protecciones y contraseñas<br>\n  3) Revisar altas, bajas y cambios<br>\n  4) Aprobar la revisión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar usuarios y permisos.<br>\n  2) Verificar protecciones y contraseñas.<br>\n  3) Revisar altas, bajas y cambios.<br>\n  4) Aprobar la revisión."
      },
      {
       "et": "Criterio de aceptación",
@@ -4354,7 +4354,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de accesos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Revisión de accesos."
      },
      {
       "et": "Referencia",
@@ -4377,7 +4377,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la política de retención<br>\n  2) Archivar la versión vigente<br>\n  3) Recuperar y verificar la integridad<br>\n  4) Aprobar la retención"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la política de retención.<br>\n  2) Archivar la versión vigente.<br>\n  3) Recuperar y verificar la integridad.<br>\n  4) Aprobar la retención."
      },
      {
       "et": "Criterio de aceptación",
@@ -4385,7 +4385,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Evidencia de retención<br>\n  - Prueba de recuperación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Evidencia de retención.<br>\n  - Prueba de recuperación."
      },
      {
       "et": "Referencia",
@@ -4408,7 +4408,7 @@ var BancoSoftware = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el plan de retiro<br>\n  2) Archivar los datos y la documentación<br>\n  3) Verificar la recuperación<br>\n  4) Aprobar el retiro"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el plan de retiro.<br>\n  2) Archivar los datos y la documentación.<br>\n  3) Verificar la recuperación.<br>\n  4) Aprobar el retiro."
      },
      {
       "et": "Criterio de aceptación",
@@ -4416,7 +4416,7 @@ var BancoSoftware = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de retiro<br>\n  - Evidencia de archivo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de retiro.<br>\n  - Evidencia de archivo."
      },
      {
       "et": "Referencia",

@@ -69,6 +69,31 @@ function text(el) {
  return (el.textContent || '').replace(/\s+/g, ' ').trim();
 }
 
+// Los ensayos se leen como líneas (<br>): cada paso/entregable debe cerrar con
+// punto. No se tocan encabezados que terminan en ':' ni listas ';'/signos.
+// Se aplica al extraer para que el banco que consume el generador quede
+// normalizado sin editar a mano miles de líneas de los HTML fuente.
+const LISTA_SOLA = /^[a-zA-Z0-9]+\)$|^[-•]$/;
+function normalizarPuntos(html) {
+ const partes = String(html || '').split(/(<br\b[^>]*>)/i);
+ for (let i = 0; i < partes.length; i += 2) {
+  let seg = partes[i];
+  if (!seg || !seg.trim()) continue;
+  const texto = seg.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<')
+   .replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  if (!texto) continue;
+  if (/[.!?]$/.test(texto) || /[:;]$/.test(texto)) continue;
+  if (/[…]$/.test(texto) || LISTA_SOLA.test(texto)) continue;
+  if (/^https?:\/\/\S+$/i.test(texto)) continue;
+  seg = seg.replace(/(\s|&nbsp;)+$/i, '');
+  // El texto puede cerrar con un tag inline después de un espacio; el punto
+  // debe quedar pegado a la última palabra, no después del espacio.
+  seg = seg.replace(/(\s|&nbsp;)+(?=(<\/[a-zA-Z][^>]*>\s*)+$)/gi, '');
+  partes[i] = seg + '.';
+ }
+ return partes.join('').replace(/(\s|&nbsp;)+\./gi, '.');
+}
+
 function extractTable(table) {
  const rows = [...table.querySelectorAll('tr')].map((tr) =>
  [...tr.querySelectorAll('th,td')].map((c) => text(c))
@@ -109,9 +134,9 @@ function extractArticle(art) {
  const strong = p.querySelector('strong');
  const html = p.innerHTML.trim();
  if (strong && /:$/.test(text(strong))) {
- item.secciones.push({ et: text(strong).replace(/:$/, ''), html });
+ item.secciones.push({ et: text(strong).replace(/:$/, ''), html: normalizarPuntos(html) });
  } else if (html) {
- item.secciones.push({ et: '', html });
+ item.secciones.push({ et: '', html: normalizarPuntos(html) });
  }
  });
  const table = art.querySelector('table');

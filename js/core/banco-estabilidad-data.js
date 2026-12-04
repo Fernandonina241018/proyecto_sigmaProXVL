@@ -53,7 +53,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar estanterías y parrillas según plano y lista de empaque del fabricante<br>\n  2) Verificar material (acero inoxidable u otro aprobado), acabado sin rebabas y niveles ajustables operativos<br>\n  3) Confirmar instalación firme, sin movimientos ni deformaciones, con carga de prueba según capacidad declarada<br>\n  4) Registrar cantidad, posiciones y capacidad por nivel<br>\n  a) Instalación firme con capacidad declarada disponible<br>\n  5) Fotografiar la configuración instalada"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar estanterías y parrillas según plano y lista de empaque del fabricante.<br>\n  2) Verificar material (acero inoxidable u otro aprobado), acabado sin rebabas y niveles ajustables operativos.<br>\n  3) Confirmar instalación firme, sin movimientos ni deformaciones, con carga de prueba según capacidad declarada.<br>\n  4) Registrar cantidad, posiciones y capacidad por nivel.<br>\n  a) Instalación firme con capacidad declarada disponible.<br>\n  5) Fotografiar la configuración instalada."
      },
      {
       "et": "Criterio de aceptación",
@@ -61,7 +61,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de estanterías con capacidades y evidencia fotográfica"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de estanterías con capacidades y evidencia fotográfica."
      },
      {
       "et": "Nota",
@@ -87,7 +87,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Encender el controlador y confirmar arranque sin errores<br>\n  2) Programar el setpoint mínimo, uno medio y el máximo del rango y confirmar su aceptación<br>\n  3) Verificar la resolución de programación (0,1 °C y 1% HR o mejor, según modelo)<br>\n  4) Confirmar programas o recetas disponibles (acelerada, real, personalizados) y protección por contraseña o niveles de acceso<br>\n  5) Registrar firmware o versión de software del controlador<br>\n  a) Setpoints, resolución, programas y accesos conformes al manual<br>\n  6) Anexar pantallazos o registro de la configuración verificada"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Encender el controlador y confirmar arranque sin errores.<br>\n  2) Programar el setpoint mínimo, uno medio y el máximo del rango y confirmar su aceptación.<br>\n  3) Verificar la resolución de programación (0,1 °C y 1% HR o mejor, según modelo).<br>\n  4) Confirmar programas o recetas disponibles (acelerada, real, personalizados) y protección por contraseña o niveles de acceso.<br>\n  5) Registrar firmware o versión de software del controlador.<br>\n  a) Setpoints, resolución, programas y accesos conformes al manual.<br>\n  6) Anexar pantallazos o registro de la configuración verificada."
      },
      {
       "et": "Criterio de aceptación",
@@ -95,7 +95,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de setpoints programados con resolución y versión de firmware"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de setpoints programados con resolución y versión de firmware."
      },
      {
       "et": "Nota",
@@ -122,7 +122,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos específicos EST-IQ-001 y EST-IQ-002 están incluidos en el índice junto al núcleo común"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos específicos EST-IQ-001 y EST-IQ-002 están incluidos en el índice junto al núcleo común."
      },
      {
       "et": "Criterio de aceptación",
@@ -229,7 +229,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar IQ aprobada y <span class=\"equipo\">equipo</span> liberado para OQ, en condición nominal de operación<br>\n  2) Accionar la parada de emergencia y medir con cronómetro el tiempo hasta la detención de ventilación, humidificación y calefacción<br>\n  3) Confirmar el estado seguro y el mensaje en el controlador o HMI<br>\n  a) Detención total dentro del límite del fabricante<br>\n  4) Sin rearmar, intentar arrancar y confirmar que queda impedido<br>\n  5) Rearmar según el fabricante, confirmar condición segura sin arranque solo y dejar el <span class=\"equipo\">equipo</span> en condición segura"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar IQ aprobada y <span class=\"equipo\">equipo</span> liberado para OQ, en condición nominal de operación.<br>\n  2) Accionar la parada de emergencia y medir con cronómetro el tiempo hasta la detención de ventilación, humidificación y calefacción.<br>\n  3) Confirmar el estado seguro y el mensaje en el controlador o HMI.<br>\n  a) Detención total dentro del límite del fabricante.<br>\n  4) Sin rearmar, intentar arrancar y confirmar que queda impedido.<br>\n  5) Rearmar según el fabricante, confirmar condición segura sin arranque solo y dejar el <span class=\"equipo\">equipo</span> en condición segura."
      },
      {
       "et": "Criterio de aceptación",
@@ -237,7 +237,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba con tiempo de detención medido"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba con tiempo de detención medido."
      },
      {
       "et": "Nota",
@@ -264,7 +264,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar el termostato o controlador independiente de seguridad y su setpoint (registrar el valor en °C y su fuente antes de iniciar)<br>\n  2) Inhabilitar el control principal según el procedimiento del fabricante (simulación supervisada)<br>\n  3) Elevar la temperatura de forma controlada hasta el límite de seguridad<br>\n  4) Confirmar el corte de la calefacción por el dispositivo independiente y su alarma<br>\n  a) Corte efectivo al límite con el control principal inhabilitado<br>\n  5) Restituir el control principal, normalizar y confirmar operación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar el termostato o controlador independiente de seguridad y su setpoint (registrar el valor en °C y su fuente antes de iniciar).<br>\n  2) Inhabilitar el control principal según el procedimiento del fabricante (simulación supervisada).<br>\n  3) Elevar la temperatura de forma controlada hasta el límite de seguridad.<br>\n  4) Confirmar el corte de la calefacción por el dispositivo independiente y su alarma.<br>\n  a) Corte efectivo al límite con el control principal inhabilitado.<br>\n  5) Restituir el control principal, normalizar y confirmar operación."
      },
      {
       "et": "Criterio de aceptación",
@@ -272,7 +272,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba con setpoint y respuesta"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba con setpoint y respuesta."
      },
      {
       "et": "Nota",
@@ -298,7 +298,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Dejar el <span class=\"equipo\">equipo</span> en condición nominal y disponer de la matriz de interlocks<br>\n  2) Abrir la puerta y confirmar el comportamiento del humidificador, la calefacción y el compresor según el diseño (inhibición o detención)<br>\n  3) Vaciar o aislar el agua del humidificador y confirmar su interlock con mensaje<br>\n  4) Simular falla del compresor y confirmar la respuesta del sistema<br>\n  a) Cada interlock ejecuta su acción diseñada con mensaje<br>\n  5) Restituir todo a normal y cerrar la matriz"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Dejar el <span class=\"equipo\">equipo</span> en condición nominal y disponer de la matriz de interlocks.<br>\n  2) Abrir la puerta y confirmar el comportamiento del humidificador, la calefacción y el compresor según el diseño (inhibición o detención).<br>\n  3) Vaciar o aislar el agua del humidificador y confirmar su interlock con mensaje.<br>\n  4) Simular falla del compresor y confirmar la respuesta del sistema.<br>\n  a) Cada interlock ejecuta su acción diseñada con mensaje.<br>\n  5) Restituir todo a normal y cerrar la matriz."
      },
      {
       "et": "Criterio de aceptación",
@@ -306,7 +306,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de interlocks con condición y respuesta"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de interlocks con condición y respuesta."
      },
      {
       "et": "Nota",
@@ -333,7 +333,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar las alarmas con sus límites y retardos según el controlador y la receta<br>\n  2) Provocar o simular una por vez: alta y baja temperatura, alta y baja HR, puerta abierta, falla de sensor (desconexión) y falta de agua<br>\n  3) Por cada una confirmar disparo, retardo configurado, acción asociada y acuse registrado<br>\n  a) Todas disparan en su límite con su retardo y quedan en el histórico<br>\n  4) Normalizar cada condición y confirmar el retorno a operación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar las alarmas con sus límites y retardos según el controlador y la receta.<br>\n  2) Provocar o simular una por vez: alta y baja temperatura, alta y baja HR, puerta abierta, falla de sensor (desconexión) y falta de agua.<br>\n  3) Por cada una confirmar disparo, retardo configurado, acción asociada y acuse registrado.<br>\n  a) Todas disparan en su límite con su retardo y quedan en el histórico.<br>\n  4) Normalizar cada condición y confirmar el retorno a operación."
      },
      {
       "et": "Criterio de aceptación",
@@ -341,7 +341,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de alarmas con límite, retardo, acción y acuse"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de alarmas con límite, retardo, acción y acuse."
      },
      {
       "et": "Nota",
@@ -367,7 +367,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar el medio de notificación configurado y sus destinatarios<br>\n  2) Provocar una alarma de prueba (por ejemplo puerta abierta o desviación de temperatura)<br>\n  3) Confirmar la recepción de la notificación en el medio correspondiente con hora<br>\n  4) Confirmar que la notificación identifica el equipo, la alarma y la hora del evento<br>\n  a) Notificación recibida con identificación completa del evento<br>\n  5) Registrar el resultado con evidencia de recepción"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar el medio de notificación configurado y sus destinatarios.<br>\n  2) Provocar una alarma de prueba (por ejemplo puerta abierta o desviación de temperatura).<br>\n  3) Confirmar la recepción de la notificación en el medio correspondiente con hora.<br>\n  4) Confirmar que la notificación identifica el equipo, la alarma y la hora del evento.<br>\n  a) Notificación recibida con identificación completa del evento.<br>\n  5) Registrar el resultado con evidencia de recepción."
      },
      {
       "et": "Criterio de aceptación",
@@ -375,7 +375,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Evidencia de recepción de la notificación de prueba"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Evidencia de recepción de la notificación de prueba."
      },
      {
       "et": "Nota",
@@ -402,7 +402,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Poner el <span class=\"equipo\">equipo</span> en condición nominal de almacenamiento y coordinar el corte real o simulado<br>\n  2) Cortar la energía, anotar la hora y confirmar el estado del equipo y la conmutación del registro independiente<br>\n  3) Esperar 5 minutos sin energía<br>\n  4) Restablecer y medir el tiempo de retorno a condiciones nominales<br>\n  5) Confirmar que no hay arranque espontáneo inseguro y que el registro es continuo, sin huecos injustificados (ALCOA+)<br>\n  a) Retorno a condiciones dentro del límite y registro continuo<br>\n  6) Anexar el registro del evento y la verificación de datos"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Poner el <span class=\"equipo\">equipo</span> en condición nominal de almacenamiento y coordinar el corte real o simulado.<br>\n  2) Cortar la energía, anotar la hora y confirmar el estado del equipo y la conmutación del registro independiente.<br>\n  3) Esperar 5 minutos sin energía.<br>\n  4) Restablecer y medir el tiempo de retorno a condiciones nominales.<br>\n  5) Confirmar que no hay arranque espontáneo inseguro y que el registro es continuo, sin huecos injustificados (ALCOA+).<br>\n  a) Retorno a condiciones dentro del límite y registro continuo.<br>\n  6) Anexar el registro del evento y la verificación de datos."
      },
      {
       "et": "Criterio de aceptación",
@@ -410,7 +410,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro del evento con tiempo de retorno<br>\n  - Verificación de continuidad del registro independiente"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro del evento con tiempo de retorno.<br>\n  - Verificación de continuidad del registro independiente."
      },
      {
       "et": "Nota",
@@ -437,7 +437,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Disponer del patrón de referencia calibrado (temperatura y HR) y de la tabla de setpoints aprobada del recinto<br>\n  2) Estabilizar el recinto en cada setpoint de la tabla y comparar control contra patrón<br>\n  3) Registrar por setpoint ambas lecturas y la diferencia<br>\n  a) Diferencia de temperatura menor o igual a ±0,5 °C y de HR menor o igual a ±3% HR<br>\n  4) Repetir en todos los setpoints de la tabla<br>\n  5) Procesar los datos crudos de exactitud en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Disponer del patrón de referencia calibrado (temperatura y HR) y de la tabla de setpoints aprobada del recinto.<br>\n  2) Estabilizar el recinto en cada setpoint de la tabla y comparar control contra patrón.<br>\n  3) Registrar por setpoint ambas lecturas y la diferencia.<br>\n  a) Diferencia de temperatura menor o igual a ±0,5 °C y de HR menor o igual a ±3% HR.<br>\n  4) Repetir en todos los setpoints de la tabla.<br>\n  5) Procesar los datos crudos de exactitud en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -449,7 +449,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de setpoints con control contra patrón por punto<br>\n  - Data cruda y reporte estadístico del análisis de exactitud<br>\n  - Certificado del patrón de referencia"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de setpoints con control contra patrón por punto.<br>\n  - Data cruda y reporte estadístico del análisis de exactitud.<br>\n  - Certificado del patrón de referencia."
      },
      {
       "et": "Nota",
@@ -477,7 +477,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Fijar el setpoint bajo del rango, estabilizar y registrar cada 5 minutos durante 30 minutos como mínimo<br>\n  2) Repetir en setpoint medio y en setpoint alto<br>\n  3) Calcular por setpoint el promedio, el rango y la desviación<br>\n  a) Estabilidad dentro de ±1 °C y exactitud dentro de ±0,5 °C contra el patrón<br>\n  4) Procesar los datos crudos de estabilidad en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Fijar el setpoint bajo del rango, estabilizar y registrar cada 5 minutos durante 30 minutos como mínimo.<br>\n  2) Repetir en setpoint medio y en setpoint alto.<br>\n  3) Calcular por setpoint el promedio, el rango y la desviación.<br>\n  a) Estabilidad dentro de ±1 °C y exactitud dentro de ±0,5 °C contra el patrón.<br>\n  4) Procesar los datos crudos de estabilidad en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -489,7 +489,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de estabilidad por setpoint con estadística<br>\n  - Data cruda y reporte estadístico del análisis de estabilidad de temperatura"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de estabilidad por setpoint con estadística.<br>\n  - Data cruda y reporte estadístico del análisis de estabilidad de temperatura."
      },
      {
       "et": "Nota",
@@ -517,7 +517,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar si el recinto controla HR; si no, pasar al paso 5)<br>\n  2) Fijar cada setpoint con HR de la tabla, estabilizar y registrar cada 5 minutos durante 30 minutos<br>\n  3) Comparar contra el patrón de referencia en cada setpoint<br>\n  a) Estabilidad dentro de ±3% HR y exactitud dentro de ±3% HR contra el patrón<br>\n  4) Procesar los datos crudos de HR en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo<br>\n  5) Sin control de HR: redactar la justificación de No Aplica con firma del ejecutor y del revisor"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar si el recinto controla HR; si no, pasar al paso 5).<br>\n  2) Fijar cada setpoint con HR de la tabla, estabilizar y registrar cada 5 minutos durante 30 minutos.<br>\n  3) Comparar contra el patrón de referencia en cada setpoint.<br>\n  a) Estabilidad dentro de ±3% HR y exactitud dentro de ±3% HR contra el patrón.<br>\n  4) Procesar los datos crudos de HR en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo.<br>\n  5) Sin control de HR: redactar la justificación de No Aplica con firma del ejecutor y del revisor."
      },
      {
       "et": "Plan estadístico",
@@ -529,7 +529,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de HR por setpoint, o justificación de No Aplica firmada<br>\n  - Data cruda y reporte estadístico del análisis de HR"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de HR por setpoint, o justificación de No Aplica firmada.<br>\n  - Data cruda y reporte estadístico del análisis de HR."
      },
      {
       "et": "Nota",
@@ -557,7 +557,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Partir del recinto a temperatura ambiente registrada, fijar el setpoint de trabajo<br>\n  2) Registrar temperatura (y HR si aplica) cada 5 minutos hasta estabilización<br>\n  3) Medir el tiempo hasta entrar en banda y el sobreimpulso máximo sobre el setpoint<br>\n  4) Repetir en un segundo setpoint representativo<br>\n  a) Tiempo de llegada dentro de lo previsto y sobreimpulso menor o igual a [2] °C<br>\n  5) Procesar los datos crudos de llegada en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Partir del recinto a temperatura ambiente registrada, fijar el setpoint de trabajo.<br>\n  2) Registrar temperatura (y HR si aplica) cada 5 minutos hasta estabilización.<br>\n  3) Medir el tiempo hasta entrar en banda y el sobreimpulso máximo sobre el setpoint.<br>\n  4) Repetir en un segundo setpoint representativo.<br>\n  a) Tiempo de llegada dentro de lo previsto y sobreimpulso menor o igual a [2] °C.<br>\n  5) Procesar los datos crudos de llegada en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -569,7 +569,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Curvas de llegada a condiciones por setpoint<br>\n  - Data cruda y reporte estadístico del análisis de llegada"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Curvas de llegada a condiciones por setpoint.<br>\n  - Data cruda y reporte estadístico del análisis de llegada."
      },
      {
       "et": "Nota",
@@ -597,7 +597,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir las combinaciones extremas a ensayar (alta T con alta HR, alta T con baja HR, baja T con alta HR) según el rango declarado<br>\n  2) Fijar cada combinación, estabilizar y registrar durante 30 minutos<br>\n  3) Confirmar mantenimiento o documentar la limitación con su justificación técnica<br>\n  a) Cada combinación se mantiene o queda documentada como limitación del equipo<br>\n  4) Procesar los datos crudos de extremos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir las combinaciones extremas a ensayar (alta T con alta HR, alta T con baja HR, baja T con alta HR) según el rango declarado.<br>\n  2) Fijar cada combinación, estabilizar y registrar durante 30 minutos.<br>\n  3) Confirmar mantenimiento o documentar la limitación con su justificación técnica.<br>\n  a) Cada combinación se mantiene o queda documentada como limitación del equipo.<br>\n  4) Procesar los datos crudos de extremos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -609,7 +609,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros por combinación extrema<br>\n  - Data cruda y reporte estadístico del análisis de extremos<br>\n  - Matriz de capacidades y limitaciones del equipo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros por combinación extrema.<br>\n  - Data cruda y reporte estadístico del análisis de extremos.<br>\n  - Matriz de capacidades y limitaciones del equipo."
      },
      {
       "et": "Nota",
@@ -637,7 +637,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Estabilizar el recinto en su setpoint de trabajo y definir la duración de apertura según el uso real (por ejemplo 1 a 5 min)<br>\n  2) Abrir la puerta el tiempo definido, cerrarla y medir el tiempo de retorno a banda<br>\n  3) Repetir 3 veces y registrar cada recuperación<br>\n  4) Confirmar que las aperturas breves de uso real quedan cubiertas<br>\n  a) Recuperación dentro del límite (picos breves aceptados como inevitables según ICH Q1A)<br>\n  5) Procesar los datos crudos de recuperación en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Estabilizar el recinto en su setpoint de trabajo y definir la duración de apertura según el uso real (por ejemplo 1 a 5 min).<br>\n  2) Abrir la puerta el tiempo definido, cerrarla y medir el tiempo de retorno a banda.<br>\n  3) Repetir 3 veces y registrar cada recuperación.<br>\n  4) Confirmar que las aperturas breves de uso real quedan cubiertas.<br>\n  a) Recuperación dentro del límite (picos breves aceptados como inevitables según ICH Q1A).<br>\n  5) Procesar los datos crudos de recuperación en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -649,7 +649,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de recuperación por repetición<br>\n  - Data cruda y reporte estadístico del análisis de recuperación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de recuperación por repetición.<br>\n  - Data cruda y reporte estadístico del análisis de recuperación."
      },
      {
       "et": "Nota",
@@ -677,7 +677,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Justificar el número de sensores por el volumen del recinto y distribuirlos según el plano (esquinas, centro, puerta, humidificador, ventilación)<br>\n  2) Correr el mapeo en vacío por setpoint crítico durante 24 h como mínimo, registrando al intervalo definido<br>\n  3) Calcular por sensor promedio, máximo y mínimo; ΔT entre sensores; y estabilidad<br>\n  a) Uniformidad dentro de la tolerancia del recinto en todos los setpoints<br>\n  4) Procesar los datos crudos del mapeo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Justificar el número de sensores por el volumen del recinto y distribuirlos según el plano (esquinas, centro, puerta, humidificador, ventilación).<br>\n  2) Correr el mapeo en vacío por setpoint crítico durante 24 h como mínimo, registrando al intervalo definido.<br>\n  3) Calcular por sensor promedio, máximo y mínimo; ΔT entre sensores; y estabilidad.<br>\n  a) Uniformidad dentro de la tolerancia del recinto en todos los setpoints.<br>\n  4) Procesar los datos crudos del mapeo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -689,7 +689,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de sensores con justificación por volumen<br>\n  - Curvas y tabla por sensor y setpoint<br>\n  - Data cruda y reporte estadístico del análisis del mapeo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de sensores con justificación por volumen.<br>\n  - Curvas y tabla por sensor y setpoint.<br>\n  - Data cruda y reporte estadístico del análisis del mapeo."
      },
      {
       "et": "Nota",
@@ -717,7 +717,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar si el recinto controla HR; si no, pasar al paso 5)<br>\n  2) Con los mismos sensores y plano del ensayo EST-OQ-013, registrar HR por setpoint durante el mapeo<br>\n  3) Calcular uniformidad y estabilidad de HR por setpoint<br>\n  a) Uniformidad de HR dentro de la tolerancia del recinto<br>\n  4) Procesar los datos crudos de HR en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo<br>\n  5) Sin control de HR: redactar la justificación de No Aplica con firma del ejecutor y del revisor"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar si el recinto controla HR; si no, pasar al paso 5).<br>\n  2) Con los mismos sensores y plano del ensayo EST-OQ-013, registrar HR por setpoint durante el mapeo.<br>\n  3) Calcular uniformidad y estabilidad de HR por setpoint.<br>\n  a) Uniformidad de HR dentro de la tolerancia del recinto.<br>\n  4) Procesar los datos crudos de HR en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo.<br>\n  5) Sin control de HR: redactar la justificación de No Aplica con firma del ejecutor y del revisor."
      },
      {
       "et": "Plan estadístico",
@@ -729,7 +729,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Curvas y tabla de HR por sensor, o justificación de No Aplica firmada<br>\n  - Data cruda y reporte estadístico del análisis de HR"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Curvas y tabla de HR por sensor, o justificación de No Aplica firmada.<br>\n  - Data cruda y reporte estadístico del análisis de HR."
      },
      {
       "et": "Nota",
@@ -757,7 +757,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Con los datos de los mapeos de los ensayos EST-OQ-013 y EST-OQ-014, identificar los puntos extremos de temperatura y HR<br>\n  2) Declarar el punto frío, el caliente, el seco y el húmedo con su justificación<br>\n  3) Ubicar o confirmar el sensor de monitoreo de rutina en el punto crítico y registrar su posición en el plano<br>\n  4) Verificar que el monitoreo de rutina refleja el peor caso del recinto<br>\n  a) Puntos críticos identificados y monitoreo ubicado en el peor caso<br>\n  5) Procesar los datos crudos de extremos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Con los datos de los mapeos de los ensayos EST-OQ-013 y EST-OQ-014, identificar los puntos extremos de temperatura y HR.<br>\n  2) Declarar el punto frío, el caliente, el seco y el húmedo con su justificación.<br>\n  3) Ubicar o confirmar el sensor de monitoreo de rutina en el punto crítico y registrar su posición en el plano.<br>\n  4) Verificar que el monitoreo de rutina refleja el peor caso del recinto.<br>\n  a) Puntos críticos identificados y monitoreo ubicado en el peor caso.<br>\n  5) Procesar los datos crudos de extremos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -769,7 +769,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano con puntos críticos y ubicación del monitoreo<br>\n  - Data cruda y reporte estadístico del análisis de extremos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano con puntos críticos y ubicación del monitoreo.<br>\n  - Data cruda y reporte estadístico del análisis de extremos."
      },
      {
       "et": "Nota",
@@ -796,7 +796,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar los resultados de uniformidad y estabilidad de los ensayos EST-OQ-013 y EST-OQ-014<br>\n  2) Comparar cada setpoint contra los límites de la URS (bandas de temperatura y HR)<br>\n  3) Consolidar la matriz de cumplimiento por setpoint<br>\n  a) El 100% de los setpoints dentro de los límites URS<br>\n  4) Procesar los datos crudos consolidados en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar los resultados de uniformidad y estabilidad de los ensayos EST-OQ-013 y EST-OQ-014.<br>\n  2) Comparar cada setpoint contra los límites de la URS (bandas de temperatura y HR).<br>\n  3) Consolidar la matriz de cumplimiento por setpoint.<br>\n  a) El 100% de los setpoints dentro de los límites URS.<br>\n  4) Procesar los datos crudos consolidados en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -808,7 +808,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de cumplimiento por setpoint contra URS<br>\n  - Data cruda y reporte estadístico consolidado"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de cumplimiento por setpoint contra URS.<br>\n  - Data cruda y reporte estadístico consolidado."
      },
      {
       "et": "Nota",
@@ -836,7 +836,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar en paralelo el sensor de control, el registrador de monitoreo y el patrón durante una corrida nominal de 24 h<br>\n  2) Calcular las diferencias punto a punto entre las tres fuentes<br>\n  3) Confirmar que el registrador refleja fielmente el control y el patrón<br>\n  a) Diferencia del registrador dentro del criterio (temperatura ±0,5 °C, HR ±3%)<br>\n  4) Procesar los datos crudos comparativos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar en paralelo el sensor de control, el registrador de monitoreo y el patrón durante una corrida nominal de 24 h.<br>\n  2) Calcular las diferencias punto a punto entre las tres fuentes.<br>\n  3) Confirmar que el registrador refleja fielmente el control y el patrón.<br>\n  a) Diferencia del registrador dentro del criterio (temperatura ±0,5 °C, HR ±3%).<br>\n  4) Procesar los datos crudos comparativos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -848,7 +848,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Comparativa de las tres fuentes con diferencias<br>\n  - Data cruda y reporte estadístico del análisis comparativo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Comparativa de las tres fuentes con diferencias.<br>\n  - Data cruda y reporte estadístico del análisis comparativo."
      },
      {
       "et": "Nota",
@@ -876,7 +876,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Configurar el intervalo de registro declarado (por ejemplo cada 5 min) y correr 24 h<br>\n  2) Descargar el registro y verificar la regularidad del intervalo en todo el periodo<br>\n  3) Comparar la marca de tiempo contra hora oficial al inicio y al fin (deriva del reloj)<br>\n  4) Confirmar que no hay huecos ni duplicados injustificados<br>\n  a) Intervalo regular según lo configurado y deriva dentro del criterio<br>\n  5) Procesar los datos crudos de intervalos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Configurar el intervalo de registro declarado (por ejemplo cada 5 min) y correr 24 h.<br>\n  2) Descargar el registro y verificar la regularidad del intervalo en todo el periodo.<br>\n  3) Comparar la marca de tiempo contra hora oficial al inicio y al fin (deriva del reloj).<br>\n  4) Confirmar que no hay huecos ni duplicados injustificados.<br>\n  a) Intervalo regular según lo configurado y deriva dentro del criterio.<br>\n  5) Procesar los datos crudos de intervalos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -888,7 +888,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Verificación de intervalos y deriva del reloj<br>\n  - Data cruda y reporte estadístico del análisis de intervalos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Verificación de intervalos y deriva del reloj.<br>\n  - Data cruda y reporte estadístico del análisis de intervalos."
      },
      {
       "et": "Nota",
@@ -916,7 +916,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar el funcionamiento de todos los ventiladores (encendido, giro correcto, sin ruidos anormales)<br>\n  2) Verificar con cintas o humo inocuo la circulación en esquinas, fondo y puerta<br>\n  3) Correlacionar con el mapeo: las zonas muertas de aire deben coincidir con los puntos extremos ya identificados<br>\n  4) Confirmar consignas de ventilación según el diseño<br>\n  a) Circulación efectiva sin zonas muertas no cubiertas por el mapeo<br>\n  5) Registrar el resultado con evidencia de la prueba de circulación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar el funcionamiento de todos los ventiladores (encendido, giro correcto, sin ruidos anormales).<br>\n  2) Verificar con cintas o humo inocuo la circulación en esquinas, fondo y puerta.<br>\n  3) Correlacionar con el mapeo: las zonas muertas de aire deben coincidir con los puntos extremos ya identificados.<br>\n  4) Confirmar consignas de ventilación según el diseño.<br>\n  a) Circulación efectiva sin zonas muertas no cubiertas por el mapeo.<br>\n  5) Registrar el resultado con evidencia de la prueba de circulación."
      },
      {
       "et": "Criterio de aceptación",
@@ -924,7 +924,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba de circulación de aire"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba de circulación de aire."
      },
      {
       "et": "Nota",
@@ -950,7 +950,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EST-OQ-001 a EST-OQ-019 están incluidos en el índice del protocolo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EST-OQ-001 a EST-OQ-019 están incluidos en el índice del protocolo."
      },
      {
       "et": "Criterio de aceptación",
@@ -1078,7 +1078,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir la carga máxima (configuración más densa) y distribuir los sensores según el plano, incluyendo dentro o junto a la carga<br>\n  2) Correr el mapeo por setpoint calificado durante el periodo definido, registrando al intervalo establecido<br>\n  3) Calcular por sensor promedio, máximo y mínimo; ΔT entre sensores y contra el control<br>\n  a) Todos los sensores dentro de los límites del URS durante todo el estudio, sin excursiones<br>\n  4) Procesar los datos crudos del mapeo con carga máxima en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir la carga máxima (configuración más densa) y distribuir los sensores según el plano, incluyendo dentro o junto a la carga.<br>\n  2) Correr el mapeo por setpoint calificado durante el periodo definido, registrando al intervalo establecido.<br>\n  3) Calcular por sensor promedio, máximo y mínimo; ΔT entre sensores y contra el control.<br>\n  a) Todos los sensores dentro de los límites del URS durante todo el estudio, sin excursiones.<br>\n  4) Procesar los datos crudos del mapeo con carga máxima en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1090,7 +1090,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de sensores con carga máxima<br>\n  - Curvas y tabla por sensor y setpoint<br>\n  - Data cruda y reporte estadístico del análisis del mapeo con carga máxima"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de sensores con carga máxima.<br>\n  - Curvas y tabla por sensor y setpoint.<br>\n  - Data cruda y reporte estadístico del análisis del mapeo con carga máxima."
      },
      {
       "et": "Nota",
@@ -1118,7 +1118,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar si el recinto controla HR; si no, pasar al paso 5)<br>\n  2) Con los mismos sensores y plano del ensayo EST-PQ-001, registrar HR por setpoint con carga<br>\n  3) Calcular uniformidad y estabilidad de HR por setpoint<br>\n  a) HR dentro de los límites del URS durante todo el estudio<br>\n  4) Procesar los datos crudos de HR en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo<br>\n  5) Sin control de HR: redactar la justificación de No Aplica con firma del ejecutor y del revisor"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar si el recinto controla HR; si no, pasar al paso 5).<br>\n  2) Con los mismos sensores y plano del ensayo EST-PQ-001, registrar HR por setpoint con carga.<br>\n  3) Calcular uniformidad y estabilidad de HR por setpoint.<br>\n  a) HR dentro de los límites del URS durante todo el estudio.<br>\n  4) Procesar los datos crudos de HR en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo.<br>\n  5) Sin control de HR: redactar la justificación de No Aplica con firma del ejecutor y del revisor."
      },
      {
       "et": "Plan estadístico",
@@ -1130,7 +1130,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Curvas y tabla de HR por sensor, o justificación de No Aplica firmada<br>\n  - Data cruda y reporte estadístico del análisis de HR"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Curvas y tabla de HR por sensor, o justificación de No Aplica firmada.<br>\n  - Data cruda y reporte estadístico del análisis de HR."
      },
      {
       "et": "Nota",
@@ -1158,7 +1158,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Fijar la duración por setpoint con su justificación (mínimo 24 h; 72 h si la URS exige estabilidad extendida)<br>\n  2) Ejecutar el periodo completo sin interrupciones injustificadas<br>\n  3) Confirmar estabilidad sostenida durante todo el periodo (sin derivas fuera de banda)<br>\n  a) Periodo completo ejecutado con estabilidad sostenida<br>\n  4) Procesar los datos crudos de duración en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo<br>\n  5) Si la URS pide más estabilidad, extender el periodo y documentar la extensión"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Fijar la duración por setpoint con su justificación (mínimo 24 h; 72 h si la URS exige estabilidad extendida).<br>\n  2) Ejecutar el periodo completo sin interrupciones injustificadas.<br>\n  3) Confirmar estabilidad sostenida durante todo el periodo (sin derivas fuera de banda).<br>\n  a) Periodo completo ejecutado con estabilidad sostenida.<br>\n  4) Procesar los datos crudos de duración en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo.<br>\n  5) Si la URS pide más estabilidad, extender el periodo y documentar la extensión."
      },
      {
       "et": "Plan estadístico",
@@ -1170,7 +1170,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Justificación de la duración por setpoint<br>\n  - Data cruda y reporte estadístico del análisis de duración"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Justificación de la duración por setpoint.<br>\n  - Data cruda y reporte estadístico del análisis de duración."
      },
      {
       "et": "Nota",
@@ -1198,7 +1198,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar si el recinto opera con cargas variables; si siempre va lleno, pasar al paso 5)<br>\n  2) Configurar la carga mínima representativa y mapear por setpoint crítico<br>\n  3) Comparar oscilación y ciclos contra la carga máxima del ensayo EST-PQ-001<br>\n  a) Dentro de límites aun con mayor oscilación, o limitación documentada<br>\n  4) Procesar los datos crudos de carga mínima en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo<br>\n  5) Sin cargas variables: redactar la justificación de No Aplica con firma del ejecutor y del revisor"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar si el recinto opera con cargas variables; si siempre va lleno, pasar al paso 5).<br>\n  2) Configurar la carga mínima representativa y mapear por setpoint crítico.<br>\n  3) Comparar oscilación y ciclos contra la carga máxima del ensayo EST-PQ-001.<br>\n  a) Dentro de límites aun con mayor oscilación, o limitación documentada.<br>\n  4) Procesar los datos crudos de carga mínima en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo.<br>\n  5) Sin cargas variables: redactar la justificación de No Aplica con firma del ejecutor y del revisor."
      },
      {
       "et": "Plan estadístico",
@@ -1210,7 +1210,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Mapeo con carga mínima y comparativa, o justificación de No Aplica firmada<br>\n  - Data cruda y reporte estadístico del análisis de carga mínima"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Mapeo con carga mínima y comparativa, o justificación de No Aplica firmada.<br>\n  - Data cruda y reporte estadístico del análisis de carga mínima."
      },
      {
       "et": "Nota",
@@ -1238,7 +1238,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Comparar los puntos extremos del mapeo con carga contra los del OQ en vacío<br>\n  2) Determinar si cada punto crítico se mantiene o se desplazó, con su causa (carga, flujo, puerta)<br>\n  3) Si cambió el punto crítico, reubicar el sensor de monitoreo y registrar la nueva posición en el plano<br>\n  4) Confirmar que el monitoreo de rutina queda en el peor caso con carga<br>\n  a) Puntos confirmados o reubicación documentada con monitoreo en el peor caso<br>\n  5) Procesar los datos crudos comparativos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Comparar los puntos extremos del mapeo con carga contra los del OQ en vacío.<br>\n  2) Determinar si cada punto crítico se mantiene o se desplazó, con su causa (carga, flujo, puerta).<br>\n  3) Si cambió el punto crítico, reubicar el sensor de monitoreo y registrar la nueva posición en el plano.<br>\n  4) Confirmar que el monitoreo de rutina queda en el peor caso con carga.<br>\n  a) Puntos confirmados o reubicación documentada con monitoreo en el peor caso.<br>\n  5) Procesar los datos crudos comparativos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1250,7 +1250,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Comparativa vacío contra carga con plano actualizado<br>\n  - Data cruda y reporte estadístico del análisis comparativo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Comparativa vacío contra carga con plano actualizado.<br>\n  - Data cruda y reporte estadístico del análisis comparativo."
      },
      {
       "et": "Nota",
@@ -1277,7 +1277,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar todos los registros de sensores del estudio con carga<br>\n  2) Verificar punto por punto contra los límites del URS, incluyendo picos de apertura si aplican al criterio<br>\n  3) Listar cualquier excursión con su investigación y disposición<br>\n  a) Cero excursiones fuera de URS, o excursiones investigadas y dispuestas<br>\n  4) Procesar los datos crudos de cumplimiento en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar todos los registros de sensores del estudio con carga.<br>\n  2) Verificar punto por punto contra los límites del URS, incluyendo picos de apertura si aplican al criterio.<br>\n  3) Listar cualquier excursión con su investigación y disposición.<br>\n  a) Cero excursiones fuera de URS, o excursiones investigadas y dispuestas.<br>\n  4) Procesar los datos crudos de cumplimiento en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1289,7 +1289,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de cumplimiento por sensor y setpoint<br>\n  - Data cruda y reporte estadístico del análisis de cumplimiento<br>\n  - Investigaciones de excursión, si las hubo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de cumplimiento por sensor y setpoint.<br>\n  - Data cruda y reporte estadístico del análisis de cumplimiento.<br>\n  - Investigaciones de excursión, si las hubo."
      },
      {
       "et": "Nota",
@@ -1317,7 +1317,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir duración (por ejemplo 1 a 5 min) y frecuencia de apertura según el uso real del recinto<br>\n  2) Abrir la puerta el tiempo definido con carga, cerrarla y medir el tiempo de retorno a límites<br>\n  3) Repetir 3 veces y registrar cada recuperación con el registro continuo<br>\n  4) Confirmar que el uso real queda cubierto por lo ensayado<br>\n  a) Recuperación dentro del límite en las 3 repeticiones<br>\n  5) Procesar los datos crudos de recuperación en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir duración (por ejemplo 1 a 5 min) y frecuencia de apertura según el uso real del recinto.<br>\n  2) Abrir la puerta el tiempo definido con carga, cerrarla y medir el tiempo de retorno a límites.<br>\n  3) Repetir 3 veces y registrar cada recuperación con el registro continuo.<br>\n  4) Confirmar que el uso real queda cubierto por lo ensayado.<br>\n  a) Recuperación dentro del límite en las 3 repeticiones.<br>\n  5) Procesar los datos crudos de recuperación en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1329,7 +1329,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de apertura y recuperación por repetición<br>\n  - Data cruda y reporte estadístico del análisis de recuperación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de apertura y recuperación por repetición.<br>\n  - Data cruda y reporte estadístico del análisis de recuperación."
      },
      {
       "et": "Nota",
@@ -1357,7 +1357,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir la duración de la prueba según el escenario (por ejemplo falla de 30 min) y coordinar el corte<br>\n  2) Cortar la energía con carga, anotar la hora y registrar la deriva de temperatura y HR<br>\n  3) Medir el tiempo que se mantienen condiciones y el tiempo de recuperación al restablecer<br>\n  4) Evaluar el impacto en la carga y definir acciones (mantener, mover o descartar según el caso)<br>\n  a) Tiempos medidos y escenario cubierto con acciones definidas<br>\n  5) Procesar los datos crudos de la falla en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir la duración de la prueba según el escenario (por ejemplo falla de 30 min) y coordinar el corte.<br>\n  2) Cortar la energía con carga, anotar la hora y registrar la deriva de temperatura y HR.<br>\n  3) Medir el tiempo que se mantienen condiciones y el tiempo de recuperación al restablecer.<br>\n  4) Evaluar el impacto en la carga y definir acciones (mantener, mover o descartar según el caso).<br>\n  a) Tiempos medidos y escenario cubierto con acciones definidas.<br>\n  5) Procesar los datos crudos de la falla en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1369,7 +1369,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Curvas de deriva y recuperación con tiempos<br>\n  - Data cruda y reporte estadístico del análisis de falla<br>\n  - Acciones definidas ante falla real"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Curvas de deriva y recuperación con tiempos.<br>\n  - Data cruda y reporte estadístico del análisis de falla.<br>\n  - Acciones definidas ante falla real."
      },
      {
       "et": "Nota",
@@ -1397,7 +1397,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Con carga en el recinto, provocar o simular las alarmas críticas (desviación de temperatura, HR y puerta)<br>\n  2) Medir el tiempo entre la condición y el disparo, y entre el disparo y la notificación<br>\n  3) Confirmar acuse y registro en el histórico con hora<br>\n  a) Disparo dentro del retardo y notificación recibida<br>\n  4) Procesar los datos crudos de respuesta en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Con carga en el recinto, provocar o simular las alarmas críticas (desviación de temperatura, HR y puerta).<br>\n  2) Medir el tiempo entre la condición y el disparo, y entre el disparo y la notificación.<br>\n  3) Confirmar acuse y registro en el histórico con hora.<br>\n  a) Disparo dentro del retardo y notificación recibida.<br>\n  4) Procesar los datos crudos de respuesta en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1409,7 +1409,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de alarmas con tiempos y notificación<br>\n  - Data cruda y reporte estadístico del análisis de respuesta"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de alarmas con tiempos y notificación.<br>\n  - Data cruda y reporte estadístico del análisis de respuesta."
      },
      {
       "et": "Nota",
@@ -1437,7 +1437,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del humidificador (sin aporte de humedad) con carga y registrar la deriva de HR<br>\n  2) Simular la falla del compresor (sin frío) y registrar la deriva de temperatura<br>\n  3) Medir en cada caso el tiempo hasta la alarma y hasta salir de límites<br>\n  4) Definir acciones ante falla real (traslado de carga, tiempo máximo de tolerancia)<br>\n  a) Alarmas en tiempo y acciones definidas por falla<br>\n  5) Procesar los datos crudos de fallas en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del humidificador (sin aporte de humedad) con carga y registrar la deriva de HR.<br>\n  2) Simular la falla del compresor (sin frío) y registrar la deriva de temperatura.<br>\n  3) Medir en cada caso el tiempo hasta la alarma y hasta salir de límites.<br>\n  4) Definir acciones ante falla real (traslado de carga, tiempo máximo de tolerancia).<br>\n  a) Alarmas en tiempo y acciones definidas por falla.<br>\n  5) Procesar los datos crudos de fallas en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1449,7 +1449,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Curvas de deriva por falla con tiempos<br>\n  - Data cruda y reporte estadístico del análisis de fallas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Curvas de deriva por falla con tiempos.<br>\n  - Data cruda y reporte estadístico del análisis de fallas."
      },
      {
       "et": "Nota",
@@ -1477,7 +1477,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Justificar el período por análisis de riesgo (mínimo 7 días continuos salvo justificación) y anexar la justificación<br>\n  2) Operar con carga y aperturas de rutina según el uso real, sin intervenciones extraordinarias<br>\n  3) Registrar condiciones, alarmas y aperturas durante todo el periodo<br>\n  4) Confirmar cumplimiento continuo de límites en todo el periodo<br>\n  a) Periodo completo dentro de límites con uso de rutina<br>\n  5) Procesar los datos crudos del periodo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Justificar el período por análisis de riesgo (mínimo 7 días continuos salvo justificación) y anexar la justificación.<br>\n  2) Operar con carga y aperturas de rutina según el uso real, sin intervenciones extraordinarias.<br>\n  3) Registrar condiciones, alarmas y aperturas durante todo el periodo.<br>\n  4) Confirmar cumplimiento continuo de límites en todo el periodo.<br>\n  a) Periodo completo dentro de límites con uso de rutina.<br>\n  5) Procesar los datos crudos del periodo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1489,7 +1489,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Justificación del periodo por riesgo<br>\n  - Registros continuos del periodo<br>\n  - Data cruda y reporte estadístico del análisis del periodo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Justificación del periodo por riesgo.<br>\n  - Registros continuos del periodo.<br>\n  - Data cruda y reporte estadístico del análisis del periodo."
      },
      {
       "et": "Nota",
@@ -1516,7 +1516,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar si el local tiene climatización; si la tiene, pasar al paso 5)<br>\n  2) Identificar la estación o condición de peor caso (ambiente más caliente y húmedo del año)<br>\n  3) Ejecutar el periodo representativo en peor caso con carga, registrando ambiente exterior e interior<br>\n  4) Confirmar cumplimiento interior pese al peor caso exterior<br>\n  a) Cámara cumple aun en peor caso exterior<br>\n  5) Con local climatizado: redactar la justificación de No Aplica con firma del ejecutor y del revisor<br>\n  6) Procesar los datos crudos comparativos en el módulo de análisis estadístico (cuando aplique) y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar si el local tiene climatización; si la tiene, pasar al paso 5).<br>\n  2) Identificar la estación o condición de peor caso (ambiente más caliente y húmedo del año).<br>\n  3) Ejecutar el periodo representativo en peor caso con carga, registrando ambiente exterior e interior.<br>\n  4) Confirmar cumplimiento interior pese al peor caso exterior.<br>\n  a) Cámara cumple aun en peor caso exterior.<br>\n  5) Con local climatizado: redactar la justificación de No Aplica con firma del ejecutor y del revisor.<br>\n  6) Procesar los datos crudos comparativos en el módulo de análisis estadístico (cuando aplique) y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1528,7 +1528,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros interior contra exterior, o justificación de No Aplica firmada<br>\n  - Data cruda y reporte estadístico del análisis comparativo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros interior contra exterior, o justificación de No Aplica firmada.<br>\n  - Data cruda y reporte estadístico del análisis comparativo."
      },
      {
       "et": "Nota",
@@ -1556,7 +1556,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar en paralelo control, monitoreo y mapeo durante una corrida nominal con carga<br>\n  2) Calcular las diferencias punto a punto entre las tres fuentes<br>\n  3) Confirmar que las tres cuentan la misma historia del proceso<br>\n  a) Diferencias dentro del criterio (temperatura ±0,5 °C, HR ±3%)<br>\n  4) Procesar los datos crudos comparativos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar en paralelo control, monitoreo y mapeo durante una corrida nominal con carga.<br>\n  2) Calcular las diferencias punto a punto entre las tres fuentes.<br>\n  3) Confirmar que las tres cuentan la misma historia del proceso.<br>\n  a) Diferencias dentro del criterio (temperatura ±0,5 °C, HR ±3%).<br>\n  4) Procesar los datos crudos comparativos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1568,7 +1568,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Comparativa de las tres fuentes con diferencias<br>\n  - Data cruda y reporte estadístico del análisis comparativo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Comparativa de las tres fuentes con diferencias.<br>\n  - Data cruda y reporte estadístico del análisis comparativo."
      },
      {
       "et": "Nota",
@@ -1596,7 +1596,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Descargar el registro completo del estudio y verificar la regularidad del intervalo en todo el periodo<br>\n  2) Comparar la marca de tiempo contra hora oficial al inicio y al fin<br>\n  3) Confirmar que no hay huecos ni duplicados injustificados<br>\n  a) Registro continuo con marca exacta<br>\n  4) Anexar la verificación de continuidad del estudio completo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Descargar el registro completo del estudio y verificar la regularidad del intervalo en todo el periodo.<br>\n  2) Comparar la marca de tiempo contra hora oficial al inicio y al fin.<br>\n  3) Confirmar que no hay huecos ni duplicados injustificados.<br>\n  a) Registro continuo con marca exacta.<br>\n  4) Anexar la verificación de continuidad del estudio completo."
      },
      {
       "et": "Criterio de aceptación",
@@ -1604,7 +1604,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Verificación de continuidad y marca de tiempo del estudio"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Verificación de continuidad y marca de tiempo del estudio."
      },
      {
       "et": "Nota",
@@ -1631,7 +1631,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar las alarmas del monitoreo independiente con límites, retardos y destinatarios configurados<br>\n  2) Provocar o simular cada una y confirmar disparo, retardo y destinatario correcto<br>\n  3) Confirmar acuse y registro con hora en el histórico independiente<br>\n  a) Todas las alarmas disparan a su destinatario con su retardo<br>\n  4) Anexar la matriz de alarmas del monitoreo con evidencias"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar las alarmas del monitoreo independiente con límites, retardos y destinatarios configurados.<br>\n  2) Provocar o simular cada una y confirmar disparo, retardo y destinatario correcto.<br>\n  3) Confirmar acuse y registro con hora en el histórico independiente.<br>\n  a) Todas las alarmas disparan a su destinatario con su retardo.<br>\n  4) Anexar la matriz de alarmas del monitoreo con evidencias."
      },
      {
       "et": "Criterio de aceptación",
@@ -1639,7 +1639,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de alarmas del monitoreo con evidencias"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de alarmas del monitoreo con evidencias."
      },
      {
       "et": "Nota",
@@ -1665,7 +1665,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el respaldo de los datos del estudio según el procedimiento y confirmar su restauración de prueba<br>\n  2) Revisar los registros completos: condiciones, alarmas, aperturas y firmas por etapa<br>\n  3) Confirmar revisión por el área ejecutora y por calidad con firmas y fechas<br>\n  4) Verificar la trazabilidad entre sensores, registros y el informe<br>\n  a) Respaldo funcional y registros revisados y cerrados<br>\n  5) Anexar la lista de verificación de registros diligenciada"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el respaldo de los datos del estudio según el procedimiento y confirmar su restauración de prueba.<br>\n  2) Revisar los registros completos: condiciones, alarmas, aperturas y firmas por etapa.<br>\n  3) Confirmar revisión por el área ejecutora y por calidad con firmas y fechas.<br>\n  4) Verificar la trazabilidad entre sensores, registros y el informe.<br>\n  a) Respaldo funcional y registros revisados y cerrados.<br>\n  5) Anexar la lista de verificación de registros diligenciada."
      },
      {
       "et": "Criterio de aceptación",
@@ -1673,7 +1673,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Prueba de respaldo y restauración<br>\n  - Lista de verificación de registros diligenciada"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Prueba de respaldo y restauración.<br>\n  - Lista de verificación de registros diligenciada."
      },
      {
       "et": "Nota",
@@ -1699,7 +1699,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular o tomar una excursión real registrada: detección por monitoreo y alarma<br>\n  2) Registrarla en el formato de excursiones con hora, duración, magnitud y sensores afectados<br>\n  3) Evaluar el impacto en las muestras almacenadas según estabilidad del producto<br>\n  4) Documentar la disposición (mantener, mover o descartar) con firmas<br>\n  a) Excursión detectada, evaluada y dispuesta según procedimiento<br>\n  5) Procesar los datos crudos de la excursión en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular o tomar una excursión real registrada: detección por monitoreo y alarma.<br>\n  2) Registrarla en el formato de excursiones con hora, duración, magnitud y sensores afectados.<br>\n  3) Evaluar el impacto en las muestras almacenadas según estabilidad del producto.<br>\n  4) Documentar la disposición (mantener, mover o descartar) con firmas.<br>\n  a) Excursión detectada, evaluada y dispuesta según procedimiento.<br>\n  5) Procesar los datos crudos de la excursión en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1711,7 +1711,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de excursión diligenciado con evaluación y disposición<br>\n  - Data cruda y reporte estadístico del análisis de la excursión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de excursión diligenciado con evaluación y disposición.<br>\n  - Data cruda y reporte estadístico del análisis de la excursión."
      },
      {
       "et": "Nota",
@@ -1738,7 +1738,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar datos de estabilidad del producto que soportan exposiciones breves fuera de rango<br>\n  2) Definir el tiempo máximo aceptable por tipo de excursión (temperatura y HR) con su justificación técnica<br>\n  3) Aprobar el límite con calidad y registrarlo en el procedimiento de excursiones<br>\n  4) Aplicar el límite a las excursiones del estudio y confirmar su uso<br>\n  a) Límite definido, justificado y aplicado<br>\n  5) Procesar los datos crudos de soporte en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar datos de estabilidad del producto que soportan exposiciones breves fuera de rango.<br>\n  2) Definir el tiempo máximo aceptable por tipo de excursión (temperatura y HR) con su justificación técnica.<br>\n  3) Aprobar el límite con calidad y registrarlo en el procedimiento de excursiones.<br>\n  4) Aplicar el límite a las excursiones del estudio y confirmar su uso.<br>\n  a) Límite definido, justificado y aplicado.<br>\n  5) Procesar los datos crudos de soporte en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1750,7 +1750,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Justificación del tiempo máximo con datos de estabilidad<br>\n  - Data cruda y reporte estadístico del análisis de soporte"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Justificación del tiempo máximo con datos de estabilidad.<br>\n  - Data cruda y reporte estadístico del análisis de soporte."
      },
      {
       "et": "Nota",
@@ -1778,7 +1778,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Con el recinto estable en un setpoint, cambiar al siguiente setpoint de uso<br>\n  2) Medir el tiempo de transición hasta entrar en banda y estabilizar<br>\n  3) Confirmar estabilidad sostenida antes de autorizar la carga de muestras nuevas<br>\n  4) Registrar el tiempo de transición aprobado por cambio en la matriz de uso múltiple<br>\n  a) Transición medida y estabilidad confirmada antes de cada carga<br>\n  5) Procesar los datos crudos de transiciones en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Con el recinto estable en un setpoint, cambiar al siguiente setpoint de uso.<br>\n  2) Medir el tiempo de transición hasta entrar en banda y estabilizar.<br>\n  3) Confirmar estabilidad sostenida antes de autorizar la carga de muestras nuevas.<br>\n  4) Registrar el tiempo de transición aprobado por cambio en la matriz de uso múltiple.<br>\n  a) Transición medida y estabilidad confirmada antes de cada carga.<br>\n  5) Procesar los datos crudos de transiciones en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1790,7 +1790,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de transiciones con tiempos y estabilidades<br>\n  - Data cruda y reporte estadístico del análisis de transiciones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de transiciones con tiempos y estabilidades.<br>\n  - Data cruda y reporte estadístico del análisis de transiciones."
      },
      {
       "et": "Nota",
@@ -1818,7 +1818,7 @@ var BancoEstabilidad = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EST-PQ-001 a EST-PQ-019 están incluidos en el índice del protocolo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EST-PQ-001 a EST-PQ-019 están incluidos en el índice del protocolo."
      },
      {
       "et": "Criterio de aceptación",

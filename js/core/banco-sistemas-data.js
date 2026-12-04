@@ -24,7 +24,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar materiales de tuberías, válvulas y accesorios (acero inoxidable 316L o equivalente aprobado)<br>\n  2) Verificar ausencia de puntos muertos (legs ciegos) en la red de distribución<br>\n  3) Verificar pendiente de tuberías hacia puntos de drenaje (mínimo 1-3% según diseño)<br>\n  4) Verificar soldaduras y uniones: terminación sanitaria, sin grietas ni porosidad<br>\n  5) Verificar identificaciones de tuberías: contenido, dirección de flujo, número de línea<br>\n  6) Registrar toda desviación como hallazgo con su disposición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar materiales de tuberías, válvulas y accesorios (acero inoxidable 316L o equivalente aprobado).<br>\n  2) Verificar ausencia de puntos muertos (legs ciegos) en la red de distribución.<br>\n  3) Verificar pendiente de tuberías hacia puntos de drenaje (mínimo 1-3% según diseño).<br>\n  4) Verificar soldaduras y uniones: terminación sanitaria, sin grietas ni porosidad.<br>\n  5) Verificar identificaciones de tuberías: contenido, dirección de flujo, número de línea.<br>\n  6) Registrar toda desviación como hallazgo con su disposición."
      },
      {
       "et": "Criterio de aceptación",
@@ -32,7 +32,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz material-diseño-vs-instalado<br>\n  - Registro fotográfico de tuberías y uniones (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz material-diseño-vs-instalado.<br>\n  - Registro fotográfico de tuberías y uniones (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -60,7 +60,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada punto de uso y toma de muestra contra el plano de distribución<br>\n  2) Verificar ubicación, altura y accesibilidad para operación y muestreo<br>\n  3) Verificar válvulas de purga y drenaje en cada punto de uso<br>\n  4) Verificar dispositivos de retorno (si aplican) para mantener circulación en circuito cerrado<br>\n  5) Verificar identificaciones y etiquetas en cada punto de uso<br>\n  6) Registrar cada punto de uso en la tabla correspondiente"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada punto de uso y toma de muestra contra el plano de distribución.<br>\n  2) Verificar ubicación, altura y accesibilidad para operación y muestreo.<br>\n  3) Verificar válvulas de purga y drenaje en cada punto de uso.<br>\n  4) Verificar dispositivos de retorno (si aplican) para mantener circulación en circuito cerrado.<br>\n  5) Verificar identificaciones y etiquetas en cada punto de uso.<br>\n  6) Registrar cada punto de uso en la tabla correspondiente."
      },
      {
       "et": "Criterio de aceptación",
@@ -68,7 +68,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Listado de puntos de uso (ubicación, tipo, válvula de purga)<br>\n  - Plano de distribución con puntos de uso marcados"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Listado de puntos de uso (ubicación, tipo, válvula de purga).<br>\n  - Plano de distribución con puntos de uso marcados."
      },
      {
       "et": "Nota",
@@ -95,7 +95,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar método de sanitización: agua caliente (≥80°C), ozono o desinfectante químico aprobado<br>\n  2) Verificar equipo de sanitización instalado: generador de ozono, intercambiador de calor, dosificadora<br>\n  3) Verificar puntos de inyección y contacto con el agua<br>\n  4) Verificar registros de parámetros de sanitización: temperatura, concentración, tiempo de contacto<br>\n  5) Verificar procedimiento de sanitización escrito y aprobado<br>\n  6) Registrar configuración del sistema de sanitización"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar método de sanitización: agua caliente (≥80°C), ozono o desinfectante químico aprobado.<br>\n  2) Verificar equipo de sanitización instalado: generador de ozono, intercambiador de calor, dosificadora.<br>\n  3) Verificar puntos de inyección y contacto con el agua.<br>\n  4) Verificar registros de parámetros de sanitización: temperatura, concentración, tiempo de contacto.<br>\n  5) Verificar procedimiento de sanitización escrito y aprobado.<br>\n  6) Registrar configuración del sistema de sanitización."
      },
      {
       "et": "Criterio de aceptación",
@@ -103,7 +103,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Descripción del sistema de sanitización instalado<br>\n  - Procedimiento de sanitización aprobado<br>\n  - Registro de parámetros de sanitización"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Descripción del sistema de sanitización instalado.<br>\n  - Procedimiento de sanitización aprobado.<br>\n  - Registro de parámetros de sanitización."
      },
      {
       "et": "Nota",
@@ -131,7 +131,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Realizar prueba de presión de la red con agua o aire según procedimiento de ingeniería<br>\n  2) Verificar manómetros: calibración vigente, rango adecuado<br>\n  3) Monitorear caída de presión durante el período de prueba definido<br>\n  4) Inspeccionar uniones, válvulas y accesorios en busca de fugas visibles<br>\n  5) Registrar presión inicial, final y duración de la prueba<br>\n  6) Registrar cualquier fuga detectada con ubicación y medida correctiva"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Realizar prueba de presión de la red con agua o aire según procedimiento de ingeniería.<br>\n  2) Verificar manómetros: calibración vigente, rango adecuado.<br>\n  3) Monitorear caída de presión durante el período de prueba definido.<br>\n  4) Inspeccionar uniones, válvulas y accesorios en busca de fugas visibles.<br>\n  5) Registrar presión inicial, final y duración de la prueba.<br>\n  6) Registrar cualquier fuga detectada con ubicación y medida correctiva."
      },
      {
       "et": "Criterio de aceptación",
@@ -139,7 +139,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de prueba de estanqueidad (presión inicial/final, duración)<br>\n  - Reporte de fugas detectadas y medidas correctivas (si aplica)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de prueba de estanqueidad (presión inicial/final, duración).<br>\n  - Reporte de fugas detectadas y medidas correctivas (si aplica)."
      },
      {
       "et": "Nota",
@@ -167,7 +167,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar instrumentos en línea: conductividad, TOC, temperatura, pH (si aplica)<br>\n  2) Verificar ubicación: puntos representativos de la red (distal, proximal, puntos críticos)<br>\n  3) Verificar etiqueta de calibración vigente por instrumento<br>\n  4) Verificar conexión al sistema de control/registro de datos<br>\n  5) Verificar alarmas configuradas: límites de alerta y acción para cada parámetro<br>\n  6) Registrar cada instrumento en la tabla de instrumentos de medición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar instrumentos en línea: conductividad, TOC, temperatura, pH (si aplica).<br>\n  2) Verificar ubicación: puntos representativos de la red (distal, proximal, puntos críticos).<br>\n  3) Verificar etiqueta de calibración vigente por instrumento.<br>\n  4) Verificar conexión al sistema de control/registro de datos.<br>\n  5) Verificar alarmas configuradas: límites de alerta y acción para cada parámetro.<br>\n  6) Registrar cada instrumento en la tabla de instrumentos de medición."
      },
      {
       "et": "Criterio de aceptación",
@@ -175,7 +175,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de instrumentos en línea (modelo/serie/ubicación/certificado)<br>\n  - Copias de certificados de calibración<br>\n  - Captura de pantalla de alarmas configuradas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de instrumentos en línea (modelo/serie/ubicación/certificado).<br>\n  - Copias de certificados de calibración.<br>\n  - Captura de pantalla de alarmas configuradas."
      },
      {
       "et": "Nota",
@@ -202,7 +202,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada válvula: tipo, ubicación, función (corte, control, purga, drenaje)<br>\n  2) Verificar operación: apertura/cierre suave, sin fugas en asiento ni empaque<br>\n  3) Verificar ausencia de puntos muertos en configuración de válvulas<br>\n  4) Verificar válvulas de drenaje en puntos bajos de la red<br>\n  5) Verificar válvulas de alivio de presión (si aplica)<br>\n  6) Registrar cada válvula en la tabla correspondiente con su estatus"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada válvula: tipo, ubicación, función (corte, control, purga, drenaje).<br>\n  2) Verificar operación: apertura/cierre suave, sin fugas en asiento ni empaque.<br>\n  3) Verificar ausencia de puntos muertos en configuración de válvulas.<br>\n  4) Verificar válvulas de drenaje en puntos bajos de la red.<br>\n  5) Verificar válvulas de alivio de presión (si aplica).<br>\n  6) Registrar cada válvula en la tabla correspondiente con su estatus."
      },
      {
       "et": "Criterio de aceptación",
@@ -210,7 +210,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de válvulas (tipo/ubicación/función/estatus)<br>\n  - Registro fotográfico de válvulas críticas (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de válvulas (tipo/ubicación/función/estatus).<br>\n  - Registro fotográfico de válvulas críticas (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -237,7 +237,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar sistema de registro de datos: servidor, base de datos, software de adquisición<br>\n  2) Verificar parámetros registrados: conductividad, TOC, temperatura, caudal, presión<br>\n  3) Verificar frecuencia de registro y periodo de retención de datos<br>\n  4) Verificar integridad de datos: audit trail, acceso restringido, firma electrónica (si aplica)<br>\n  5) Verificar copias de seguridad y recuperación de datos<br>\n  6) Registrar configuración del sistema de registro"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar sistema de registro de datos: servidor, base de datos, software de adquisición.<br>\n  2) Verificar parámetros registrados: conductividad, TOC, temperatura, caudal, presión.<br>\n  3) Verificar frecuencia de registro y periodo de retención de datos.<br>\n  4) Verificar integridad de datos: audit trail, acceso restringido, firma electrónica (si aplica).<br>\n  5) Verificar copias de seguridad y recuperación de datos.<br>\n  6) Registrar configuración del sistema de registro."
      },
      {
       "et": "Criterio de aceptación",
@@ -245,7 +245,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración del sistema de registro de datos<br>\n  - Evidencia de audit trail activo<br>\n  - Procedimiento de copias de seguridad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración del sistema de registro de datos.<br>\n  - Evidencia de audit trail activo.<br>\n  - Procedimiento de copias de seguridad."
      },
      {
       "et": "Nota",
@@ -272,7 +272,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"IQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución<br>\n  2) Justificar cada ensayo declarado No Aplica<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre<br>\n  4) Firmar el acta de cierre IQ de agua purificada"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"IQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución.<br>\n  2) Justificar cada ensayo declarado No Aplica.<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre.<br>\n  4) Firmar el acta de cierre IQ de agua purificada."
      },
      {
       "et": "Criterio de aceptación",
@@ -280,7 +280,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen IQ de agua purificada firmada<br>\n  - Acta de cierre de fase IQ de agua purificada"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen IQ de agua purificada firmada.<br>\n  - Acta de cierre de fase IQ de agua purificada."
      },
      {
       "et": "Referencia",
@@ -363,7 +363,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar modelo, número de serie y capacidad de cada UMA<br>\n  2) Verificar instalación física contra plano as-built: ubicación, anclaje, accesibilidad para mantenimiento<br>\n  3) Inspeccionar serpentines de calefacción, refrigeración y humidificación: sin fugas, sin daños, fijados correctamente<br>\n  4) Verificar ventiladores: dirección de giro, correas, poleas, cojinetes lubricados<br>\n  5) Verificar drenajes de bandeja de condensados con pendiente adecuada y sifón funcionando<br>\n  6) Registrar toda desviación como hallazgo con su disposición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar modelo, número de serie y capacidad de cada UMA.<br>\n  2) Verificar instalación física contra plano as-built: ubicación, anclaje, accesibilidad para mantenimiento.<br>\n  3) Inspeccionar serpentines de calefacción, refrigeración y humidificación: sin fugas, sin daños, fijados correctamente.<br>\n  4) Verificar ventiladores: dirección de giro, correas, poleas, cojinetes lubricados.<br>\n  5) Verificar drenajes de bandeja de condensados con pendiente adecuada y sifón funcionando.<br>\n  6) Registrar toda desviación como hallazgo con su disposición."
      },
      {
       "et": "Criterio de aceptación",
@@ -371,7 +371,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro fotográfico de UMA y componentes (anexo del informe)<br>\n  - Checklist de verificación mecánica firmado"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro fotográfico de UMA y componentes (anexo del informe).<br>\n  - Checklist de verificación mecánica firmado."
      },
      {
       "et": "Nota",
@@ -398,7 +398,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada filtro HEPA: ubicación, posición en el plenum o terminal de difusor<br>\n  2) Verificar certificado de fábrica de cada filtro: clase EN 1822 (H13/H14), número de serie, prueba de fuga integridad<br>\n  3) Verificar marcos y juntas: sin daños, asentamiento correcto, sin vías de derivación (bypass)<br>\n  4) Verificar etiquetado de filtros con fecha de instalación y fecha de reemplazo prevista<br>\n  5) Confirmar que la clasificación de aire del área coincide con el grado especificado en la URS"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada filtro HEPA: ubicación, posición en el plenum o terminal de difusor.<br>\n  2) Verificar certificado de fábrica de cada filtro: clase EN 1822 (H13/H14), número de serie, prueba de fuga integridad.<br>\n  3) Verificar marcos y juntas: sin daños, asentamiento correcto, sin vías de derivación (bypass).<br>\n  4) Verificar etiquetado de filtros con fecha de instalación y fecha de reemplazo prevista.<br>\n  5) Confirmar que la clasificación de aire del área coincide con el grado especificado en la URS."
      },
      {
       "et": "Criterio de aceptación",
@@ -406,7 +406,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Certificados de fábrica de filtros HEPA<br>\n  - Registro de filtros instalados (ubicación, serie, fecha de instalación)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Certificados de fábrica de filtros HEPA.<br>\n  - Registro de filtros instalados (ubicación, serie, fecha de instalación)."
      },
      {
       "et": "Nota",
@@ -433,7 +433,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar sensores: modelo, número de serie, ubicación, rango de medida<br>\n  2) Verificar ubicación contra plano de puntos de monitoreo: retornos, suministro, áreas críticas<br>\n  3) Verificar etiqueta de calibración vigente por sensor<br>\n  4) Confirmar setpoints configurados en el sistema de control (BMS/SCADA): temperatura, humedad relativa, presión diferencial<br>\n  5) Verificar conectividad y transmisión de señal al sistema de control central<br>\n  6) Registrar cada sensor en la tabla de instrumentos de medición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar sensores: modelo, número de serie, ubicación, rango de medida.<br>\n  2) Verificar ubicación contra plano de puntos de monitoreo: retornos, suministro, áreas críticas.<br>\n  3) Verificar etiqueta de calibración vigente por sensor.<br>\n  4) Confirmar setpoints configurados en el sistema de control (BMS/SCADA): temperatura, humedad relativa, presión diferencial.<br>\n  5) Verificar conectividad y transmisión de señal al sistema de control central.<br>\n  6) Registrar cada sensor en la tabla de instrumentos de medición."
      },
      {
       "et": "Criterio de aceptación",
@@ -441,7 +441,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de instrumentos de medición (modelo/serie/ubicación/certificado)<br>\n  - Copias de certificados de calibración<br>\n  - Captura de pantalla de setpoints en BMS/SCADA"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de instrumentos de medición (modelo/serie/ubicación/certificado).<br>\n  - Copias de certificados de calibración.<br>\n  - Captura de pantalla de setpoints en BMS/SCADA."
      },
      {
       "et": "Nota",
@@ -469,7 +469,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recorrido con plano as-built identificando ductos de suministro, retorno y extracción<br>\n  2) Verificar diámetro, material y aislamiento de ductos contra especificaciones<br>\n  3) Inspeccionar difusores, rejillas y retornos: ubicación, orientación, sin obstrucciones<br>\n  4) Verificar registros de volumen y cortafuegos: funcionamiento, identificación<br>\n  5) Verificar estanqueidad de uniones y conexiones (sin fugas visibles)<br>\n  6) Registrar diferencias plano-vs-instalado con justificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recorrido con plano as-built identificando ductos de suministro, retorno y extracción.<br>\n  2) Verificar diámetro, material y aislamiento de ductos contra especificaciones.<br>\n  3) Inspeccionar difusores, rejillas y retornos: ubicación, orientación, sin obstrucciones.<br>\n  4) Verificar registros de volumen y cortafuegos: funcionamiento, identificación.<br>\n  5) Verificar estanqueidad de uniones y conexiones (sin fugas visibles).<br>\n  6) Registrar diferencias plano-vs-instalado con justificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -477,7 +477,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano as-built con ductos verificados y firmado<br>\n  - Matriz ducto-vs-instalado<br>\n  - Registro fotográfico de difusores y retornos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano as-built con ductos verificados y firmado.<br>\n  - Matriz ducto-vs-instalado.<br>\n  - Registro fotográfico de difusores y retornos."
      },
      {
       "et": "Nota",
@@ -504,7 +504,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar lógica de control: secuenciamiento de arranque/parada, modos de operación<br>\n  2) Verificar alarmas configuradas: alta/baja temperatura, alta/baja HR, alta/baja presión diferencial, falla de filtro<br>\n  3) Verificar simulación de alarma: activación, visualización en BMS, notificación al responsable<br>\n  4) Verificar interconexión con sistema de gestión de edificios (BMS) o SCADA<br>\n  5) Verificar respaldo de energía (UPS/generador) para equipos críticos de control<br>\n  6) Registrar configuración de alarmas y resultados de pruebas"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar lógica de control: secuenciamiento de arranque/parada, modos de operación.<br>\n  2) Verificar alarmas configuradas: alta/baja temperatura, alta/baja HR, alta/baja presión diferencial, falla de filtro.<br>\n  3) Verificar simulación de alarma: activación, visualización en BMS, notificación al responsable.<br>\n  4) Verificar interconexión con sistema de gestión de edificios (BMS) o SCADA.<br>\n  5) Verificar respaldo de energía (UPS/generador) para equipos críticos de control.<br>\n  6) Registrar configuración de alarmas y resultados de pruebas."
      },
      {
       "et": "Criterio de aceptación",
@@ -512,7 +512,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de configuración de alarmas (BMS/SCADA)<br>\n  - Pruebas de activación de alarma (captura de pantalla/log)<br>\n  - Verificación de respaldo de energía"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de configuración de alarmas (BMS/SCADA).<br>\n  - Pruebas de activación de alarma (captura de pantalla/log).<br>\n  - Verificación de respaldo de energía."
      },
      {
       "et": "Nota",
@@ -540,7 +540,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar número de renovaciones de aire calculado contra diseño (ACH = caudal/volumen)<br>\n  2) Verificar velocidad de aire en difusores de suministro (m/s)<br>\n  3) Verificar patrón de flujo visual (cintas de humo o similar) en áreas de grado A/B<br>\n  4) Verificar dirección del flujo de aire entre zonas de diferente clasificación (de más limpio a menos limpio)<br>\n  5) Registrar mediciones y observaciones de flujo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar número de renovaciones de aire calculado contra diseño (ACH = caudal/volumen).<br>\n  2) Verificar velocidad de aire en difusores de suministro (m/s).<br>\n  3) Verificar patrón de flujo visual (cintas de humo o similar) en áreas de grado A/B.<br>\n  4) Verificar dirección del flujo de aire entre zonas de diferente clasificación (de más limpio a menos limpio).<br>\n  5) Registrar mediciones y observaciones de flujo."
      },
      {
       "et": "Criterio de aceptación",
@@ -548,7 +548,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de mediciones de caudal y velocidad de aire<br>\n  - Prueba visual de patrón de flujo (fotos/video)<br>\n  - Cálculo de ACH por área"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de mediciones de caudal y velocidad de aire.<br>\n  - Prueba visual de patrón de flujo (fotos/video).<br>\n  - Cálculo de ACH por área."
      },
      {
       "et": "Nota",
@@ -575,7 +575,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar todos los instrumentos de medición del sistema HVAC<br>\n  2) Verificar certificado de calibración vigente por instrumento (no vencido)<br>\n  3) Verificar trazabilidad a patrones nacionales o internacionales<br>\n  4) Verificar incertidumbre declarada en el certificado<br>\n  5) Anexar certificados al legajo de calificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar todos los instrumentos de medición del sistema HVAC.<br>\n  2) Verificar certificado de calibración vigente por instrumento (no vencido).<br>\n  3) Verificar trazabilidad a patrones nacionales o internacionales.<br>\n  4) Verificar incertidumbre declarada en el certificado.<br>\n  5) Anexar certificados al legajo de calificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -583,7 +583,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Listado de instrumentos HVAC con certificado de calibración<br>\n  - Copias de certificados de calibración (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Listado de instrumentos HVAC con certificado de calibración.<br>\n  - Copias de certificados de calibración (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -611,7 +611,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"IQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución<br>\n  2) Justificar cada ensayo declarado No Aplica<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre<br>\n  4) Firmar el acta de cierre IQ de HVAC"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"IQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución.<br>\n  2) Justificar cada ensayo declarado No Aplica.<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre.<br>\n  4) Firmar el acta de cierre IQ de HVAC."
      },
      {
       "et": "Criterio de aceptación",
@@ -619,7 +619,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen IQ de HVAC firmada<br>\n  - Acta de cierre de fase IQ de HVAC"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen IQ de HVAC firmada.<br>\n  - Acta de cierre de fase IQ de HVAC."
      },
      {
       "et": "Referencia",
@@ -702,7 +702,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar modelo, número de serie y capacidad del generador de vapor limpio<br>\n  2) Verificar materiales de construcción (acero inoxidable 316L o equivalente aprobado para contacto con vapor)<br>\n  3) Verificar instalación física: ubicación, anclaje, accesibilidad para mantenimiento<br>\n  4) Verificar conexión de agua de alimentación: calidad, presión, caudal<br>\n  5) Verificar conexión de energía: eléctrica o según tipo de generador<br>\n  6) Verificar salidas de vapor: diámetro, material, aislamiento<br>\n  7) Registrar toda desviación como hallazgo con su disposición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar modelo, número de serie y capacidad del generador de vapor limpio.<br>\n  2) Verificar materiales de construcción (acero inoxidable 316L o equivalente aprobado para contacto con vapor).<br>\n  3) Verificar instalación física: ubicación, anclaje, accesibilidad para mantenimiento.<br>\n  4) Verificar conexión de agua de alimentación: calidad, presión, caudal.<br>\n  5) Verificar conexión de energía: eléctrica o según tipo de generador.<br>\n  6) Verificar salidas de vapor: diámetro, material, aislamiento.<br>\n  7) Registrar toda desviación como hallazgo con su disposición."
      },
      {
       "et": "Criterio de aceptación",
@@ -710,7 +710,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro fotográfico del generador de vapor limpio (anexo del informe)<br>\n  - Ficha técnica y certificado del fabricante"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro fotográfico del generador de vapor limpio (anexo del informe).<br>\n  - Ficha técnica y certificado del fabricante."
      },
      {
       "et": "Nota",
@@ -738,7 +738,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar materiales de tuberías y válvulas (acero inoxidable 316L o equivalente)<br>\n  2) Verificar pendiente de tuberías hacia puntos de drenaje (mínimo 1-3% según diseño)<br>\n  3) Verificar trampas de vapor (steam traps) en puntos bajos y finales de ramal<br>\n  4) Verificar válvulas de alivio y seguridad en la red<br>\n  5) Verificar identificaciones de tuberías: contenido, dirección de flujo, número de línea<br>\n  6) Verificar ausencia de puntos muertos en la red de distribución<br>\n  7) Registrar toda desviación como hallazgo con su disposición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar materiales de tuberías y válvulas (acero inoxidable 316L o equivalente).<br>\n  2) Verificar pendiente de tuberías hacia puntos de drenaje (mínimo 1-3% según diseño).<br>\n  3) Verificar trampas de vapor (steam traps) en puntos bajos y finales de ramal.<br>\n  4) Verificar válvulas de alivio y seguridad en la red.<br>\n  5) Verificar identificaciones de tuberías: contenido, dirección de flujo, número de línea.<br>\n  6) Verificar ausencia de puntos muertos en la red de distribución.<br>\n  7) Registrar toda desviación como hallazgo con su disposición."
      },
      {
       "et": "Criterio de aceptación",
@@ -746,7 +746,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz material-diseño-vs-instalado de la red de vapor<br>\n  - Registro fotográfico de trampas de vapor y válvulas (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz material-diseño-vs-instalado de la red de vapor.<br>\n  - Registro fotográfico de trampas de vapor y válvulas (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -774,7 +774,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada punto de uso contra el plano de distribución<br>\n  2) Verificar válvula de corte en cada punto de uso<br>\n  3) Verificar trampa de vapor o drenaje en cada punto de uso para eliminar condensado<br>\n  4) Verificar filtros de vapor (si aplican) en puntos críticos<br>\n  5) Verificar identificaciones y etiquetas en cada punto de uso<br>\n  6) Registrar cada punto de uso en la tabla correspondiente"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada punto de uso contra el plano de distribución.<br>\n  2) Verificar válvula de corte en cada punto de uso.<br>\n  3) Verificar trampa de vapor o drenaje en cada punto de uso para eliminar condensado.<br>\n  4) Verificar filtros de vapor (si aplican) en puntos críticos.<br>\n  5) Verificar identificaciones y etiquetas en cada punto de uso.<br>\n  6) Registrar cada punto de uso en la tabla correspondiente."
      },
      {
       "et": "Criterio de aceptación",
@@ -782,7 +782,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Listado de puntos de uso de vapor (ubicación, tipo, válvula de corte, trampa)<br>\n  - Plano de distribución con puntos de uso marcados"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Listado de puntos de uso de vapor (ubicación, tipo, válvula de corte, trampa).<br>\n  - Plano de distribución con puntos de uso marcados."
      },
      {
       "et": "Nota",
@@ -809,7 +809,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar fuente de agua de alimentación: agua purificada, agua de red o agua desionizada<br>\n  2) Verificar sistema de pretratamiento (filtros, suavizante, desionizador si aplica)<br>\n  3) Verificar instrumentos de medición de calidad de entrada: conductividad, temperatura<br>\n  4) Verificar especificaciones de calidad de agua de alimentación según diseño del generador<br>\n  5) Verificar registros de calidad de agua de alimentación<br>\n  6) Registrar resultados y desviaciones"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar fuente de agua de alimentación: agua purificada, agua de red o agua desionizada.<br>\n  2) Verificar sistema de pretratamiento (filtros, suavizante, desionizador si aplica).<br>\n  3) Verificar instrumentos de medición de calidad de entrada: conductividad, temperatura.<br>\n  4) Verificar especificaciones de calidad de agua de alimentación según diseño del generador.<br>\n  5) Verificar registros de calidad de agua de alimentación.<br>\n  6) Registrar resultados y desviaciones."
      },
      {
       "et": "Criterio de aceptación",
@@ -817,7 +817,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Especificaciones de calidad de agua de alimentación<br>\n  - Registros de calidad de agua de entrada (primeros resultados)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Especificaciones de calidad de agua de alimentación.<br>\n  - Registros de calidad de agua de entrada (primeros resultados)."
      },
      {
       "et": "Nota",
@@ -844,7 +844,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar instrumentos: manómetros, termómetros, transmisores de presión, medidores de caudal<br>\n  2) Verificar ubicación: puntos representativos (salida del generador, puntos de uso distal)<br>\n  3) Verificar etiqueta de calibración vigente por instrumento<br>\n  4) Verificar conexión al sistema de control/registro de datos<br>\n  5) Verificar alarmas configuradas: límites de alta/baja presión y temperatura<br>\n  6) Registrar cada instrumento en la tabla de instrumentos de medición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar instrumentos: manómetros, termómetros, transmisores de presión, medidores de caudal.<br>\n  2) Verificar ubicación: puntos representativos (salida del generador, puntos de uso distal).<br>\n  3) Verificar etiqueta de calibración vigente por instrumento.<br>\n  4) Verificar conexión al sistema de control/registro de datos.<br>\n  5) Verificar alarmas configuradas: límites de alta/baja presión y temperatura.<br>\n  6) Registrar cada instrumento en la tabla de instrumentos de medición."
      },
      {
       "et": "Criterio de aceptación",
@@ -852,7 +852,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de instrumentos de medición (modelo/serie/ubicación/certificado)<br>\n  - Copias de certificados de calibración<br>\n  - Captura de pantalla de alarmas configuradas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de instrumentos de medición (modelo/serie/ubicación/certificado).<br>\n  - Copias de certificados de calibración.<br>\n  - Captura de pantalla de alarmas configuradas."
      },
      {
       "et": "Nota",
@@ -880,7 +880,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar válvulas de alivio y seguridad: ubicación, presión de ajuste, capacidad<br>\n  2) Verificar certificado de calibración de válvula de seguridad vigente<br>\n  3) Verificar presión de ajuste contra especificación de diseño del generador y red<br>\n  4) Verificar descarga de válvulas de alivio conducida a zona segura<br>\n  5) Verificar identificación y etiquetado de cada válvula<br>\n  6) Registrar cada válvula en la tabla correspondiente"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar válvulas de alivio y seguridad: ubicación, presión de ajuste, capacidad.<br>\n  2) Verificar certificado de calibración de válvula de seguridad vigente.<br>\n  3) Verificar presión de ajuste contra especificación de diseño del generador y red.<br>\n  4) Verificar descarga de válvulas de alivio conducida a zona segura.<br>\n  5) Verificar identificación y etiquetado de cada válvula.<br>\n  6) Registrar cada válvula en la tabla correspondiente."
      },
      {
       "et": "Criterio de aceptación",
@@ -888,7 +888,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de válvulas de alivio (ubicación/presión de ajuste/certificado)<br>\n  - Copias de certificados de calibración de válvulas de seguridad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de válvulas de alivio (ubicación/presión de ajuste/certificado).<br>\n  - Copias de certificados de calibración de válvulas de seguridad."
      },
      {
       "et": "Nota",
@@ -915,7 +915,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar todos los instrumentos de medición del sistema de vapor limpio<br>\n  2) Verificar certificado de calibración vigente por instrumento (no vencido)<br>\n  3) Verificar trazabilidad a patrones nacionales o internacionales<br>\n  4) Verificar incertidumbre declarada en el certificado<br>\n  5) Anexar certificados al legajo de calificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar todos los instrumentos de medición del sistema de vapor limpio.<br>\n  2) Verificar certificado de calibración vigente por instrumento (no vencido).<br>\n  3) Verificar trazabilidad a patrones nacionales o internacionales.<br>\n  4) Verificar incertidumbre declarada en el certificado.<br>\n  5) Anexar certificados al legajo de calificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -923,7 +923,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Listado de instrumentos de vapor con certificado de calibración<br>\n  - Copias de certificados de calibración (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Listado de instrumentos de vapor con certificado de calibración.<br>\n  - Copias de certificados de calibración (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -950,7 +950,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"IQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución<br>\n  2) Justificar cada ensayo declarado No Aplica<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre<br>\n  4) Firmar el acta de cierre IQ de vapor limpio"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"IQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución.<br>\n  2) Justificar cada ensayo declarado No Aplica.<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre.<br>\n  4) Firmar el acta de cierre IQ de vapor limpio."
      },
      {
       "et": "Criterio de aceptación",
@@ -958,7 +958,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen IQ de vapor limpio firmada<br>\n  - Acta de cierre de fase IQ de vapor limpio"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen IQ de vapor limpio firmada.<br>\n  - Acta de cierre de fase IQ de vapor limpio."
      },
      {
       "et": "Referencia",
@@ -1041,7 +1041,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar modelo, número de serie y capacidad del compresor (caudal, presión)<br>\n  2) Verificar tipo de compresor: sin aceite (oil-free) o con aceite y sistema de eliminación de residuos<br>\n  3) Verificar instalación física: ubicación, anclaje, accesibilidad para mantenimiento, ventilación<br>\n  4) Verificar conexión de entrada de aire: filtro de admisión, ubicación libre de contaminantes<br>\n  5) Verificar conexión de salida de aire: diámetro, material, válvula de corte<br>\n  6) Verificar drenaje de condensado del compresor<br>\n  7) Registrar toda desviación como hallazgo con su disposición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar modelo, número de serie y capacidad del compresor (caudal, presión).<br>\n  2) Verificar tipo de compresor: sin aceite (oil-free) o con aceite y sistema de eliminación de residuos.<br>\n  3) Verificar instalación física: ubicación, anclaje, accesibilidad para mantenimiento, ventilación.<br>\n  4) Verificar conexión de entrada de aire: filtro de admisión, ubicación libre de contaminantes.<br>\n  5) Verificar conexión de salida de aire: diámetro, material, válvula de corte.<br>\n  6) Verificar drenaje de condensado del compresor.<br>\n  7) Registrar toda desviación como hallazgo con su disposición."
      },
      {
       "et": "Criterio de aceptación",
@@ -1049,7 +1049,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro fotográfico del compresor y equipo de generación (anexo del informe)<br>\n  - Ficha técnica y certificado del fabricante"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro fotográfico del compresor y equipo de generación (anexo del informe).<br>\n  - Ficha técnica y certificado del fabricante."
      },
      {
       "et": "Nota",
@@ -1076,7 +1076,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada filtro: tipo (partículas, coalescente, carbón activado), ubicación, grado de filtración<br>\n  2) Verificar certificado de fábrica de cada filtro: grado, clase de filtración, número de serie<br>\n  3) Verificar marcos y juntas: sin daños, asentamiento correcto, sin vías de derivación<br>\n  4) Verificar indicadores de diferencial de presión (si aplican)<br>\n  5) Verificar válvulas de drenaje automático o manual en filtros<br>\n  6) Registrar cada filtro en la tabla correspondiente"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada filtro: tipo (partículas, coalescente, carbón activado), ubicación, grado de filtración.<br>\n  2) Verificar certificado de fábrica de cada filtro: grado, clase de filtración, número de serie.<br>\n  3) Verificar marcos y juntas: sin daños, asentamiento correcto, sin vías de derivación.<br>\n  4) Verificar indicadores de diferencial de presión (si aplican).<br>\n  5) Verificar válvulas de drenaje automático o manual en filtros.<br>\n  6) Registrar cada filtro en la tabla correspondiente."
      },
      {
       "et": "Criterio de aceptación",
@@ -1084,7 +1084,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Certificados de fábrica de filtros<br>\n  - Registro de filtros instalados (tipo/ubicación/serie/fecha de instalación)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Certificados de fábrica de filtros.<br>\n  - Registro de filtros instalados (tipo/ubicación/serie/fecha de instalación)."
      },
      {
       "et": "Nota",
@@ -1112,7 +1112,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar tipo de secador: adsorción, refrigeración o membrana<br>\n  2) Verificar instalación física: ubicación, anclaje, conexiones de entrada y salida<br>\n  3) Verificar sistema de purgas y drenaje de condensado del secador<br>\n  4) Verificar instrumento de medición de punto de rocío (higrómetro, sensor de humedad)<br>\n  5) Verificar punto de rocío configurado contra especificación de diseño (ej. -40°C pdb)<br>\n  6) Registrar configuración del secador y resultados iniciales"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar tipo de secador: adsorción, refrigeración o membrana.<br>\n  2) Verificar instalación física: ubicación, anclaje, conexiones de entrada y salida.<br>\n  3) Verificar sistema de purgas y drenaje de condensado del secador.<br>\n  4) Verificar instrumento de medición de punto de rocío (higrómetro, sensor de humedad).<br>\n  5) Verificar punto de rocío configurado contra especificación de diseño (ej. -40°C pdb).<br>\n  6) Registrar configuración del secador y resultados iniciales."
      },
      {
       "et": "Criterio de aceptación",
@@ -1120,7 +1120,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Descripción del sistema de secado instalado<br>\n  - Registro de punto de rocío configurado y medido<br>\n  - Certificado de calibración del sensor de humedad/punto de rocío"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Descripción del sistema de secado instalado.<br>\n  - Registro de punto de rocío configurado y medido.<br>\n  - Certificado de calibración del sensor de humedad/punto de rocío."
      },
      {
       "et": "Nota",
@@ -1148,7 +1148,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar materiales de tuberías y válvulas (acero inoxidable, cobre, aluminio o plástico aprobado)<br>\n  2) Verificar pendiente de tuberías hacia puntos de drenaje<br>\n  3) Verificar válvulas de purga y drenaje en puntos bajos y finales de ramal<br>\n  4) Verificar identificaciones de tuberías: contenido, dirección de flujo, número de línea<br>\n  5) Verificar ausencia de puntos muertos en la red de distribución<br>\n  6) Registrar toda desviación como hallazgo con su disposición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar materiales de tuberías y válvulas (acero inoxidable, cobre, aluminio o plástico aprobado).<br>\n  2) Verificar pendiente de tuberías hacia puntos de drenaje.<br>\n  3) Verificar válvulas de purga y drenaje en puntos bajos y finales de ramal.<br>\n  4) Verificar identificaciones de tuberías: contenido, dirección de flujo, número de línea.<br>\n  5) Verificar ausencia de puntos muertos en la red de distribución.<br>\n  6) Registrar toda desviación como hallazgo con su disposición."
      },
      {
       "et": "Criterio de aceptación",
@@ -1156,7 +1156,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz material-diseño-vs-instalado de la red de aire comprimido<br>\n  - Registro fotográfico de válvulas de purga y drenaje (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz material-diseño-vs-instalado de la red de aire comprimido.<br>\n  - Registro fotográfico de válvulas de purga y drenaje (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -1184,7 +1184,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada punto de uso contra el plano de distribución<br>\n  2) Verificar válvula de corte en cada punto de uso<br>\n  3) Verificar regulador de presión y lubricador (si aplica) en cada punto de uso<br>\n  4) Verificar válvula de purga o drenaje en cada punto de uso<br>\n  5) Verificar filtros de punto de uso (si aplican)<br>\n  6) Verificar identificaciones y etiquetas en cada punto de uso<br>\n  7) Registrar cada punto de uso en la tabla correspondiente"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada punto de uso contra el plano de distribución.<br>\n  2) Verificar válvula de corte en cada punto de uso.<br>\n  3) Verificar regulador de presión y lubricador (si aplica) en cada punto de uso.<br>\n  4) Verificar válvula de purga o drenaje en cada punto de uso.<br>\n  5) Verificar filtros de punto de uso (si aplican).<br>\n  6) Verificar identificaciones y etiquetas en cada punto de uso.<br>\n  7) Registrar cada punto de uso en la tabla correspondiente."
      },
      {
       "et": "Criterio de aceptación",
@@ -1192,7 +1192,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Listado de puntos de uso de aire comprimido (ubicación, tipo, válvula de corte, regulador, purga)<br>\n  - Plano de distribución con puntos de uso marcados"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Listado de puntos de uso de aire comprimido (ubicación, tipo, válvula de corte, regulador, purga).<br>\n  - Plano de distribución con puntos de uso marcados."
      },
      {
       "et": "Nota",
@@ -1219,7 +1219,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar instrumentos: manómetros, medidores de caudal, sensores de punto de rocío/humedad<br>\n  2) Verificar ubicación: puntos representativos (salida del compresor, después de secador, puntos de uso distal)<br>\n  3) Verificar etiqueta de calibración vigente por instrumento<br>\n  4) Verificar conexión al sistema de control/registro de datos<br>\n  5) Verificar alarmas configuradas: límites de alta/baja presión, punto de rocío alto<br>\n  6) Registrar cada instrumento en la tabla de instrumentos de medición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar instrumentos: manómetros, medidores de caudal, sensores de punto de rocío/humedad.<br>\n  2) Verificar ubicación: puntos representativos (salida del compresor, después de secador, puntos de uso distal).<br>\n  3) Verificar etiqueta de calibración vigente por instrumento.<br>\n  4) Verificar conexión al sistema de control/registro de datos.<br>\n  5) Verificar alarmas configuradas: límites de alta/baja presión, punto de rocío alto.<br>\n  6) Registrar cada instrumento en la tabla de instrumentos de medición."
      },
      {
       "et": "Criterio de aceptación",
@@ -1227,7 +1227,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de instrumentos de medición (modelo/serie/ubicación/certificado)<br>\n  - Copias de certificados de calibración<br>\n  - Captura de pantalla de alarmas configuradas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Tabla de instrumentos de medición (modelo/serie/ubicación/certificado).<br>\n  - Copias de certificados de calibración.<br>\n  - Captura de pantalla de alarmas configuradas."
      },
      {
       "et": "Nota",
@@ -1255,7 +1255,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar sistema de registro de datos de calidad del aire<br>\n  2) Verificar parámetros registrados: partículas, contenido de aceite, punto de rocío, presión, caudal<br>\n  3) Verificar frecuencia de registro y periodo de retención de datos<br>\n  4) Verificar integridad de datos: audit trail, acceso restringido (si aplica)<br>\n  5) Verificar copias de seguridad y recuperación de datos<br>\n  6) Registrar configuración del sistema de registro"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar sistema de registro de datos de calidad del aire.<br>\n  2) Verificar parámetros registrados: partículas, contenido de aceite, punto de rocío, presión, caudal.<br>\n  3) Verificar frecuencia de registro y periodo de retención de datos.<br>\n  4) Verificar integridad de datos: audit trail, acceso restringido (si aplica).<br>\n  5) Verificar copias de seguridad y recuperación de datos.<br>\n  6) Registrar configuración del sistema de registro."
      },
      {
       "et": "Criterio de aceptación",
@@ -1263,7 +1263,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración del sistema de registro de calidad del aire<br>\n  - Evidencia de audit trail activo (si aplica)<br>\n  - Procedimiento de copias de seguridad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Configuración del sistema de registro de calidad del aire.<br>\n  - Evidencia de audit trail activo (si aplica).<br>\n  - Procedimiento de copias de seguridad."
      },
      {
       "et": "Nota",
@@ -1291,7 +1291,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"IQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución<br>\n  2) Justificar cada ensayo declarado No Aplica<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre<br>\n  4) Firmar el acta de cierre IQ de aire comprimido"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"IQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución.<br>\n  2) Justificar cada ensayo declarado No Aplica.<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre.<br>\n  4) Firmar el acta de cierre IQ de aire comprimido."
      },
      {
       "et": "Criterio de aceptación",
@@ -1299,7 +1299,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen IQ de aire comprimido firmada<br>\n  - Acta de cierre de fase IQ de aire comprimido"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen IQ de aire comprimido firmada.<br>\n  - Acta de cierre de fase IQ de aire comprimido."
      },
      {
       "et": "Referencia",
@@ -1412,7 +1412,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada parada de emergencia del sistema y su ubicación<br>\n  2) Accionar la parada y registrar el tiempo hasta el estado seguro<br>\n  3) Verificar cierre de alimentación, apertura de drenaje y ausencia de reinicio automático<br>\n  4) Repetir 3 veces y confirmar que el rearme es manual"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada parada de emergencia del sistema y su ubicación.<br>\n  2) Accionar la parada y registrar el tiempo hasta el estado seguro.<br>\n  3) Verificar cierre de alimentación, apertura de drenaje y ausencia de reinicio automático.<br>\n  4) Repetir 3 veces y confirmar que el rearme es manual."
      },
      {
       "et": "Plan estadístico",
@@ -1424,7 +1424,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -1451,7 +1451,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular nivel mínimo del tanque y verificar que la bomba no opera en seco<br>\n  2) Simular alta temperatura y verificar la protección<br>\n  3) Simular presión y caudal mínimos de la bomba y verificar la respuesta"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular nivel mínimo del tanque y verificar que la bomba no opera en seco.<br>\n  2) Simular alta temperatura y verificar la protección.<br>\n  3) Simular presión y caudal mínimos de la bomba y verificar la respuesta."
      },
      {
       "et": "Plan estadístico",
@@ -1463,7 +1463,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interlocks simulados (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interlocks simulados (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -1490,7 +1490,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar conductividad alta y verificar disparo y acción<br>\n  2) Provocar TOC alto, caudal bajo en el loops, diferencial de filtros, bajo nivel, cloro residual alto en la entrada de la RO y falla de UV, y verificar cada disparo<br>\n  3) Verificar el desvío a drenaje del agua fuera de especificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar conductividad alta y verificar disparo y acción.<br>\n  2) Provocar TOC alto, caudal bajo en el loops, diferencial de filtros, bajo nivel, cloro residual alto en la entrada de la RO y falla de UV, y verificar cada disparo.<br>\n  3) Verificar el desvío a drenaje del agua fuera de especificación."
      },
      {
       "et": "Plan estadístico",
@@ -1502,7 +1502,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas y acciones (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas y acciones (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -1529,7 +1529,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Cortar la energía y verificar el estado seguro<br>\n  2) Restablecer y verificar la recirculación<br>\n  3) Verificar que no hay estancamiento prolongado"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Cortar la energía y verificar el estado seguro.<br>\n  2) Restablecer y verificar la recirculación.<br>\n  3) Verificar que no hay estancamiento prolongado."
      },
      {
       "et": "Plan estadístico",
@@ -1541,7 +1541,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -1568,7 +1568,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar el punto de operación de la bomba principal (caudal y presión)<br>\n  2) Simular la falla de la bomba principal (si aplica) y medir el tiempo de transferencia<br>\n  3) Verificar que la presión del loop no cae por debajo del mínimo durante el cambio<br>\n  4) Confirmar la alarma de bomba detenida y repetir 3 veces"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar el punto de operación de la bomba principal (caudal y presión).<br>\n  2) Simular la falla de la bomba principal (si aplica) y medir el tiempo de transferencia.<br>\n  3) Verificar que la presión del loop no cae por debajo del mínimo durante el cambio.<br>\n  4) Confirmar la alarma de bomba detenida y repetir 3 veces."
      },
      {
       "et": "Plan estadístico",
@@ -1580,7 +1580,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -1607,7 +1607,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal y la caída de presión<br>\n  2) Ejecutar el retrolavado y verificar secuencia y tiempos<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal y la caída de presión.<br>\n  2) Ejecutar el retrolavado y verificar secuencia y tiempos.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1619,7 +1619,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del filtro multimedia"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del filtro multimedia."
      },
      {
       "et": "Nota",
@@ -1648,7 +1648,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los ciclos de regeneración y registrarlos<br>\n  2) Medir la dureza a la salida y el consumo de sal<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar los ciclos de regeneración y registrarlos.<br>\n  2) Medir la dureza a la salida y el consumo de sal.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1660,7 +1660,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del ablandador"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del ablandador."
      },
      {
       "et": "Nota",
@@ -1689,7 +1689,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la eliminación de cloro y el caudal<br>\n  2) Ejecutar el retrolavado<br>\n  3) Verificar el cloro residual a la salida<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la eliminación de cloro y el caudal.<br>\n  2) Ejecutar el retrolavado.<br>\n  3) Verificar el cloro residual a la salida.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1701,7 +1701,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del carbón activado"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del carbón activado."
      },
      {
       "et": "Nota",
@@ -1730,7 +1730,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la exactitud de las bombas dosificadoras de antiscalante o bisulfito (si aplica)<br>\n  2) Verificar la alarma de nivel de químico<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la exactitud de las bombas dosificadoras de antiscalante o bisulfito (si aplica).<br>\n  2) Verificar la alarma de nivel de químico.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1742,7 +1742,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de dosificación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de dosificación."
      },
      {
       "et": "Nota",
@@ -1771,7 +1771,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la caída de presión<br>\n  2) Verificar el estado de los cartuchos<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la caída de presión.<br>\n  2) Verificar el estado de los cartuchos.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1783,7 +1783,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de cartuchos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de cartuchos."
      },
      {
       "et": "Nota",
@@ -1812,7 +1812,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir caudales de permeado, rechazo y recirculación<br>\n  2) Calcular la relación de recuperación<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir caudales de permeado, rechazo y recirculación.<br>\n  2) Calcular la relación de recuperación.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1824,7 +1824,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de caudales"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de caudales."
      },
      {
       "et": "Nota",
@@ -1853,7 +1853,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la presión de la bomba de alta presión<br>\n  2) Medir las presiones por etapa<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la presión de la bomba de alta presión.<br>\n  2) Medir las presiones por etapa.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1865,7 +1865,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de presiones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de presiones."
      },
      {
       "et": "Nota",
@@ -1894,7 +1894,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la conductividad del permeado a las condiciones de diseño<br>\n  2) Calcular el rechazo de sales<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la conductividad del permeado a las condiciones de diseño.<br>\n  2) Calcular el rechazo de sales.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1906,7 +1906,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del permeado"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del permeado."
      },
      {
       "et": "Nota",
@@ -1935,7 +1935,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar el segundo paso (si aplica)<br>\n  2) Medir la conductividad resultante<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar el segundo paso (si aplica).<br>\n  2) Medir la conductividad resultante.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1947,7 +1947,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del segundo paso"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del segundo paso."
      },
      {
       "et": "Nota",
@@ -1976,7 +1976,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar la sanitización química o por agua caliente según el procedimiento<br>\n  2) Registrar ciclo, temperaturas, concentraciones y tiempos<br>\n  3) Verificar el enjuague completo<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar la sanitización química o por agua caliente según el procedimiento.<br>\n  2) Registrar ciclo, temperaturas, concentraciones y tiempos.<br>\n  3) Verificar el enjuague completo.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1988,7 +1988,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de sanitización"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de sanitización."
      },
      {
       "et": "Nota",
@@ -2017,7 +2017,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar sensores y control de nivel<br>\n  2) Provocar nivel alto y bajo y verificar sus alarmas<br>\n  3) Verificar el control de reposición"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar sensores y control de nivel.<br>\n  2) Provocar nivel alto y bajo y verificar sus alarmas.<br>\n  3) Verificar el control de reposición."
      },
      {
       "et": "Plan estadístico",
@@ -2029,7 +2029,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -2056,7 +2056,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar número de parte, lote y horas de servicio del cartucho<br>\n  2) Ejecutar la prueba de integridad (bubble point o difusión) según el fabricante<br>\n  3) Comparar el resultado con el valor de aceptación del certificado<br>\n  4) Verificar ausencia de humedad, daño y sello vencido; repetir 3 pruebas"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar número de parte, lote y horas de servicio del cartucho.<br>\n  2) Ejecutar la prueba de integridad (bubble point o difusión) según el fabricante.<br>\n  3) Comparar el resultado con el valor de aceptación del certificado.<br>\n  4) Verificar ausencia de humedad, daño y sello vencido; repetir 3 pruebas."
      },
      {
       "et": "Plan estadístico",
@@ -2068,7 +2068,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de integridad (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de integridad (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -2095,7 +2095,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar la bola de aspersión (si aplica)<br>\n  2) Verificar cobertura y medir el caudal<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar la bola de aspersión (si aplica).<br>\n  2) Verificar cobertura y medir el caudal.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2107,7 +2107,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de aspersión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de aspersión."
      },
      {
       "et": "Nota",
@@ -2136,7 +2136,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar la temperatura del tanque en operación (si aplica)<br>\n  2) Verificar control y estabilidad<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar la temperatura del tanque en operación (si aplica).<br>\n  2) Verificar control y estabilidad.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2148,7 +2148,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de temperatura"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de temperatura."
      },
      {
       "et": "Nota",
@@ -2177,7 +2177,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir caudal y presión en el rango operativo<br>\n  2) Verificar la velocidad del variador<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir caudal y presión en el rango operativo.<br>\n  2) Verificar la velocidad del variador.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2189,7 +2189,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de la bomba"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de la bomba."
      },
      {
       "et": "Nota",
@@ -2218,7 +2218,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal en el retorno<br>\n  2) Abrir todos los puntos de uso y verificar que la velocidad no baja del mínimo (mínimo del URS; régimen turbulento)<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal en el retorno.<br>\n  2) Abrir todos los puntos de uso y verificar que la velocidad no baja del mínimo (mínimo del URS; régimen turbulento).<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2230,7 +2230,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de velocidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de velocidad."
      },
      {
       "et": "Nota",
@@ -2259,7 +2259,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la presión en la red y en el retorno<br>\n  2) Medir la presión en el punto más lejano<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la presión en la red y en el retorno.<br>\n  2) Medir la presión en el punto más lejano.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2271,7 +2271,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de presión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de presión."
      },
      {
       "et": "Nota",
@@ -2300,7 +2300,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la intensidad UV<br>\n  2) Verificar la vida útil de la lámpara y su alarma<br>\n  3) Calibrar el sensor si es de 254 nm para desinfección<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la intensidad UV.<br>\n  2) Verificar la vida útil de la lámpara y su alarma.<br>\n  3) Calibrar el sensor si es de 254 nm para desinfección.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2312,7 +2312,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis UV"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis UV."
      },
      {
       "et": "Nota",
@@ -2340,7 +2340,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la generación y la concentración en el loops (si se usa)<br>\n  2) Verificar la destrucción previa a los puntos de uso<br>\n  3) Verificar la ausencia en el agua usada<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la generación y la concentración en el loops (si se usa).<br>\n  2) Verificar la destrucción previa a los puntos de uso.<br>\n  3) Verificar la ausencia en el agua usada.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2352,7 +2352,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de ozono"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de ozono."
      },
      {
       "et": "Nota",
@@ -2381,7 +2381,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el control de temperatura del intercambiador (si aplica)<br>\n  2) Verificar la barrera de doble pared o la presión diferencial<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el control de temperatura del intercambiador (si aplica).<br>\n  2) Verificar la barrera de doble pared o la presión diferencial.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2393,7 +2393,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del intercambiador"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del intercambiador."
      },
      {
       "et": "Nota",
@@ -2422,7 +2422,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Drenar el loops y verificar el drenaje completo en campo<br>\n  2) Verificar que no queda agua retenida<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Drenar el loops y verificar el drenaje completo en campo.<br>\n  2) Verificar que no queda agua retenida.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2434,7 +2434,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de drenabilidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de drenabilidad."
      },
      {
       "et": "Nota",
@@ -2462,7 +2462,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir cada ramal y su diámetro y aplicar la regla de 3D o el criterio adoptado<br>\n  2) Revisar válvulas de diafragma y de punto de uso<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir cada ramal y su diámetro y aplicar la regla de 3D o el criterio adoptado.<br>\n  2) Revisar válvulas de diafragma y de punto de uso.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2474,7 +2474,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de ramales"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de ramales."
      },
      {
       "et": "Nota",
@@ -2502,7 +2502,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar la sanitización térmica (80 °C) o química según el procedimiento aprobado<br>\n  2) Registrar temperatura o concentración y tiempo en cada punto, incluido el retorno<br>\n  3) Identificar con datos el punto más frío o de menor concentración<br>\n  4) Repetir 3 ciclos y comparar el punto más desfavorable contra el criterio<br>\n  5) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar la sanitización térmica (80 °C) o química según el procedimiento aprobado.<br>\n  2) Registrar temperatura o concentración y tiempo en cada punto, incluido el retorno.<br>\n  3) Identificar con datos el punto más frío o de menor concentración.<br>\n  4) Repetir 3 ciclos y comparar el punto más desfavorable contra el criterio.<br>\n  5) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2514,7 +2514,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la sanitización (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la sanitización (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -2543,7 +2543,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Tomar muestra en cada punto representativo tras el enjuague<br>\n  2) Medir conductividad, TOC y ausencia del sanitizante por el método específico<br>\n  3) Repetir hasta obtener 3 muestras consecutivas conformes<br>\n  4) Liberar el sistema solo con las 3 muestras conformes registradas<br>\n  5) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Tomar muestra en cada punto representativo tras el enjuague.<br>\n  2) Medir conductividad, TOC y ausencia del sanitizante por el método específico.<br>\n  3) Repetir hasta obtener 3 muestras consecutivas conformes.<br>\n  4) Liberar el sistema solo con las 3 muestras conformes registradas.<br>\n  5) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2555,7 +2555,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro del enjuague (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro del enjuague (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -2584,7 +2584,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Comparar conductividad y TOC en línea contra patrón o laboratorio (si aplica)<br>\n  2) Verificar el factor de respuesta y la correlación del TOC con el laboratorio<br>\n  3) Verificar las alarmas<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Comparar conductividad y TOC en línea contra patrón o laboratorio (si aplica).<br>\n  2) Verificar el factor de respuesta y la correlación del TOC con el laboratorio.<br>\n  3) Verificar las alarmas.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2596,7 +2596,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis en línea"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis en línea."
      },
      {
       "et": "Nota",
@@ -2625,7 +2625,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar calibración vigente de los sensores de temperatura del loop<br>\n  2) Registrar temperatura continua durante 60 min y comparar con 3 lecturas manuales<br>\n  3) Revisar que no haya huecos de registro ni excursiones no registradas<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar calibración vigente de los sensores de temperatura del loop.<br>\n  2) Registrar temperatura continua durante 60 min y comparar con 3 lecturas manuales.<br>\n  3) Revisar que no haya huecos de registro ni excursiones no registradas.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado."
      },
      {
       "et": "Plan estadístico",
@@ -2637,7 +2637,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de temperatura"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de temperatura."
      },
      {
       "et": "Nota",
@@ -2666,7 +2666,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar identificación y accesibilidad de cada punto<br>\n  2) Verificar diseño sanitario, drenaje previo y válvulas<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar identificación y accesibilidad de cada punto.<br>\n  2) Verificar diseño sanitario, drenaje previo y válvulas.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2678,7 +2678,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de puntos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de puntos."
      },
      {
       "et": "Nota",
@@ -2706,7 +2706,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar el sistema completo durante el período definido (72 h propuestas)<br>\n  2) Registrar conductividad y TOC en cada intervalo definido, sin resúmenes<br>\n  3) Registrar cada alarma y desviación con su tratamiento<br>\n  4) Verificar que no haya paradas no programadas ni estancamiento<br>\n  5) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar el sistema completo durante el período definido (72 h propuestas).<br>\n  2) Registrar conductividad y TOC en cada intervalo definido, sin resúmenes.<br>\n  3) Registrar cada alarma y desviación con su tratamiento.<br>\n  4) Verificar que no haya paradas no programadas ni estancamiento.<br>\n  5) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -2718,7 +2718,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la operación (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la operación (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -2746,7 +2746,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-OQ-AP-001 a SIS-OQ-AP-033 están incluidos en el índice del protocolo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-OQ-AP-001 a SIS-OQ-AP-033 están incluidos en el índice del protocolo."
      },
      {
       "et": "Criterio de aceptación",
@@ -2856,7 +2856,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Activar la alarma y verificar el cierre de cada damper cortafuego<br>\n  2) Verificar el rearme según el diseño y la normativa local"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Activar la alarma y verificar el cierre de cada damper cortafuego.<br>\n  2) Verificar el rearme según el diseño y la normativa local."
      },
      {
       "et": "Plan estadístico",
@@ -2868,7 +2868,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -2895,7 +2895,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular calefacción sin flujo de aire y verificar el bloqueo<br>\n  2) Simular humidificador sin flujo y verificar el bloqueo<br>\n  3) Simular condición anticongelante de serpentines y verificar la protección<br>\n  4) Verificar la coordinación del ventilador de extracción frente al suministro"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular calefacción sin flujo de aire y verificar el bloqueo.<br>\n  2) Simular humidificador sin flujo y verificar el bloqueo.<br>\n  3) Simular condición anticongelante de serpentines y verificar la protección.<br>\n  4) Verificar la coordinación del ventilador de extracción frente al suministro."
      },
      {
       "et": "Plan estadístico",
@@ -2907,7 +2907,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interlocks simulados (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interlocks simulados (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -2935,7 +2935,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar presión diferencial fuera de rango y verificar disparo y acción<br>\n  2) Provocar alta y baja temperatura y humedad relativa y verificar<br>\n  3) Provocar diferencial de filtros, pérdida de flujo y falla de ventilador y verificar"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar presión diferencial fuera de rango y verificar disparo y acción.<br>\n  2) Provocar alta y baja temperatura y humedad relativa y verificar.<br>\n  3) Provocar diferencial de filtros, pérdida de flujo y falla de ventilador y verificar."
      },
      {
       "et": "Plan estadístico",
@@ -2947,7 +2947,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas y acciones (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas y acciones (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -2975,7 +2975,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Cortar la energía y verificar el estado seguro<br>\n  2) Restablecer y verificar el reinicio ordenado de ventiladores y extracción<br>\n  3) Verificar el efecto sobre la cascada de presiones"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Cortar la energía y verificar el estado seguro.<br>\n  2) Restablecer y verificar el reinicio ordenado de ventiladores y extracción.<br>\n  3) Verificar el efecto sobre la cascada de presiones."
      },
      {
       "et": "Plan estadístico",
@@ -2987,7 +2987,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -3015,7 +3015,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del ventilador principal (si aplica)<br>\n  2) Verificar el cambio automático y registrar tiempo y presión durante la transferencia<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del ventilador principal (si aplica).<br>\n  2) Verificar el cambio automático y registrar tiempo y presión durante la transferencia.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3027,7 +3027,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la transferencia (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la transferencia (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -3056,7 +3056,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal de suministro, retorno y aire fresco<br>\n  2) Registrar la relación frecuencia del ventilador vs. caudal<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal de suministro, retorno y aire fresco.<br>\n  2) Registrar la relación frecuencia del ventilador vs. caudal.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3068,7 +3068,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de caudales"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de caudales."
      },
      {
       "et": "Nota",
@@ -3097,7 +3097,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ajustar la proporción y verificar el punto alcanzado<br>\n  2) Repetir y verificar repetibilidad<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ajustar la proporción y verificar el punto alcanzado.<br>\n  2) Repetir y verificar repetibilidad.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3109,7 +3109,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -3137,7 +3137,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la capacidad de cada serpentín<br>\n  2) Verificar control y respuesta<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la capacidad de cada serpentín.<br>\n  2) Verificar control y respuesta.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3149,7 +3149,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -3178,7 +3178,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar carga térmica y de humedad simulada (si aplica)<br>\n  2) Medir la remoción y el punto de rocío<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar carga térmica y de humedad simulada (si aplica).<br>\n  2) Medir la remoción y el punto de rocío.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3190,7 +3190,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de deshumidificación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de deshumidificación."
      },
      {
       "et": "Nota",
@@ -3219,7 +3219,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la capacidad y el control (si aplica)<br>\n  2) Verificar la calidad del agua o vapor<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la capacidad y el control (si aplica).<br>\n  2) Verificar la calidad del agua o vapor.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3231,7 +3231,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del humidificador"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del humidificador."
      },
      {
       "et": "Nota",
@@ -3260,7 +3260,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la caída de presión inicial de prefiltros y finos<br>\n  2) Verificar la alarma al límite definido<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la caída de presión inicial de prefiltros y finos.<br>\n  2) Verificar la alarma al límite definido.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3272,7 +3272,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de filtros"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de filtros."
      },
      {
       "et": "Nota",
@@ -3301,7 +3301,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la carrera de cada damper<br>\n  2) Verificar hermeticidad y respuesta del actuador"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la carrera de cada damper.<br>\n  2) Verificar hermeticidad y respuesta del actuador."
      },
      {
       "et": "Plan estadístico",
@@ -3313,7 +3313,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -3340,7 +3340,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir corriente, vibración y temperatura<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir corriente, vibración y temperatura.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3352,7 +3352,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del ventilador"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del ventilador."
      },
      {
       "et": "Nota",
@@ -3381,7 +3381,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar el aerosol aguas arriba y escanear toda la superficie y el marco con fotómetro<br>\n  2) Registrar la penetración local<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar el aerosol aguas arriba y escanear toda la superficie y el marco con fotómetro.<br>\n  2) Registrar la penetración local.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3393,7 +3393,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro del escaneo con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de integridad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro del escaneo con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de integridad."
      },
      {
       "et": "Nota",
@@ -3422,7 +3422,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la concentración aguas arriba en varios puntos<br>\n  2) Verificar suficiencia y uniformidad<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la concentración aguas arriba en varios puntos.<br>\n  2) Verificar suficiencia y uniformidad.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3434,7 +3434,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del aerosol"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del aerosol."
      },
      {
       "et": "Nota",
@@ -3463,7 +3463,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inspeccionar y probar la hermeticidad de carcasa y marco, si no se cubrió en IQ<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inspeccionar y probar la hermeticidad de carcasa y marco, si no se cubrió en IQ.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3475,7 +3475,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de hermeticidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de hermeticidad."
      },
      {
       "et": "Nota",
@@ -3503,7 +3503,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la velocidad en la cara del filtro (si aplica)<br>\n  2) Verificar la uniformidad<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la velocidad en la cara del filtro (si aplica).<br>\n  2) Verificar la uniformidad.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3515,7 +3515,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de velocidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de velocidad."
      },
      {
       "et": "Nota",
@@ -3544,7 +3544,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal por difusor o filtro terminal<br>\n  2) Totalizar por cuarto y comparar contra el diseño<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal por difusor o filtro terminal.<br>\n  2) Totalizar por cuarto y comparar contra el diseño.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3556,7 +3556,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de caudales"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de caudales."
      },
      {
       "et": "Nota",
@@ -3585,7 +3585,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Calcular los cambios de aire por hora por cuarto<br>\n  2) Comparar contra el criterio del URS<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Calcular los cambios de aire por hora por cuarto.<br>\n  2) Comparar contra el criterio del URS.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3597,7 +3597,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de ACH"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de ACH."
      },
      {
       "et": "Nota",
@@ -3625,7 +3625,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el diferencial entre cuartos adyacentes con puertas cerradas<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el diferencial entre cuartos adyacentes con puertas cerradas.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3637,7 +3637,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de cascada"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de cascada."
      },
      {
       "et": "Nota",
@@ -3666,7 +3666,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar los interlocks de puertas de la esclusa (si aplica)<br>\n  2) Medir el tiempo de recuperación y el diferencial con una puerta abierta y con la secuencia normal<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar los interlocks de puertas de la esclusa (si aplica).<br>\n  2) Medir el tiempo de recuperación y el diferencial con una puerta abierta y con la secuencia normal.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3678,7 +3678,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de esclusas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de esclusas."
      },
      {
       "et": "Nota",
@@ -3707,7 +3707,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Visualizar con humo en puertas, esclusas y pasamuros<br>\n  2) Confirmar el sentido del flujo<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Visualizar con humo en puertas, esclusas y pasamuros.<br>\n  2) Confirmar el sentido del flujo.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3719,7 +3719,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro fotográfico y de observaciones con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de flujo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro fotográfico y de observaciones con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de flujo."
      },
      {
       "et": "Nota",
@@ -3747,7 +3747,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal de captura con los equipos en marcha (si aplica)<br>\n  2) Verificar el efecto sobre la presión del cuarto<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal de captura con los equipos en marcha (si aplica).<br>\n  2) Verificar el efecto sobre la presión del cuarto.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3759,7 +3759,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de extracción"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de extracción."
      },
      {
       "et": "Nota",
@@ -3788,7 +3788,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar exactitud y estabilidad de temperatura y humedad en cada cuarto<br>\n  2) Cambiar el setpoint y medir el tiempo de respuesta<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar exactitud y estabilidad de temperatura y humedad en cada cuarto.<br>\n  2) Cambiar el setpoint y medir el tiempo de respuesta.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3800,7 +3800,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis ambiental"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis ambiental."
      },
      {
       "et": "Nota",
@@ -3829,7 +3829,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ubicar sensores en varios puntos de los cuartos críticos (si aplica)<br>\n  2) Ejecutar el mapeo durante el tiempo justificado<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ubicar sensores en varios puntos de los cuartos críticos (si aplica).<br>\n  2) Ejecutar el mapeo durante el tiempo justificado.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3841,7 +3841,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de mapeo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de mapeo."
      },
      {
       "et": "Nota",
@@ -3870,7 +3870,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Encender equipos o calentadores según lo definido (si aplica)<br>\n  2) Verificar que se mantiene el rango<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Encender equipos o calentadores según lo definido (si aplica).<br>\n  2) Verificar que se mantiene el rango.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3882,7 +3882,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de carga"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de carga."
      },
      {
       "et": "Nota",
@@ -3911,7 +3911,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir ruido e iluminación si el URS lo exige<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir ruido e iluminación si el URS lo exige.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3923,7 +3923,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de ruido e iluminación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de ruido e iluminación."
      },
      {
       "et": "Nota",
@@ -3952,7 +3952,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear los puntos definidos con el volumen de ISO 14644-1, en cada cuarto clasificado<br>\n  2) Comparar contra los límites<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear los puntos definidos con el volumen de ISO 14644-1, en cada cuarto clasificado.<br>\n  2) Comparar contra los límites.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -3964,7 +3964,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de conteo con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de partículas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de conteo con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de partículas."
      },
      {
       "et": "Nota",
@@ -3993,7 +3993,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Generar partículas y medir el tiempo de recuperación de la clase<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Generar partículas y medir el tiempo de recuperación de la clase.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4005,7 +4005,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de recuperación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de recuperación."
      },
      {
       "et": "Nota",
@@ -4034,7 +4034,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar trazador o conteo en el cuarto adyacente (si aplica)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar trazador o conteo en el cuarto adyacente (si aplica).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4046,7 +4046,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de contención"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de contención."
      },
      {
       "et": "Nota",
@@ -4074,7 +4074,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir velocidad y uniformidad en zona A (solo áreas estériles, si aplica)<br>\n  2) Ejecutar estudios de humo con movimiento de operarios<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir velocidad y uniformidad en zona A (solo áreas estériles, si aplica).<br>\n  2) Ejecutar estudios de humo con movimiento de operarios.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4086,7 +4086,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis unidireccional"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis unidireccional."
      },
      {
       "et": "Nota",
@@ -4115,7 +4115,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el diferencial entre grados adyacentes (solo áreas estériles, si aplica)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el diferencial entre grados adyacentes (solo áreas estériles, si aplica).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4127,7 +4127,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de diferenciales"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de diferenciales."
      },
      {
       "et": "Nota",
@@ -4156,7 +4156,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Escanear la superficie completa y probar la hermeticidad del marco (solo áreas estériles, si aplica)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Escanear la superficie completa y probar la hermeticidad del marco (solo áreas estériles, si aplica).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4164,11 +4164,11 @@ var BancoSistemas = {
      },
      {
       "et": "Criterio de aceptación",
-      "html": "<strong>Criterio de aceptación:</strong><br>Integridad de HEPA en áreas estériles con escaneo del 100 % y penetración ≤ <span class=\"por-confirmar\">0,01 %</span><br>Prueba de hermeticidad del marco y de la junta.<br>Registro de fugas y de su reparación o reemplazo."
+      "html": "<strong>Criterio de aceptación:</strong><br>Integridad de HEPA en áreas estériles con escaneo del 100 % y penetración ≤ <span class=\"por-confirmar\">0,01 %</span>.<br>Prueba de hermeticidad del marco y de la junta.<br>Registro de fugas y de su reparación o reemplazo."
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis HEPA"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis HEPA."
      },
      {
       "et": "Nota",
@@ -4197,7 +4197,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear viables en reposo y 5 µm en continuo (solo áreas estériles, si aplica)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear viables en reposo y 5 µm en continuo (solo áreas estériles, si aplica).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4209,7 +4209,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de viables"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de viables."
      },
      {
       "et": "Nota",
@@ -4238,7 +4238,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Comparar cada sensor contra su patrón<br>\n  2) Verificar sus alarmas<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Comparar cada sensor contra su patrón.<br>\n  2) Verificar sus alarmas.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4250,7 +4250,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de sensores"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de sensores."
      },
      {
       "et": "Nota",
@@ -4279,7 +4279,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el intervalo de registro<br>\n  2) Verificar la exactitud de fecha y hora<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el intervalo de registro.<br>\n  2) Verificar la exactitud de fecha y hora.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4291,7 +4291,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de registro"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de registro."
      },
      {
       "et": "Nota",
@@ -4320,7 +4320,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada servicio en su rango operativo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada servicio en su rango operativo."
      },
      {
       "et": "Plan estadístico",
@@ -4332,7 +4332,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de servicios (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de servicios (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -4359,7 +4359,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir presión y calidad del aire de actuadores (si aplica)"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir presión y calidad del aire de actuadores (si aplica)."
      },
      {
       "et": "Plan estadístico",
@@ -4371,7 +4371,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -4398,7 +4398,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-OQ-HV-001 a SIS-OQ-HV-038 están incluidos en el índice del protocolo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-OQ-HV-001 a SIS-OQ-HV-038 están incluidos en el índice del protocolo."
      },
      {
       "et": "Criterio de aceptación",
@@ -4508,7 +4508,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el certificado vigente de cada válvula<br>\n  2) Probar la apertura a la presión de tarado<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el certificado vigente de cada válvula.<br>\n  2) Probar la apertura a la presión de tarado.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4520,7 +4520,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro y certificados (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro y certificados (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -4549,7 +4549,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Accionar la parada de emergencia<br>\n  2) Verificar despresurización y estado seguro<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Accionar la parada de emergencia.<br>\n  2) Verificar despresurización y estado seguro.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4561,7 +4561,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -4590,7 +4590,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular nivel mínimo y verificar calefacción inhibida<br>\n  2) Simular sobrepresión y sobretemperatura y verificar la respuesta<br>\n  3) Simular falta de agua de alimentación y verificar el bloqueo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular nivel mínimo y verificar calefacción inhibida.<br>\n  2) Simular sobrepresión y sobretemperatura y verificar la respuesta.<br>\n  3) Simular falta de agua de alimentación y verificar el bloqueo."
      },
      {
       "et": "Plan estadístico",
@@ -4602,7 +4602,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interlocks simulados (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interlocks simulados (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -4629,7 +4629,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar conductividad alta del condensado y verificar disparo y acción<br>\n  2) Provocar presión alta o baja, nivel, falla de bomba de alimentación y falla de purgador, y verificar<br>\n  3) Verificar el desvío de vapor fuera de especificación a drenaje"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar conductividad alta del condensado y verificar disparo y acción.<br>\n  2) Provocar presión alta o baja, nivel, falla de bomba de alimentación y falla de purgador, y verificar.<br>\n  3) Verificar el desvío de vapor fuera de especificación a drenaje."
      },
      {
       "et": "Plan estadístico",
@@ -4641,7 +4641,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas y acciones (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas y acciones (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -4668,7 +4668,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Cortar la energía y verificar el estado seguro<br>\n  2) Restablecer y verificar que no hay arranque espontáneo<br>\n  3) Verificar que no retorna condensado al generador"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Cortar la energía y verificar el estado seguro.<br>\n  2) Restablecer y verificar que no hay arranque espontáneo.<br>\n  3) Verificar que no retorna condensado al generador."
      },
      {
       "et": "Plan estadístico",
@@ -4680,7 +4680,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -4707,7 +4707,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del equipo principal (si aplica)<br>\n  2) Verificar el cambio a la reserva<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del equipo principal (si aplica).<br>\n  2) Verificar el cambio a la reserva.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4719,7 +4719,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -4748,7 +4748,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal y la presión de alimentación de agua<br>\n  2) Medir el caudal y la presión del vapor de calefacción<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal y la presión de alimentación de agua.<br>\n  2) Medir el caudal y la presión del vapor de calefacción.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4760,7 +4760,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de alimentación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de alimentación."
      },
      {
       "et": "Nota",
@@ -4789,7 +4789,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar a la demanda nominal y medir la producción con presión estable<br>\n  2) Operar a la máxima declarada y verificar estabilidad<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar a la demanda nominal y medir la producción con presión estable.<br>\n  2) Operar a la máxima declarada y verificar estabilidad.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4801,7 +4801,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de capacidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de capacidad."
      },
      {
       "et": "Nota",
@@ -4830,7 +4830,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar aumento brusco (por ejemplo apertura simultánea de varios usuarios)<br>\n  2) Provocar la caída y medir el tiempo de recuperación y la estabilidad<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar aumento brusco (por ejemplo apertura simultánea de varios usuarios).<br>\n  2) Provocar la caída y medir el tiempo de recuperación y la estabilidad.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4842,7 +4842,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de demanda"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de demanda."
      },
      {
       "et": "Nota",
@@ -4871,7 +4871,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el control de nivel<br>\n  2) Verificar la secuencia y los tiempos de la purga continua o de fondo<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el control de nivel.<br>\n  2) Verificar la secuencia y los tiempos de la purga continua o de fondo.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4883,7 +4883,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de nivel"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de nivel."
      },
      {
       "et": "Nota",
@@ -4911,7 +4911,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la caída de presión en el separador o trampa de arrastre<br>\n  2) Verificar la eficiencia por el condensado<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la caída de presión en el separador o trampa de arrastre.<br>\n  2) Verificar la eficiencia por el condensado.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4923,7 +4923,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del separador"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del separador."
      },
      {
       "et": "Nota",
@@ -4952,7 +4952,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir temperatura y presión de salida en el rango operativo<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir temperatura y presión de salida en el rango operativo.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -4964,7 +4964,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de salida"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de salida."
      },
      {
       "et": "Nota",
@@ -4993,7 +4993,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el enfriamiento del condensado<br>\n  2) Verificar su drenaje<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el enfriamiento del condensado.<br>\n  2) Verificar su drenaje.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5005,7 +5005,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de drenaje"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de drenaje."
      },
      {
       "et": "Nota",
@@ -5034,7 +5034,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recorrer las líneas y verificar la pendiente en campo<br>\n  2) Verificar que el condensado fluye hacia los purgadores"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recorrer las líneas y verificar la pendiente en campo.<br>\n  2) Verificar que el condensado fluye hacia los purgadores."
      },
      {
       "et": "Plan estadístico",
@@ -5046,7 +5046,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de campo (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de campo (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -5073,7 +5073,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar individualmente cada purgador: descarga de condensado sin fuga de vapor vivo<br>\n  2) Verificar ubicación en puntos bajos y al final de ramales"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar individualmente cada purgador: descarga de condensado sin fuga de vapor vivo.<br>\n  2) Verificar ubicación en puntos bajos y al final de ramales."
      },
      {
       "et": "Plan estadístico",
@@ -5085,7 +5085,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro individual por purgador (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro individual por purgador (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -5112,7 +5112,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir cada ramal y su diámetro en puntos de uso y válvulas<br>\n  2) Aplicar la regla de 3D o el criterio adoptado<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir cada ramal y su diámetro en puntos de uso y válvulas.<br>\n  2) Aplicar la regla de 3D o el criterio adoptado.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5124,7 +5124,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de ramales (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de ramales (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -5152,7 +5152,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar todos los usuarios a la vez<br>\n  2) Medir la presión en el punto más lejano<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar todos los usuarios a la vez.<br>\n  2) Medir la presión en el punto más lejano.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5164,7 +5164,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -5193,7 +5193,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Arrancar y verificar el venteo de aire en líneas y equipos"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Arrancar y verificar el venteo de aire en líneas y equipos."
      },
      {
       "et": "Plan estadístico",
@@ -5205,7 +5205,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -5232,7 +5232,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la temperatura superficial<br>\n  2) Verificar la pérdida de calor contra el criterio definido en el protocolo aprobado<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la temperatura superficial.<br>\n  2) Verificar la pérdida de calor contra el criterio definido en el protocolo aprobado.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5244,7 +5244,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -5273,7 +5273,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el diseño sanitario de cada punto<br>\n  2) Verificar el serpentín de enfriamiento, la válvula y la conexión estéril<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el diseño sanitario de cada punto.<br>\n  2) Verificar el serpentín de enfriamiento, la válvula y la conexión estéril.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5285,7 +5285,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de puntos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de puntos."
      },
      {
       "et": "Nota",
@@ -5313,7 +5313,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada reguladora y reductora y su presión aguas abajo (si aplica)<br>\n  2) Verificar que no genera sobrecalentamiento excesivo<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada reguladora y reductora y su presión aguas abajo (si aplica).<br>\n  2) Verificar que no genera sobrecalentamiento excesivo.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5325,7 +5325,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de reductoras"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de reductoras."
      },
      {
       "et": "Nota",
@@ -5354,7 +5354,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir sequedad, gases no condensables y sobrecalentamiento en un punto de referencia<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir sequedad, gases no condensables y sobrecalentamiento en un punto de referencia.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5366,7 +5366,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de calidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de calidad."
      },
      {
       "et": "Nota",
@@ -5395,7 +5395,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Arrancar y muestrear el condensado en el tiempo<br>\n  2) Registrar el tiempo hasta alcanzar el límite (cuánto purgar antes de usar)<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Arrancar y muestrear el condensado en el tiempo.<br>\n  2) Registrar el tiempo hasta alcanzar el límite (cuánto purgar antes de usar).<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5407,7 +5407,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de arranque"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de arranque."
      },
      {
       "et": "Nota",
@@ -5436,7 +5436,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Purgar y calentar las líneas tras el paro prolongado<br>\n  2) Medir el tiempo hasta vapor en especificación<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Purgar y calentar las líneas tras el paro prolongado.<br>\n  2) Medir el tiempo hasta vapor en especificación.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5448,7 +5448,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro del arranque (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro del arranque (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -5477,7 +5477,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Purgar tras el paro y revisar puntos bajos"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Purgar tras el paro y revisar puntos bajos."
      },
      {
       "et": "Plan estadístico",
@@ -5489,7 +5489,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la purga (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la purga (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -5516,7 +5516,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar 72 h (o el período definido) a demanda variable<br>\n  2) Verificar ausencia de alarmas y desviaciones<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar 72 h (o el período definido) a demanda variable.<br>\n  2) Verificar ausencia de alarmas y desviaciones.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5528,7 +5528,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de operación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de operación."
      },
      {
       "et": "Nota",
@@ -5556,7 +5556,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-OQ-VL-001 a SIS-OQ-VL-026 están incluidos en el índice del protocolo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-OQ-VL-001 a SIS-OQ-VL-026 están incluidos en el índice del protocolo."
      },
      {
       "et": "Criterio de aceptación",
@@ -5661,7 +5661,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el certificado vigente de cada válvula<br>\n  2) Probar la apertura<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el certificado vigente de cada válvula.<br>\n  2) Probar la apertura.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5673,7 +5673,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro y certificados (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro y certificados (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -5702,7 +5702,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Accionar la parada de emergencia<br>\n  2) Verificar la despresurización a estado seguro<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Accionar la parada de emergencia.<br>\n  2) Verificar la despresurización a estado seguro.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5714,7 +5714,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -5743,7 +5743,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular cada condición de protección<br>\n  2) Verificar la respuesta del interlock"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular cada condición de protección.<br>\n  2) Verificar la respuesta del interlock."
      },
      {
       "et": "Plan estadístico",
@@ -5755,7 +5755,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interlocks simulados (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de interlocks simulados (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -5782,7 +5782,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar punto de rocío alto, diferencial alto de filtros, baja presión, alta temperatura, falla de drenaje y falla del secador<br>\n  2) Verificar cada disparo y su acción"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar punto de rocío alto, diferencial alto de filtros, baja presión, alta temperatura, falla de drenaje y falla del secador.<br>\n  2) Verificar cada disparo y su acción."
      },
      {
       "et": "Plan estadístico",
@@ -5794,7 +5794,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas y acciones (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de alarmas y acciones (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -5822,7 +5822,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del secador con el compresor en marcha<br>\n  2) Verificar alarma y aislamiento o inhibición de la entrega a puntos críticos"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del secador con el compresor en marcha.<br>\n  2) Verificar alarma y aislamiento o inhibición de la entrega a puntos críticos."
      },
      {
       "et": "Plan estadístico",
@@ -5834,7 +5834,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -5861,7 +5861,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Cortar la energía y verificar el estado seguro<br>\n  2) Restablecer con secuencia ordenada y verificar presión estable antes de entregar"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Cortar la energía y verificar el estado seguro.<br>\n  2) Restablecer con secuencia ordenada y verificar presión estable antes de entregar."
      },
      {
       "et": "Plan estadístico",
@@ -5873,7 +5873,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -5900,7 +5900,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del equipo líder (si aplica)<br>\n  2) Verificar el cambio automático con registro de presión y rocío<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del equipo líder (si aplica).<br>\n  2) Verificar el cambio automático con registro de presión y rocío.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5912,7 +5912,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la transferencia (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la transferencia (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -5941,7 +5941,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal entregado a presión nominal<br>\n  2) Medir a máxima demanda declarada<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el caudal entregado a presión nominal.<br>\n  2) Medir a máxima demanda declarada.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5953,7 +5953,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de capacidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de capacidad."
      },
      {
       "et": "Nota",
@@ -5982,7 +5982,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la banda de carga y descarga o el variador<br>\n  2) Verificar ausencia de ciclado excesivo<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la banda de carga y descarga o el variador.<br>\n  2) Verificar ausencia de ciclado excesivo.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -5994,7 +5994,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -6022,7 +6022,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la temperatura de salida del posenfriador<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la temperatura de salida del posenfriador.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6034,7 +6034,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de temperatura"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de temperatura."
      },
      {
       "et": "Nota",
@@ -6063,7 +6063,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar cada drenaje del receptor, posenfriador y filtros"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar cada drenaje del receptor, posenfriador y filtros."
      },
      {
       "et": "Plan estadístico",
@@ -6075,7 +6075,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro por drenaje (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro por drenaje (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -6102,7 +6102,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar picos de demanda y verificar que no cae la presión<br>\n  2) Verificar el drenaje desde el punto bajo<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar picos de demanda y verificar que no cae la presión.<br>\n  2) Verificar el drenaje desde el punto bajo.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6114,7 +6114,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del receptor"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del receptor."
      },
      {
       "et": "Nota",
@@ -6143,7 +6143,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el rocío a demanda nominal y máxima con temperatura y humedad de entrada de diseño<br>\n  2) Comparar contra un sensor de referencia calibrado<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el rocío a demanda nominal y máxima con temperatura y humedad de entrada de diseño.<br>\n  2) Comparar contra un sensor de referencia calibrado.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6155,7 +6155,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de rocío"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de rocío."
      },
      {
       "et": "Nota",
@@ -6184,7 +6184,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar tiempos y caudal de purga del ciclo<br>\n  2) Verificar ausencia de sobrecalentamiento y consumo dentro del criterio<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar tiempos y caudal de purga del ciclo.<br>\n  2) Verificar ausencia de sobrecalentamiento y consumo dentro del criterio.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6196,7 +6196,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de regeneración"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de regeneración."
      },
      {
       "et": "Nota",
@@ -6224,7 +6224,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar el rocío en continuo durante la conmutación<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar el rocío en continuo durante la conmutación.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6236,7 +6236,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de conmutación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de conmutación."
      },
      {
       "et": "Nota",
@@ -6265,7 +6265,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar el umbral y medir el retardo<br>\n  2) Verificar la respuesta<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar el umbral y medir el retardo.<br>\n  2) Verificar la respuesta.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6277,7 +6277,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de alarma"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de alarma."
      },
      {
       "et": "Nota",
@@ -6306,7 +6306,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la temperatura del evaporador si hay secador refrigerativo previo<br>\n  2) Verificar su drenaje<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la temperatura del evaporador si hay secador refrigerativo previo.<br>\n  2) Verificar su drenaje.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6318,7 +6318,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del secador"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del secador."
      },
      {
       "et": "Nota",
@@ -6347,7 +6347,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la caída de cada filtro nuevo contra la especificación del fabricante<br>\n  2) Verificar la alarma al límite definido<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la caída de cada filtro nuevo contra la especificación del fabricante.<br>\n  2) Verificar la alarma al límite definido.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6359,7 +6359,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de filtros"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de filtros."
      },
      {
       "et": "Nota",
@@ -6388,7 +6388,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inspeccionar carcasas y drenajes"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inspeccionar carcasas y drenajes."
      },
      {
       "et": "Plan estadístico",
@@ -6400,7 +6400,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la inspección (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la inspección (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -6427,7 +6427,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el vapor de aceite aguas abajo del carbón<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el vapor de aceite aguas abajo del carbón.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6439,7 +6439,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de carbón"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de carbón."
      },
      {
       "et": "Nota",
@@ -6468,7 +6468,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar la integridad por punto de burbuja, difusión o intrusión de agua<br>\n  2) Verificar la disposición del filtro y la caída en servicio<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Probar la integridad por punto de burbuja, difusión o intrusión de agua.<br>\n  2) Verificar la disposición del filtro y la caída en servicio.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6480,7 +6480,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de terminales"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de terminales."
      },
      {
       "et": "Nota",
@@ -6508,7 +6508,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la posición de la filtración respecto al secador<br>\n  2) Verificar la retención del polvo del desecante<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la posición de la filtración respecto al secador.<br>\n  2) Verificar la retención del polvo del desecante.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6520,7 +6520,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de posición"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de posición."
      },
      {
       "et": "Nota",
@@ -6549,7 +6549,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar todos los usuarios a máxima demanda<br>\n  2) Medir hasta el punto más lejano<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar todos los usuarios a máxima demanda.<br>\n  2) Medir hasta el punto más lejano.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6561,7 +6561,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de distribución"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de distribución."
      },
      {
       "et": "Nota",
@@ -6590,7 +6590,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recorrer las líneas y verificar pendiente y drenajes"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recorrer las líneas y verificar pendiente y drenajes."
      },
      {
       "et": "Plan estadístico",
@@ -6602,7 +6602,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de campo (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de campo (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -6629,7 +6629,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir ramales y puntos bajos contra su diámetro<br>\n  2) Verificar drenajes y filtros asociados<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir ramales y puntos bajos contra su diámetro.<br>\n  2) Verificar drenajes y filtros asociados.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6641,7 +6641,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de campo (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de campo (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -6669,7 +6669,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aislar el sistema y medir la caída de presión<br>\n  2) Localizar fugas por ultrasonido<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aislar el sistema y medir la caída de presión.<br>\n  2) Localizar fugas por ultrasonido.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6681,7 +6681,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de fugas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de fugas."
      },
      {
       "et": "Nota",
@@ -6710,7 +6710,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar rotulado y sentido de flujo<br>\n  2) Verificar ausencia de conexión cruzada con aire de planta o instrumentación<br>\n  3) Verificar acoples incompatibles con otros gases"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar rotulado y sentido de flujo.<br>\n  2) Verificar ausencia de conexión cruzada con aire de planta o instrumentación.<br>\n  3) Verificar acoples incompatibles con otros gases."
      },
      {
       "et": "Plan estadístico",
@@ -6722,7 +6722,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro fotográfico y de verificación (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro fotográfico y de verificación (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -6749,7 +6749,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada regulador y válvula de punto de uso (si aplica)<br>\n  2) Verificar ausencia de contaminación por desgaste<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada regulador y válvula de punto de uso (si aplica).<br>\n  2) Verificar ausencia de contaminación por desgaste.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6761,7 +6761,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la prueba (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -6790,7 +6790,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Purgar o soplar y verificar partículas, aceite y residuos, si no se cubrió en IQ<br>\n  2) Registrar el resultado"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Purgar o soplar y verificar partículas, aceite y residuos, si no se cubrió en IQ.<br>\n  2) Registrar el resultado."
      },
      {
       "et": "Plan estadístico",
@@ -6802,7 +6802,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de limpieza (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de limpieza (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -6829,7 +6829,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir punto de rocío a presión<br>\n  2) Medir partículas (ISO 8573-4) y aceite total, aerosol y vapor (ISO 8573-2 y 8573-5)<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir punto de rocío a presión.<br>\n  2) Medir partículas (ISO 8573-4) y aceite total, aerosol y vapor (ISO 8573-2 y 8573-5).<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6841,7 +6841,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de línea base"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de línea base."
      },
      {
       "et": "Nota",
@@ -6870,7 +6870,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir los gases si hay contacto directo y el URS lo exige<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir los gases si hay contacto directo y el URS lo exige.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6882,7 +6882,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de gases"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de gases."
      },
      {
       "et": "Nota",
@@ -6911,7 +6911,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Comparar el sensor contra su patrón<br>\n  2) Verificar registro continuo y alarma<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Comparar el sensor contra su patrón.<br>\n  2) Verificar registro continuo y alarma.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6923,7 +6923,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del sensor"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del sensor."
      },
      {
       "et": "Nota",
@@ -6952,7 +6952,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Comparar contra referencia y verificar alarmas<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Comparar contra referencia y verificar alarmas.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -6964,7 +6964,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis en línea"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis en línea."
      },
      {
       "et": "Nota",
@@ -6993,7 +6993,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el intervalo de registro<br>\n  2) Verificar fecha y hora<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el intervalo de registro.<br>\n  2) Verificar fecha y hora.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7005,7 +7005,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de registro"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de registro."
      },
      {
       "et": "Nota",
@@ -7034,7 +7034,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar suministro eléctrico y agua de enfriamiento si el compresor es refrigerado por agua<br>\n  2) Verificar ventilación, temperatura y admisión libre de escape, solventes y vapores<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar suministro eléctrico y agua de enfriamiento si el compresor es refrigerado por agua.<br>\n  2) Verificar ventilación, temperatura y admisión libre de escape, solventes y vapores.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7046,7 +7046,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de servicios (anexo del informe)<br>\n  - Data cruda y reporte estadístico del ensayo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de servicios (anexo del informe).<br>\n  - Data cruda y reporte estadístico del ensayo."
      },
      {
       "et": "Nota",
@@ -7075,7 +7075,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar espacio y admisión de la sala"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar espacio y admisión de la sala."
      },
      {
       "et": "Plan estadístico",
@@ -7087,7 +7087,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la verificación (anexo del informe)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la verificación (anexo del informe)."
      },
      {
       "et": "Nota",
@@ -7114,7 +7114,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar 72 h (o el período definido) con demanda variable<br>\n  2) Verificar presión estable, rocío en límite y sin alarmas<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar 72 h (o el período definido) con demanda variable.<br>\n  2) Verificar presión estable, rocío en límite y sin alarmas.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7126,7 +7126,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de operación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de operación."
      },
      {
       "et": "Nota",
@@ -7154,7 +7154,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar el aumento brusco y medir caída y recuperación<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar el aumento brusco y medir caída y recuperación.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7166,7 +7166,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de demanda"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de demanda."
      },
      {
       "et": "Nota",
@@ -7195,7 +7195,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-OQ-AC-001 a SIS-OQ-AC-038 están incluidos en el índice del protocolo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-OQ-AC-001 a SIS-OQ-AC-038 están incluidos en el índice del protocolo."
      },
      {
       "et": "Criterio de aceptación",
@@ -7303,7 +7303,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear a diario todos los puntos del loop y de uso: conductividad, TOC y microbiología<br>\n  2) Muestrear el pretratamiento con frecuencia menor pero regular<br>\n  3) Registrar cada muestra con punto, fecha, hora, instrumento y analista<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear a diario todos los puntos del loop y de uso: conductividad, TOC y microbiología.<br>\n  2) Muestrear el pretratamiento con frecuencia menor pero regular.<br>\n  3) Registrar cada muestra con punto, fecha, hora, instrumento y analista.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7315,7 +7315,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros diarios con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de la línea base de Fase 1"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros diarios con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de la línea base de Fase 1."
      },
      {
       "et": "Referencia",
@@ -7339,7 +7339,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar la restricción de uso definida<br>\n  2) Registrar cada autorización de uso restringido con responsable, fecha y justificación<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar la restricción de uso definida.<br>\n  2) Registrar cada autorización de uso restringido con responsable, fecha y justificación.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7351,7 +7351,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de restricción con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del uso restringido"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de restricción con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del uso restringido."
      },
      {
       "et": "Referencia",
@@ -7375,7 +7375,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar caudal y temperatura de recirculación por turno<br>\n  2) Registrar cada sanitización con fecha, temperatura o concentración, duración y puntos alcanzados<br>\n  3) Confirmar los SOPs aplicados<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar caudal y temperatura de recirculación por turno.<br>\n  2) Registrar cada sanitización con fecha, temperatura o concentración, duración y puntos alcanzados.<br>\n  3) Confirmar los SOPs aplicados.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7387,7 +7387,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de confirmación con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de parámetros de operación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de confirmación con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de parámetros de operación."
      },
      {
       "et": "Nota",
@@ -7415,7 +7415,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Analizar por punto la frecuencia y magnitud de las excursiones de Fase 1<br>\n  2) Identificar los puntos críticos y proponer la frecuencia de sanitización<br>\n  3) Documentar la justificación con los datos y aprobarla antes de ejecutar<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Analizar por punto la frecuencia y magnitud de las excursiones de Fase 1.<br>\n  2) Identificar los puntos críticos y proponer la frecuencia de sanitización.<br>\n  3) Documentar la justificación con los datos y aprobarla antes de ejecutar.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7427,7 +7427,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Documento de definición con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de criticidad y frecuencias"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Documento de definición con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de criticidad y frecuencias."
      },
      {
       "et": "Nota",
@@ -7455,7 +7455,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Monitorear con frecuencia reducida respecto a la Fase 1, con todos los puntos incluidos<br>\n  2) Usar el agua para producto de forma controlada si la Fase 1 fue satisfactoria<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Monitorear con frecuencia reducida respecto a la Fase 1, con todos los puntos incluidos.<br>\n  2) Usar el agua para producto de forma controlada si la Fase 1 fue satisfactoria.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7467,7 +7467,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de la Fase 2"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de la Fase 2."
      },
      {
       "et": "Referencia",
@@ -7491,7 +7491,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar los límites de acción en toda la Fase 2<br>\n  2) Investigar y cerrar cada excursión con causa y disposición<br>\n  3) Registrar el tiempo de cierre de cada evento<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar los límites de acción en toda la Fase 2.<br>\n  2) Investigar y cerrar cada excursión con causa y disposición.<br>\n  3) Registrar el tiempo de cierre de cada evento.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7503,7 +7503,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de excursiones con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de excursiones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de excursiones con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de excursiones."
      },
      {
       "et": "Nota",
@@ -7531,7 +7531,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la carga microbiana antes de sanitizar en los puntos definidos<br>\n  2) Medir después de sanitizar en los mismos puntos<br>\n  3) Registrar temperatura o concentración y duración de la sanitización<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la carga microbiana antes de sanitizar en los puntos definidos.<br>\n  2) Medir después de sanitizar en los mismos puntos.<br>\n  3) Registrar temperatura o concentración y duración de la sanitización.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7543,7 +7543,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros antes/después con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de eficacia"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros antes/después con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de eficacia."
      },
      {
       "et": "Nota",
@@ -7571,7 +7571,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Graficar la tendencia de conductividad, TOC y log10 del recuento microbiano por punto<br>\n  2) Evaluar la pendiente y las reglas de carta de control<br>\n  3) Investigar toda señal de deriva antes de cerrar la fase<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Graficar la tendencia de conductividad, TOC y log10 del recuento microbiano por punto.<br>\n  2) Evaluar la pendiente y las reglas de carta de control.<br>\n  3) Investigar toda señal de deriva antes de cerrar la fase.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7583,7 +7583,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Gráficos con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de tendencia"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Gráficos con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de tendencia."
      },
      {
       "et": "Nota",
@@ -7611,7 +7611,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear con la frecuencia definida, rotando los puntos de uso<br>\n  2) Registrar cada muestra con punto, fecha, hora e instrumento<br>\n  3) Comparar la media mensual contra la línea base de la Fase 1<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear con la frecuencia definida, rotando los puntos de uso.<br>\n  2) Registrar cada muestra con punto, fecha, hora e instrumento.<br>\n  3) Comparar la media mensual contra la línea base de la Fase 1.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7623,7 +7623,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de la Fase 3"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de la Fase 3."
      },
      {
       "et": "Nota",
@@ -7651,7 +7651,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar temperatura, cloro, carga orgánica y microorganismos del agua de alimentación por estación<br>\n  2) Verificar el desempeño del sistema en cada estación<br>\n  3) Comparar las medias entre estaciones<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar temperatura, cloro, carga orgánica y microorganismos del agua de alimentación por estación.<br>\n  2) Verificar el desempeño del sistema en cada estación.<br>\n  3) Comparar las medias entre estaciones.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7663,7 +7663,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico estacional"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico estacional."
      },
      {
       "et": "Nota",
@@ -7691,7 +7691,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar tendencias y excursiones acumuladas de las tres fases<br>\n  2) Calcular los límites de alerta y acción con la línea base<br>\n  3) Documentar y aprobar el ajuste antes de aplicarlo<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar tendencias y excursiones acumuladas de las tres fases.<br>\n  2) Calcular los límites de alerta y acción con la línea base.<br>\n  3) Documentar y aprobar el ajuste antes de aplicarlo.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7703,7 +7703,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Documento de límites con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de límites"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Documento de límites con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de límites."
      },
      {
       "et": "Referencia",
@@ -7727,7 +7727,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el cambio de membranas, lámparas UV y filtros dentro de los intervalos<br>\n  2) Confirmar la frecuencia de sanitización<br>\n  3) Registrar cada vencimiento y su disposición<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el cambio de membranas, lámparas UV y filtros dentro de los intervalos.<br>\n  2) Confirmar la frecuencia de sanitización.<br>\n  3) Registrar cada vencimiento y su disposición.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7739,7 +7739,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de mantenimiento"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de mantenimiento."
      },
      {
       "et": "Nota",
@@ -7768,7 +7768,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir conductividad sin compensación de temperatura (USP &lt;645&gt;, tres etapas)<br>\n  2) Medir TOC (USP &lt;643&gt;)<br>\n  3) Comparar cada resultado contra el límite de acción y registrar el instrumento usado<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir conductividad sin compensación de temperatura (USP &lt;645&gt;, tres etapas).<br>\n  2) Medir TOC (USP &lt;643&gt;).<br>\n  3) Comparar cada resultado contra el límite de acción y registrar el instrumento usado.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7780,7 +7780,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de conductividad y TOC"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de conductividad y TOC."
      },
      {
       "et": "Nota",
@@ -7808,7 +7808,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el recuento microbiano total por punto con el método compendial adoptado<br>\n  2) Comparar cada resultado contra el límite de acción de PW o WFI<br>\n  3) Registrar el método, el medio y el tiempo de incubación<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el recuento microbiano total por punto con el método compendial adoptado.<br>\n  2) Comparar cada resultado contra el límite de acción de PW o WFI.<br>\n  3) Registrar el método, el medio y el tiempo de incubación.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7820,7 +7820,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del recuento microbiano"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del recuento microbiano."
      },
      {
       "et": "Nota",
@@ -7849,7 +7849,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir endotoxinas en cada punto de WFI con el método compendial adoptado<br>\n  2) Comparar cada resultado individual contra el límite y registrar LOD/LOQ<br>\n  3) No promediar resultados para declarar cumplimiento<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir endotoxinas en cada punto de WFI con el método compendial adoptado.<br>\n  2) Comparar cada resultado individual contra el límite y registrar LOD/LOQ.<br>\n  3) No promediar resultados para declarar cumplimiento.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7861,7 +7861,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de endotoxinas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de endotoxinas."
      },
      {
       "et": "Nota",
@@ -7891,7 +7891,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar qué parámetros exige la monografía adoptada (USP, Ph. Eur., IP o BP)<br>\n  2) Medir nitratos, metales pesados y sustancias oxidables solo si la monografía los exige<br>\n  3) Registrar el método y el LOD/LOQ de cada parámetro<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar qué parámetros exige la monografía adoptada (USP, Ph. Eur., IP o BP).<br>\n  2) Medir nitratos, metales pesados y sustancias oxidables solo si la monografía los exige.<br>\n  3) Registrar el método y el LOD/LOQ de cada parámetro.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7903,7 +7903,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico fisicoquímico"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico fisicoquímico."
      },
      {
       "et": "Nota",
@@ -7931,7 +7931,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Investigar los patógenos específicos definidos para el uso del agua<br>\n  2) Registrar el método de identificación y el volumen filtrado<br>\n  3) Documentar la acción ante cualquier positivo<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Investigar los patógenos específicos definidos para el uso del agua.<br>\n  2) Registrar el método de identificación y el volumen filtrado.<br>\n  3) Documentar la acción ante cualquier positivo.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7943,7 +7943,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de objetables"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de objetables."
      },
      {
       "et": "Nota",
@@ -7971,7 +7971,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el cloro libre residual en la alimentación a la RO (si aplica)<br>\n  2) Registrar la medición con hora, instrumento y analista<br>\n  3) Activar la alarma y la acción si el valor sale del rango<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el cloro libre residual en la alimentación a la RO (si aplica).<br>\n  2) Registrar la medición con hora, instrumento y analista.<br>\n  3) Activar la alarma y la acción si el valor sale del rango.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -7983,7 +7983,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de cloro residual"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de cloro residual."
      },
      {
       "et": "Nota",
@@ -8011,7 +8011,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar velocidad y presión del loop en continuo<br>\n  2) Registrar cada alarma con hora, punto y causa<br>\n  3) Evaluar el efecto de cada evento fuera de rango<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar velocidad y presión del loop en continuo.<br>\n  2) Registrar cada alarma con hora, punto y causa.<br>\n  3) Evaluar el efecto de cada evento fuera de rango.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8023,7 +8023,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico hidráulico"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico hidráulico."
      },
      {
       "et": "Nota",
@@ -8051,7 +8051,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar temperatura o concentración del sanitizante en todos los puntos<br>\n  2) Registrar la duración y el punto más desfavorable<br>\n  3) Medir el recuento microbiológico posterior<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar temperatura o concentración del sanitizante en todos los puntos.<br>\n  2) Registrar la duración y el punto más desfavorable.<br>\n  3) Medir el recuento microbiológico posterior.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8063,7 +8063,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de eficacia"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de eficacia."
      },
      {
       "et": "Nota",
@@ -8092,7 +8092,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aislar el punto o el sistema ante la excursión<br>\n  2) Investigar, aplicar la acción correctiva y repetir el muestreo<br>\n  3) Registrar el cierre y la autorización de liberación<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aislar el punto o el sistema ante la excursión.<br>\n  2) Investigar, aplicar la acción correctiva y repetir el muestreo.<br>\n  3) Registrar el cierre y la autorización de liberación.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8104,7 +8104,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de excursiones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de excursiones."
      },
      {
       "et": "Referencia",
@@ -8128,7 +8128,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Tras un paro, purgar y reponer el sistema según el SOP<br>\n  2) Muestrear antes de liberar el agua<br>\n  3) Aplicar el criterio de vuelta a servicio y registrar el evento<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Tras un paro, purgar y reponer el sistema según el SOP.<br>\n  2) Muestrear antes de liberar el agua.<br>\n  3) Aplicar el criterio de vuelta a servicio y registrar el evento.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8140,7 +8140,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de paros y reinicios"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de paros y reinicios."
      },
      {
       "et": "Nota",
@@ -8168,7 +8168,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar cada retrolavado, regeneración o cambio de consumible<br>\n  2) Medir conductividad, TOC y microbiología antes y después del evento<br>\n  3) Comparar el efecto y documentar cualquier desvío<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar cada retrolavado, regeneración o cambio de consumible.<br>\n  2) Medir conductividad, TOC y microbiología antes y después del evento.<br>\n  3) Comparar el efecto y documentar cualquier desvío.<br>\n  4) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8180,7 +8180,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de eventos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de eventos."
      },
      {
       "et": "Nota",
@@ -8209,7 +8209,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-PQ-AP-001 a SIS-PQ-AP-023 están incluidos en el índice del protocolo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-PQ-AP-001 a SIS-PQ-AP-023 están incluidos en el índice del protocolo."
      },
      {
       "et": "Criterio de aceptación",
@@ -8319,7 +8319,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear en los mismos puntos del OQ y en los críticos cercanos a los equipos de mayor generación (tableteadora, granulador, mezclador, llenado)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear en los mismos puntos del OQ y en los críticos cercanos a los equipos de mayor generación (tableteadora, granulador, mezclador, llenado).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8331,7 +8331,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de conteo con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis dinámico"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros de conteo con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis dinámico."
      },
      {
       "et": "Nota",
@@ -8360,7 +8360,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear en varios días y turnos cada cuarto clasificado, o aplicar la matriz justificada<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear en varios días y turnos cada cuarto clasificado, o aplicar la matriz justificada.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8372,7 +8372,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de cobertura"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de cobertura."
      },
      {
       "et": "Nota",
@@ -8400,7 +8400,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el criterio operativo y su justificación con análisis de riesgo antes de medir<br>\n  2) Medir y comparar<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el criterio operativo y su justificación con análisis de riesgo antes de medir.<br>\n  2) Medir y comparar.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8412,7 +8412,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Criterio y riesgo con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de polvo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Criterio y riesgo con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de polvo."
      },
      {
       "et": "Nota",
@@ -8440,7 +8440,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear aire activo (UFC por m3), placas de sedimentación (UFC por placa y tiempo), contacto en superficies y equipos (UFC por 25 cm2) y personal<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear aire activo (UFC por m3), placas de sedimentación (UFC por placa y tiempo), contacto en superficies y equipos (UFC por 25 cm2) y personal.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8452,7 +8452,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis viable"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis viable."
      },
      {
       "et": "Nota",
@@ -8481,7 +8481,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar varios días consecutivos en cada cuarto según lo definido<br>\n  2) Continuar con el período ampliado<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar varios días consecutivos en cada cuarto según lo definido.<br>\n  2) Continuar con el período ampliado.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8493,7 +8493,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de duración"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de duración."
      },
      {
       "et": "Nota",
@@ -8521,7 +8521,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada aislamiento sobre el límite de alerta<br>\n  2) Evaluar la tendencia<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Identificar cada aislamiento sobre el límite de alerta.<br>\n  2) Evaluar la tendencia.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8533,7 +8533,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de tendencia"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de tendencia."
      },
      {
       "et": "Nota",
@@ -8561,7 +8561,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar los límites iniciales de la guía que adoptes<br>\n  2) Ajustarlos con los datos acumulados<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar los límites iniciales de la guía que adoptes.<br>\n  2) Ajustarlos con los datos acumulados.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8573,7 +8573,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Documento de límites con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de límites"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Documento de límites con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de límites."
      },
      {
       "et": "Nota",
@@ -8601,7 +8601,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar en continuo durante 2 a 4 semanas (o el período definido) con puertas en uso real<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar en continuo durante 2 a 4 semanas (o el período definido) con puertas en uso real.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8613,7 +8613,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis continuo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis continuo."
      },
      {
       "et": "Nota",
@@ -8642,7 +8642,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar los límites en todo el período<br>\n  2) Investigar y cerrar cada excursión<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar los límites en todo el período.<br>\n  2) Investigar y cerrar cada excursión.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8654,7 +8654,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de excursiones con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de excursiones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de excursiones con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de excursiones."
      },
      {
       "et": "Nota",
@@ -8682,7 +8682,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la cascada con puertas en uso, extracción en marcha y movimiento de materiales<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la cascada con puertas en uso, extracción en marcha y movimiento de materiales.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8694,7 +8694,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de cascada"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de cascada."
      },
      {
       "et": "Nota",
@@ -8723,7 +8723,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar aperturas simultáneas y secuencia incorrecta (si aplica)<br>\n  2) Medir el tiempo de recuperación<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar aperturas simultáneas y secuencia incorrecta (si aplica).<br>\n  2) Medir el tiempo de recuperación.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8735,7 +8735,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de retos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de retos."
      },
      {
       "et": "Nota",
@@ -8764,7 +8764,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar los equipos definidos con medición de presión del cuarto y conteo<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar los equipos definidos con medición de presión del cuarto y conteo.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8776,7 +8776,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de interacción"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de interacción."
      },
      {
       "et": "Nota",
@@ -8805,7 +8805,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Visualizar con humo en operación (si aplica)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Visualizar con humo en operación (si aplica).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8817,7 +8817,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de humo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de humo."
      },
      {
       "et": "Nota",
@@ -8845,7 +8845,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar trazador o producto marcador (si aplica)<br>\n  2) Verificar ausencia de paso a adyacentes<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar trazador o producto marcador (si aplica).<br>\n  2) Verificar ausencia de paso a adyacentes.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8857,7 +8857,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de contención"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de contención."
      },
      {
       "et": "Nota",
@@ -8885,7 +8885,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar con mayor temperatura y punto de rocío exteriores si coinciden con el estudio<br>\n  2) Si no, definir la verificación posterior y la evaluación de riesgo<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar con mayor temperatura y punto de rocío exteriores si coinciden con el estudio.<br>\n  2) Si no, definir la verificación posterior y la evaluación de riesgo.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8897,7 +8897,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de peor caso"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de peor caso."
      },
      {
       "et": "Nota",
@@ -8926,7 +8926,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar con máxima ocupación y actividad con todos los equipos a la vez (si aplica)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar con máxima ocupación y actividad con todos los equipos a la vez (si aplica).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8938,7 +8938,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de ocupación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de ocupación."
      },
      {
       "et": "Nota",
@@ -8967,7 +8967,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Apagar o simular la falla de la UMA con áreas ocupadas (si aplica)<br>\n  2) Medir recuperación y reanudar la producción según criterio<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Apagar o simular la falla de la UMA con áreas ocupadas (si aplica).<br>\n  2) Medir recuperación y reanudar la producción según criterio.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -8979,7 +8979,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de falla"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de falla."
      },
      {
       "et": "Nota",
@@ -9008,7 +9008,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar alarmas en operación y medir el retardo<br>\n  2) Verificar la recepción del aviso<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar alarmas en operación y medir el retardo.<br>\n  2) Verificar la recepción del aviso.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9020,7 +9020,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de alarmas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de alarmas."
      },
      {
       "et": "Nota",
@@ -9049,7 +9049,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Detectar y aislar el área ante la excursión<br>\n  2) Evaluar el impacto, aplicar correctiva y documentar<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Detectar y aislar el área ante la excursión.<br>\n  2) Evaluar el impacto, aplicar correctiva y documentar.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9061,7 +9061,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de excursiones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de excursiones."
      },
      {
       "et": "Nota",
@@ -9089,7 +9089,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Compilar y revisar todos los registros del PQ<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Compilar y revisar todos los registros del PQ.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9101,7 +9101,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Compilado con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de la revisión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Compilado con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de la revisión."
      },
      {
       "et": "Nota",
@@ -9129,7 +9129,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el programa de rutina desde los resultados<br>\n  2) Incorporarlo al SOP<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir el programa de rutina desde los resultados.<br>\n  2) Incorporarlo al SOP.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9141,7 +9141,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - SOP actualizado con data de respaldo<br>\n  - Data cruda y reporte estadístico de respaldo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - SOP actualizado con data de respaldo.<br>\n  - Data cruda y reporte estadístico de respaldo."
      },
      {
       "et": "Nota",
@@ -9169,7 +9169,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar la frecuencia habitual (conteo, HEPA, caudales y presiones cada 12 meses en Grado C y D y cada 6 meses en Grado A y B; verifica la guía que adoptes)<br>\n  2) Verificar los disparadores: cambio de HEPA, ductos o cuartos, reparación mayor de la UMA, equipos que alteren la carga<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar la frecuencia habitual (conteo, HEPA, caudales y presiones cada 12 meses en Grado C y D y cada 6 meses en Grado A y B; verifica la guía que adoptes).<br>\n  2) Verificar los disparadores: cambio de HEPA, ductos o cuartos, reparación mayor de la UMA, equipos que alteren la carga.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9181,7 +9181,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Programa con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de respaldo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Programa con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de respaldo."
      },
      {
       "et": "Nota",
@@ -9209,7 +9209,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-PQ-HV-001 a SIS-PQ-HV-022 están incluidos en el índice del protocolo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-PQ-HV-001 a SIS-PQ-HV-022 están incluidos en el índice del protocolo."
      },
      {
       "et": "Criterio de aceptación",
@@ -9324,7 +9324,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear a diario cada punto de uso y la salida<br>\n  2) Analizar conductividad, pH, TOC y apariencia<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear a diario cada punto de uso y la salida.<br>\n  2) Analizar conductividad, pH, TOC y apariencia.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9336,7 +9336,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros diarios con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis intensivo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros diarios con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis intensivo."
      },
      {
       "et": "Nota",
@@ -9364,7 +9364,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir los tres parámetros a demanda normal<br>\n  2) Repetir a demanda máxima<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir los tres parámetros a demanda normal.<br>\n  2) Repetir a demanda máxima.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9376,7 +9376,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de calidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de calidad."
      },
      {
       "et": "Nota",
@@ -9404,7 +9404,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar la restricción definida<br>\n  2) Evaluar el riesgo si hay uso restringido<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar la restricción definida.<br>\n  2) Evaluar el riesgo si hay uso restringido.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9416,7 +9416,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de respaldo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de respaldo."
      },
      {
       "et": "Nota",
@@ -9444,7 +9444,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Reducir la frecuencia y rotar puntos hasta cubrirlos todos<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Reducir la frecuencia y rotar puntos hasta cubrirlos todos.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9456,7 +9456,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de demostración"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de demostración."
      },
      {
       "et": "Nota",
@@ -9484,7 +9484,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar los límites de acción en la fase<br>\n  2) Investigar y cerrar cada excursión<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar los límites de acción en la fase.<br>\n  2) Investigar y cerrar cada excursión.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9496,7 +9496,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de excursiones con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de excursiones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de excursiones con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de excursiones."
      },
      {
       "et": "Nota",
@@ -9524,7 +9524,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Graficar conductividad y TOC<br>\n  2) Verificar ausencia de deriva<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Graficar conductividad y TOC.<br>\n  2) Verificar ausencia de deriva.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9536,7 +9536,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Gráficos con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de tendencia"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Gráficos con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de tendencia."
      },
      {
       "et": "Nota",
@@ -9564,7 +9564,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir conductividad, pH, TOC y apariencia (referencia habitual de EN 285 para esterilizadores: conductividad 3 µS por cm como máximo y pH entre 5 y 7; verifica la edición que adoptes)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir conductividad, pH, TOC y apariencia (referencia habitual de EN 285 para esterilizadores: conductividad 3 µS por cm como máximo y pH entre 5 y 7; verifica la edición que adoptes).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9576,7 +9576,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis del condensado"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis del condensado."
      },
      {
       "et": "Nota",
@@ -9604,7 +9604,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir endotoxinas bacterianas del condensado<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir endotoxinas bacterianas del condensado.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9616,7 +9616,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de endotoxinas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de endotoxinas."
      },
      {
       "et": "Nota",
@@ -9645,7 +9645,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la carga microbiana del condensado según el uso<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la carga microbiana del condensado según el uso.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9657,7 +9657,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis microbiano"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis microbiano."
      },
      {
       "et": "Nota",
@@ -9686,7 +9686,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la sequedad en los puntos definidos<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir la sequedad en los puntos definidos.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9698,7 +9698,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de sequedad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de sequedad."
      },
      {
       "et": "Nota",
@@ -9726,7 +9726,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir los gases no condensables<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir los gases no condensables.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9738,7 +9738,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de gases"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de gases."
      },
      {
       "et": "Nota",
@@ -9766,7 +9766,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el sobrecalentamiento a presión atmosférica<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir el sobrecalentamiento a presión atmosférica.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9778,7 +9778,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de sobrecalentamiento"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de sobrecalentamiento."
      },
      {
       "et": "Nota",
@@ -9806,7 +9806,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el análisis completo del condensado<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el análisis completo del condensado.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9818,7 +9818,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Análisis completo con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis completo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Análisis completo con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis completo."
      },
      {
       "et": "Nota",
@@ -9846,7 +9846,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar todos los usuarios a la vez<br>\n  2) Verificar presión estable en el punto más lejano y calidad en especificación<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar todos los usuarios a la vez.<br>\n  2) Verificar presión estable en el punto más lejano y calidad en especificación.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9858,7 +9858,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de demanda"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de demanda."
      },
      {
       "et": "Nota",
@@ -9886,7 +9886,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Arrancar tras el paro y aplicar la purga definida<br>\n  2) Verificar el tiempo hasta la especificación<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Arrancar tras el paro y aplicar la purga definida.<br>\n  2) Verificar el tiempo hasta la especificación.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9898,7 +9898,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de arranque"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de arranque."
      },
      {
       "et": "Nota",
@@ -9926,7 +9926,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar presión y temperatura durante ciclos reales<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar presión y temperatura durante ciclos reales.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9938,7 +9938,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de estabilidad"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de estabilidad."
      },
      {
       "et": "Nota",
@@ -9966,7 +9966,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar paquetes tras el ciclo (si aplica)<br>\n  2) Verificar ausencia de manchas y residuos<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar paquetes tras el ciclo (si aplica).<br>\n  2) Verificar ausencia de manchas y residuos.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -9978,7 +9978,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de carga"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de carga."
      },
      {
       "et": "Nota",
@@ -10006,7 +10006,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar alarmas en producción y medir el retardo<br>\n  2) Verificar la recepción del aviso<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar alarmas en producción y medir el retardo.<br>\n  2) Verificar la recepción del aviso.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10018,7 +10018,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de alarmas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de alarmas."
      },
      {
       "et": "Nota",
@@ -10046,7 +10046,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular contaminación de la alimentación o falla de purgador<br>\n  2) Medir detección y recuperación<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular contaminación de la alimentación o falla de purgador.<br>\n  2) Medir detección y recuperación.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10058,7 +10058,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de falla"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de falla."
      },
      {
       "et": "Nota",
@@ -10086,7 +10086,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aislar el punto ante la excursión<br>\n  2) Investigar, aplicar correctiva y repetir el muestreo<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aislar el punto ante la excursión.<br>\n  2) Investigar, aplicar correctiva y repetir el muestreo.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10098,7 +10098,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de excursiones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de excursiones."
      },
      {
       "et": "Nota",
@@ -10126,7 +10126,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el programa de verificación definido<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el programa de verificación definido.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10138,7 +10138,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de respaldo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de respaldo."
      },
      {
       "et": "Nota",
@@ -10166,7 +10166,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Tras cada mantenimiento mayor o cambio de consumibles, medir el efecto<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Tras cada mantenimiento mayor o cambio de consumibles, medir el efecto.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10178,7 +10178,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de eventos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de eventos."
      },
      {
       "et": "Nota",
@@ -10206,7 +10206,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Compilar y revisar todos los registros del PQ<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Compilar y revisar todos los registros del PQ.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10218,7 +10218,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Compilado con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de la revisión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Compilado con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de la revisión."
      },
      {
       "et": "Nota",
@@ -10246,7 +10246,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir puntos, frecuencia y límites desde los resultados<br>\n  2) Incorporarlos al SOP<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir puntos, frecuencia y límites desde los resultados.<br>\n  2) Incorporarlos al SOP.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10258,7 +10258,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - SOP con data de respaldo<br>\n  - Data cruda y reporte estadístico de respaldo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - SOP con data de respaldo.<br>\n  - Data cruda y reporte estadístico de respaldo."
      },
      {
       "et": "Nota",
@@ -10286,7 +10286,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar la frecuencia definida<br>\n  2) Verificar los disparadores: modificación del lazo, nuevo punto de uso, cambio de fuente de agua, reparación mayor del generador<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar la frecuencia definida.<br>\n  2) Verificar los disparadores: modificación del lazo, nuevo punto de uso, cambio de fuente de agua, reparación mayor del generador.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10298,7 +10298,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Programa con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de respaldo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Programa con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de respaldo."
      },
      {
       "et": "Nota",
@@ -10326,7 +10326,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-PQ-VL-001 a SIS-PQ-VL-025 están incluidos en el índice del protocolo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-PQ-VL-001 a SIS-PQ-VL-025 están incluidos en el índice del protocolo."
      },
      {
       "et": "Criterio de aceptación",
@@ -10431,7 +10431,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar el rocío continuo en línea<br>\n  2) Muestrear en todos los puntos críticos: partículas, aceite y viables (ISO 8573-7, con muestreador de impacto y flujo definido)<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar el rocío continuo en línea.<br>\n  2) Muestrear en todos los puntos críticos: partículas, aceite y viables (ISO 8573-7, con muestreador de impacto y flujo definido).<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10443,7 +10443,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis intensivo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis intensivo."
      },
      {
       "et": "Nota",
@@ -10472,7 +10472,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar la restricción definida<br>\n  2) Evaluar el riesgo si hay uso restringido<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aplicar la restricción definida.<br>\n  2) Evaluar el riesgo si hay uso restringido.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10484,7 +10484,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de respaldo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de respaldo."
      },
      {
       "et": "Nota",
@@ -10512,7 +10512,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar presión y caudal contra lo definido<br>\n  2) Confirmar ciclos de regeneración y frecuencias de mantenimiento<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar presión y caudal contra lo definido.<br>\n  2) Confirmar ciclos de regeneración y frecuencias de mantenimiento.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10524,7 +10524,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de parámetros"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de parámetros."
      },
      {
       "et": "Nota",
@@ -10552,7 +10552,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Reducir la frecuencia y rotar puntos hasta cubrirlos todos<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Reducir la frecuencia y rotar puntos hasta cubrirlos todos.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10564,7 +10564,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de demostración"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de demostración."
      },
      {
       "et": "Nota",
@@ -10592,7 +10592,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar los límites de acción en la fase<br>\n  2) Investigar y cerrar cada excursión<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar los límites de acción en la fase.<br>\n  2) Investigar y cerrar cada excursión.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10604,7 +10604,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de excursiones con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de excursiones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de excursiones con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de excursiones."
      },
      {
       "et": "Nota",
@@ -10632,7 +10632,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Graficar rocío y caída de filtros<br>\n  2) Verificar ausencia de deriva<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Graficar rocío y caída de filtros.<br>\n  2) Verificar ausencia de deriva.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10644,7 +10644,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Gráficos con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de tendencia"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Gráficos con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de tendencia."
      },
      {
       "et": "Nota",
@@ -10673,7 +10673,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear con la frecuencia definida cubriendo las cuatro estaciones<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear con la frecuencia definida cubriendo las cuatro estaciones.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10685,7 +10685,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de Fase 3"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de Fase 3."
      },
      {
       "et": "Nota",
@@ -10713,7 +10713,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar tendencias acumuladas<br>\n  2) Ajustar los límites de alerta con los datos<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar tendencias acumuladas.<br>\n  2) Ajustar los límites de alerta con los datos.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10725,7 +10725,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Documento de límites con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de límites"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Documento de límites con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de límites."
      },
      {
       "et": "Nota",
@@ -10753,7 +10753,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada frecuencia contra los intervalos<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar cada frecuencia contra los intervalos.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10765,7 +10765,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de frecuencias"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de frecuencias."
      },
      {
       "et": "Nota",
@@ -10794,7 +10794,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar el rocío en línea<br>\n  2) Verificar con medición independiente<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar el rocío en línea.<br>\n  2) Verificar con medición independiente.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10806,7 +10806,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de rocío"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de rocío."
      },
      {
       "et": "Nota",
@@ -10835,7 +10835,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir por tamaños (ISO 8573-4) o por masa (ISO 8573-8)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir por tamaños (ISO 8573-4) o por masa (ISO 8573-8).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10847,7 +10847,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de partículas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de partículas."
      },
      {
       "et": "Nota",
@@ -10875,7 +10875,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir aerosol, líquido y vapor (ISO 8573-2 y 8573-5)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir aerosol, líquido y vapor (ISO 8573-2 y 8573-5).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10887,7 +10887,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de aceite"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de aceite."
      },
      {
       "et": "Nota",
@@ -10915,7 +10915,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear viables (ISO 8573-7) en puntos de contacto directo<br>\n  2) Identificar aislamientos sobre el límite de alerta<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Muestrear viables (ISO 8573-7) en puntos de contacto directo.<br>\n  2) Identificar aislamientos sobre el límite de alerta.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10927,7 +10927,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de viables"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de viables."
      },
      {
       "et": "Nota",
@@ -10956,7 +10956,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir los gases<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir los gases.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -10968,7 +10968,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de gases"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de gases."
      },
      {
       "et": "Nota",
@@ -10997,7 +10997,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar puntos bajos y tras apagados<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar puntos bajos y tras apagados.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11009,7 +11009,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de agua"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de agua."
      },
      {
       "et": "Nota",
@@ -11037,7 +11037,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar todos los usuarios a la vez<br>\n  2) Verificar presión estable y calidad en especificación<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar todos los usuarios a la vez.<br>\n  2) Verificar presión estable y calidad en especificación.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11049,7 +11049,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de demanda"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de demanda."
      },
      {
       "et": "Nota",
@@ -11077,7 +11077,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar en el peor caso exterior si coincide con el estudio<br>\n  2) Si no, definir la verificación posterior y la evaluación de riesgo<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Operar en el peor caso exterior si coincide con el estudio.<br>\n  2) Si no, definir la verificación posterior y la evaluación de riesgo.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11089,7 +11089,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de peor caso"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de peor caso."
      },
      {
       "et": "Nota",
@@ -11117,7 +11117,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Cambiar de compresor o de torre con carga real<br>\n  2) Verificar calidad y presión durante y después<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Cambiar de compresor o de torre con carga real.<br>\n  2) Verificar calidad y presión durante y después.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11129,7 +11129,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de cambio"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de cambio."
      },
      {
       "et": "Nota",
@@ -11157,7 +11157,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Purgar las líneas tras el paro prolongado<br>\n  2) Medir el tiempo hasta cumplimiento<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Purgar las líneas tras el paro prolongado.<br>\n  2) Medir el tiempo hasta cumplimiento.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11169,7 +11169,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de arranque"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de arranque."
      },
      {
       "et": "Nota",
@@ -11197,7 +11197,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del secador<br>\n  2) Verificar detección, aislamiento y recuperación<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Simular la falla del secador.<br>\n  2) Verificar detección, aislamiento y recuperación.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11209,7 +11209,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de falla"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de falla."
      },
      {
       "et": "Nota",
@@ -11237,7 +11237,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Tras el cambio, medir la calidad<br>\n  2) Verificar el tiempo de vuelta a servicio<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Tras el cambio, medir la calidad.<br>\n  2) Verificar el tiempo de vuelta a servicio.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11249,7 +11249,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de cambios"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de cambios."
      },
      {
       "et": "Nota",
@@ -11277,7 +11277,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar producto o superficie en usos de contacto directo como soplado, transporte neumático o llenado (si aplica)<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar producto o superficie en usos de contacto directo como soplado, transporte neumático o llenado (si aplica).<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11289,7 +11289,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de efecto"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de efecto."
      },
      {
       "et": "Nota",
@@ -11317,7 +11317,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar alarmas en producción y medir el retardo<br>\n  2) Verificar la recepción del aviso<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Provocar alarmas en producción y medir el retardo.<br>\n  2) Verificar la recepción del aviso.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11329,7 +11329,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de alarmas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de alarmas."
      },
      {
       "et": "Nota",
@@ -11357,7 +11357,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Aislar el punto ante la excursión<br>\n  2) Evaluar el impacto sobre lotes, aplicar correctiva y repetir el muestreo<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Aislar el punto ante la excursión.<br>\n  2) Evaluar el impacto sobre lotes, aplicar correctiva y repetir el muestreo.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11369,7 +11369,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de excursiones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de excursiones."
      },
      {
       "et": "Nota",
@@ -11397,7 +11397,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el programa definido (cada 6 a 12 meses, por ejemplo) con calibraciones<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Ejecutar el programa definido (cada 6 a 12 meses, por ejemplo) con calibraciones.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11409,7 +11409,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de respaldo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de respaldo."
      },
      {
       "et": "Nota",
@@ -11437,7 +11437,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Tras cada evento, medir el efecto en la calidad<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Tras cada evento, medir el efecto en la calidad.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11449,7 +11449,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte<br>\n  - Data cruda y reporte estadístico del análisis de eventos"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico del análisis de eventos."
      },
      {
       "et": "Nota",
@@ -11477,7 +11477,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Compilar y revisar todos los registros del PQ<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Compilar y revisar todos los registros del PQ.<br>\n  2) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11489,7 +11489,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Compilado con data cruda y reporte<br>\n  - Data cruda y reporte estadístico de la revisión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Compilado con data cruda y reporte.<br>\n  - Data cruda y reporte estadístico de la revisión."
      },
      {
       "et": "Nota",
@@ -11517,7 +11517,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir puntos, frecuencia y límites desde los resultados<br>\n  2) Incorporarlos al SOP<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Definir puntos, frecuencia y límites desde los resultados.<br>\n  2) Incorporarlos al SOP.<br>\n  3) Procesar los datos crudos en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -11529,7 +11529,7 @@ var BancoSistemas = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - SOP con data de respaldo<br>\n  - Data cruda y reporte estadístico de respaldo"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - SOP con data de respaldo.<br>\n  - Data cruda y reporte estadístico de respaldo."
      },
      {
       "et": "Nota",
@@ -11557,7 +11557,7 @@ var BancoSistemas = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-PQ-AC-001 a SIS-PQ-AC-028 están incluidos en el índice del protocolo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos SIS-PQ-AC-001 a SIS-PQ-AC-028 están incluidos en el índice del protocolo."
      },
      {
       "et": "Criterio de aceptación",
