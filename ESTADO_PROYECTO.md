@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-03 (386): Tipografía Mac en login y Análisis estadístico
+
+**Qué:** se agregó el token `--font-mac` (`-apple-system`, SF Pro Text/Display, Helvetica) y se aplicó solo a:
+- Login: `--av2-font: var(--font-mac)`; labels, inputs, botones y ayuda.
+- Análisis: `#panelAnalisis` y `#analisis-content-wrapper` con todos sus descendientes.
+- El resto del sistema conserva `--font-body`/`--font-display` (IBM Plex Sans).
+
+**Archivos:** `css/core/indexx.css`, `css/core/auth-v2.css`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** Playwright: login y ambos contenedores de Análisis computan la pila Mac; un control fuera sigue con IBM Plex Sans. `npm run preflight` OK (vitest **1327**, backend **154**, E2E **18**).
+
+**Pendiente:** en macOS resuelve a SF Pro; en Windows/Linux cae a Helvetica/Arial. Para SF Pro en otros sistemas haría falta una webfont licenciada, fuera de alcance.
+
 ### 2026-12-03 (385): Ajustes con icono de tuerca
 
 **Qué:** el símbolo `#i-gear` del botón de ajustes era un círculo con rayos y se confundía con el sol del toggle de tema. Se reemplazó por un engranaje con dientes (Lucide), conservando el mismo `id`, tamaño y `stroke`.
