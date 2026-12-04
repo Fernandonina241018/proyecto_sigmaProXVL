@@ -1,1 +1,1 @@
-{"v":"54220d9","t":"2026-12-04T02:04:31Z","m":"feat(ui): tipografia Mac en login y analisis estadistico (#456)","b":["Token --font-mac (SF Pro/Helvetica)","Login usa --font-mac","#panelAnalisis y #analisis-content-wrapper en Mac","Resto del sistema conserva IBM Plex Sans"]}
+{"v":"71e617c","t":"2026-12-04T02:14:54Z","m":"fix(ui): aplicar Mac al analisis dentro de la app (#458)","b":["El scope anterior no vencia .app * important","Tokens Mac en #paneLeft/#paneRight via :has","Login sigue con --font-mac; resto IBM Plex Sans"]}
