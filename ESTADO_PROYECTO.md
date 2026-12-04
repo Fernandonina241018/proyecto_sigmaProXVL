@@ -90,6 +90,14 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-03 (385): Ajustes con icono de tuerca
+
+**Qué:** el símbolo `#i-gear` del botón de ajustes era un círculo con rayos y se confundía con el sol del toggle de tema. Se reemplazó por un engranaje con dientes (Lucide), conservando el mismo `id`, tamaño y `stroke`.
+
+**Archivos:** `indexx.html`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** captura comparativa tuerca vs sol revisada; `npm run preflight` OK (vitest **1327**, backend **154**, E2E **18**).
+
 ### 2026-12-03 (384): Login claro — autofill y elementos negros
 
 **Problema:** al escribir/autocompletar la contraseña, el navegador pinta un fondo opaco en el input y tapaba la etiqueta `CONTRASEÑA` y el candado; en tema claro solo quedaban visibles los puntos y el ojo.
