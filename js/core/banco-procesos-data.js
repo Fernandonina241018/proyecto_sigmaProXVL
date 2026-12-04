@@ -17,7 +17,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Verificar que la URS, el análisis de riesgo y la especificación del producto están aprobados y vigentes<br>2) Confirmar que los equipos de la línea tienen IQ y OQ vigentes, que los sistemas de apoyo crítico y las salas limpias están validados y que los instrumentos están calibrados<br>3) Verificar que el registro maestro de lote, la fórmula y las instrucciones de proceso están aprobados<br>4) Confirmar que materias primas y materiales de envase están liberados, que los proveedores críticos están aprobados y que el personal está entrenado<br>5) Verificar que el método analítico está validado y que el protocolo <span class=\"metodo\">______</span> está aprobado y vigente<br>6) Revisar que no hay desviaciones críticas abiertas que afecten la validación<br>7) Anexar la lista de verificación firmada por ejecutor y revisor"
+      "html": "<strong>Procedimiento:</strong><br>1) Verificar que la URS, el análisis de riesgo y la especificación del producto están aprobados y vigentes.<br>2) Confirmar que los equipos de la línea tienen IQ y OQ vigentes, que los sistemas de apoyo crítico y las salas limpias están validados y que los instrumentos están calibrados.<br>3) Verificar que el registro maestro de lote, la fórmula y las instrucciones de proceso están aprobados.<br>4) Confirmar que materias primas y materiales de envase están liberados, que los proveedores críticos están aprobados y que el personal está entrenado.<br>5) Verificar que el método analítico está validado y que el protocolo <span class=\"metodo\">______</span> está aprobado y vigente.<br>6) Revisar que no hay desviaciones críticas abiertas que afecten la validación.<br>7) Anexar la lista de verificación firmada por ejecutor y revisor."
      },
      {
       "et": "Criterio de aceptación",
@@ -25,7 +25,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Lista de verificación de requisitos previos firmada<br>- Evidencia de IQ/OQ, calibraciones y liberación de materiales<br>- Registro maestro de lote aprobado"
+      "html": "<strong>Documentos entregables:</strong><br>- Lista de verificación de requisitos previos firmada.<br>- Evidencia de IQ/OQ, calibraciones y liberación de materiales.<br>- Registro maestro de lote aprobado."
      },
      {
       "et": "Referencia",
@@ -47,7 +47,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Registrar el tamaño de lote [tamano_lote] y el número de lotes de validación [lotes_ppq], con la justificación por riesgo y conocimiento del proceso<br>2) Identificar las etapas y puntos de muestreo (recepción, mezcla/granulación, compresión, recubrimiento, empaque) y clasificar cada parámetro como variable continua, proporción o atributo<br>3) Elegir la fórmula del plan estadístico según el parámetro y la etapa; documentar z, σ o p, E, N y la justificación del n<br>4) Definir envase, rotulado, temperatura, tiempo máximo hasta el análisis y responsables de la muestra<br>5) Recolectar cada muestra en el punto y momento planificados, registrando lote, etapa, hora, operador y peso o volumen<br>6) Entregar al laboratorio con cadena de custodia; no sustituir ni completar muestras sin desviación aprobada antes del análisis<br>7) Anexar el plan aprobado, los cálculos, los registros de muestreo y las desviaciones"
+      "html": "<strong>Procedimiento:</strong><br>1) Registrar el tamaño de lote [tamano_lote] y el número de lotes de validación [lotes_ppq], con la justificación por riesgo y conocimiento del proceso.<br>2) Identificar las etapas y puntos de muestreo (recepción, mezcla/granulación, compresión, recubrimiento, empaque) y clasificar cada parámetro como variable continua, proporción o atributo.<br>3) Elegir la fórmula del plan estadístico según el parámetro y la etapa; documentar z, σ o p, E, N y la justificación del n.<br>4) Definir envase, rotulado, temperatura, tiempo máximo hasta el análisis y responsables de la muestra.<br>5) Recolectar cada muestra en el punto y momento planificados, registrando lote, etapa, hora, operador y peso o volumen.<br>6) Entregar al laboratorio con cadena de custodia; no sustituir ni completar muestras sin desviación aprobada antes del análisis.<br>7) Anexar el plan aprobado, los cálculos, los registros de muestreo y las desviaciones."
      },
      {
       "et": "Plan estadístico",
@@ -59,7 +59,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Plan de muestreo aprobado, con tamaño de lote y lotes de validación<br>- Cálculo de n y justificación por etapa<br>- Registros de muestreo por etapa y punto<br>- Cadena de custodia y desviaciones de muestreo"
+      "html": "<strong>Documentos entregables:</strong><br>- Plan de muestreo aprobado, con tamaño de lote y lotes de validación.<br>- Cálculo de n y justificación por etapa.<br>- Registros de muestreo por etapa y punto.<br>- Cadena de custodia y desviaciones de muestreo."
      },
      {
       "et": "Nota",
@@ -85,7 +85,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar una muestra representativa del lote de validación según el plan de muestreo aprobado<br>2) Inspeccionar cada unidad con luz blanca difusa y fondo mate, sin aumentar<br>3) Registrar color, forma, olor, textura, marcas y ranuras contra la descripción aprobada<br>4) Clasificar defectos: crítico (fisura, mancha, decoloración, contaminación), mayor (borde roto, recubrimiento incompleto) y menor (variación leve de tono)<br>5) Fotografiar la muestra y anexar la imagen al registro"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar una muestra representativa del lote de validación según el plan de muestreo aprobado.<br>2) Inspeccionar cada unidad con luz blanca difusa y fondo mate, sin aumentar.<br>3) Registrar color, forma, olor, textura, marcas y ranuras contra la descripción aprobada.<br>4) Clasificar defectos: crítico (fisura, mancha, decoloración, contaminación), mayor (borde roto, recubrimiento incompleto) y menor (variación leve de tono).<br>5) Fotografiar la muestra y anexar la imagen al registro."
      },
      {
       "et": "Plan estadístico",
@@ -97,7 +97,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de inspección visual por unidad<br>- Fotografía de la muestra<br>- Data cruda y reporte del análisis de atributo"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de inspección visual por unidad.<br>- Fotografía de la muestra.<br>- Data cruda y reporte del análisis de atributo."
      },
      {
       "et": "Nota",
@@ -124,7 +124,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Preparar la muestra y el estándar de referencia según el método validado<br>2) Inyectar el estándar y la muestra por duplicado en el sistema HPLC o leer el espectro UV-Vis<br>3) Comparar tiempo de retención y espectro de la muestra contra el estándar<br>4) Calcular la diferencia de tiempo de retención y la similitud espectral<br>5) Anexar cromatogramas o espectros y la data cruda del sistema"
+      "html": "<strong>Procedimiento:</strong><br>1) Preparar la muestra y el estándar de referencia según el método validado.<br>2) Inyectar el estándar y la muestra por duplicado en el sistema HPLC o leer el espectro UV-Vis.<br>3) Comparar tiempo de retención y espectro de la muestra contra el estándar.<br>4) Calcular la diferencia de tiempo de retención y la similitud espectral.<br>5) Anexar cromatogramas o espectros y la data cruda del sistema."
      },
      {
       "et": "Plan estadístico",
@@ -136,7 +136,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Cromatogramas o espectros de muestra y estándar<br>- Cálculo de retención y similitud<br>- Data cruda y reporte del análisis"
+      "html": "<strong>Documentos entregables:</strong><br>- Cromatogramas o espectros de muestra y estándar.<br>- Cálculo de retención y similitud.<br>- Data cruda y reporte del análisis."
      },
      {
       "et": "Nota",
@@ -164,7 +164,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Preparar por triplicado la muestra y el estándar según el método validado<br>2) Inyectar en HPLC y calcular el área o la relación de áreas<br>3) Calcular el porcentaje de la cantidad declarada por unidad y por lote<br>4) Comparar contra la especificación aprobada<br>5) Anexar cromatogramas, pesadas y datos crudos"
+      "html": "<strong>Procedimiento:</strong><br>1) Preparar por triplicado la muestra y el estándar según el método validado.<br>2) Inyectar en HPLC y calcular el área o la relación de áreas.<br>3) Calcular el porcentaje de la cantidad declarada por unidad y por lote.<br>4) Comparar contra la especificación aprobada.<br>5) Anexar cromatogramas, pesadas y datos crudos."
      },
      {
       "et": "Plan estadístico",
@@ -176,7 +176,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Cromatogramas y cálculos por preparación<br>- Tabla de pesadas y diluciones<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Cromatogramas y cálculos por preparación.<br>- Tabla de pesadas y diluciones.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -204,7 +204,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Preparar muestra y estándar de impurezas según el método validado<br>2) Inyectar en HPLC y registrar todos los picos, incluidos los no identificados<br>3) Calcular cada impureza individual, la suma y el total de impurezas<br>4) Comparar contra los límites de la especificación y de ICH Q3B(R2)<br>5) Anexar cromatogramas y la integración completa"
+      "html": "<strong>Procedimiento:</strong><br>1) Preparar muestra y estándar de impurezas según el método validado.<br>2) Inyectar en HPLC y registrar todos los picos, incluidos los no identificados.<br>3) Calcular cada impureza individual, la suma y el total de impurezas.<br>4) Comparar contra los límites de la especificación y de ICH Q3B(R2).<br>5) Anexar cromatogramas y la integración completa."
      },
      {
       "et": "Plan estadístico",
@@ -216,7 +216,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Cromatogramas con integración de todos los picos<br>- Tabla de impurezas individuales y total<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Cromatogramas con integración de todos los picos.<br>- Tabla de impurezas individuales y total.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -244,7 +244,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Preparar la muestra por digestión ácida validada, con blanco y duplicado<br>2) Analizar por ICP-MS o ICP-OES con curva de calibración y control de recuperación<br>3) Calcular la concentración de cada elemento y la exposición diaria según la dosis máxima<br>4) Comparar contra los PDE de ICH Q3D(R2) para la ruta oral<br>5) Anexar curva, blancos, recuperaciones y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Preparar la muestra por digestión ácida validada, con blanco y duplicado.<br>2) Analizar por ICP-MS o ICP-OES con curva de calibración y control de recuperación.<br>3) Calcular la concentración de cada elemento y la exposición diaria según la dosis máxima.<br>4) Comparar contra los PDE de ICH Q3D(R2) para la ruta oral.<br>5) Anexar curva, blancos, recuperaciones y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -256,7 +256,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Curva de calibración y blancos<br>- Recuperaciones por elemento<br>- Data cruda y reporte de exposición diaria"
+      "html": "<strong>Documentos entregables:</strong><br>- Curva de calibración y blancos.<br>- Recuperaciones por elemento.<br>- Data cruda y reporte de exposición diaria."
      },
      {
       "et": "Nota",
@@ -284,7 +284,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Identificar los disolventes usados en la síntesis, granulación, recubrimiento o limpieza<br>2) Preparar la muestra por headspace según el método validado<br>3) Analizar por GC con estándar interno y curva de calibración<br>4) Calcular ppm y exposición diaria por disolvente<br>5) Anexar cromatogramas y la justificación de los disolventes incluidos"
+      "html": "<strong>Procedimiento:</strong><br>1) Identificar los disolventes usados en la síntesis, granulación, recubrimiento o limpieza.<br>2) Preparar la muestra por headspace según el método validado.<br>3) Analizar por GC con estándar interno y curva de calibración.<br>4) Calcular ppm y exposición diaria por disolvente.<br>5) Anexar cromatogramas y la justificación de los disolventes incluidos."
      },
      {
       "et": "Plan estadístico",
@@ -296,7 +296,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Lista de disolventes y su clase<br>- Cromatogramas y cálculos de ppm<br>- Data cruda y reporte de exposición"
+      "html": "<strong>Documentos entregables:</strong><br>- Lista de disolventes y su clase.<br>- Cromatogramas y cálculos de ppm.<br>- Data cruda y reporte de exposición."
      },
      {
       "et": "Nota",
@@ -325,7 +325,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar la muestra de forma aséptica y homogeneizar según USP &lt;61&gt;<br>2) Sembrar para recuento total aerobio y levaduras/hongos<br>3) Incubar a la temperatura y tiempo del método<br>4) Sembrar para E. coli, S. aureus, P. aeruginosa y Salmonella según USP &lt;62&gt;<br>5) Anexar placas, diluciones y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar la muestra de forma aséptica y homogeneizar según USP &lt;61&gt;.<br>2) Sembrar para recuento total aerobio y levaduras/hongos.<br>3) Incubar a la temperatura y tiempo del método.<br>4) Sembrar para E. coli, S. aureus, P. aeruginosa y Salmonella según USP &lt;62&gt;.<br>5) Anexar placas, diluciones y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -337,7 +337,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de siembra, diluciones e incubación<br>- Lectura de placas y pruebas confirmatorias<br>- Data cruda y reporte microbiológico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de siembra, diluciones e incubación.<br>- Lectura de placas y pruebas confirmatorias.<br>- Data cruda y reporte microbiológico."
      },
      {
       "et": "Nota",
@@ -365,7 +365,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Verificar que los lotes de validación ingresaron al plan de estabilidad con el envase y la orientación comercial<br>2) Revisar los puntos de tiempo, condiciones y métodos del protocolo ICH Q1A(R2)<br>3) Confirmar que cada punto tiene resultados completos y dentro de especificación<br>4) Evaluar tendencias y cambios significativos según ICH Q1A(R2)<br>5) Anexar el protocolo, los resultados y la conclusión de vida útil"
+      "html": "<strong>Procedimiento:</strong><br>1) Verificar que los lotes de validación ingresaron al plan de estabilidad con el envase y la orientación comercial.<br>2) Revisar los puntos de tiempo, condiciones y métodos del protocolo ICH Q1A(R2).<br>3) Confirmar que cada punto tiene resultados completos y dentro de especificación.<br>4) Evaluar tendencias y cambios significativos según ICH Q1A(R2).<br>5) Anexar el protocolo, los resultados y la conclusión de vida útil."
      },
      {
       "et": "Criterio de aceptación",
@@ -373,7 +373,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Protocolo de estabilidad y cronograma<br>- Resultados por punto de tiempo<br>- Conclusión de vida útil y anexos"
+      "html": "<strong>Documentos entregables:</strong><br>- Protocolo de estabilidad y cronograma.<br>- Resultados por punto de tiempo.<br>- Conclusión de vida útil y anexos."
      },
      {
       "et": "Nota",
@@ -399,7 +399,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Identificar el sistema de envase y cierre aprobado: blíster, frasco, aluminio-aluminio u otro<br>2) Verificar integridad de sellado y ausencia de fugas en la muestra del lote<br>3) Ejecutar la prueba de permeación o transmisión aplicable según USP &lt;671&gt;<br>4) Revisar la compatibilidad y la ausencia de interacción con el producto<br>5) Anexar especificaciones, resultados y certificados del proveedor"
+      "html": "<strong>Procedimiento:</strong><br>1) Identificar el sistema de envase y cierre aprobado: blíster, frasco, aluminio-aluminio u otro.<br>2) Verificar integridad de sellado y ausencia de fugas en la muestra del lote.<br>3) Ejecutar la prueba de permeación o transmisión aplicable según USP &lt;671&gt;.<br>4) Revisar la compatibilidad y la ausencia de interacción con el producto.<br>5) Anexar especificaciones, resultados y certificados del proveedor."
      },
      {
       "et": "Plan estadístico",
@@ -411,7 +411,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Resultados de integridad y permeación<br>- Especificación del envase y certificados<br>- Data cruda y reporte del análisis"
+      "html": "<strong>Documentos entregables:</strong><br>- Resultados de integridad y permeación.<br>- Especificación del envase y certificados.<br>- Data cruda y reporte del análisis."
      },
      {
       "et": "Nota",
@@ -439,7 +439,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Comparar la etiqueta impresa contra el original aprobado y la orden de empaque<br>2) Verificar nombre, concentración, lote, vencimiento, condiciones de almacenamiento y advertencias<br>3) Revisar la conciliación de etiquetas emitidas, usadas y destruidas<br>4) Verificar la limpieza de línea y la separación de productos<br>5) Anexar la etiqueta aprobada, la muestra y el registro de conciliación"
+      "html": "<strong>Procedimiento:</strong><br>1) Comparar la etiqueta impresa contra el original aprobado y la orden de empaque.<br>2) Verificar nombre, concentración, lote, vencimiento, condiciones de almacenamiento y advertencias.<br>3) Revisar la conciliación de etiquetas emitidas, usadas y destruidas.<br>4) Verificar la limpieza de línea y la separación de productos.<br>5) Anexar la etiqueta aprobada, la muestra y el registro de conciliación."
      },
      {
       "et": "Criterio de aceptación",
@@ -447,7 +447,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Etiqueta aprobada y muestra del lote<br>- Registro de conciliación y limpieza de línea<br>- Evidencia de revisión por segunda persona"
+      "html": "<strong>Documentos entregables:</strong><br>- Etiqueta aprobada y muestra del lote.<br>- Registro de conciliación y limpieza de línea.<br>- Evidencia de revisión por segunda persona."
      },
      {
       "et": "Referencia",
@@ -469,7 +469,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Describir el proceso por etapas: recepción y dispensación, mezcla, granulación, secado, compresión, recubrimiento y empaque; declarar el rango de lote [tamano_lote_min] a [tamano_lote_max], el tren de equipos [tren_equipos] y la condición de peor caso [peor_caso]<br>2) Anexar el diagrama de flujo con entradas, salidas, CPP e IPC de cada etapa<br>3) Listar los CQA del producto: valoración, impurezas, disolución, uniformidad, agua, microbiología y atributos físicos<br>4) Vincular cada CQA con al menos un CPP y un IPC; asignar criticidad con matriz S/P/D o FMEA y registrar la justificación<br>5) Verificar que cada CPP tiene rango aprobado y cada IPC tiene límite y frecuencia<br>6) Aprobar la matriz y el diagrama antes de ejecutar los lotes de validación<br>7) Anexar la matriz firmada, el diagrama y el análisis de riesgo"
+      "html": "<strong>Procedimiento:</strong><br>1) Describir el proceso por etapas: recepción y dispensación, mezcla, granulación, secado, compresión, recubrimiento y empaque; declarar el rango de lote [tamano_lote_min] a [tamano_lote_max], el tren de equipos [tren_equipos] y la condición de peor caso [peor_caso].<br>2) Anexar el diagrama de flujo con entradas, salidas, CPP e IPC de cada etapa.<br>3) Listar los CQA del producto: valoración, impurezas, disolución, uniformidad, agua, microbiología y atributos físicos.<br>4) Vincular cada CQA con al menos un CPP y un IPC; asignar criticidad con matriz S/P/D o FMEA y registrar la justificación.<br>5) Verificar que cada CPP tiene rango aprobado y cada IPC tiene límite y frecuencia.<br>6) Aprobar la matriz y el diagrama antes de ejecutar los lotes de validación.<br>7) Anexar la matriz firmada, el diagrama y el análisis de riesgo."
      },
      {
       "et": "Criterio de aceptación",
@@ -477,7 +477,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Diagrama de flujo del proceso versionado<br>- Matriz CQA-CPP-IPC con criticidad y justificación<br>- Análisis de riesgo del proceso aprobado"
+      "html": "<strong>Documentos entregables:</strong><br>- Diagrama de flujo del proceso versionado.<br>- Matriz CQA-CPP-IPC con criticidad y justificación.<br>- Análisis de riesgo del proceso aprobado."
      },
      {
       "et": "Referencia",
@@ -499,7 +499,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Registrar peso o cantidad teórica y real en cada etapa y calcular el rendimiento porcentual<br>2) Reconciliar material cargado, recuperado, rechazado y muestreado; calcular la diferencia porcentual<br>3) Definir el tiempo máximo de espera [hold_time_max] para mezcla, gránulos, núcleos, comprimidos recubiertos y granel antes del empaque<br>4) Mantener una muestra en el tiempo máximo de espera y analizar los atributos críticos antes y después<br>5) Anexar los registros de rendimiento, reconciliación y hold time, con la conclusión de aptitud"
+      "html": "<strong>Procedimiento:</strong><br>1) Registrar peso o cantidad teórica y real en cada etapa y calcular el rendimiento porcentual.<br>2) Reconciliar material cargado, recuperado, rechazado y muestreado; calcular la diferencia porcentual.<br>3) Definir el tiempo máximo de espera [hold_time_max] para mezcla, gránulos, núcleos, comprimidos recubiertos y granel antes del empaque.<br>4) Mantener una muestra en el tiempo máximo de espera y analizar los atributos críticos antes y después.<br>5) Anexar los registros de rendimiento, reconciliación y hold time, con la conclusión de aptitud."
      },
      {
       "et": "Plan estadístico",
@@ -511,7 +511,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de rendimiento por etapa y lote<br>- Balance de materiales y reconciliación<br>- Estudio de hold time con resultados antes/después"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de rendimiento por etapa y lote.<br>- Balance de materiales y reconciliación.<br>- Estudio de hold time con resultados antes/después."
      },
      {
       "et": "Nota",
@@ -538,7 +538,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Calcular Cpk/Ppk de peso, dureza, valoración y disolución por lote y para el conjunto de lotes<br>2) Evaluar los componentes de varianza entre lotes y dentro del lote con ANOVA o modelo mixto<br>3) Definir los criterios de lote inválido: CPP fuera de rango no justificado, IPC fuera de límite, fallo de un CQA o error de muestreo<br>4) Definir la investigación, la CAPA y el número de lotes adicionales antes de repetir la validación<br>5) Aprobar el plan de verificación continua [cpv_plan] con variables, frecuencia, cartas de control, límites de alerta/acción y revisión anual<br>6) Anexar el reporte de capabilidad, los criterios de invalidez y el plan CPV"
+      "html": "<strong>Procedimiento:</strong><br>1) Calcular Cpk/Ppk de peso, dureza, valoración y disolución por lote y para el conjunto de lotes.<br>2) Evaluar los componentes de varianza entre lotes y dentro del lote con ANOVA o modelo mixto.<br>3) Definir los criterios de lote inválido: CPP fuera de rango no justificado, IPC fuera de límite, fallo de un CQA o error de muestreo.<br>4) Definir la investigación, la CAPA y el número de lotes adicionales antes de repetir la validación.<br>5) Aprobar el plan de verificación continua [cpv_plan] con variables, frecuencia, cartas de control, límites de alerta/acción y revisión anual.<br>6) Anexar el reporte de capabilidad, los criterios de invalidez y el plan CPV."
      },
      {
       "et": "Plan estadístico",
@@ -550,7 +550,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Reporte de capabilidad y componentes de varianza<br>- Criterios de lote inválido y registro de lotes adicionales<br>- Plan de verificación continua aprobado"
+      "html": "<strong>Documentos entregables:</strong><br>- Reporte de capabilidad y componentes de varianza.<br>- Criterios de lote inválido y registro de lotes adicionales.<br>- Plan de verificación continua aprobado."
      },
      {
       "et": "Nota",
@@ -577,7 +577,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Identificar los atributos críticos de material (CMA) y sus rangos: [cma_primas]<br>2) Seleccionar lotes en los extremos del rango o aplicar bracketing justificado<br>3) Ejecutar los lotes de desafío, o evaluar los lotes de validación que contengan CMA en los extremos, manteniendo el resto de condiciones controladas<br>4) Comparar CPP, IPC y CQA contra los lotes con material nominal; evaluar si hubo ajustes de proceso<br>5) Anexar la matriz CMA-CPP-CQA, los certificados de materia prima y los resultados"
+      "html": "<strong>Procedimiento:</strong><br>1) Identificar los atributos críticos de material (CMA) y sus rangos: [cma_primas].<br>2) Seleccionar lotes en los extremos del rango o aplicar bracketing justificado.<br>3) Ejecutar los lotes de desafío, o evaluar los lotes de validación que contengan CMA en los extremos, manteniendo el resto de condiciones controladas.<br>4) Comparar CPP, IPC y CQA contra los lotes con material nominal; evaluar si hubo ajustes de proceso.<br>5) Anexar la matriz CMA-CPP-CQA, los certificados de materia prima y los resultados."
      },
      {
       "et": "Plan estadístico",
@@ -589,7 +589,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Matriz CMA-CPP-CQA<br>- Certificados y resultados de materias primas<br>- Resultados comparativos de los lotes de desafío"
+      "html": "<strong>Documentos entregables:</strong><br>- Matriz CMA-CPP-CQA.<br>- Certificados y resultados de materias primas.<br>- Resultados comparativos de los lotes de desafío."
      },
      {
       "et": "Nota",
@@ -617,7 +617,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Monitorear temperatura y humedad relativa durante los lotes, en los puntos críticos: balanza, mezcla, compresión, recubrimiento y almacén intermedio<br>2) Registrar cada 15 minutos o de forma continua, con fecha, hora y ubicación<br>3) Comparar contra los rangos aprobados: [area_temp_min] a [area_temp_max] °C y ≤ [area_hr_max] % HR<br>4) Mantener una muestra en la condición de peor humedad y tiempo de almacenamiento intermedio y analizar LOD, aspecto y microbiología<br>5) Anexar registros, excursiones, investigación y conclusiones"
+      "html": "<strong>Procedimiento:</strong><br>1) Monitorear temperatura y humedad relativa durante los lotes, en los puntos críticos: balanza, mezcla, compresión, recubrimiento y almacén intermedio.<br>2) Registrar cada 15 minutos o de forma continua, con fecha, hora y ubicación.<br>3) Comparar contra los rangos aprobados: [area_temp_min] a [area_temp_max] °C y ≤ [area_hr_max] % HR.<br>4) Mantener una muestra en la condición de peor humedad y tiempo de almacenamiento intermedio y analizar LOD, aspecto y microbiología.<br>5) Anexar registros, excursiones, investigación y conclusiones."
      },
      {
       "et": "Plan estadístico",
@@ -629,7 +629,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro continuo de T/HR por área y lote<br>- Estudio de peor humedad/tiempo con resultados<br>- Investigación de excursiones y disposición"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro continuo de T/HR por área y lote.<br>- Estudio de peor humedad/tiempo con resultados.<br>- Investigación de excursiones y disposición."
      },
      {
       "et": "Nota",
@@ -657,7 +657,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Revisar el protocolo de limpieza [limpieza_protocolo], aprobado y vigente para el producto y el tren de equipos<br>2) Verificar el MACO, el límite de residuo, la recuperación del método y el peor caso: producto más adherente, peor solubilidad y mayor tiempo de espera<br>3) Confirmar que el muestreo por hisopo o enjuague y el método analítico están validados<br>4) Revisar los tres ciclos de limpieza consecutivos y los resultados en los puntos críticos<br>5) Anexar protocolo, resultados, certificados y conclusión de cambio de producto"
+      "html": "<strong>Procedimiento:</strong><br>1) Revisar el protocolo de limpieza [limpieza_protocolo], aprobado y vigente para el producto y el tren de equipos.<br>2) Verificar el MACO, el límite de residuo, la recuperación del método y el peor caso: producto más adherente, peor solubilidad y mayor tiempo de espera.<br>3) Confirmar que el muestreo por hisopo o enjuague y el método analítico están validados.<br>4) Revisar los tres ciclos de limpieza consecutivos y los resultados en los puntos críticos.<br>5) Anexar protocolo, resultados, certificados y conclusión de cambio de producto."
      },
      {
       "et": "Criterio de aceptación",
@@ -665,7 +665,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Protocolo de limpieza y MACO<br>- Resultados de los tres ciclos y recuperación<br>- Conclusión de cambio de producto"
+      "html": "<strong>Documentos entregables:</strong><br>- Protocolo de limpieza y MACO.<br>- Resultados de los tres ciclos y recuperación.<br>- Conclusión de cambio de producto."
      },
      {
       "et": "Nota",
@@ -691,7 +691,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Revisar el protocolo de transporte [transporte_protocolo]: rutas, duración, temperatura, humedad, vibración, impacto e integridad<br>2) Verificar la calibración y la colocación de los data loggers<br>3) Identificar y ejecutar el peor caso: ruta más larga, mayor temperatura y mayor vibración<br>4) Analizar el producto antes y después del transporte: aspecto, integridad, valoración, disolución y microbiología<br>5) Anexar protocolo, registros, resultados y conclusión"
+      "html": "<strong>Procedimiento:</strong><br>1) Revisar el protocolo de transporte [transporte_protocolo]: rutas, duración, temperatura, humedad, vibración, impacto e integridad.<br>2) Verificar la calibración y la colocación de los data loggers.<br>3) Identificar y ejecutar el peor caso: ruta más larga, mayor temperatura y mayor vibración.<br>4) Analizar el producto antes y después del transporte: aspecto, integridad, valoración, disolución y microbiología.<br>5) Anexar protocolo, registros, resultados y conclusión."
      },
      {
       "et": "Plan estadístico",
@@ -703,7 +703,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Protocolo y rutas del estudio<br>- Registros de data loggers y vibración<br>- Resultados antes/después y conclusión"
+      "html": "<strong>Documentos entregables:</strong><br>- Protocolo y rutas del estudio.<br>- Registros de data loggers y vibración.<br>- Resultados antes/después y conclusión."
      },
      {
       "et": "Nota",
@@ -731,7 +731,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Describir el cambio de escala y su justificación: [escala_justificacion]<br>2) Identificar los CPP que cambian con la escala: tiempo de mezcla, fuerza, velocidad, flujo, tiempos de secado y recubrimiento<br>3) Ejecutar bracketing en la escala menor y mayor, o el peor caso justificado<br>4) Comparar CPP, IPC y CQA contra la escala ya validada y evaluar la comparabilidad<br>5) Anexar el change control, el protocolo y los resultados"
+      "html": "<strong>Procedimiento:</strong><br>1) Describir el cambio de escala y su justificación: [escala_justificacion].<br>2) Identificar los CPP que cambian con la escala: tiempo de mezcla, fuerza, velocidad, flujo, tiempos de secado y recubrimiento.<br>3) Ejecutar bracketing en la escala menor y mayor, o el peor caso justificado.<br>4) Comparar CPP, IPC y CQA contra la escala ya validada y evaluar la comparabilidad.<br>5) Anexar el change control, el protocolo y los resultados."
      },
      {
       "et": "Criterio de aceptación",
@@ -739,7 +739,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Change control y justificación de escala<br>- Protocolo de bracketing o peor caso<br>- Resultados comparativos y conclusión"
+      "html": "<strong>Documentos entregables:</strong><br>- Change control y justificación de escala.<br>- Protocolo de bracketing o peor caso.<br>- Resultados comparativos y conclusión."
      },
      {
       "et": "Nota",
@@ -765,7 +765,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Definir la frecuencia de revalidación: [recalificacion_frecuencia]<br>2) Definir los disparadores: cambio de equipo, material, proceso o escala; desviación crítica; tendencia fuera de control; cambio de proveedor<br>3) Revisar el CPV, los cambios, las desviaciones, las CAPA, las quejas y la estabilidad del período<br>4) Definir el alcance de la revalidación: parámetros, lotes, muestreo y criterios<br>5) Aprobar el plan y anexar la revisión anual"
+      "html": "<strong>Procedimiento:</strong><br>1) Definir la frecuencia de revalidación: [recalificacion_frecuencia].<br>2) Definir los disparadores: cambio de equipo, material, proceso o escala; desviación crítica; tendencia fuera de control; cambio de proveedor.<br>3) Revisar el CPV, los cambios, las desviaciones, las CAPA, las quejas y la estabilidad del período.<br>4) Definir el alcance de la revalidación: parámetros, lotes, muestreo y criterios.<br>5) Aprobar el plan y anexar la revisión anual."
      },
      {
       "et": "Criterio de aceptación",
@@ -773,7 +773,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Plan de revalidación con frecuencia y disparadores<br>- Revisión anual de CPV, cambios y desviaciones<br>- Registro de reevaluación y conclusión"
+      "html": "<strong>Documentos entregables:</strong><br>- Plan de revalidación con frecuencia y disparadores.<br>- Revisión anual de CPV, cambios y desviaciones.<br>- Registro de reevaluación y conclusión."
      },
      {
       "et": "Nota",
@@ -799,7 +799,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Revisar el programa de validación de proveedores [proveedores_protocolo], aprobado y vigente<br>2) Listar los proveedores críticos aprobados [proveedores_criticos]: API, excipientes y material de envase primario<br>3) Verificar auditoría o cuestionario, certificados, CoA e historial de calidad de cada proveedor<br>4) Verificar la recepción de cada lote: identidad, muestreo, cuarentena, CoA y liberación antes de la validación<br>5) Evaluar cualquier cambio de proveedor mediante change control y reevaluación antes de usarlo<br>6) Anexar la lista de proveedores, los certificados y los registros de recepción"
+      "html": "<strong>Procedimiento:</strong><br>1) Revisar el programa de validación de proveedores [proveedores_protocolo], aprobado y vigente.<br>2) Listar los proveedores críticos aprobados [proveedores_criticos]: API, excipientes y material de envase primario.<br>3) Verificar auditoría o cuestionario, certificados, CoA e historial de calidad de cada proveedor.<br>4) Verificar la recepción de cada lote: identidad, muestreo, cuarentena, CoA y liberación antes de la validación.<br>5) Evaluar cualquier cambio de proveedor mediante change control y reevaluación antes de usarlo.<br>6) Anexar la lista de proveedores, los certificados y los registros de recepción."
      },
      {
       "et": "Criterio de aceptación",
@@ -807,7 +807,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Programa de proveedores y lista de aprobados<br>- CoA, identidad y registros de recepción por lote<br>- Change control de cambio de proveedor"
+      "html": "<strong>Documentos entregables:</strong><br>- Programa de proveedores y lista de aprobados.<br>- CoA, identidad y registros de recepción por lote.<br>- Change control de cambio de proveedor."
      },
      {
       "et": "Nota",
@@ -833,7 +833,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Listar las áreas y lo que se almacena en cada una [almacen_areas]: materias primas, material de envase, granel/intermedio, producto terminado y cuarentena<br>2) Verificar la validación DQ/IQ/OQ/PQ del área y el protocolo [almacen_protocolo] aprobado y vigente<br>3) Revisar el mapeo T/HR [almacen_mapeo]: puntos, carga, estaciones, apertura de puertas y duración<br>4) Verificar monitoreo continuo, alarmas, data loggers calibrados y revisión de excursiones<br>5) Comparar la condición del área contra la especificación de almacenamiento de cada material y del producto<br>6) Anexar mapas, certificados, registros de monitoreo y conclusiones"
+      "html": "<strong>Procedimiento:</strong><br>1) Listar las áreas y lo que se almacena en cada una [almacen_areas]: materias primas, material de envase, granel/intermedio, producto terminado y cuarentena.<br>2) Verificar la validación DQ/IQ/OQ/PQ del área y el protocolo [almacen_protocolo] aprobado y vigente.<br>3) Revisar el mapeo T/HR [almacen_mapeo]: puntos, carga, estaciones, apertura de puertas y duración.<br>4) Verificar monitoreo continuo, alarmas, data loggers calibrados y revisión de excursiones.<br>5) Comparar la condición del área contra la especificación de almacenamiento de cada material y del producto.<br>6) Anexar mapas, certificados, registros de monitoreo y conclusiones."
      },
      {
       "et": "Criterio de aceptación",
@@ -841,7 +841,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Lista de áreas y materiales almacenados<br>- Protocolo, mapas T/HR y certificados<br>- Registros de monitoreo, alarmas y excursiones"
+      "html": "<strong>Documentos entregables:</strong><br>- Lista de áreas y materiales almacenados.<br>- Protocolo, mapas T/HR y certificados.<br>- Registros de monitoreo, alarmas y excursiones."
      },
      {
       "et": "Nota",
@@ -867,7 +867,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Listar los sistemas de apoyo crítico [sistemas_apoyo] y las salas limpias [salas_limpias] que intervienen en el proceso<br>2) Verificar la validación del área o sistema (diseño, instalación, operación y desempeño) y el protocolo [sistemas_protocolo], aprobado y vigente<br>3) Revisar el monitoreo: T/HR, presión diferencial, cambios de aire, integridad HEPA, partículas, microbiología, conductividad/TOC del agua, punto de rocío y aceite del aire comprimido y calidad del vapor<br>4) Revisar los datos del período de los lotes de validación y las excursiones con su investigación y CAPA<br>5) Verificar la clase de sala, el flujo de personal y material y la presión diferencial entre áreas<br>6) Anexar certificados, mapas, registros de monitoreo y conclusiones"
+      "html": "<strong>Procedimiento:</strong><br>1) Listar los sistemas de apoyo crítico [sistemas_apoyo] y las salas limpias [salas_limpias] que intervienen en el proceso.<br>2) Verificar la validación del área o sistema (diseño, instalación, operación y desempeño) y el protocolo [sistemas_protocolo], aprobado y vigente.<br>3) Revisar el monitoreo: T/HR, presión diferencial, cambios de aire, integridad HEPA, partículas, microbiología, conductividad/TOC del agua, punto de rocío y aceite del aire comprimido y calidad del vapor.<br>4) Revisar los datos del período de los lotes de validación y las excursiones con su investigación y CAPA.<br>5) Verificar la clase de sala, el flujo de personal y material y la presión diferencial entre áreas.<br>6) Anexar certificados, mapas, registros de monitoreo y conclusiones."
      },
      {
       "et": "Criterio de aceptación",
@@ -875,7 +875,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Lista de sistemas y salas con su estado de validación<br>- Protocolos, certificados y mapas<br>- Registros de monitoreo, excursiones y CAPA"
+      "html": "<strong>Documentos entregables:</strong><br>- Lista de sistemas y salas con su estado de validación.<br>- Protocolos, certificados y mapas.<br>- Registros de monitoreo, excursiones y CAPA."
      },
      {
       "et": "Nota",
@@ -969,7 +969,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar la muestra del lote de validación y mantenerla en recipiente cerrado hasta el análisis<br>2) Pesar la muestra y determinar agua por Karl Fischer o pérdida por secado, según la monografía<br>3) Calcular el porcentaje de agua sobre la muestra tal cual<br>4) Comparar contra la especificación del producto<br>5) Anexar pesadas, consumo de reactivo y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar la muestra del lote de validación y mantenerla en recipiente cerrado hasta el análisis.<br>2) Pesar la muestra y determinar agua por Karl Fischer o pérdida por secado, según la monografía.<br>3) Calcular el porcentaje de agua sobre la muestra tal cual.<br>4) Comparar contra la especificación del producto.<br>5) Anexar pesadas, consumo de reactivo y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -981,7 +981,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Pesadas y consumo de reactivo<br>- Cálculo de porcentaje de agua<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Pesadas y consumo de reactivo.<br>- Cálculo de porcentaje de agua.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1010,7 +1010,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 unidades al azar del lote de validación<br>2) Pesar individualmente cada unidad y calcular el peso medio<br>3) Si la monografía exige uniformidad de contenido, analizar cada unidad por HPLC<br>4) Calcular el valor de aceptación (AV) y comparar contra USP &lt;905&gt;<br>5) Anexar pesadas, cromatogramas y cálculo del AV"
+      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 unidades al azar del lote de validación.<br>2) Pesar individualmente cada unidad y calcular el peso medio.<br>3) Si la monografía exige uniformidad de contenido, analizar cada unidad por HPLC.<br>4) Calcular el valor de aceptación (AV) y comparar contra USP &lt;905&gt;.<br>5) Anexar pesadas, cromatogramas y cálculo del AV."
      },
      {
       "et": "Plan estadístico",
@@ -1022,7 +1022,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Pesadas individuales y cálculo de AV<br>- Cromatogramas si aplica uniformidad de contenido<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Pesadas individuales y cálculo de AV.<br>- Cromatogramas si aplica uniformidad de contenido.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1051,7 +1051,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Definir el plan de muestreo con el número de ubicaciones y réplicas: mínimo 10 ubicaciones para mezclador de volteo y al menos 20 para mezclador convectivo, con 3 réplicas por ubicación<br>2) Muestrear la mezcla al final del tiempo de mezcla, antes de descargar, con dispositivo que no segregue el lecho<br>3) Analizar cada réplica por HPLC o UV-Vis con método validado y calcular el porcentaje respecto del objetivo<br>4) Calcular media, DE, RSD y la media por ubicación; evaluar el efecto de ubicación con ANOVA o modelo mixto<br>5) Anexar el plan, los resultados por ubicación y la data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Definir el plan de muestreo con el número de ubicaciones y réplicas: mínimo 10 ubicaciones para mezclador de volteo y al menos 20 para mezclador convectivo, con 3 réplicas por ubicación.<br>2) Muestrear la mezcla al final del tiempo de mezcla, antes de descargar, con dispositivo que no segregue el lecho.<br>3) Analizar cada réplica por HPLC o UV-Vis con método validado y calcular el porcentaje respecto del objetivo.<br>4) Calcular media, DE, RSD y la media por ubicación; evaluar el efecto de ubicación con ANOVA o modelo mixto.<br>5) Anexar el plan, los resultados por ubicación y la data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -1063,7 +1063,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Plan de muestreo de mezcla con ubicaciones y réplicas<br>- Resultados por ubicación y análisis estadístico<br>- Data cruda y evaluación del efecto de ubicación"
+      "html": "<strong>Documentos entregables:</strong><br>- Plan de muestreo de mezcla con ubicaciones y réplicas.<br>- Resultados por ubicación y análisis estadístico.<br>- Data cruda y evaluación del efecto de ubicación."
      },
      {
       "et": "Nota",
@@ -1092,7 +1092,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) CPP de mezcla/granulación: tiempo, velocidad de impulsor y chopper, tasa y cantidad de ligante; rangos propuestos en rojo (tiempo 5–15 min, impulsor 100–300 rpm, chopper 500–1500 rpm)<br>2) CPP de secado: temperatura de entrada 40–70 °C, flujo de aire y punto final por LOD o potencia; rangos propuestos en rojo<br>3) IPC: LOD 1,0–3,0 % (rojo), tamaño de partícula o densidad aparente según desarrollo, uniformidad de mezcla por PRO-PQ-SOL-003 y rendimiento<br>4) Frecuencia: LOD cada 15 min al final del secado; mezcla al final; 3 réplicas por punto<br>5) Registrar CPP cada 5 min y las alarmas; detener y desviar si sale de rango<br>6) Anexar registros, curvas y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) CPP de mezcla/granulación: tiempo, velocidad de impulsor y chopper, tasa y cantidad de ligante; rangos propuestos en rojo (tiempo 5–15 min, impulsor 100–300 rpm, chopper 500–1500 rpm).<br>2) CPP de secado: temperatura de entrada 40–70 °C, flujo de aire y punto final por LOD o potencia; rangos propuestos en rojo.<br>3) IPC: LOD 1,0–3,0 % (rojo), tamaño de partícula o densidad aparente según desarrollo, uniformidad de mezcla por PRO-PQ-SOL-003 y rendimiento.<br>4) Frecuencia: LOD cada 15 min al final del secado; mezcla al final; 3 réplicas por punto.<br>5) Registrar CPP cada 5 min y las alarmas; detener y desviar si sale de rango.<br>6) Anexar registros, curvas y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -1104,7 +1104,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de CPP por etapa y curvas de secado<br>- Resultados de LOD, tamaño/densidad y mezcla<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de CPP por etapa y curvas de secado.<br>- Resultados de LOD, tamaño/densidad y mezcla.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1134,7 +1134,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) CPP: presión de rodillos, gap, velocidad de rodillos, velocidad del tornillo de alimentación y temperatura; rangos propuestos en rojo<br>2) IPC de cinta: densidad aparente 0,8–1,2 g/mL, espesor y aspecto; muestrear inicio, medio y final<br>3) Molienda/tamizado: D50 0,25–1,0 mm, finos ≤ 15 % y flujo por Carr ≤ 20 %<br>4) Registrar CPP de forma continua y detener si sale de rango<br>5) Anexar registros, densidad de cinta, granulometría y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) CPP: presión de rodillos, gap, velocidad de rodillos, velocidad del tornillo de alimentación y temperatura; rangos propuestos en rojo.<br>2) IPC de cinta: densidad aparente 0,8–1,2 g/mL, espesor y aspecto; muestrear inicio, medio y final.<br>3) Molienda/tamizado: D50 0,25–1,0 mm, finos ≤ 15 % y flujo por Carr ≤ 20 %.<br>4) Registrar CPP de forma continua y detener si sale de rango.<br>5) Anexar registros, densidad de cinta, granulometría y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -1146,7 +1146,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de presión, gap, velocidades y temperatura<br>- Densidad de cinta y granulometría<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de presión, gap, velocidades y temperatura.<br>- Densidad de cinta y granulometría.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1176,7 +1176,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Ciclo 1: ejecutar mezcla, granulación húmeda y secado con los CPP de PRO-PQ-CMP-015; registrar LOD, tamaño y rendimiento<br>2) Definir y respetar el tiempo máximo de espera entre ciclos; almacenar el granulado intermedio en condiciones controladas<br>3) Ciclo 2: repetir granulación húmeda y secado con CPP propios; registrar los mismos IPC<br>4) Comparar ciclo 1 y ciclo 2: LOD, RSD de mezcla, granulometría, rendimiento y atributos del producto<br>5) Anexar registros por ciclo, balance de materiales y conclusión"
+      "html": "<strong>Procedimiento:</strong><br>1) Ciclo 1: ejecutar mezcla, granulación húmeda y secado con los CPP de PRO-PQ-CMP-015; registrar LOD, tamaño y rendimiento.<br>2) Definir y respetar el tiempo máximo de espera entre ciclos; almacenar el granulado intermedio en condiciones controladas.<br>3) Ciclo 2: repetir granulación húmeda y secado con CPP propios; registrar los mismos IPC.<br>4) Comparar ciclo 1 y ciclo 2: LOD, RSD de mezcla, granulometría, rendimiento y atributos del producto.<br>5) Anexar registros por ciclo, balance de materiales y conclusión."
      },
      {
       "et": "Plan estadístico",
@@ -1188,7 +1188,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de CPP e IPC del ciclo 1 y del ciclo 2<br>- Comparación entre ciclos y balance de materiales<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de CPP e IPC del ciclo 1 y del ciclo 2.<br>- Comparación entre ciclos y balance de materiales.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1218,7 +1218,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar 10 comprimidos al azar del lote de validación<br>2) Medir espesor y diámetro con calibrador digital, sin deformar el comprimido<br>3) Registrar cada medida y la forma observada<br>4) Calcular media, desviación y rango<br>5) Anexar la tabla de medidas y la verificación de calibración del calibrador"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar 10 comprimidos al azar del lote de validación.<br>2) Medir espesor y diámetro con calibrador digital, sin deformar el comprimido.<br>3) Registrar cada medida y la forma observada.<br>4) Calcular media, desviación y rango.<br>5) Anexar la tabla de medidas y la verificación de calibración del calibrador."
      },
      {
       "et": "Plan estadístico",
@@ -1230,7 +1230,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Tabla de medidas por comprimido<br>- Cálculo de media, DE y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Tabla de medidas por comprimido.<br>- Cálculo de media, DE y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1259,7 +1259,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Pesar individualmente 20 comprimidos al azar<br>2) Calcular el peso promedio y la desviación estándar<br>3) Calcular el porcentaje de desviación respecto del peso nominal<br>4) Identificar unidades fuera del intervalo y evaluar la causa<br>5) Anexar pesadas y cálculo estadístico"
+      "html": "<strong>Procedimiento:</strong><br>1) Pesar individualmente 20 comprimidos al azar.<br>2) Calcular el peso promedio y la desviación estándar.<br>3) Calcular el porcentaje de desviación respecto del peso nominal.<br>4) Identificar unidades fuera del intervalo y evaluar la causa.<br>5) Anexar pesadas y cálculo estadístico."
      },
      {
       "et": "Plan estadístico",
@@ -1271,7 +1271,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Pesadas individuales<br>- Cálculo de media, DE y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Pesadas individuales.<br>- Cálculo de media, DE y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1300,7 +1300,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar 10 comprimidos al azar y acondicionarlos según el método<br>2) Medir la fuerza de ruptura en el durómetro, en la misma orientación<br>3) Registrar cada valor y la unidad (kp o N)<br>4) Calcular media, DE y RSD<br>5) Anexar la calibración del durómetro y la tabla de resultados"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar 10 comprimidos al azar y acondicionarlos según el método.<br>2) Medir la fuerza de ruptura en el durómetro, en la misma orientación.<br>3) Registrar cada valor y la unidad (kp o N).<br>4) Calcular media, DE y RSD.<br>5) Anexar la calibración del durómetro y la tabla de resultados."
      },
      {
       "et": "Plan estadístico",
@@ -1312,7 +1312,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Tabla de dureza por comprimido<br>- Cálculo de media, DE y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Tabla de dureza por comprimido.<br>- Cálculo de media, DE y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1341,7 +1341,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Pesar el conjunto de comprimidos antes de la prueba (aproximadamente 6,5 g o 10 unidades)<br>2) Colocar en el tambor del friabilímetro y girar a 25 rpm durante 4 min<br>3) Retirar, limpiar el polvo y pesar de nuevo<br>4) Calcular la pérdida de masa porcentual<br>5) Repetir dos veces si el resultado es dudoso o supera el límite, y reportar la media de las tres"
+      "html": "<strong>Procedimiento:</strong><br>1) Pesar el conjunto de comprimidos antes de la prueba (aproximadamente 6,5 g o 10 unidades).<br>2) Colocar en el tambor del friabilímetro y girar a 25 rpm durante 4 min.<br>3) Retirar, limpiar el polvo y pesar de nuevo.<br>4) Calcular la pérdida de masa porcentual.<br>5) Repetir dos veces si el resultado es dudoso o supera el límite, y reportar la media de las tres."
      },
      {
       "et": "Plan estadístico",
@@ -1353,7 +1353,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Pesada inicial y final<br>- Cálculo de pérdida porcentual<br>- Data cruda y reporte de la prueba"
+      "html": "<strong>Documentos entregables:</strong><br>- Pesada inicial y final.<br>- Cálculo de pérdida porcentual.<br>- Data cruda y reporte de la prueba."
      },
      {
       "et": "Nota",
@@ -1382,7 +1382,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Verificar que el desintegrador cumple las dimensiones y la velocidad de USP &lt;701&gt;<br>2) Colocar 6 comprimidos en los tubos, con disco si la monografía lo exige<br>3) Operar con agua o el medio especificado a 37 ± 2 °C<br>4) Registrar el tiempo de desintegración de cada unidad<br>5) Si fallan 1 o 2, repetir con 12 unidades adicionales y evaluar 18"
+      "html": "<strong>Procedimiento:</strong><br>1) Verificar que el desintegrador cumple las dimensiones y la velocidad de USP &lt;701&gt;.<br>2) Colocar 6 comprimidos en los tubos, con disco si la monografía lo exige.<br>3) Operar con agua o el medio especificado a 37 ± 2 °C.<br>4) Registrar el tiempo de desintegración de cada unidad.<br>5) Si fallan 1 o 2, repetir con 12 unidades adicionales y evaluar 18."
      },
      {
       "et": "Plan estadístico",
@@ -1394,7 +1394,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de tiempo por unidad<br>- Verificación de temperatura y medio<br>- Data cruda y reporte de la prueba"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de tiempo por unidad.<br>- Verificación de temperatura y medio.<br>- Data cruda y reporte de la prueba."
      },
      {
       "et": "Nota",
@@ -1423,7 +1423,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Verificar el aparato, el medio, el volumen y la velocidad especificados en la monografía<br>2) Colocar 6 comprimidos en el disolutor y muestrear al tiempo definido<br>3) Filtrar y analizar por HPLC o UV-Vis contra estándar<br>4) Calcular el porcentaje liberado por unidad y la media<br>5) Anexar cromatogramas, condiciones y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Verificar el aparato, el medio, el volumen y la velocidad especificados en la monografía.<br>2) Colocar 6 comprimidos en el disolutor y muestrear al tiempo definido.<br>3) Filtrar y analizar por HPLC o UV-Vis contra estándar.<br>4) Calcular el porcentaje liberado por unidad y la media.<br>5) Anexar cromatogramas, condiciones y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -1435,7 +1435,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones del disolutor y curva de calibración<br>- Resultados por unidad y media<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones del disolutor y curva de calibración.<br>- Resultados por unidad y media.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1464,7 +1464,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Mezcla/granulación: muestrear 3 ubicaciones (superior, medio, inferior) × 3 réplicas al final de la mezcla; aplicar [porcentaje_mezcla] % del lote y enviar a PRO-PQ-SOL-003 (uniformidad de mezcla) y valoración<br>2) Compresión: muestrear al inicio, medio y final, cada 30 min; 10 comprimidos por punto; aplicar [porcentaje_compresion] % del lote; enviar a peso, dureza y dimensiones<br>3) Recubrimiento: muestrear al inicio, medio y final; 10 comprimidos por punto; aplicar [porcentaje_recubrimiento] % del lote; enviar a contenido e integridad del recubrimiento<br>4) Empaque: muestrear al inicio, medio y final; 10 unidades por punto; aplicar [porcentaje_empaque] % del lote; enviar a envase y etiquetado<br>5) Registrar lote, etapa, punto, hora, operador y peso o volumen; entregar con cadena de custodia"
+      "html": "<strong>Procedimiento:</strong><br>1) Mezcla/granulación: muestrear 3 ubicaciones (superior, medio, inferior) × 3 réplicas al final de la mezcla; aplicar [porcentaje_mezcla] % del lote y enviar a PRO-PQ-SOL-003 (uniformidad de mezcla) y valoración.<br>2) Compresión: muestrear al inicio, medio y final, cada 30 min; 10 comprimidos por punto; aplicar [porcentaje_compresion] % del lote; enviar a peso, dureza y dimensiones.<br>3) Recubrimiento: muestrear al inicio, medio y final; 10 comprimidos por punto; aplicar [porcentaje_recubrimiento] % del lote; enviar a contenido e integridad del recubrimiento.<br>4) Empaque: muestrear al inicio, medio y final; 10 unidades por punto; aplicar [porcentaje_empaque] % del lote; enviar a envase y etiquetado.<br>5) Registrar lote, etapa, punto, hora, operador y peso o volumen; entregar con cadena de custodia."
      },
      {
       "et": "Plan estadístico",
@@ -1476,7 +1476,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Tabla de muestreo por etapa, punto y momento<br>- Cálculo de n y justificación por etapa<br>- Registros de muestreo y cadena de custodia<br>- Desviaciones de muestreo con disposición"
+      "html": "<strong>Documentos entregables:</strong><br>- Tabla de muestreo por etapa, punto y momento.<br>- Cálculo de n y justificación por etapa.<br>- Registros de muestreo y cadena de custodia.<br>- Desviaciones de muestreo con disposición."
      },
      {
       "et": "Nota",
@@ -1504,7 +1504,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) CPP: fuerza de compresión 5–15 kN, velocidad de turreta 20–40 rpm, velocidad de alimentación 20–60 rpm, precompresión y fuerza de eyección; rangos propuestos en rojo<br>2) IPC: peso ±5,0 %, dureza 6–10 kp, espesor ±5,0 %, friabilidad ≤ 1,0 % y aspecto 100 % conforme; límites propuestos en rojo<br>3) Frecuencia: inicio, cada 30 min y final; 10 comprimidos por punto<br>4) Registrar CPP de forma continua y detener la compresión si sale de rango<br>5) Anexar registros, tabla de IPC y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) CPP: fuerza de compresión 5–15 kN, velocidad de turreta 20–40 rpm, velocidad de alimentación 20–60 rpm, precompresión y fuerza de eyección; rangos propuestos en rojo.<br>2) IPC: peso ±5,0 %, dureza 6–10 kp, espesor ±5,0 %, friabilidad ≤ 1,0 % y aspecto 100 % conforme; límites propuestos en rojo.<br>3) Frecuencia: inicio, cada 30 min y final; 10 comprimidos por punto.<br>4) Registrar CPP de forma continua y detener la compresión si sale de rango.<br>5) Anexar registros, tabla de IPC y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -1516,7 +1516,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro continuo de fuerza, velocidad y alimentación<br>- Tabla de IPC por punto y lote<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro continuo de fuerza, velocidad y alimentación.<br>- Tabla de IPC por punto y lote.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1545,7 +1545,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) CPP: temperatura de entrada 40–60 °C, temperatura de salida 35–45 °C, tasa de pulverización 20–60 g/min, presión de atomización 1,5–3,0 bar, velocidad del tambor 10–20 rpm y flujo de aire; rangos propuestos en rojo<br>2) IPC: ganancia de peso 2,0–4,0 %, integridad 100 %, aspecto y LOD; límites propuestos en rojo<br>3) Frecuencia: inicio, medio y final; 10 comprimidos por punto<br>4) Registrar CPP de forma continua y detener si sale de rango<br>5) Anexar registros, ganancia de peso e integridad"
+      "html": "<strong>Procedimiento:</strong><br>1) CPP: temperatura de entrada 40–60 °C, temperatura de salida 35–45 °C, tasa de pulverización 20–60 g/min, presión de atomización 1,5–3,0 bar, velocidad del tambor 10–20 rpm y flujo de aire; rangos propuestos en rojo.<br>2) IPC: ganancia de peso 2,0–4,0 %, integridad 100 %, aspecto y LOD; límites propuestos en rojo.<br>3) Frecuencia: inicio, medio y final; 10 comprimidos por punto.<br>4) Registrar CPP de forma continua y detener si sale de rango.<br>5) Anexar registros, ganancia de peso e integridad."
      },
      {
       "et": "Plan estadístico",
@@ -1557,7 +1557,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de temperatura, spray, presión y velocidad<br>- Ganancia de peso e integridad por punto<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de temperatura, spray, presión y velocidad.<br>- Ganancia de peso e integridad por punto.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1586,7 +1586,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) CPP: temperatura de sellado 120–180 °C, presión 3–6 bar, tiempo de dwell 0,5–2,0 s, velocidad 20–60 golpes/min y alineación; rangos propuestos en rojo<br>2) IPC: integridad de sellado 100 %, alineación, aspecto y peso; límites propuestos en rojo<br>3) Frecuencia: inicio, medio y final; 30 unidades para integridad y 10 para aspecto<br>4) Registrar CPP de forma continua y detener si sale de rango; vincular temperatura, presión y dwell con la integridad y la permeabilidad de PRO-PQ-GEN-009<br>5) Anexar registros, resultados de integridad y muestras"
+      "html": "<strong>Procedimiento:</strong><br>1) CPP: temperatura de sellado 120–180 °C, presión 3–6 bar, tiempo de dwell 0,5–2,0 s, velocidad 20–60 golpes/min y alineación; rangos propuestos en rojo.<br>2) IPC: integridad de sellado 100 %, alineación, aspecto y peso; límites propuestos en rojo.<br>3) Frecuencia: inicio, medio y final; 30 unidades para integridad y 10 para aspecto.<br>4) Registrar CPP de forma continua y detener si sale de rango; vincular temperatura, presión y dwell con la integridad y la permeabilidad de PRO-PQ-GEN-009.<br>5) Anexar registros, resultados de integridad y muestras."
      },
      {
       "et": "Plan estadístico",
@@ -1598,7 +1598,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de temperatura, presión, dwell y velocidad<br>- Resultados de integridad, alineación y aspecto<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de temperatura, presión, dwell y velocidad.<br>- Resultados de integridad, alineación y aspecto.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1627,7 +1627,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Usar patrones certificados de hierro, no ferroso y acero inoxidable de [metal_sensibilidad] mm<br>2) Pasar cada patrón al inicio, medio y final de la corrida, con 3 repeticiones por tipo y posición<br>3) Verificar el rechazo, la alarma y el registro del evento<br>4) Evaluar los rechazos falsos de producto bueno y registrar la tasa<br>5) Anexar certificados de los patrones, calibración del detector y registros de la prueba"
+      "html": "<strong>Procedimiento:</strong><br>1) Usar patrones certificados de hierro, no ferroso y acero inoxidable de [metal_sensibilidad] mm.<br>2) Pasar cada patrón al inicio, medio y final de la corrida, con 3 repeticiones por tipo y posición.<br>3) Verificar el rechazo, la alarma y el registro del evento.<br>4) Evaluar los rechazos falsos de producto bueno y registrar la tasa.<br>5) Anexar certificados de los patrones, calibración del detector y registros de la prueba."
      },
      {
       "et": "Plan estadístico",
@@ -1639,7 +1639,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Certificados de los patrones<br>- Registro de rechazo por tipo y posición<br>- Verificación de calibración y tasa de rechazo falso"
+      "html": "<strong>Documentos entregables:</strong><br>- Certificados de los patrones.<br>- Registro de rechazo por tipo y posición.<br>- Verificación de calibración y tasa de rechazo falso."
      },
      {
       "et": "Nota",
@@ -1668,7 +1668,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Pesar 10 comprimidos nucleares antes del recubrimiento y 10 recubiertos del mismo lote<br>2) Calcular la ganancia de peso por unidad y la media<br>3) Verificar la uniformidad visual del recubrimiento<br>4) Comparar contra la especificación del producto<br>5) Anexar pesadas y registro del proceso de recubrimiento"
+      "html": "<strong>Procedimiento:</strong><br>1) Pesar 10 comprimidos nucleares antes del recubrimiento y 10 recubiertos del mismo lote.<br>2) Calcular la ganancia de peso por unidad y la media.<br>3) Verificar la uniformidad visual del recubrimiento.<br>4) Comparar contra la especificación del producto.<br>5) Anexar pesadas y registro del proceso de recubrimiento."
      },
      {
       "et": "Plan estadístico",
@@ -1680,7 +1680,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Pesadas antes y después del recubrimiento<br>- Cálculo de ganancia y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Pesadas antes y después del recubrimiento.<br>- Cálculo de ganancia y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1710,7 +1710,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar 20 comprimidos recubiertos al azar<br>2) Inspeccionar con luz blanca y aumento 10× si es necesario<br>3) Clasificar grietas, descascarado, picaduras, zonas descubiertas y acumulaciones<br>4) Registrar el número de unidades afectadas por tipo<br>5) Anexar fotografías y la evaluación por segunda persona"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar 20 comprimidos recubiertos al azar.<br>2) Inspeccionar con luz blanca y aumento 10× si es necesario.<br>3) Clasificar grietas, descascarado, picaduras, zonas descubiertas y acumulaciones.<br>4) Registrar el número de unidades afectadas por tipo.<br>5) Anexar fotografías y la evaluación por segunda persona."
      },
      {
       "et": "Plan estadístico",
@@ -1722,7 +1722,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de inspección por unidad<br>- Fotografías de defectos<br>- Data cruda y reporte de atributo"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de inspección por unidad.<br>- Fotografías de defectos.<br>- Data cruda y reporte de atributo."
      },
      {
       "et": "Nota",
@@ -1752,7 +1752,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Verificar el aparato, los medios y los tiempos del perfil aprobado (por ejemplo 1, 2, 4 y 8 h)<br>2) Colocar 12 unidades y muestrear en cada tiempo<br>3) Analizar cada muestra por HPLC o UV-Vis<br>4) Calcular el porcentaje acumulado liberado por unidad y la media<br>5) Comparar el perfil contra la especificación y el perfil de referencia"
+      "html": "<strong>Procedimiento:</strong><br>1) Verificar el aparato, los medios y los tiempos del perfil aprobado (por ejemplo 1, 2, 4 y 8 h).<br>2) Colocar 12 unidades y muestrear en cada tiempo.<br>3) Analizar cada muestra por HPLC o UV-Vis.<br>4) Calcular el porcentaje acumulado liberado por unidad y la media.<br>5) Comparar el perfil contra la especificación y el perfil de referencia."
      },
      {
       "et": "Plan estadístico",
@@ -1764,7 +1764,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones del disolutor y curva de calibración<br>- Perfil por unidad y media por tiempo<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones del disolutor y curva de calibración.<br>- Perfil por unidad y media por tiempo.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1794,7 +1794,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Colocar un comprimido en un vaso con agua a la temperatura especificada<br>2) Medir con cronómetro el tiempo hasta que cesa la evolución de gas y no quedan aglomerados<br>3) Repetir con 6 unidades<br>4) Medir el pH de la solución con pH-metro calibrado<br>5) Anexar tiempos, pH y condiciones del agua"
+      "html": "<strong>Procedimiento:</strong><br>1) Colocar un comprimido en un vaso con agua a la temperatura especificada.<br>2) Medir con cronómetro el tiempo hasta que cesa la evolución de gas y no quedan aglomerados.<br>3) Repetir con 6 unidades.<br>4) Medir el pH de la solución con pH-metro calibrado.<br>5) Anexar tiempos, pH y condiciones del agua."
      },
      {
       "et": "Plan estadístico",
@@ -1806,7 +1806,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Tiempo por unidad y pH de la solución<br>- Condiciones del agua y calibración del pH-metro<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Tiempo por unidad y pH de la solución.<br>- Condiciones del agua y calibración del pH-metro.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1836,7 +1836,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Verificar que el desintegrador cumple dimensiones y velocidad de USP &lt;701&gt;<br>2) Colocar 6 cápsulas en los tubos, con disco si la monografía lo exige<br>3) Operar con agua o el medio especificado a 37 ± 2 °C<br>4) Registrar el tiempo de desintegración de cada unidad<br>5) Si fallan 1 o 2, repetir con 12 unidades adicionales y evaluar 18"
+      "html": "<strong>Procedimiento:</strong><br>1) Verificar que el desintegrador cumple dimensiones y velocidad de USP &lt;701&gt;.<br>2) Colocar 6 cápsulas en los tubos, con disco si la monografía lo exige.<br>3) Operar con agua o el medio especificado a 37 ± 2 °C.<br>4) Registrar el tiempo de desintegración de cada unidad.<br>5) Si fallan 1 o 2, repetir con 12 unidades adicionales y evaluar 18."
      },
      {
       "et": "Plan estadístico",
@@ -1848,7 +1848,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de tiempo por unidad<br>- Verificación de temperatura y medio<br>- Data cruda y reporte de la prueba"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de tiempo por unidad.<br>- Verificación de temperatura y medio.<br>- Data cruda y reporte de la prueba."
      },
      {
       "et": "Nota",
@@ -1877,7 +1877,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Verificar aparato, medio, volumen y velocidad de la monografía<br>2) Colocar 6 cápsulas en el disolutor y muestrear al tiempo definido<br>3) Filtrar y analizar por HPLC o UV-Vis contra estándar<br>4) Calcular el porcentaje liberado por unidad y la media<br>5) Anexar cromatogramas, condiciones y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Verificar aparato, medio, volumen y velocidad de la monografía.<br>2) Colocar 6 cápsulas en el disolutor y muestrear al tiempo definido.<br>3) Filtrar y analizar por HPLC o UV-Vis contra estándar.<br>4) Calcular el porcentaje liberado por unidad y la media.<br>5) Anexar cromatogramas, condiciones y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -1889,7 +1889,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones del disolutor y curva de calibración<br>- Resultados por unidad y media<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones del disolutor y curva de calibración.<br>- Resultados por unidad y media.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -1918,7 +1918,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar 20 cápsulas al azar del lote de validación<br>2) Inspeccionar con luz blanca difusa y aumento 10× si es necesario<br>3) Clasificar grietas, separación, fugas, deformación, abolladuras y contaminación<br>4) Registrar el número de unidades afectadas por tipo<br>5) Fotografiar y revisar por segunda persona"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar 20 cápsulas al azar del lote de validación.<br>2) Inspeccionar con luz blanca difusa y aumento 10× si es necesario.<br>3) Clasificar grietas, separación, fugas, deformación, abolladuras y contaminación.<br>4) Registrar el número de unidades afectadas por tipo.<br>5) Fotografiar y revisar por segunda persona."
      },
      {
       "et": "Plan estadístico",
@@ -1930,7 +1930,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de inspección por unidad<br>- Fotografías de defectos<br>- Data cruda y reporte de atributo"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de inspección por unidad.<br>- Fotografías de defectos.<br>- Data cruda y reporte de atributo."
      },
      {
       "et": "Nota",
@@ -1959,7 +1959,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Verificar aparato, medios y tiempos del perfil aprobado (por ejemplo 1, 2, 4 y 8 h)<br>2) Colocar 12 unidades y muestrear en cada tiempo<br>3) Analizar cada muestra por HPLC o UV-Vis<br>4) Calcular el porcentaje acumulado liberado por unidad y la media<br>5) Comparar el perfil contra la especificación y el perfil de referencia"
+      "html": "<strong>Procedimiento:</strong><br>1) Verificar aparato, medios y tiempos del perfil aprobado (por ejemplo 1, 2, 4 y 8 h).<br>2) Colocar 12 unidades y muestrear en cada tiempo.<br>3) Analizar cada muestra por HPLC o UV-Vis.<br>4) Calcular el porcentaje acumulado liberado por unidad y la media.<br>5) Comparar el perfil contra la especificación y el perfil de referencia."
      },
      {
       "et": "Plan estadístico",
@@ -1971,7 +1971,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones del disolutor y curva de calibración<br>- Perfil por unidad y media por tiempo<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones del disolutor y curva de calibración.<br>- Perfil por unidad y media por tiempo.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2001,7 +2001,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Identificar el calibre aprobado [calibre_capsula] y el certificado del proveedor<br>2) Tomar 20 cápsulas al azar del lote de validación<br>3) Medir longitud total, diámetro del cuerpo y de la tapa, y espesor de pared con calibrador digital, sin deformar la cápsula<br>4) Comparar cada medida contra la especificación y el certificado; calcular media, DE y RSD<br>5) Verificar el cierre y el encaje de tapa y cuerpo; anexar tabla de medidas y certificado"
+      "html": "<strong>Procedimiento:</strong><br>1) Identificar el calibre aprobado [calibre_capsula] y el certificado del proveedor.<br>2) Tomar 20 cápsulas al azar del lote de validación.<br>3) Medir longitud total, diámetro del cuerpo y de la tapa, y espesor de pared con calibrador digital, sin deformar la cápsula.<br>4) Comparar cada medida contra la especificación y el certificado; calcular media, DE y RSD.<br>5) Verificar el cierre y el encaje de tapa y cuerpo; anexar tabla de medidas y certificado."
      },
      {
       "et": "Plan estadístico",
@@ -2013,7 +2013,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Tabla de medidas por cápsula<br>- Certificado del proveedor y comparación con el calibre<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Tabla de medidas por cápsula.<br>- Certificado del proveedor y comparación con el calibre.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2042,7 +2042,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a la humedad del área y determinar densidad aparente y compactada<br>2) Medir el ángulo de reposo con embudo y altura fijos, por triplicado<br>3) Calcular el índice de Carr y el índice de Hausner<br>4) Evaluar segregación visual y homogeneidad de la muestra<br>5) Anexar la tabla de resultados y la verificación de calibración"
+      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a la humedad del área y determinar densidad aparente y compactada.<br>2) Medir el ángulo de reposo con embudo y altura fijos, por triplicado.<br>3) Calcular el índice de Carr y el índice de Hausner.<br>4) Evaluar segregación visual y homogeneidad de la muestra.<br>5) Anexar la tabla de resultados y la verificación de calibración."
      },
      {
       "et": "Plan estadístico",
@@ -2054,7 +2054,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Tabla de fluidez por determinación<br>- Densidad aparente y compactada<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Tabla de fluidez por determinación.<br>- Densidad aparente y compactada.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2083,7 +2083,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Cuartear la muestra y secarla según el método<br>2) Analizar por tamizado en cascada o difracción láser<br>3) Calcular D10, D50, D90 y el porcentaje retenido en cada tamiz<br>4) Comparar contra el intervalo aprobado y evaluar finos<br>5) Anexar la curva de distribución y la data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Cuartear la muestra y secarla según el método.<br>2) Analizar por tamizado en cascada o difracción láser.<br>3) Calcular D10, D50, D90 y el porcentaje retenido en cada tamiz.<br>4) Comparar contra el intervalo aprobado y evaluar finos.<br>5) Anexar la curva de distribución y la data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2095,7 +2095,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Curva de distribución por tamiz<br>- D10/D50/D90 y porcentaje de finos<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Curva de distribución por tamiz.<br>- D10/D50/D90 y porcentaje de finos.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2124,7 +2124,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Pesar la cantidad de granulado equivalente a una dosis y añadirla al volumen de agua especificado<br>2) Agitar a la velocidad y temperatura definidas y medir el tiempo hasta dispersión completa<br>3) Filtrar o tamizar el residuo y pesarlo<br>4) Evaluar visualmente grumos, sedimento y uniformidad de la dispersión<br>5) Anexar el registro y el residuo"
+      "html": "<strong>Procedimiento:</strong><br>1) Pesar la cantidad de granulado equivalente a una dosis y añadirla al volumen de agua especificado.<br>2) Agitar a la velocidad y temperatura definidas y medir el tiempo hasta dispersión completa.<br>3) Filtrar o tamizar el residuo y pesarlo.<br>4) Evaluar visualmente grumos, sedimento y uniformidad de la dispersión.<br>5) Anexar el registro y el residuo."
      },
      {
       "et": "Plan estadístico",
@@ -2136,7 +2136,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de tiempo y condiciones<br>- Peso del residuo y observación visual<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de tiempo y condiciones.<br>- Peso del residuo y observación visual.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2165,7 +2165,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a la humedad del área y determinar densidad aparente y compactada<br>2) Medir el ángulo de reposo con embudo y altura fijos, por triplicado<br>3) Calcular el índice de Carr y el índice de Hausner<br>4) Evaluar la tendencia a la cohesión y la segregación visual<br>5) Anexar la tabla de resultados y la verificación de calibración"
+      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a la humedad del área y determinar densidad aparente y compactada.<br>2) Medir el ángulo de reposo con embudo y altura fijos, por triplicado.<br>3) Calcular el índice de Carr y el índice de Hausner.<br>4) Evaluar la tendencia a la cohesión y la segregación visual.<br>5) Anexar la tabla de resultados y la verificación de calibración."
      },
      {
       "et": "Plan estadístico",
@@ -2177,7 +2177,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Tabla de fluidez por determinación<br>- Densidad aparente y compactada<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Tabla de fluidez por determinación.<br>- Densidad aparente y compactada.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2206,7 +2206,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Cuartear la muestra y secarla según el método<br>2) Analizar por tamizado en cascada o difracción láser<br>3) Calcular D10, D50, D90 y el porcentaje de finos<br>4) Comparar contra el intervalo aprobado y evaluar el riesgo de segregación<br>5) Anexar la curva de distribución y la data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Cuartear la muestra y secarla según el método.<br>2) Analizar por tamizado en cascada o difracción láser.<br>3) Calcular D10, D50, D90 y el porcentaje de finos.<br>4) Comparar contra el intervalo aprobado y evaluar el riesgo de segregación.<br>5) Anexar la curva de distribución y la data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2218,7 +2218,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Curva de distribución por tamiz<br>- D10/D50/D90 y porcentaje de finos<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Curva de distribución por tamiz.<br>- D10/D50/D90 y porcentaje de finos.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2247,7 +2247,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Pesar la cantidad de polvo equivalente a una dosis y añadirla al volumen de agua especificado<br>2) Agitar a la velocidad y temperatura definidas y medir el tiempo hasta dispersión completa<br>3) Filtrar o tamizar el residuo y pesarlo<br>4) Evaluar visualmente grumos, sedimento y uniformidad de la dispersión<br>5) Anexar el registro y el residuo"
+      "html": "<strong>Procedimiento:</strong><br>1) Pesar la cantidad de polvo equivalente a una dosis y añadirla al volumen de agua especificado.<br>2) Agitar a la velocidad y temperatura definidas y medir el tiempo hasta dispersión completa.<br>3) Filtrar o tamizar el residuo y pesarlo.<br>4) Evaluar visualmente grumos, sedimento y uniformidad de la dispersión.<br>5) Anexar el registro y el residuo."
      },
      {
       "et": "Plan estadístico",
@@ -2259,7 +2259,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de tiempo y condiciones<br>- Peso del residuo y observación visual<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de tiempo y condiciones.<br>- Peso del residuo y observación visual.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2288,7 +2288,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Añadir el volumen de agua especificado a la cantidad de polvo de una dosis<br>2) Agitar o invertir según las instrucciones del producto y medir el tiempo hasta reconstitución completa<br>3) Evaluar grumos, espuma, sedimento y uniformidad de la suspensión<br>4) Dejar reposar el tiempo definido y verificar la redispersión<br>5) Anexar el registro y las observaciones"
+      "html": "<strong>Procedimiento:</strong><br>1) Añadir el volumen de agua especificado a la cantidad de polvo de una dosis.<br>2) Agitar o invertir según las instrucciones del producto y medir el tiempo hasta reconstitución completa.<br>3) Evaluar grumos, espuma, sedimento y uniformidad de la suspensión.<br>4) Dejar reposar el tiempo definido y verificar la redispersión.<br>5) Anexar el registro y las observaciones."
      },
      {
       "et": "Plan estadístico",
@@ -2300,7 +2300,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de tiempo y volumen<br>- Observación de grumos, espuma y sedimento<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de tiempo y volumen.<br>- Observación de grumos, espuma y sedimento.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2330,7 +2330,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Definir tres ubicaciones de muestreo: superior, media e inferior del tanque, con tres réplicas por ubicación<br>2) Muestrear al final de la mezcla, antes de descargar, con dispositivo que no segregue la masa<br>3) Analizar cada réplica por HPLC o UV-Vis con método validado y expresar el resultado como porcentaje del objetivo<br>4) Calcular media, DE, RSD y la media por ubicación; evaluar el efecto de ubicación con ANOVA o modelo mixto<br>5) Anexar el plan, los resultados por ubicación y la data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Definir tres ubicaciones de muestreo: superior, media e inferior del tanque, con tres réplicas por ubicación.<br>2) Muestrear al final de la mezcla, antes de descargar, con dispositivo que no segregue la masa.<br>3) Analizar cada réplica por HPLC o UV-Vis con método validado y expresar el resultado como porcentaje del objetivo.<br>4) Calcular media, DE, RSD y la media por ubicación; evaluar el efecto de ubicación con ANOVA o modelo mixto.<br>5) Anexar el plan, los resultados por ubicación y la data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2342,7 +2342,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Plan de muestreo con ubicaciones y réplicas<br>- Resultados por ubicación y análisis estadístico<br>- Data cruda y evaluación del efecto de ubicación"
+      "html": "<strong>Documentos entregables:</strong><br>- Plan de muestreo con ubicaciones y réplicas.<br>- Resultados por ubicación y análisis estadístico.<br>- Data cruda y evaluación del efecto de ubicación."
      },
      {
       "et": "Nota",
@@ -2371,7 +2371,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a 25 ± 0,5 °C en baño termostático<br>2) Medir la viscosidad con husillo y velocidad definidos en el método validado, registrando el torque<br>3) Repetir la medición en tres alícuotas independientes del lote<br>4) Calcular media, DE y RSD; comparar contra el valor de diseño<br>5) Anexar curvas de barrido, condiciones y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a 25 ± 0,5 °C en baño termostático.<br>2) Medir la viscosidad con husillo y velocidad definidos en el método validado, registrando el torque.<br>3) Repetir la medición en tres alícuotas independientes del lote.<br>4) Calcular media, DE y RSD; comparar contra el valor de diseño.<br>5) Anexar curvas de barrido, condiciones y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2383,7 +2383,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Curvas de barrido y condiciones de medición<br>- Viscosidad por alícuota y cálculo de RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Curvas de barrido y condiciones de medición.<br>- Viscosidad por alícuota y cálculo de RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2412,7 +2412,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Calibrar el pH-metro con patrones de pH 4,00, 7,00 y 10,00<br>2) Preparar la muestra según la monografía (dispersión o medición directa)<br>3) Medir el pH a 25 ± 0,5 °C en tres alícuotas independientes<br>4) Calcular media, DE y RSD<br>5) Anexar calibración, lecturas y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Calibrar el pH-metro con patrones de pH 4,00, 7,00 y 10,00.<br>2) Preparar la muestra según la monografía (dispersión o medición directa).<br>3) Medir el pH a 25 ± 0,5 °C en tres alícuotas independientes.<br>4) Calcular media, DE y RSD.<br>5) Anexar calibración, lecturas y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2424,7 +2424,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Calibración del pH-metro y lecturas<br>- Cálculo de media y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Calibración del pH-metro y lecturas.<br>- Cálculo de media y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2453,7 +2453,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar muestras de la superficie y del fondo del lote de validación<br>2) Preparar la muestra sin alterar la fase dispersa, según el método validado<br>3) Medir D10, D50 y D90 por microscopía con análisis de imagen o difracción láser<br>4) Calcular media, DE y RSD de D90 en tres preparaciones independientes<br>5) Anexar imágenes, histogramas y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar muestras de la superficie y del fondo del lote de validación.<br>2) Preparar la muestra sin alterar la fase dispersa, según el método validado.<br>3) Medir D10, D50 y D90 por microscopía con análisis de imagen o difracción láser.<br>4) Calcular media, DE y RSD de D90 en tres preparaciones independientes.<br>5) Anexar imágenes, histogramas y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2465,7 +2465,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Imágenes y histogramas de tamaño<br>- D10, D50 y D90 por preparación<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Imágenes y histogramas de tamaño.<br>- D10, D50 y D90 por preparación.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2494,7 +2494,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar la muestra del lote de validación y mantenerla en recipiente cerrado<br>2) Pesar la muestra y determinar la pérdida por secado o el agua por Karl Fischer, según la monografía<br>3) Calcular el porcentaje sobre la muestra tal cual<br>4) Repetir en tres determinaciones independientes y calcular media y RSD<br>5) Anexar pesadas, temperatura de secado y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar la muestra del lote de validación y mantenerla en recipiente cerrado.<br>2) Pesar la muestra y determinar la pérdida por secado o el agua por Karl Fischer, según la monografía.<br>3) Calcular el porcentaje sobre la muestra tal cual.<br>4) Repetir en tres determinaciones independientes y calcular media y RSD.<br>5) Anexar pesadas, temperatura de secado y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2506,7 +2506,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Pesadas y temperatura de secado<br>- Cálculo de porcentaje y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Pesadas y temperatura de secado.<br>- Cálculo de porcentaje y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2535,7 +2535,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 envases al azar del lote de validación<br>2) Pesar cada envase lleno, vaciarlo y pesar el envase vacío<br>3) Calcular el peso neto individual y el promedio<br>4) Comparar contra la cantidad etiquetada y calcular RSD<br>5) Anexar pesadas, tara y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 envases al azar del lote de validación.<br>2) Pesar cada envase lleno, vaciarlo y pesar el envase vacío.<br>3) Calcular el peso neto individual y el promedio.<br>4) Comparar contra la cantidad etiquetada y calcular RSD.<br>5) Anexar pesadas, tara y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2547,7 +2547,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Pesadas individuales y tara<br>- Cálculo de media, intervalo y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Pesadas individuales y tara.<br>- Cálculo de media, intervalo y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2576,7 +2576,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a 25 ± 0,5 °C durante 2 h<br>2) Colocar una cantidad definida sobre la placa del texturómetro y aplicar la carga de 1 kg durante 30 s<br>3) Medir el diámetro de extensión en dos ejes perpendiculares<br>4) Repetir en tres alícuotas independientes del lote<br>5) Anexar condiciones, diámetros y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a 25 ± 0,5 °C durante 2 h.<br>2) Colocar una cantidad definida sobre la placa del texturómetro y aplicar la carga de 1 kg durante 30 s.<br>3) Medir el diámetro de extensión en dos ejes perpendiculares.<br>4) Repetir en tres alícuotas independientes del lote.<br>5) Anexar condiciones, diámetros y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2588,7 +2588,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de carga y tiempo<br>- Diámetros por alícuota y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de carga y tiempo.<br>- Diámetros por alícuota y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2617,7 +2617,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Colocar una alícuota de crema en tubo graduado y centrifugar a 3000 rpm durante 30 min a 25 °C<br>2) Medir el volumen de fase separada (aceite o agua) en la superficie o el fondo<br>3) Repetir en tres alícuotas independientes del lote<br>4) Calcular el porcentaje de fase separada sobre el volumen inicial<br>5) Anexar condiciones, lecturas y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Colocar una alícuota de crema en tubo graduado y centrifugar a 3000 rpm durante 30 min a 25 °C.<br>2) Medir el volumen de fase separada (aceite o agua) en la superficie o el fondo.<br>3) Repetir en tres alícuotas independientes del lote.<br>4) Calcular el porcentaje de fase separada sobre el volumen inicial.<br>5) Anexar condiciones, lecturas y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2629,7 +2629,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de centrifugación<br>- Volumen y porcentaje de fase separada<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de centrifugación.<br>- Volumen y porcentaje de fase separada.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2658,7 +2658,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Someter tres alícuotas a tres ciclos de −5 °C durante 24 h y 40 °C durante 24 h<br>2) Al final de cada ciclo, acondicionar a 25 °C y evaluar aspecto, pH y viscosidad<br>3) Comparar los resultados con el valor inicial del lote<br>4) Registrar cualquier separación, cristalización o cambio de color<br>5) Anexar curvas, mediciones y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Someter tres alícuotas a tres ciclos de −5 °C durante 24 h y 40 °C durante 24 h.<br>2) Al final de cada ciclo, acondicionar a 25 °C y evaluar aspecto, pH y viscosidad.<br>3) Comparar los resultados con el valor inicial del lote.<br>4) Registrar cualquier separación, cristalización o cambio de color.<br>5) Anexar curvas, mediciones y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2670,7 +2670,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Registro de temperatura y duración de cada ciclo<br>- Aspecto, pH y viscosidad por ciclo<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Registro de temperatura y duración de cada ciclo.<br>- Aspecto, pH y viscosidad por ciclo.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2699,7 +2699,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Llenar el vaso del aparato con la pomada acondicionada, evitando burbujas<br>2) Calentar a velocidad controlada y registrar la temperatura de la primera gota<br>3) Repetir en tres determinaciones independientes del lote<br>4) Calcular media, DE y RSD<br>5) Anexar curva de calentamiento, lecturas y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Llenar el vaso del aparato con la pomada acondicionada, evitando burbujas.<br>2) Calentar a velocidad controlada y registrar la temperatura de la primera gota.<br>3) Repetir en tres determinaciones independientes del lote.<br>4) Calcular media, DE y RSD.<br>5) Anexar curva de calentamiento, lecturas y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2711,7 +2711,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Curva de calentamiento y lecturas<br>- Cálculo de media y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Curva de calentamiento y lecturas.<br>- Cálculo de media y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2740,7 +2740,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a 25 ± 0,5 °C durante 2 h<br>2) Enrasar la superficie del recipiente y dejar caer el cono durante 5 s<br>3) Leer la penetración en unidades de 0,1 mm<br>4) Repetir en tres puntos independientes de la misma muestra<br>5) Anexar condiciones, lecturas y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a 25 ± 0,5 °C durante 2 h.<br>2) Enrasar la superficie del recipiente y dejar caer el cono durante 5 s.<br>3) Leer la penetración en unidades de 0,1 mm.<br>4) Repetir en tres puntos independientes de la misma muestra.<br>5) Anexar condiciones, lecturas y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2752,7 +2752,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de ensayo y lecturas<br>- Cálculo de media y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de ensayo y lecturas.<br>- Cálculo de media y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2781,7 +2781,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 unidades al azar del lote de validación<br>2) Extraer la cantidad de muestra definida en la monografía y analizar el principio activo por HPLC<br>3) Calcular el contenido individual como porcentaje de la cantidad etiquetada<br>4) Calcular el valor de aceptación (AV) según USP &lt;905&gt;<br>5) Anexar pesadas, cromatogramas y cálculo del AV"
+      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 unidades al azar del lote de validación.<br>2) Extraer la cantidad de muestra definida en la monografía y analizar el principio activo por HPLC.<br>3) Calcular el contenido individual como porcentaje de la cantidad etiquetada.<br>4) Calcular el valor de aceptación (AV) según USP &lt;905&gt;.<br>5) Anexar pesadas, cromatogramas y cálculo del AV."
      },
      {
       "et": "Plan estadístico",
@@ -2793,7 +2793,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Contenido individual y cálculo del AV<br>- Cromatogramas y pesadas<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Contenido individual y cálculo del AV.<br>- Cromatogramas y pesadas.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2822,7 +2822,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a 25 ± 0,5 °C durante 2 h<br>2) Penetrar la muestra con sonda cilíndrica a velocidad y profundidad definidas<br>3) Registrar la fuerza máxima (g) y la energía de penetración<br>4) Repetir en tres alícuotas independientes del lote<br>5) Anexar curvas fuerza–distancia y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a 25 ± 0,5 °C durante 2 h.<br>2) Penetrar la muestra con sonda cilíndrica a velocidad y profundidad definidas.<br>3) Registrar la fuerza máxima (g) y la energía de penetración.<br>4) Repetir en tres alícuotas independientes del lote.<br>5) Anexar curvas fuerza–distancia y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2834,7 +2834,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Curvas fuerza–distancia<br>- Fuerza por alícuota y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Curvas fuerza–distancia.<br>- Fuerza por alícuota y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2863,7 +2863,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Pesar una alícuota de gel en tubo graduado y centrifugar a 3000 rpm durante 30 min a 25 °C<br>2) Separar y pesar el líquido liberado<br>3) Calcular el porcentaje de líquido liberado sobre la masa inicial<br>4) Repetir en tres alícuotas independientes del lote<br>5) Anexar pesadas, condiciones y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Pesar una alícuota de gel en tubo graduado y centrifugar a 3000 rpm durante 30 min a 25 °C.<br>2) Separar y pesar el líquido liberado.<br>3) Calcular el porcentaje de líquido liberado sobre la masa inicial.<br>4) Repetir en tres alícuotas independientes del lote.<br>5) Anexar pesadas, condiciones y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2875,7 +2875,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de centrifugación y pesadas<br>- Porcentaje de líquido liberado<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de centrifugación y pesadas.<br>- Porcentaje de líquido liberado.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2904,7 +2904,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 unidades al azar del lote de validación<br>2) Extraer la cantidad de muestra definida en la monografía y analizar el principio activo por HPLC<br>3) Calcular el contenido individual como porcentaje de la cantidad etiquetada<br>4) Calcular el valor de aceptación (AV) según USP &lt;905&gt;<br>5) Anexar pesadas, cromatogramas y cálculo del AV"
+      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 unidades al azar del lote de validación.<br>2) Extraer la cantidad de muestra definida en la monografía y analizar el principio activo por HPLC.<br>3) Calcular el contenido individual como porcentaje de la cantidad etiquetada.<br>4) Calcular el valor de aceptación (AV) según USP &lt;905&gt;.<br>5) Anexar pesadas, cromatogramas y cálculo del AV."
      },
      {
       "et": "Plan estadístico",
@@ -2916,7 +2916,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Contenido individual y cálculo del AV<br>- Cromatogramas y pesadas<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Contenido individual y cálculo del AV.<br>- Cromatogramas y pesadas.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -2945,7 +2945,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Definir tres ubicaciones de muestreo: superior, media e inferior del tanque, con tres réplicas por ubicación<br>2) Muestrear al final de la preparación, antes del llenado, con dispositivo que no altere la muestra<br>3) Analizar cada réplica por HPLC o UV-Vis con método validado<br>4) Calcular media, DE y RSD por ubicación y global<br>5) Anexar el plan, los resultados y la data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Definir tres ubicaciones de muestreo: superior, media e inferior del tanque, con tres réplicas por ubicación.<br>2) Muestrear al final de la preparación, antes del llenado, con dispositivo que no altere la muestra.<br>3) Analizar cada réplica por HPLC o UV-Vis con método validado.<br>4) Calcular media, DE y RSD por ubicación y global.<br>5) Anexar el plan, los resultados y la data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2957,7 +2957,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Plan de muestreo con ubicaciones y réplicas<br>- Resultados por ubicación y análisis estadístico<br>- Data cruda y evaluación del efecto de ubicación"
+      "html": "<strong>Documentos entregables:</strong><br>- Plan de muestreo con ubicaciones y réplicas.<br>- Resultados por ubicación y análisis estadístico.<br>- Data cruda y evaluación del efecto de ubicación."
      },
      {
       "et": "Nota",
@@ -2986,7 +2986,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Calibrar el pH-metro con patrones de pH 4,00, 7,00 y 10,00<br>2) Acondicionar la muestra a 25 ± 0,5 °C<br>3) Medir el pH en tres alícuotas independientes<br>4) Calcular media, DE y RSD<br>5) Anexar calibración, lecturas y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Calibrar el pH-metro con patrones de pH 4,00, 7,00 y 10,00.<br>2) Acondicionar la muestra a 25 ± 0,5 °C.<br>3) Medir el pH en tres alícuotas independientes.<br>4) Calcular media, DE y RSD.<br>5) Anexar calibración, lecturas y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -2998,7 +2998,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Calibración del pH-metro y lecturas<br>- Cálculo de media y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Calibración del pH-metro y lecturas.<br>- Cálculo de media y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3027,7 +3027,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a 25 ± 0,5 °C<br>2) Medir la densidad con densímetro digital o picnómetro calibrado<br>3) Repetir en tres alícuotas independientes del lote<br>4) Calcular media, DE y RSD<br>5) Anexar calibración, lecturas y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Acondicionar la muestra a 25 ± 0,5 °C.<br>2) Medir la densidad con densímetro digital o picnómetro calibrado.<br>3) Repetir en tres alícuotas independientes del lote.<br>4) Calcular media, DE y RSD.<br>5) Anexar calibración, lecturas y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3039,7 +3039,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Calibración del densímetro y lecturas<br>- Cálculo de media y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Calibración del densímetro y lecturas.<br>- Cálculo de media y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3068,7 +3068,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 envases al azar del lote de validación<br>2) Determinar el volumen entregable según USP &lt;698&gt; (peso o volumetría)<br>3) Calcular el volumen individual y el promedio<br>4) Comparar contra el volumen etiquetado y calcular RSD<br>5) Anexar pesadas, temperaturas y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 envases al azar del lote de validación.<br>2) Determinar el volumen entregable según USP &lt;698&gt; (peso o volumetría).<br>3) Calcular el volumen individual y el promedio.<br>4) Comparar contra el volumen etiquetado y calcular RSD.<br>5) Anexar pesadas, temperaturas y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3080,7 +3080,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Pesadas o lecturas volumétricas por envase<br>- Cálculo de media y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Pesadas o lecturas volumétricas por envase.<br>- Cálculo de media y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3109,7 +3109,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Inspeccionar visualmente tres alícuotas contra un fondo negro y blanco<br>2) Medir la turbidez con turbidímetro calibrado<br>3) Registrar color, olor y presencia de partículas<br>4) Comparar contra el patrón de referencia del producto<br>5) Anexar lecturas, imágenes y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Inspeccionar visualmente tres alícuotas contra un fondo negro y blanco.<br>2) Medir la turbidez con turbidímetro calibrado.<br>3) Registrar color, olor y presencia de partículas.<br>4) Comparar contra el patrón de referencia del producto.<br>5) Anexar lecturas, imágenes y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3121,7 +3121,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Lecturas de turbidez e inspección visual<br>- Comparación contra el patrón<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Lecturas de turbidez e inspección visual.<br>- Comparación contra el patrón.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3150,7 +3150,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar tres alícuotas independientes del lote homogeneizado<br>2) Diluir según el método validado y analizar por HPLC<br>3) Calcular el contenido como porcentaje de la cantidad etiquetada<br>4) Calcular media, DE y RSD<br>5) Anexar cromatogramas, diluciones y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar tres alícuotas independientes del lote homogeneizado.<br>2) Diluir según el método validado y analizar por HPLC.<br>3) Calcular el contenido como porcentaje de la cantidad etiquetada.<br>4) Calcular media, DE y RSD.<br>5) Anexar cromatogramas, diluciones y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3162,7 +3162,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Cromatogramas y diluciones<br>- Cálculo de contenido y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Cromatogramas y diluciones.<br>- Cálculo de contenido y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3191,7 +3191,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Filtrar un volumen definido de solución por membrana previamente pesada<br>2) Secar la membrana y pesar el residuo<br>3) Inspeccionar la membrana al microscopio y registrar partículas<br>4) Repetir en tres alícuotas independientes del lote<br>5) Anexar pesadas, imágenes y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Filtrar un volumen definido de solución por membrana previamente pesada.<br>2) Secar la membrana y pesar el residuo.<br>3) Inspeccionar la membrana al microscopio y registrar partículas.<br>4) Repetir en tres alícuotas independientes del lote.<br>5) Anexar pesadas, imágenes y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3203,7 +3203,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Pesadas de membrana y residuo<br>- Imágenes microscópicas<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Pesadas de membrana y residuo.<br>- Imágenes microscópicas.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3232,7 +3232,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 envases llenos y cerrados del lote de validación<br>2) Someterlos a vacío y sumergirlos en solución colorante según USP &lt;671&gt;<br>3) Registrar el ingreso de colorante y la pérdida de contenido<br>4) Repetir el ensayo en los envases sin defecto visible<br>5) Anexar condiciones, imágenes y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 envases llenos y cerrados del lote de validación.<br>2) Someterlos a vacío y sumergirlos en solución colorante según USP &lt;671&gt;.<br>3) Registrar el ingreso de colorante y la pérdida de contenido.<br>4) Repetir el ensayo en los envases sin defecto visible.<br>5) Anexar condiciones, imágenes y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3244,7 +3244,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de vacío y tiempo<br>- Registro de ingreso de colorante por envase<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de vacío y tiempo.<br>- Registro de ingreso de colorante por envase.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3273,7 +3273,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 envases al azar del lote de validación<br>2) Medir el volumen entregable y analizar el contenido por HPLC<br>3) Calcular el contenido por envase como porcentaje de la cantidad etiquetada<br>4) Calcular media, DE y RSD<br>5) Anexar cromatogramas, volúmenes y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Seleccionar 10 envases al azar del lote de validación.<br>2) Medir el volumen entregable y analizar el contenido por HPLC.<br>3) Calcular el contenido por envase como porcentaje de la cantidad etiquetada.<br>4) Calcular media, DE y RSD.<br>5) Anexar cromatogramas, volúmenes y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3285,7 +3285,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Contenido por envase y volumen<br>- Cálculo de media y RSD<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Contenido por envase y volumen.<br>- Cálculo de media y RSD.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3314,7 +3314,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Dejar reposar tres envases durante 24 h a 25 °C<br>2) Agitar por inversión a velocidad y ritmo definidos hasta redispersión completa<br>3) Registrar el número de inversiones necesarias y el aspecto final<br>4) Verificar la ausencia de sedimento adherido y de grumos<br>5) Anexar registro de inversiones e imágenes"
+      "html": "<strong>Procedimiento:</strong><br>1) Dejar reposar tres envases durante 24 h a 25 °C.<br>2) Agitar por inversión a velocidad y ritmo definidos hasta redispersión completa.<br>3) Registrar el número de inversiones necesarias y el aspecto final.<br>4) Verificar la ausencia de sedimento adherido y de grumos.<br>5) Anexar registro de inversiones e imágenes."
      },
      {
       "et": "Plan estadístico",
@@ -3326,7 +3326,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de reposo y agitación<br>- Número de inversiones por envase<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de reposo y agitación.<br>- Número de inversiones por envase.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3355,7 +3355,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Colocar la suspensión homogeneizada en tres probetas graduadas<br>2) Dejar reposar 24 h a 25 °C y registrar el volumen de sedimento<br>3) Calcular la relación de sedimentación (volumen de sedimento / volumen inicial)<br>4) Registrar la facilidad de redispersión al final del ensayo<br>5) Anexar lecturas, imágenes y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Colocar la suspensión homogeneizada en tres probetas graduadas.<br>2) Dejar reposar 24 h a 25 °C y registrar el volumen de sedimento.<br>3) Calcular la relación de sedimentación (volumen de sedimento / volumen inicial).<br>4) Registrar la facilidad de redispersión al final del ensayo.<br>5) Anexar lecturas, imágenes y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3367,7 +3367,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Lecturas de volumen y tiempo<br>- Cálculo de la relación de sedimentación<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Lecturas de volumen y tiempo.<br>- Cálculo de la relación de sedimentación.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3396,7 +3396,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Redispersar la muestra según el método validado<br>2) Medir D10, D50 y D90 por difracción láser o microscopía<br>3) Repetir en tres preparaciones independientes del lote<br>4) Calcular media, DE y RSD de D90<br>5) Anexar histogramas, imágenes y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Redispersar la muestra según el método validado.<br>2) Medir D10, D50 y D90 por difracción láser o microscopía.<br>3) Repetir en tres preparaciones independientes del lote.<br>4) Calcular media, DE y RSD de D90.<br>5) Anexar histogramas, imágenes y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3408,7 +3408,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Histogramas e imágenes<br>- D10, D50 y D90 por preparación<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Histogramas e imágenes.<br>- D10, D50 y D90 por preparación.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3437,7 +3437,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Colocar la emulsión homogeneizada en tres probetas graduadas<br>2) Dejar reposar 24 h a 25 °C<br>3) Medir el volumen de fase separada en la superficie o el fondo<br>4) Calcular el porcentaje sobre el volumen inicial<br>5) Anexar lecturas, imágenes y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Colocar la emulsión homogeneizada en tres probetas graduadas.<br>2) Dejar reposar 24 h a 25 °C.<br>3) Medir el volumen de fase separada en la superficie o el fondo.<br>4) Calcular el porcentaje sobre el volumen inicial.<br>5) Anexar lecturas, imágenes y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3449,7 +3449,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de reposo y lecturas<br>- Porcentaje de fase separada<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de reposo y lecturas.<br>- Porcentaje de fase separada.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3478,7 +3478,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Tomar tres alícuotas independientes del lote homogeneizado<br>2) Medir D10, D50 y D90 por difracción láser o microscopía con análisis de imagen<br>3) Calcular media, DE y RSD de D90<br>4) Comparar contra el intervalo del desarrollo<br>5) Anexar histogramas, imágenes y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Tomar tres alícuotas independientes del lote homogeneizado.<br>2) Medir D10, D50 y D90 por difracción láser o microscopía con análisis de imagen.<br>3) Calcular media, DE y RSD de D90.<br>4) Comparar contra el intervalo del desarrollo.<br>5) Anexar histogramas, imágenes y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3490,7 +3490,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Histogramas e imágenes<br>- D10, D50 y D90 por alícuota<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Histogramas e imágenes.<br>- D10, D50 y D90 por alícuota.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",
@@ -3519,7 +3519,7 @@ var BancoProcesos = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>1) Colocar una alícuota de emulsión en tubo graduado y centrifugar a 3000 rpm durante 30 min a 25 °C<br>2) Medir el volumen de fase separada en la superficie o el fondo<br>3) Calcular el porcentaje sobre el volumen inicial<br>4) Repetir en tres alícuotas independientes del lote<br>5) Anexar condiciones, lecturas y data cruda"
+      "html": "<strong>Procedimiento:</strong><br>1) Colocar una alícuota de emulsión en tubo graduado y centrifugar a 3000 rpm durante 30 min a 25 °C.<br>2) Medir el volumen de fase separada en la superficie o el fondo.<br>3) Calcular el porcentaje sobre el volumen inicial.<br>4) Repetir en tres alícuotas independientes del lote.<br>5) Anexar condiciones, lecturas y data cruda."
      },
      {
       "et": "Plan estadístico",
@@ -3531,7 +3531,7 @@ var BancoProcesos = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de centrifugación<br>- Volumen y porcentaje de fase separada<br>- Data cruda y reporte estadístico"
+      "html": "<strong>Documentos entregables:</strong><br>- Condiciones de centrifugación.<br>- Volumen y porcentaje de fase separada.<br>- Data cruda y reporte estadístico."
      },
      {
       "et": "Nota",

@@ -53,7 +53,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar URS del<span class=\"equipo\">almacén</span> (capacidad, rangos, tipos de producto):<br>\n     a) Rango de diseño: <span class=\"rango\">15–25 °C / HR &lt; 65 %</span><br>\n     b) Pronóstico de ocupación máxima y rotación<br>\n  2) Revisar plano contra URS, punto por punto:<br>\n     a) Zonas de aprobado / cuarentena / rechazado delimitadas y señalizadas en plano<br>\n     b) Flujos unidireccionales de material y personal, sin cruces limpio/sucio<br>\n     c) Esclusas, vestidores y salidas de emergencia<br>\n  3) Verificar capacidad: volumen útil ≥ 120% del pronóstico de ocupación máxima<br>\n  4) Revisar ubicación de sensores T/H en plano (cobertura de esquinas, centro, puerta, zonas altas/bajas)<br>\n  5) Registrar cada desviación diseño-vs-URS con justificación técnica y aprobación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar URS del<span class=\"equipo\">almacén</span> (capacidad, rangos, tipos de producto):<br>\n     a) Rango de diseño: <span class=\"rango\">15–25 °C / HR &lt; 65 %</span>.<br>\n     b) Pronóstico de ocupación máxima y rotación.<br>\n  2) Revisar plano contra URS, punto por punto:<br>\n     a) Zonas de aprobado / cuarentena / rechazado delimitadas y señalizadas en plano.<br>\n     b) Flujos unidireccionales de material y personal, sin cruces limpio/sucio.<br>\n     c) Esclusas, vestidores y salidas de emergencia.<br>\n  3) Verificar capacidad: volumen útil ≥ 120% del pronóstico de ocupación máxima.<br>\n  4) Revisar ubicación de sensores T/H en plano (cobertura de esquinas, centro, puerta, zonas altas/bajas).<br>\n  5) Registrar cada desviación diseño-vs-URS con justificación técnica y aprobación."
      },
      {
       "et": "Criterio de aceptación",
@@ -61,7 +61,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de trazabilidad URS → diseño<br>\n  - Plano revisado y firmado<br>\n  - Lista de desviaciones con justificación y aprobación (Si aplica)<br>\n  - Acta de aprobación del DQ"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de trazabilidad URS → diseño.<br>\n  - Plano revisado y firmado.<br>\n  - Lista de desviaciones con justificación y aprobación (Si aplica).<br>\n  - Acta de aprobación del DQ."
      },
      {
       "et": "Nota",
@@ -87,7 +87,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"DQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución<br>\n  2) Adjuntar a cada fila sus documentos entregables (referencia al legajo, no copias duplicadas)<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre<br>\n  4) Firmar el acta de cierre DQ (responsable de validación + jefe de almacén + calidad)"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"DQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución.<br>\n  2) Adjuntar a cada fila sus documentos entregables (referencia al legajo, no copias duplicadas).<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre.<br>\n  4) Firmar el acta de cierre DQ (responsable de validación + jefe de almacén + calidad)."
      },
      {
       "et": "Criterio de aceptación",
@@ -95,7 +95,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen DQ (tabla firmada)<br>\n  - Índice del legajo DQ con ubicación de cada entregable<br>\n  - Acta de cierre de fase DQ"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen DQ (tabla firmada).<br>\n  - Índice del legajo DQ con ubicación de cada entregable.<br>\n  - Acta de cierre de fase DQ."
      },
      {
       "et": "Nota",
@@ -343,7 +343,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recorrido con plano as-built y lista de verificación:<br>\n     a) Layout ejecutado = plano aprobado (medir y anotar diferencias)<br>\n     b) Zonas de aprobado / cuarentena / rechazado físicamente delimitadas y señalizadas<br>\n     c) Estanterías instaladas según plano (niveles, capacidad por nivel)<br>\n  2) Inventariar sensores T/H instalados:<br>\n     a) Registrar modelo, N° serie y ubicación de cada sensor<br>\n     b) Verificar certificado de calibración vigente por sensor (no vencido)<br>\n     c) Confirmar setpoints configurados: <span class=\"rango\">15–25 °C / HR &lt; 65 %</span><br>\n  3) Verificar sistema de monitoreo: registro continuo, alarmas y respaldos de datos<br>\n  4) Registrar desviaciones instalación-vs-diseño con justificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recorrido con plano as-built y lista de verificación:<br>\n     a) Layout ejecutado = plano aprobado (medir y anotar diferencias).<br>\n     b) Zonas de aprobado / cuarentena / rechazado físicamente delimitadas y señalizadas.<br>\n     c) Estanterías instaladas según plano (niveles, capacidad por nivel).<br>\n  2) Inventariar sensores T/H instalados:<br>\n     a) Registrar modelo, N° serie y ubicación de cada sensor.<br>\n     b) Verificar certificado de calibración vigente por sensor (no vencido).<br>\n     c) Confirmar setpoints configurados: <span class=\"rango\">15–25 °C / HR &lt; 65 %</span>.<br>\n  3) Verificar sistema de monitoreo: registro continuo, alarmas y respaldos de datos.<br>\n  4) Registrar desviaciones instalación-vs-diseño con justificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -351,7 +351,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de verificación IQ ejecutado<br>\n  - Inventario de sensores (modelo/serie/ubicación/certificado)<br>\n  - Copias de certificados de calibración<br>\n  - Plano as-built<br>\n  - Reporte de desviaciones (si aplica)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de verificación IQ ejecutado.<br>\n  - Inventario de sensores (modelo/serie/ubicación/certificado).<br>\n  - Copias de certificados de calibración.<br>\n  - Plano as-built.<br>\n  - Reporte de desviaciones (si aplica)."
      },
      {
       "et": "Nota",
@@ -377,7 +377,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar legajo de planos con versión y fecha de aprobación:<br>\n     a) Arquitectónicos (plantas, cortes, fachadas)<br>\n     b) Distribución de tuberías y redes (hidráulica, drenajes)<br>\n     c) HVAC (ductos, difusores, retornos, presiones)<br>\n     d) Flujo de trabajo (materiales y personal)<br>\n     e) Distribución de iluminación<br>\n  2) Cotejar cada plano contra lo instalado (recorrido as-built)<br>\n  3) Verificar que solo circulan versiones vigentes (retirar obsoletos, sellar \"SUPERSEDED\")<br>\n  4) Registrar diferencias plano-vs-realidad con justificación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar legajo de planos con versión y fecha de aprobación:<br>\n     a) Arquitectónicos (plantas, cortes, fachadas).<br>\n     b) Distribución de tuberías y redes (hidráulica, drenajes).<br>\n     c) HVAC (ductos, difusores, retornos, presiones).<br>\n     d) Flujo de trabajo (materiales y personal).<br>\n     e) Distribución de iluminación.<br>\n  2) Cotejar cada plano contra lo instalado (recorrido as-built).<br>\n  3) Verificar que solo circulan versiones vigentes (retirar obsoletos, sellar \"SUPERSEDED\").<br>\n  4) Registrar diferencias plano-vs-realidad con justificación."
      },
      {
       "et": "Criterio de aceptación",
@@ -385,7 +385,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Legajo de planos vigentes (lista maestra con versión/fecha)<br>\n  - Matriz plano-vs-instalado<br>\n  - Reporte de diferencias (si aplica)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Legajo de planos vigentes (lista maestra con versión/fecha).<br>\n  - Matriz plano-vs-instalado.<br>\n  - Reporte de diferencias (si aplica)."
      },
      {
       "et": "Nota",
@@ -411,7 +411,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar ubicación: coordenadas, plano de sitio, accesos viales (recepción/despacho)<br>\n  2) Evaluar riesgos externos en un radio definido:<br>\n     a) Zonas inundables, cauces, nivel freático<br>\n     b) Industrias vecinas (polvo, humos, vibración, plagas)<br>\n     c) Vías de alto tráfico pegadas a muros del<span class=\"equipo\">almacén</span><br>\n  3) Verificar servicios: agua, energía (principal + respaldo), drenajes, comunicaciones<br>\n  4) Verificar perímetro: cercado, control de acceso, iluminación exterior"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar ubicación: coordenadas, plano de sitio, accesos viales (recepción/despacho).<br>\n  2) Evaluar riesgos externos en un radio definido:<br>\n     a) Zonas inundables, cauces, nivel freático.<br>\n     b) Industrias vecinas (polvo, humos, vibración, plagas).<br>\n     c) Vías de alto tráfico pegadas a muros del<span class=\"equipo\">almacén</span>.<br>\n  3) Verificar servicios: agua, energía (principal + respaldo), drenajes, comunicaciones.<br>\n  4) Verificar perímetro: cercado, control de acceso, iluminación exterior."
      },
      {
       "et": "Criterio de aceptación",
@@ -419,7 +419,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de ubicación y accesos<br>\n  - Análisis de riesgos externos con mitigaciones<br>\n  - Registro fotográfico perimetral"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de ubicación y accesos.<br>\n  - Análisis de riesgos externos con mitigaciones.<br>\n  - Registro fotográfico perimetral."
      },
      {
       "et": "Nota",
@@ -445,7 +445,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Determinar orientación del<span class=\"equipo\">almacén</span> (norte/sur/este/oeste) con brújula o plano<br>\n  2) Identificar paredes con exposición solar directa (mañana/tarde) y registrar horarios pico<br>\n  3) Verificar por pared expuesta:<br>\n     a) Acabado exterior sin deterioro (grietas, desprendimientos)<br>\n     b) Aislamiento térmico según especificación de diseño<br>\n     c) Sin filtraciones ni humedad asociada<br>\n  4) Marcar estas paredes en el plano como zonas de riesgo para el mapeo"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Determinar orientación del<span class=\"equipo\">almacén</span> (norte/sur/este/oeste) con brújula o plano.<br>\n  2) Identificar paredes con exposición solar directa (mañana/tarde) y registrar horarios pico.<br>\n  3) Verificar por pared expuesta:<br>\n     a) Acabado exterior sin deterioro (grietas, desprendimientos).<br>\n     b) Aislamiento térmico según especificación de diseño.<br>\n     c) Sin filtraciones ni humedad asociada.<br>\n  4) Marcar estas paredes en el plano como zonas de riesgo para el mapeo."
      },
      {
       "et": "Criterio de aceptación",
@@ -453,7 +453,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de orientación con paredes expuestas marcadas<br>\n  - Registro fotográfico de muros (fecha/hora de exposición pico)<br>\n  - Checklist de estado de acabados"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de orientación con paredes expuestas marcadas.<br>\n  - Registro fotográfico de muros (fecha/hora de exposición pico).<br>\n  - Checklist de estado de acabados."
      },
      {
       "et": "Nota",
@@ -479,7 +479,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Techo:<br>\n     a) Impermeabilización íntegra, sin filtraciones ni manchas de humedad<br>\n     b) Altura libre según diseño; estructura sin corrosión<br>\n     c) Luminarias y ductos fijados, sin riesgo de caída<br>\n  2) Piso:<br>\n     a) Nivelado, sin grietas ni hundimientos; acabado lavable (epóxico o equivalente)<br>\n     b) Pendiente hacia drenajes donde aplique; drenajes con sello y rejilla<br>\n     c) Capacidad de carga señalizada por zona (compatible con estanterías + montacargas)<br>\n  3) Registrar no conformidades con foto y ubicación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Techo:<br>\n     a) Impermeabilización íntegra, sin filtraciones ni manchas de humedad.<br>\n     b) Altura libre según diseño; estructura sin corrosión.<br>\n     c) Luminarias y ductos fijados, sin riesgo de caída.<br>\n  2) Piso:<br>\n     a) Nivelado, sin grietas ni hundimientos; acabado lavable (epóxico o equivalente).<br>\n     b) Pendiente hacia drenajes donde aplique; drenajes con sello y rejilla.<br>\n     c) Capacidad de carga señalizada por zona (compatible con estanterías + montacargas).<br>\n  3) Registrar no conformidades con foto y ubicación."
      },
      {
       "et": "Criterio de aceptación",
@@ -487,7 +487,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist techo/piso ejecutado<br>\n  - Registro fotográfico de hallazgos<br>\n  - Reporte de no conformidades con plan de corrección (si aplica)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist techo/piso ejecutado.<br>\n  - Registro fotográfico de hallazgos.<br>\n  - Reporte de no conformidades con plan de corrección (si aplica)."
      },
      {
       "et": "Nota",
@@ -513,7 +513,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar procedimientos aplicables y verificar por cada uno:<br>\n     a) Limpieza (frecuencias, agentes, responsables, registros)<br>\n     b) Seguridad (EPP, montacargas, apilado máximo, salidas de emergencia)<br>\n     c) Flujo de materiales y personal (recepción → cuarentena → aprobado → despacho)<br>\n     d) Distribución y ubicación (slotting, FEFO/FIFO, mapeo de posiciones)<br>\n  2) Verificar para cada procedimiento: versión vigente, firmas de aprobación, fecha de próxima revisión<br>\n  3) Verificar difusión: registros de capacitación del personal asignado al<span class=\"equipo\">almacén</span><br>\n  4) Verificar que los formatos/registros que exigen existen y están disponibles"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar procedimientos aplicables y verificar por cada uno:<br>\n     a) Limpieza (frecuencias, agentes, responsables, registros).<br>\n     b) Seguridad (EPP, montacargas, apilado máximo, salidas de emergencia).<br>\n     c) Flujo de materiales y personal (recepción → cuarentena → aprobado → despacho).<br>\n     d) Distribución y ubicación (slotting, FEFO/FIFO, mapeo de posiciones).<br>\n  2) Verificar para cada procedimiento: versión vigente, firmas de aprobación, fecha de próxima revisión.<br>\n  3) Verificar difusión: registros de capacitación del personal asignado al<span class=\"equipo\">almacén</span>.<br>\n  4) Verificar que los formatos/registros que exigen existen y están disponibles."
      },
      {
       "et": "Criterio de aceptación",
@@ -521,7 +521,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Lista maestra de procedimientos del<span class=\"equipo\">almacén</span> (código/versión/vigencia)<br>\n  - Registros de capacitación<br>\n  - Reporte de brechas documentales (si aplica)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Lista maestra de procedimientos del<span class=\"equipo\">almacén</span> (código/versión/vigencia).<br>\n  - Registros de capacitación.<br>\n  - Reporte de brechas documentales (si aplica)."
      },
      {
       "et": "Nota",
@@ -547,7 +547,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir con cinta láser o cinta métrica verificada y calibrada:<br>\n     a) Largo, ancho y alto libre interior (3 lecturas por dimensión, promediar)<br>\n     b) Dimensiones de puertas, muelles y accesos (ancho × alto)<br>\n     c) Altura de estanterías y niveles útiles<br>\n  2) Calcular área (m²) y volumen interior (m³)<br>\n  3) Cotejar cada medida contra el plano aprobado y registrar desviación<br>\n  4) Marcar en plano las medidas tomadas con su N° de punto"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir con cinta láser o cinta métrica verificada y calibrada:<br>\n     a) Largo, ancho y alto libre interior (3 lecturas por dimensión, promediar).<br>\n     b) Dimensiones de puertas, muelles y accesos (ancho × alto).<br>\n     c) Altura de estanterías y niveles útiles.<br>\n  2) Calcular área (m²) y volumen interior (m³).<br>\n  3) Cotejar cada medida contra el plano aprobado y registrar desviación.<br>\n  4) Marcar en plano las medidas tomadas con su N° de punto."
      },
      {
       "et": "Criterio de aceptación",
@@ -555,7 +555,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de medidas con puntos numerados<br>\n  - Tabla medida-vs-plano con desviaciones<br>\n  - Certificado/verificación del instrumento de medición"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de medidas con puntos numerados.<br>\n  - Tabla medida-vs-plano con desviaciones.<br>\n  - Certificado/verificación del instrumento de medición."
      },
      {
       "et": "Nota",
@@ -581,7 +581,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar especificaciones de diseño y fichas técnicas de lo instalado<br>\n  2) Verificar por sistema:<br>\n     a) Materiales de muros, piso y techo (tipo, espesor, acabado sanitario)<br>\n     b) Estanterías (material, capacidad por nivel, certificado del fabricante)<br>\n     c) HVAC (caudal, filtración, N° de renovaciones/hora según diseño)<br>\n     d) Eléctrico e iluminación (potencia, N° de luminarias, respaldo)<br>\n     e) Sensores y monitoreo (modelos, rangos, exactitud declarada)<br>\n  3) Cotejar placas de identificación de equipos contra fichas técnicas<br>\n  4) Registrar cada incumplimiento como desviación con impacto evaluado"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar especificaciones de diseño y fichas técnicas de lo instalado.<br>\n  2) Verificar por sistema:<br>\n     a) Materiales de muros, piso y techo (tipo, espesor, acabado sanitario).<br>\n     b) Estanterías (material, capacidad por nivel, certificado del fabricante).<br>\n     c) HVAC (caudal, filtración, N° de renovaciones/hora según diseño).<br>\n     d) Eléctrico e iluminación (potencia, N° de luminarias, respaldo).<br>\n     e) Sensores y monitoreo (modelos, rangos, exactitud declarada).<br>\n  3) Cotejar placas de identificación de equipos contra fichas técnicas.<br>\n  4) Registrar cada incumplimiento como desviación con impacto evaluado."
      },
      {
       "et": "Criterio de aceptación",
@@ -589,7 +589,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz especificación-diseño-vs-instalado<br>\n  - Fichas técnicas y certificados de materiales/equipos<br>\n  - Registro fotográfico de placas de identificación<br>\n  - Reporte de desviaciones (si aplica)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz especificación-diseño-vs-instalado.<br>\n  - Fichas técnicas y certificados de materiales/equipos.<br>\n  - Registro fotográfico de placas de identificación.<br>\n  - Reporte de desviaciones (si aplica)."
      },
      {
       "et": "Nota",
@@ -615,7 +615,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recorrer el <span class=\"equipo\">almacén</span> con lista de verificación de seguridad:<br>\n     a) Extintores: tipo adecuado, carga vigente, ubicación señalizada y accesible<br>\n     b) Salidas de emergencia: despejadas, señalizadas y con iluminación de emergencia<br>\n     c) Ducha de emergencia y lavaojos (si aplica por productos almacenados)<br>\n     d) Botiquín de primeros auxilios dotado y vigente<br>\n     e) Señalización: rutas de evacuación, riesgos eléctricos, capacidad de estanterías<br>\n  2) Verificar plano de evacuación publicado y visible<br>\n  3) Verificar registros de inspección/recarga de extintores<br>\n  4) Registrar hallazgos con foto y ubicación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recorrer el <span class=\"equipo\">almacén</span> con lista de verificación de seguridad:<br>\n     a) Extintores: tipo adecuado, carga vigente, ubicación señalizada y accesible.<br>\n     b) Salidas de emergencia: despejadas, señalizadas y con iluminación de emergencia.<br>\n     c) Ducha de emergencia y lavaojos (si aplica por productos almacenados).<br>\n     d) Botiquín de primeros auxilios dotado y vigente.<br>\n     e) Señalización: rutas de evacuación, riesgos eléctricos, capacidad de estanterías.<br>\n  2) Verificar plano de evacuación publicado y visible.<br>\n  3) Verificar registros de inspección/recarga de extintores.<br>\n  4) Registrar hallazgos con foto y ubicación."
      },
      {
       "et": "Criterio de aceptación",
@@ -623,7 +623,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de seguridad ejecutado<br>\n  - Registro fotográfico de dispositivos y señalización<br>\n  - Certificados de recarga de extintores<br>\n  - Plano de evacuación publicado (copia)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de seguridad ejecutado.<br>\n  - Registro fotográfico de dispositivos y señalización.<br>\n  - Certificados de recarga de extintores.<br>\n  - Plano de evacuación publicado (copia)."
      },
      {
       "et": "Nota",
@@ -649,7 +649,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"IQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución<br>\n  2) Adjuntar a cada fila sus documentos entregables (referencia al legajo, no copias duplicadas)<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre<br>\n  4) Firmar el acta de cierre IQ (responsable de validación + jefe de almacén + calidad)"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"IQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución.<br>\n  2) Adjuntar a cada fila sus documentos entregables (referencia al legajo, no copias duplicadas).<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre.<br>\n  4) Firmar el acta de cierre IQ (responsable de validación + jefe de almacén + calidad)."
      },
      {
       "et": "Criterio de aceptación",
@@ -657,7 +657,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen IQ (tabla firmada)<br>\n  - Índice del legajo IQ con ubicación de cada entregable<br>\n  - Acta de cierre de fase IQ"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen IQ (tabla firmada).<br>\n  - Índice del legajo IQ con ubicación de cada entregable.<br>\n  - Acta de cierre de fase IQ."
      },
      {
       "et": "Nota",
@@ -683,7 +683,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar acta de cierre del DQ firmada (<a href=\"#art-ALM-DQ-002\" data-goto=\"ALM-DQ-002\">ALM-DQ-002</a>)<br>\n  2) Confirmar personal asignado y capacitado en los procedimientos del <span class=\"equipo\">almacén</span><br>\n  3) Confirmar instrumentos de verificación disponibles y calibrados<br>\n  4) Confirmar planos y documentos de diseño vigentes y accesibles en sitio<br>\n  5) Registrar cada prerrequisito con evidencia y responsable"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar acta de cierre del DQ firmada (<a href=\"#art-ALM-DQ-002\" data-goto=\"ALM-DQ-002\">ALM-DQ-002</a>).<br>\n  2) Confirmar personal asignado y capacitado en los procedimientos del <span class=\"equipo\">almacén</span>.<br>\n  3) Confirmar instrumentos de verificación disponibles y calibrados.<br>\n  4) Confirmar planos y documentos de diseño vigentes y accesibles en sitio.<br>\n  5) Registrar cada prerrequisito con evidencia y responsable."
      },
      {
       "et": "Criterio de aceptación",
@@ -691,7 +691,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de prerrequisitos IQ firmado<br>\n  - Acta de cierre DQ anexada<br>\n  - Registros de capacitación del personal"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de prerrequisitos IQ firmado.<br>\n  - Acta de cierre DQ anexada.<br>\n  - Registros de capacitación del personal."
      },
      {
       "et": "Nota",
@@ -717,7 +717,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar todas las desviaciones registradas en el DQ<br>\n  2) Para cada una verificar: tratamiento aplicado, CAPA asociada, evidencia de cierre y firmas<br>\n  3) Evaluar si alguna desviación abierta impacta lo que se va a instalar/verificar en IQ<br>\n  4) Escalar a calidad las que sigan abiertas y condicionen el IQ"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar todas las desviaciones registradas en el DQ.<br>\n  2) Para cada una verificar: tratamiento aplicado, CAPA asociada, evidencia de cierre y firmas.<br>\n  3) Evaluar si alguna desviación abierta impacta lo que se va a instalar/verificar en IQ.<br>\n  4) Escalar a calidad las que sigan abiertas y condicionen el IQ."
      },
      {
       "et": "Criterio de aceptación",
@@ -725,7 +725,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de desviaciones DQ con estado<br>\n  - Evidencias de cierre y CAPA<br>\n  - Concepto del coordinador sobre desviaciones abiertas"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz de desviaciones DQ con estado.<br>\n  - Evidencias de cierre y CAPA.<br>\n  - Concepto del coordinador sobre desviaciones abiertas."
      },
      {
       "et": "Nota",
@@ -751,7 +751,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar el plan de mantenimiento preventivo aplicable al <span class=\"equipo\">almacén</span> y verificar por sistema:<br>\n     a) HVAC: cambio de filtros, revisión de ductos, calibración de termostatos y presostatos<br>\n     b) Sensores y monitoreo: frecuencia de recalibración, verificación de alarmas<br>\n     c) Respaldo energético: pruebas periódicas de UPS/grupo electrógeno<br>\n     d) Infraestructura: techo, piso, sellos de puertas, luminarias<br>\n  2) Verificar por cada actividad: frecuencia, responsable, procedimiento asociado y registro donde se documenta<br>\n  3) Confirmar que el personal de mantenimiento está capacitado y que hay repuestos críticos definidos<br>\n  4) Verificar que el plan está aprobado, vigente y con próxima ejecución programada"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Recopilar el plan de mantenimiento preventivo aplicable al <span class=\"equipo\">almacén</span> y verificar por sistema:<br>\n     a) HVAC: cambio de filtros, revisión de ductos, calibración de termostatos y presostatos.<br>\n     b) Sensores y monitoreo: frecuencia de recalibración, verificación de alarmas.<br>\n     c) Respaldo energético: pruebas periódicas de UPS/grupo electrógeno.<br>\n     d) Infraestructura: techo, piso, sellos de puertas, luminarias.<br>\n  2) Verificar por cada actividad: frecuencia, responsable, procedimiento asociado y registro donde se documenta.<br>\n  3) Confirmar que el personal de mantenimiento está capacitado y que hay repuestos críticos definidos.<br>\n  4) Verificar que el plan está aprobado, vigente y con próxima ejecución programada."
      },
      {
       "et": "Criterio de aceptación",
@@ -759,7 +759,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de mantenimiento preventivo vigente (copia controlada)<br>\n  - Matriz sistema → actividad → frecuencia → responsable<br>\n  - Registros de capacitación del personal de mantenimiento"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plan de mantenimiento preventivo vigente (copia controlada).<br>\n  - Matriz sistema → actividad → frecuencia → responsable.<br>\n  - Registros de capacitación del personal de mantenimiento."
      },
      {
       "et": "Nota",
@@ -1007,7 +1007,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar todos los instrumentos que serán usados en OQ:<br>\n  2) Para cada instrumento, verificar:<br>\n     a) Existencia de certificado de calibración vigente (no vencido)<br>\n     b) Rango de medición certificado incluye rangos a medir en OQ/PQ<br>\n     c) Incertidumbre de medición ≤ 1/10 de la tolerancia a verificar<br>\n     d) Trazabilidad explícita a NIST, OIML u organismo nacional equivalente<br>\n     e) Identificación única del instrumento (número de serie o etiqueta de laboratorio)<br>\n  3) Registrar en hoja de verificación: instrumento, certificado No., fecha calibración, próxima calibración, incertidumbre<br>\n  4) Para instrumentos sin calibración vigente:<br>\n     - Enviar a laboratorio de calibración acreditado (ISO/IEC 17025)<br>\n     - Documentar requisición, laboratorio seleccionado, justificación técnica<br>\n  5) Anexar copias de certificados de calibración al protocolo OQ/PQ<br>\n  6) Crear matriz de trazabilidad: instrumento → certificado → parámetro a medir → tolerancia"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar todos los instrumentos que serán usados en OQ:<br>\n  2) Para cada instrumento, verificar:<br>\n     a) Existencia de certificado de calibración vigente (no vencido).<br>\n     b) Rango de medición certificado incluye rangos a medir en OQ/PQ.<br>\n     c) Incertidumbre de medición ≤ 1/10 de la tolerancia a verificar.<br>\n     d) Trazabilidad explícita a NIST, OIML u organismo nacional equivalente.<br>\n     e) Identificación única del instrumento (número de serie o etiqueta de laboratorio).<br>\n  3) Registrar en hoja de verificación: instrumento, certificado No., fecha calibración, próxima calibración, incertidumbre.<br>\n  4) Para instrumentos sin calibración vigente:<br>\n     - Enviar a laboratorio de calibración acreditado (ISO/IEC 17025).<br>\n     - Documentar requisición, laboratorio seleccionado, justificación técnica.<br>\n  5) Anexar copias de certificados de calibración al protocolo OQ/PQ.<br>\n  6) Crear matriz de trazabilidad: instrumento → certificado → parámetro a medir → tolerancia."
      },
      {
       "et": "Criterio de aceptación",
@@ -1015,7 +1015,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de verificación de calibración de instrumentos<br>\n  - Matriz de trazabilidad (instrumento-parámetro-tolerancia-incertidumbre)<br>\n  - Copias de certificados de calibración<br>\n  - Requisiciones de calibración (instrumentos que requirieron calibración)<br>\n  - Calendario de próximas calibraciones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de verificación de calibración de instrumentos.<br>\n  - Matriz de trazabilidad (instrumento-parámetro-tolerancia-incertidumbre).<br>\n  - Copias de certificados de calibración.<br>\n  - Requisiciones de calibración (instrumentos que requirieron calibración).<br>\n  - Calendario de próximas calibraciones."
      },
      {
       "et": "Nota",
@@ -1041,7 +1041,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir dimensiones internas del<span class=\"equipo\">almacén</span>: Largo × Ancho × Alto útil<br>\n  2) Calcular volumen: V = L × A × H (m³)<br>\n  3) Aplicar regla ISPE según volumen:<br>\n     a) V &lt; 2 m³ → mínimo 9 sensores<br>\n     b) 2 m³ ≤ V ≤ 20 m³ → mínimo 15 sensores<br>\n     c) V &gt; 20 m³ → N = 16 + (V − 20) ÷ 20 (redondear hacia arriba)<br>\n  4) Definir ubicación estratégica en plano: esquinas (arriba/abajo), centro, puerta, zonas junto a difusores y puntos fríos conocidos<br>\n  5) Asignar N° de sensor a cada punto y registrar en plano de ubicación"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir dimensiones internas del<span class=\"equipo\">almacén</span>: Largo × Ancho × Alto útil.<br>\n  2) Calcular volumen: V = L × A × H (m³).<br>\n  3) Aplicar regla ISPE según volumen:<br>\n     a) V &lt; 2 m³ → mínimo 9 sensores.<br>\n     b) 2 m³ ≤ V ≤ 20 m³ → mínimo 15 sensores.<br>\n     c) V &gt; 20 m³ → N = 16 + (V − 20) ÷ 20 (redondear hacia arriba).<br>\n  4) Definir ubicación estratégica en plano: esquinas (arriba/abajo), centro, puerta, zonas junto a difusores y puntos fríos conocidos.<br>\n  5) Asignar N° de sensor a cada punto y registrar en plano de ubicación."
      },
      {
       "et": "Criterio de aceptación",
@@ -1049,7 +1049,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Hoja de cálculo de número de sensores (firmada)<br>\n  - Plano de ubicación de sensores con numeración<br>\n  - Lista de sensores asignados por punto"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Hoja de cálculo de número de sensores (firmada).<br>\n  - Plano de ubicación de sensores con numeración.<br>\n  - Lista de sensores asignados por punto."
      },
      {
       "et": "Nota",
@@ -1076,7 +1076,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Instalar los sensores calculados en <a href=\"#art-ALM-OQ-002\" data-goto=\"ALM-OQ-002\">ALM-OQ-002</a> según plano de ubicación<br>\n  2) Estabilizar el<span class=\"equipo\">almacén</span> en su setpoint: <span class=\"rango\">15–25 °C / HR &lt; 65 %</span> (mínimo 24 h antes de iniciar)<br>\n  3) Registrar ≥ 7 días continuos, 1 lectura cada 5 min, sin abrir puertas salvo lo programado<br>\n  4) Analizar por punto:<br>\n     a) Temperatura mínima, máxima y promedio<br>\n     b) MKT (temperatura cinética media, fórmula de Haynes/Arrhenius)<br>\n     c) Normalidad de la distribución (Shapiro-Wilk)<br>\n  5) Identificar punto frío y punto caliente del<span class=\"equipo\">almacén</span><br>\n  6) Procesar los datos crudos de temperatura y humedad relativa del mapeo en vacío en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Instalar los sensores calculados en <a href=\"#art-ALM-OQ-002\" data-goto=\"ALM-OQ-002\">ALM-OQ-002</a> según plano de ubicación.<br>\n  2) Estabilizar el<span class=\"equipo\">almacén</span> en su setpoint: <span class=\"rango\">15–25 °C / HR &lt; 65 %</span> (mínimo 24 h antes de iniciar).<br>\n  3) Registrar ≥ 7 días continuos, 1 lectura cada 5 min, sin abrir puertas salvo lo programado.<br>\n  4) Analizar por punto:<br>\n     a) Temperatura mínima, máxima y promedio.<br>\n     b) MKT (temperatura cinética media, fórmula de Haynes/Arrhenius).<br>\n     c) Normalidad de la distribución (Shapiro-Wilk).<br>\n  5) Identificar punto frío y punto caliente del<span class=\"equipo\">almacén</span>.<br>\n  6) Procesar los datos crudos de temperatura y humedad relativa del mapeo en vacío en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1088,7 +1088,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros crudos de los sensores (archivo + respaldo)<br>\n  - Gráficos de tendencia por punto<br>\n  - Tabla de promedio, SD, %RSD, MKT, mín/máx y normalidad<br>\n  - Informe de mapeo en vacío con puntos frío/caliente<br>\n  - Data cruda y reporte estadístico del análisis de temperatura y humedad relativa del mapeo en vacío"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros crudos de los sensores (archivo + respaldo).<br>\n  - Gráficos de tendencia por punto.<br>\n  - Tabla de promedio, SD, %RSD, MKT, mín/máx y normalidad.<br>\n  - Informe de mapeo en vacío con puntos frío/caliente.<br>\n  - Data cruda y reporte estadístico del análisis de temperatura y humedad relativa del mapeo en vacío."
      },
      {
       "et": "Nota",
@@ -1116,7 +1116,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar luxómetro con calibración vigente (ver <a href=\"#art-ALM-OQ-001\" data-goto=\"ALM-OQ-001\">ALM-OQ-001</a>)<br>\n  2) Definir grilla de puntos: pasillos, zonas de picking, recepción/despacho y frente a estanterías (mínimo 1 punto cada 10 m²)<br>\n  3) Medir a 1 m del piso, con todas las luminarias encendidas y puertas cerradas<br>\n  4) Repetir en turno nocturno si opera 24 h (solo luz artificial)<br>\n  5) Registrar cada punto en plano con su lectura en lux<br>\n  6) Procesar los datos crudos de iluminación en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar luxómetro con calibración vigente (ver <a href=\"#art-ALM-OQ-001\" data-goto=\"ALM-OQ-001\">ALM-OQ-001</a>).<br>\n  2) Definir grilla de puntos: pasillos, zonas de picking, recepción/despacho y frente a estanterías (mínimo 1 punto cada 10 m²).<br>\n  3) Medir a 1 m del piso, con todas las luminarias encendidas y puertas cerradas.<br>\n  4) Repetir en turno nocturno si opera 24 h (solo luz artificial).<br>\n  5) Registrar cada punto en plano con su lectura en lux.<br>\n  6) Procesar los datos crudos de iluminación en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1128,7 +1128,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de puntos de medición con lecturas<br>\n  - Certificado de calibración del luxómetro<br>\n  - Informe de iluminación con puntos no conformes (si aplica) y acciones<br>\n  - Data cruda y reporte estadístico del análisis de iluminación"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de puntos de medición con lecturas.<br>\n  - Certificado de calibración del luxómetro.<br>\n  - Informe de iluminación con puntos no conformes (si aplica) y acciones.<br>\n  - Data cruda y reporte estadístico del análisis de iluminación."
      },
      {
       "et": "Nota",
@@ -1156,7 +1156,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Configurar ocupación ≥ 80% (producto real o simulado, ver <a href=\"#art-ALM-PQ-002\" data-goto=\"ALM-PQ-002\">ALM-PQ-002</a>)<br>\n  2) Estabilizar y registrar línea base 24 h en <span class=\"rango\">15–25 °C / HR &lt; 65 %</span><br>\n  3) Excursión programada: abrir puerta principal 5 min (cronometrados)<br>\n  4) Medir tiempo de recuperación al rango desde el cierre<br>\n  5) Verificar activación de alarma y registro continuo durante la excursión<br>\n  6) Procesar los datos crudos de temperatura de la excursión en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Configurar ocupación ≥ 80% (producto real o simulado, ver <a href=\"#art-ALM-PQ-002\" data-goto=\"ALM-PQ-002\">ALM-PQ-002</a>).<br>\n  2) Estabilizar y registrar línea base 24 h en <span class=\"rango\">15–25 °C / HR &lt; 65 %</span>.<br>\n  3) Excursión programada: abrir puerta principal 5 min (cronometrados).<br>\n  4) Medir tiempo de recuperación al rango desde el cierre.<br>\n  5) Verificar activación de alarma y registro continuo durante la excursión.<br>\n  6) Procesar los datos crudos de temperatura de la excursión en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1168,7 +1168,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la excursión (gráfico antes/durante/después)<br>\n  - Tiempo de recuperación calculado<br>\n  - Evidencia de alarma (pantallazo/registro del sistema)<br>\n  - Data cruda y reporte estadístico del análisis de la excursión"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de la excursión (gráfico antes/durante/después).<br>\n  - Tiempo de recuperación calculado.<br>\n  - Evidencia de alarma (pantallazo/registro del sistema).<br>\n  - Data cruda y reporte estadístico del análisis de la excursión."
      },
      {
       "et": "Nota",
@@ -1196,7 +1196,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Con carga rutinaria, simular corte de energía (desconexión programada y autorizada)<br>\n  2) Registrar deriva de T°/HR y tiempo fuera de <span class=\"rango\">15–25 °C / HR &lt; 65 %</span><br>\n  3) Verificar arranque automático de respaldo (UPS/grupo electrógeno) y tiempo de transferencia<br>\n  4) Verificar alarma inmediata por corte<br>\n  5) Restablecer energía y medir tiempo de recuperación al rango<br>\n  6) Procesar los datos crudos de temperatura y humedad relativa del corte en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Con carga rutinaria, simular corte de energía (desconexión programada y autorizada).<br>\n  2) Registrar deriva de T°/HR y tiempo fuera de <span class=\"rango\">15–25 °C / HR &lt; 65 %</span>.<br>\n  3) Verificar arranque automático de respaldo (UPS/grupo electrógeno) y tiempo de transferencia.<br>\n  4) Verificar alarma inmediata por corte.<br>\n  5) Restablecer energía y medir tiempo de recuperación al rango.<br>\n  6) Procesar los datos crudos de temperatura y humedad relativa del corte en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1208,7 +1208,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de deriva térmica durante el corte<br>\n  - Tiempos de transferencia y recuperación<br>\n  - Evidencia de alarma y de arranque del respaldo<br>\n  - Evaluación de producto expuesto (si aplica)<br>\n  - Data cruda y reporte estadístico del análisis del corte energético"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de deriva térmica durante el corte.<br>\n  - Tiempos de transferencia y recuperación.<br>\n  - Evidencia de alarma y de arranque del respaldo.<br>\n  - Evaluación de producto expuesto (si aplica).<br>\n  - Data cruda y reporte estadístico del análisis del corte energético."
      },
      {
       "et": "Nota",
@@ -1236,7 +1236,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Tomar el plano de ubicación de <a href=\"#art-ALM-OQ-002\" data-goto=\"ALM-OQ-002\">ALM-OQ-002</a> con los puntos numerados<br>\n  2) Instalar cada sensor en su punto, verificando:<br>\n     a) Esquinas superior e inferior (zonas de estratificación térmica)<br>\n     b) Centro geométrico del <span class=\"equipo\">almacén</span> a media altura<br>\n     c) Junto a puerta(s) de acceso y muelles<br>\n     d) Paredes con exposición al sol (ver <a href=\"#art-ALM-IQ-004\" data-goto=\"ALM-IQ-004\">ALM-IQ-004</a>) y junto a difusores HVAC<br>\n     e) Altura de montaje registrada por punto (baja/media/alta)<br>\n  3) Fijar sensores (no pueden moverse durante el mapeo) y fotografiar cada punto instalado<br>\n  4) Registrar N° de sensor vs. N° de punto en matriz de ubicación<br>\n  5) Verificar comunicación/registro de todos los sensores antes de iniciar (lectura de prueba)"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Tomar el plano de ubicación de <a href=\"#art-ALM-OQ-002\" data-goto=\"ALM-OQ-002\">ALM-OQ-002</a> con los puntos numerados.<br>\n  2) Instalar cada sensor en su punto, verificando:<br>\n     a) Esquinas superior e inferior (zonas de estratificación térmica).<br>\n     b) Centro geométrico del <span class=\"equipo\">almacén</span> a media altura.<br>\n     c) Junto a puerta(s) de acceso y muelles.<br>\n     d) Paredes con exposición al sol (ver <a href=\"#art-ALM-IQ-004\" data-goto=\"ALM-IQ-004\">ALM-IQ-004</a>) y junto a difusores HVAC.<br>\n     e) Altura de montaje registrada por punto (baja/media/alta).<br>\n  3) Fijar sensores (no pueden moverse durante el mapeo) y fotografiar cada punto instalado.<br>\n  4) Registrar N° de sensor vs. N° de punto en matriz de ubicación.<br>\n  5) Verificar comunicación/registro de todos los sensores antes de iniciar (lectura de prueba)."
      },
      {
       "et": "Criterio de aceptación",
@@ -1244,7 +1244,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de ubicación ejecutado (as-built de sensores)<br>\n  - Matriz punto → N° sensor → altura<br>\n  - Registro fotográfico de cada punto<br>\n  - Lectura de prueba de comunicaciones"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Plano de ubicación ejecutado (as-built de sensores).<br>\n  - Matriz punto → N° sensor → altura.<br>\n  - Registro fotográfico de cada punto.<br>\n  - Lectura de prueba de comunicaciones."
      },
      {
       "et": "Nota",
@@ -1270,7 +1270,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"OQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución<br>\n  2) Adjuntar a cada fila sus documentos entregables (referencia al legajo, no copias duplicadas)<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre<br>\n  4) Firmar el acta de cierre OQ (responsable de validación + jefe de almacén + calidad)"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"OQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución.<br>\n  2) Adjuntar a cada fila sus documentos entregables (referencia al legajo, no copias duplicadas).<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre.<br>\n  4) Firmar el acta de cierre OQ (responsable de validación + jefe de almacén + calidad)."
      },
      {
       "et": "Criterio de aceptación",
@@ -1278,7 +1278,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen OQ (tabla firmada)<br>\n  - Índice del legajo OQ con ubicación de cada entregable<br>\n  - Acta de cierre de fase OQ"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen OQ (tabla firmada).<br>\n  - Índice del legajo OQ con ubicación de cada entregable.<br>\n  - Acta de cierre de fase OQ."
      },
      {
       "et": "Nota",
@@ -1304,7 +1304,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar acta de cierre de la etapa IQ firmada<br>\n  2) Confirmar que los ensayos ALM-IQ-001 a ALM-IQ-012 tienen veredicto registrado<br>\n  3) Revisar desviaciones de la etapa IQ: cero críticas abiertas; menores con plan de cierre<br>\n  4) Confirmar recursos para el OQ (personal, instrumentos, documentos)<br>\n  5) Registrar veredicto de la compuerta con firmas"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar acta de cierre de la etapa IQ firmada.<br>\n  2) Confirmar que los ensayos ALM-IQ-001 a ALM-IQ-012 tienen veredicto registrado.<br>\n  3) Revisar desviaciones de la etapa IQ: cero críticas abiertas; menores con plan de cierre.<br>\n  4) Confirmar recursos para el OQ (personal, instrumentos, documentos).<br>\n  5) Registrar veredicto de la compuerta con firmas."
      },
      {
       "et": "Criterio de aceptación",
@@ -1312,7 +1312,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de compuerta IQ→OQ firmado<br>\n  - Acta de cierre IQ anexada<br>\n  - Matriz de desviaciones IQ con estado"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de compuerta IQ→OQ firmado.<br>\n  - Acta de cierre IQ anexada.<br>\n  - Matriz de desviaciones IQ con estado."
      },
      {
       "et": "Nota",
@@ -1565,7 +1565,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar matriz de trazabilidad de <a href=\"#art-ALM-OQ-001\" data-goto=\"ALM-OQ-001\">ALM-OQ-001</a> contra el calendario PQ:<br>\n     a) Ningún certificado puede vencer a mitad del PQ; si vence, recalibrar antes de iniciar<br>\n     b) Confirmar mismos N° de serie / etiquetas<br>\n  2) Registrar verificación en hoja de re-verificación con fecha y responsable<br>\n  3) Anexar certificados nuevos o renovados al legajo PQ"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Revisar matriz de trazabilidad de <a href=\"#art-ALM-OQ-001\" data-goto=\"ALM-OQ-001\">ALM-OQ-001</a> contra el calendario PQ:<br>\n     a) Ningún certificado puede vencer a mitad del PQ; si vence, recalibrar antes de iniciar.<br>\n     b) Confirmar mismos N° de serie / etiquetas.<br>\n  2) Registrar verificación en hoja de re-verificación con fecha y responsable.<br>\n  3) Anexar certificados nuevos o renovados al legajo PQ."
      },
      {
       "et": "Criterio de aceptación",
@@ -1573,7 +1573,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Hoja de re-verificación firmada<br>\n  - Certificados renovados (si aplica)<br>\n  - Matriz de trazabilidad actualizada"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Hoja de re-verificación firmada.<br>\n  - Certificados renovados (si aplica).<br>\n  - Matriz de trazabilidad actualizada."
      },
      {
       "et": "Nota",
@@ -1599,7 +1599,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir dimensiones internas del<span class=\"equipo\">almacén</span>: Largo × Ancho × Alto útil<br>\n  2) Calcular volumen útil total: V útil = L × A × H (excluye pasillos, oficinas y zonas no almacenables)<br>\n  3) Calcular volumen de carga con la fórmula: % Ocupación = (V ocupado ÷ V útil) × 100<br>\n     a) Carga media (PQ-003): V carga = 0.50 × V útil<br>\n     b) Carga máxima (PQ-004): V carga = 1.00 × V útil<br>\n  4) Completar con producto real o simulado hasta V carga calculado<br>\n  5) Verificar ubicación según flujo de aire y zonas críticas (ver plano <a href=\"#art-ALM-OQ-002\" data-goto=\"ALM-OQ-002\">ALM-OQ-002</a>)"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir dimensiones internas del<span class=\"equipo\">almacén</span>: Largo × Ancho × Alto útil.<br>\n  2) Calcular volumen útil total: V útil = L × A × H (excluye pasillos, oficinas y zonas no almacenables).<br>\n  3) Calcular volumen de carga con la fórmula: % Ocupación = (V ocupado ÷ V útil) × 100.<br>\n     a) Carga media (PQ-003): V carga = 0.50 × V útil.<br>\n     b) Carga máxima (PQ-004): V carga = 1.00 × V útil.<br>\n  4) Completar con producto real o simulado hasta V carga calculado.<br>\n  5) Verificar ubicación según flujo de aire y zonas críticas (ver plano <a href=\"#art-ALM-OQ-002\" data-goto=\"ALM-OQ-002\">ALM-OQ-002</a>)."
      },
      {
       "et": "Criterio de aceptación",
@@ -1607,7 +1607,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Hoja de cálculo de volumen (firmada)<br>\n  - Plano de ocupación con distribución de carga<br>\n  - Registro fotográfico de la carga"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Hoja de cálculo de volumen (firmada).<br>\n  - Plano de ocupación con distribución de carga.<br>\n  - Registro fotográfico de la carga."
      },
      {
       "et": "Nota",
@@ -1634,7 +1634,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Cargar al 50% según cálculo de <a href=\"#art-ALM-PQ-002\" data-goto=\"ALM-PQ-002\">ALM-PQ-002</a><br>\n  2) Instalar el número de sensores de <a href=\"#art-ALM-OQ-002\" data-goto=\"ALM-OQ-002\">ALM-OQ-002</a> en los mismos puntos del mapeo en vacío<br>\n  3) Registrar ≥ 7 días continuos, 1 lectura cada 5 min<br>\n  4) Ejecutar excursión programada (puerta 5 min) y medir recuperación a <span class=\"rango\">15–25 °C / HR &lt; 65 %</span><br>\n  5) Analizar: promedio, SD, %RSD, mín/máx por punto, MKT, normalidad; comparar contra mapeo en vacío (<a href=\"#art-ALM-OQ-003\" data-goto=\"ALM-OQ-003\">ALM-OQ-003</a>)<br>\n  6) Procesar los datos crudos de temperatura y humedad relativa del mapeo con carga media en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Cargar al 50% según cálculo de <a href=\"#art-ALM-PQ-002\" data-goto=\"ALM-PQ-002\">ALM-PQ-002</a>.<br>\n  2) Instalar el número de sensores de <a href=\"#art-ALM-OQ-002\" data-goto=\"ALM-OQ-002\">ALM-OQ-002</a> en los mismos puntos del mapeo en vacío.<br>\n  3) Registrar ≥ 7 días continuos, 1 lectura cada 5 min.<br>\n  4) Ejecutar excursión programada (puerta 5 min) y medir recuperación a <span class=\"rango\">15–25 °C / HR &lt; 65 %</span>.<br>\n  5) Analizar: promedio, SD, %RSD, mín/máx por punto, MKT, normalidad; comparar contra mapeo en vacío (<a href=\"#art-ALM-OQ-003\" data-goto=\"ALM-OQ-003\">ALM-OQ-003</a>).<br>\n  6) Procesar los datos crudos de temperatura y humedad relativa del mapeo con carga media en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1646,7 +1646,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros crudos + gráficos por punto<br>\n  - Tabla comparativa vacío vs. carga media<br>\n  - Informe de mapeo con carga media<br>\n  - Data cruda y reporte estadístico del análisis de temperatura y humedad relativa del mapeo con carga media"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros crudos + gráficos por punto.<br>\n  - Tabla comparativa vacío vs. carga media.<br>\n  - Informe de mapeo con carga media.<br>\n  - Data cruda y reporte estadístico del análisis de temperatura y humedad relativa del mapeo con carga media."
      },
      {
       "et": "Nota",
@@ -1674,7 +1674,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Cargar al 100% según cálculo de <a href=\"#art-ALM-PQ-002\" data-goto=\"ALM-PQ-002\">ALM-PQ-002</a> (peor caso)<br>\n  2) Instalar el número de sensores de <a href=\"#art-ALM-OQ-002\" data-goto=\"ALM-OQ-002\">ALM-OQ-002</a> en los mismos puntos<br>\n  3) Registrar ≥ 7 días continuos, 1 lectura cada 5 min<br>\n  4) Ejecutar excursión programada (puerta 5 min) y medir recuperación a <span class=\"rango\">15–25 °C / HR &lt; 65 %</span><br>\n  5) Analizar: promedio, SD, %RSD, mín/máx por punto, MKT, normalidad; comparar contra vacío y carga media<br>\n  6) Procesar los datos crudos de temperatura y humedad relativa del mapeo con carga máxima en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Cargar al 100% según cálculo de <a href=\"#art-ALM-PQ-002\" data-goto=\"ALM-PQ-002\">ALM-PQ-002</a> (peor caso).<br>\n  2) Instalar el número de sensores de <a href=\"#art-ALM-OQ-002\" data-goto=\"ALM-OQ-002\">ALM-OQ-002</a> en los mismos puntos.<br>\n  3) Registrar ≥ 7 días continuos, 1 lectura cada 5 min.<br>\n  4) Ejecutar excursión programada (puerta 5 min) y medir recuperación a <span class=\"rango\">15–25 °C / HR &lt; 65 %</span>.<br>\n  5) Analizar: promedio, SD, %RSD, mín/máx por punto, MKT, normalidad; comparar contra vacío y carga media.<br>\n  6) Procesar los datos crudos de temperatura y humedad relativa del mapeo con carga máxima en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia de este ensayo."
      },
      {
       "et": "Plan estadístico",
@@ -1686,7 +1686,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros crudos + gráficos por punto<br>\n  - Tabla comparativa vacío / media / máxima<br>\n  - Informe de mapeo en peor caso<br>\n  - Data cruda y reporte estadístico del análisis de temperatura y humedad relativa del mapeo con carga máxima"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registros crudos + gráficos por punto.<br>\n  - Tabla comparativa vacío / media / máxima.<br>\n  - Informe de mapeo en peor caso.<br>\n  - Data cruda y reporte estadístico del análisis de temperatura y humedad relativa del mapeo con carga máxima."
      },
      {
       "et": "Nota",
@@ -1714,7 +1714,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar fuentes térmicas internas:<br>\n     a) Montacargas: rutas de tránsito, tiempos de operación, calor de motores<br>\n     b) Generadores y equipos: evaporadores, condensadores, ventiladores, compresores<br>\n     c) Luminarias encendidas durante la operación<br>\n     d) Personal en operación normal y puertas/muelles abiertos<br>\n  2) Medir aporte térmico: temperatura superficial de cada fuente y distancia a producto/sensores<br>\n  3) Verificar que cada fuente tiene sensores cercanos que capturan su impacto en el mapeo<br>\n  4) Definir controles: apagado de luces innecesarias, rutas de montacargas, consignas de evaporadores"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Inventariar fuentes térmicas internas:<br>\n     a) Montacargas: rutas de tránsito, tiempos de operación, calor de motores.<br>\n     b) Generadores y equipos: evaporadores, condensadores, ventiladores, compresores.<br>\n     c) Luminarias encendidas durante la operación.<br>\n     d) Personal en operación normal y puertas/muelles abiertos.<br>\n  2) Medir aporte térmico: temperatura superficial de cada fuente y distancia a producto/sensores.<br>\n  3) Verificar que cada fuente tiene sensores cercanos que capturan su impacto en el mapeo.<br>\n  4) Definir controles: apagado de luces innecesarias, rutas de montacargas, consignas de evaporadores."
      },
      {
       "et": "Criterio de aceptación",
@@ -1722,7 +1722,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de fuentes térmicas con aporte medido<br>\n  - Plano con fuentes y sensores asociados<br>\n  - Controles definidos (rutas, consignas, luminarias)"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Inventario de fuentes térmicas con aporte medido.<br>\n  - Plano con fuentes y sensores asociados.<br>\n  - Controles definidos (rutas, consignas, luminarias)."
      },
      {
       "et": "Nota",
@@ -1748,7 +1748,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"PQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución<br>\n  2) Adjuntar a cada fila sus documentos entregables (referencia al legajo, no copias duplicadas)<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre<br>\n  4) Firmar el acta de cierre PQ (responsable de validación + jefe de almacén + calidad)"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Listar los ensayos del protocolo (<span class=\"lista-resumen\" data-fase-lista=\"PQ\"></span>) con su veredicto (C/NC/NA) y fecha de ejecución.<br>\n  2) Adjuntar a cada fila sus documentos entregables (referencia al legajo, no copias duplicadas).<br>\n  3) Listar desviaciones abiertas con su estado y plan de cierre.<br>\n  4) Firmar el acta de cierre PQ (responsable de validación + jefe de almacén + calidad)."
      },
      {
       "et": "Criterio de aceptación",
@@ -1756,7 +1756,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen PQ (tabla firmada)<br>\n  - Índice del legajo PQ con ubicación de cada entregable<br>\n  - Acta de cierre de fase PQ"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Matriz resumen PQ (tabla firmada).<br>\n  - Índice del legajo PQ con ubicación de cada entregable.<br>\n  - Acta de cierre de fase PQ."
      },
      {
       "et": "Nota",
@@ -1782,7 +1782,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Procedimiento",
-      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar acta de cierre de la etapa OQ firmada<br>\n  2) Confirmar que los ensayos ALM-OQ-001 a ALM-OQ-008 tienen veredicto registrado<br>\n  3) Revisar desviaciones de la etapa OQ: cero críticas abiertas; menores con plan de cierre<br>\n  4) Confirmar recursos para el PQ (personal, instrumentos, documentos)<br>\n  5) Registrar veredicto de la compuerta con firmas"
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar acta de cierre de la etapa OQ firmada.<br>\n  2) Confirmar que los ensayos ALM-OQ-001 a ALM-OQ-008 tienen veredicto registrado.<br>\n  3) Revisar desviaciones de la etapa OQ: cero críticas abiertas; menores con plan de cierre.<br>\n  4) Confirmar recursos para el PQ (personal, instrumentos, documentos).<br>\n  5) Registrar veredicto de la compuerta con firmas."
      },
      {
       "et": "Criterio de aceptación",
@@ -1790,7 +1790,7 @@ var BancoAlmacenes = {
      },
      {
       "et": "Documentos entregables",
-      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de compuerta OQ→PQ firmado<br>\n  - Acta de cierre OQ anexada<br>\n  - Matriz de desviaciones OQ con estado"
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Checklist de compuerta OQ→PQ firmado.<br>\n  - Acta de cierre OQ anexada.<br>\n  - Matriz de desviaciones OQ con estado."
      },
      {
       "et": "Nota",

@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-03 (383): Punto final normalizado en los seis bancos
+
+**Qué:** se diagnosticaron **10.492 líneas** de ensayo sin punto final (procedimientos y entregables; 1 criterio). Se normaliza en `scripts/extraer-banco.mjs`: cada línea separada por `<br>` recibe punto final salvo encabezados que terminan en `:`/`;`, listas solas (`a)`, `-`), URLs y signos `?`/`!`/`…`.
+- Se regeneraron los seis bancos: **0 líneas sin punto** y **0 espacios antes del punto**.
+- No se editaron los HTML fuente: la normalización se aplica al extraer; el banco que consume el generador queda limpio.
+- Test `tests/banco-puntuacion.test.js`: recorre los seis bancos y falla si reaparece una línea sin punto.
+
+**Archivos:** `scripts/extraer-banco.mjs`, `js/core/banco-{almacenes,equipos,estabilidad,sistemas,procesos,software}-data.js`, `tests/banco-puntuacion.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK (vitest **1327**, backend **154**, E2E **18**); test de puntuación **1/1**; `banco:check` **1538** ensayos.
+
+**Pendiente:** los HTML fuente conservan el texto original; si se quieren corregir también, es un pase separado. Las líneas que terminan en `:` no reciben punto a propósito (son introducciones de lista).
+
 ### 2026-12-02 (382): Datos — el tooltip de dataset no sobrevive al cambio de hoja
 
 **Problema:** el preview flotante de un dataset reciente (`#datasetTooltipEl`) es un elemento fijo global. Al cambiar de hoja/página se re-renderiza el panel, el `mouseout` del elemento eliminado puede no llegar y el tooltip quedaba visible sobre la otra hoja.
