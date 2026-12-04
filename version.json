@@ -1,1 +1,1 @@
-{"v":"74ae268","t":"2026-12-04T01:38:12Z","m":"fix(auth): visibilidad de label/candado en claro y autofill (#452)","b":["z-index 2 para label e icono sobre el fondo del input",":-webkit-autofill usa surface y text del tema","label/candado/ojo negros en claro (var(--text-primary))","hover del ojo con token, no #fff"]}
+{"v":"bdd1ef7","t":"2026-12-04T01:52:31Z","m":"fix(ui): icono de tuerca en el boton de ajustes (#454)","b":["Reemplaza el simbolo i-gear (circulo con rayos, parecia sol) por un engranaje con dientes; mismo id/tamano."]}
