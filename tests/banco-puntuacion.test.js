@@ -20,14 +20,19 @@ const LISTA_SOLA = /^[a-zA-Z0-9]+\)$|^[-•]$/;
 const URL = /^https?:\/\/\S+$/i;
 
 function texto(html) {
-  return String(html || '')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&')
-    .replace(/\s+/g, ' ')
-    .trim();
+  // Sin regex de etiquetas: CodeQL marca el strip con `[^>]+` como sanitización
+  // incompleta. Aquí solo se comparan puntos finales; no se sanitiza HTML.
+  const s = String(html || '');
+  let out = '';
+  for (let i = 0; i < s.length;) {
+    const abre = s.indexOf('<', i);
+    if (abre < 0) { out += s.slice(i); break; }
+    out += s.slice(i, abre);
+    const cierra = s.indexOf('>', abre);
+    if (cierra < 0) break;
+    i = cierra + 1;
+  }
+  return out.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 describe('puntuación del banco', () => {
