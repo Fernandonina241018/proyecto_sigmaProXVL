@@ -648,7 +648,7 @@ function renderRecentFiles() {
 }
 
 // Elimina de la galería los gráficos del dataset borrado. Los gráficos sin
-// metadatos de origen no se tocan para no borrar los de otro dataset.
+// metadatos de origen también se eliminan: no se pueden atribuir a otro dataset.
 function _borrarGraficosDataset(names, removedSheets) {
   if (typeof _V === 'undefined' || !_V || !Array.isArray(_V.gallery)) return 0;
   var files = new Set(names);
@@ -658,7 +658,8 @@ function _borrarGraficosDataset(names, removedSheets) {
     if (!g) return false;
     var fileMatch = !!g.sourceFile && files.has(g.sourceFile);
     var sheetMatch = !!g.sourceSheetName && sheets.has(g.sourceSheetName);
-    return !(fileMatch || sheetMatch);
+    var orphan = !g.sourceFile && !g.sourceSheetName;
+    return !(fileMatch || sheetMatch || orphan);
   });
   var removed = before - _V.gallery.length;
   if (!removed) return 0;
