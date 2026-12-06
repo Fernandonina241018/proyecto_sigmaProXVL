@@ -103,10 +103,12 @@ describe('Borrado de datos · avisos de gráficos (C)', () => {
     expect(h.calls.removeCharts).toEqual([]);
   });
 
-  it('clearCurrentSheet avisa de los gráficos de la hoja', () => {
+  it('clearCurrentSheet avisa y elimina los gráficos de la hoja', () => {
     const h = loadHarness({ sheetCharts: 2 });
     h.sandbox.clearCurrentSheet();
     expect(h.calls.confirm[0]).toContain('2 gráficos');
+    expect(h.calls.confirm[0]).toContain('se eliminarán');
+    expect(h.calls.removeCharts).toEqual([[[], ['datos_prueba']]]);
     expect(h.sandbox.trabajoSheets[0].rows.every((r) => r.every((c) => c === ''))).toBe(true);
   });
 

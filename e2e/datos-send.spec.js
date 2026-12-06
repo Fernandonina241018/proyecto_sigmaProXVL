@@ -289,5 +289,29 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   expect(postLimpiarDataset.gallery).toEqual(['otro-chart-2']);
   expect(postLimpiarDataset.selected).toEqual(['otro-chart-2']);
 
+  // Vaciar una hoja: elimina sus gráficos, no los deja vacíos/archivados.
+  const postClearSheet = await page.evaluate(() => {
+    trabajoSheets = [{ name: 'HojaClear', headers: ['A'], rows: [['1']], locked: false }];
+    trabajoActiveSheetIndex = 0;
+    datosCurrentFileName = 'clear.csv';
+    _V.gallery = [
+      { id: 'clear-chart', sourceFile: 'clear.csv', sourceSheetName: 'HojaClear' },
+      { id: 'keep-chart-2', sourceFile: 'otro.csv', sourceSheetName: 'Otra' },
+    ];
+    _V._selectedForReport = ['clear-chart', 'keep-chart-2'];
+    window.confirm = () => true;
+    clearCurrentSheet();
+    return {
+      sheets: trabajoSheets.map((s) => s.name),
+      rows: trabajoSheets[0].rows,
+      gallery: _V.gallery.map((g) => g.id),
+      selected: _V._selectedForReport,
+    };
+  });
+  expect(postClearSheet.sheets).toEqual(['HojaClear']);
+  expect(postClearSheet.rows.every((r) => r.every((c) => c === ''))).toBe(true);
+  expect(postClearSheet.gallery).toEqual(['keep-chart-2']);
+  expect(postClearSheet.selected).toEqual(['keep-chart-2']);
+
   expect(fatales).toEqual([]);
 });
