@@ -14,7 +14,7 @@ function loadHarness(opts = {}) {
   const document = window.document;
   document.body.innerHTML = '<div id="paneLeft"></div>';
 
-  const calls = { confirm: [], toasts: [], persist: 0, loadPage: [], clearChart: 0, refreshGallery: 0 };
+  const calls = { confirm: [], toasts: [], persist: 0, loadPage: [], clearChart: 0, refreshGallery: 0, removeCharts: [] };
   let confirmAnswer = opts.confirm !== false;
 
   const sheet = () => ({
@@ -59,6 +59,7 @@ function loadHarness(opts = {}) {
       _countChartsForSheet: () => (opts.sheetCharts || 0)
     },
     _V: { _sheetOverride: null, _activeGalleryId: 7, _galleryMode: true, _galleryTitle: 'x' },
+    _borrarGraficosDataset: (files, sheets) => { calls.removeCharts.push([files, sheets]); },
     _V_clearChartDisplay: () => { calls.clearChart++; },
     vizRefreshGallery: () => { calls.refreshGallery++; }
   };
@@ -111,6 +112,16 @@ describe('Borrado de datos · avisos de gráficos (C)', () => {
     const h = loadHarness({ sheetCharts: 4 });
     h.sandbox.deleteSheet(1, null);
     expect(h.calls.confirm[0]).toContain('4 gráficos');
+    expect(h.calls.confirm[0]).toContain('se eliminarán');
+    expect(h.sandbox.trabajoSheets.length).toBe(1);
+    expect(h.calls.removeCharts).toEqual([[[], ['Hoja2']]]);
+  });
+
+  it('deleteAllButFirstSheet elimina los gráficos de las hojas borradas', () => {
+    const h = loadHarness();
+    h.sandbox.trabajoSheets.push({ name: 'Hoja3', headers: ['A'], rows: [['3']] });
+    h.sandbox.deleteAllButFirstSheet();
+    expect(h.calls.removeCharts).toEqual([[[], ['Hoja2', 'Hoja3']]]);
     expect(h.sandbox.trabajoSheets.length).toBe(1);
   });
 

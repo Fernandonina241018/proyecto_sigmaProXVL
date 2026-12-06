@@ -243,5 +243,29 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   expect(postBorrado.firma).toBe('<p>firma-e2e</p>');
   expect(postBorrado.report).toBe('{"rep-org":"E2E"}');
 
+  // Mismo comportamiento al borrar una hoja directamente desde Trabajo.
+  const postDeleteSheet = await page.evaluate(() => {
+    trabajoSheets = [
+      { name: 'Hoja1', headers: ['A'], rows: [['1']] },
+      { name: 'HojaBorrar', headers: ['A'], rows: [['2']] },
+    ];
+    trabajoActiveSheetIndex = 0;
+    _V.gallery = [
+      { id: 'sheet-chart', sourceFile: 'x.csv', sourceSheetName: 'HojaBorrar' },
+      { id: 'keep-chart', sourceFile: 'x.csv', sourceSheetName: 'Hoja1' },
+    ];
+    _V._selectedForReport = ['sheet-chart', 'keep-chart'];
+    window.confirm = () => true;
+    deleteSheet(1, null);
+    return {
+      sheets: trabajoSheets.map((s) => s.name),
+      gallery: _V.gallery.map((g) => g.id),
+      selected: _V._selectedForReport,
+    };
+  });
+  expect(postDeleteSheet.sheets).toEqual(['Hoja1']);
+  expect(postDeleteSheet.gallery).toEqual(['keep-chart']);
+  expect(postDeleteSheet.selected).toEqual(['keep-chart']);
+
   expect(fatales).toEqual([]);
 });

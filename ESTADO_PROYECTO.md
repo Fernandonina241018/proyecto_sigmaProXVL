@@ -90,6 +90,16 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-06 (393): Trabajo — eliminar hoja también elimina sus gráficos
+
+**Qué:** al eliminar una hoja desde Trabajo (o “borrar todas menos la primera”), se eliminan de la galería los gráficos cuyo `sourceSheetName` coincide con las hojas borradas. Se persiste la galería y se filtra `_selectedForReport`; los gráficos de las hojas que quedan se conservan. Los avisos ahora dicen “se eliminarán” en vez de “quedarán archivados”.
+
+**Archivos:** `js/core/indexx-trabajo.js`, `tests/dataset-viz.test.js`, `e2e/datos-send.spec.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1336**, backend **154**, E2E **19**. Unitario: `deleteSheet` y `deleteAllButFirstSheet` invocan el borrado de gráficos con las hojas correctas. E2E: al borrar `HojaBorrar`, desaparece su gráfico y queda el de `Hoja1`.
+
+**Pendiente:** `limpiarDataset` sigue archivando los gráficos (no los elimina) y `clearCurrentSheet` mantiene el comportamiento de vaciar la hoja sin borrar la hoja. Si se quiere el mismo borrado en esos flujos, es un cambio aparte.
+
 ### 2026-12-06 (392): Recientes — también se eliminan los gráficos del dataset
 
 **Qué:** al borrar un dataset desde Recientes o “Borrar todo”, se eliminan de la galería de Visualización los gráficos asociados:
