@@ -201,6 +201,14 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   await page.evaluate(() => {
     localStorage.setItem('__firma_current_html', '<p>firma-e2e</p>');
     localStorage.setItem('__report_form_state', '{"rep-org":"E2E"}');
+    if (typeof _V !== 'undefined') {
+      var sheetName = trabajoSheets[trabajoActiveSheetIndex] ? trabajoSheets[trabajoActiveSheetIndex].name : '';
+      _V.gallery = [
+        { id: 'e2e-chart', title: 'E2E', type: 'barras', sourceFile: datosCurrentFileName, sourceSheetName: sheetName },
+        { id: 'otro-chart', title: 'Otro', type: 'barras', sourceFile: 'otro.csv', sourceSheetName: 'otro' },
+      ];
+      _V._selectedForReport = ['e2e-chart', 'otro-chart'];
+    }
   });
   await expect(page.locator('[data-quitar="e2e_datos.csv"]')).toBeVisible({ timeout: 10000 });
   await page.click('[data-quitar="e2e_datos.csv"]');
@@ -217,6 +225,8 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
       origin: analisisResultOrigin,
       ultimos: StateManager.getUltimosResultados(),
     },
+    gallery: typeof _V !== 'undefined' ? _V.gallery.map((g) => g.id) : [],
+    selected: typeof _V !== 'undefined' ? _V._selectedForReport : null,
     firma: localStorage.getItem('__firma_current_html'),
     report: localStorage.getItem('__report_form_state'),
   }));
@@ -228,6 +238,8 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   expect(postBorrado.analysis.last).toBeNull();
   expect(postBorrado.analysis.origin).toBeNull();
   expect(postBorrado.analysis.ultimos).toBeNull();
+  expect(postBorrado.gallery).toEqual(['otro-chart']);
+  expect(postBorrado.selected).toEqual(['otro-chart']);
   expect(postBorrado.firma).toBe('<p>firma-e2e</p>');
   expect(postBorrado.report).toBe('{"rep-org":"E2E"}');
 

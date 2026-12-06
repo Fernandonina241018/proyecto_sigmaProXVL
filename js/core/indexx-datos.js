@@ -647,6 +647,32 @@ function renderRecentFiles() {
   }).join('');
 }
 
+// Elimina de la galería los gráficos del dataset borrado. Los gráficos sin
+// metadatos de origen no se tocan para no borrar los de otro dataset.
+function _borrarGraficosDataset(names, removedSheets) {
+  if (typeof _V === 'undefined' || !_V || !Array.isArray(_V.gallery)) return 0;
+  var files = new Set(names);
+  var sheets = new Set(removedSheets);
+  var before = _V.gallery.length;
+  _V.gallery = _V.gallery.filter(function(g) {
+    if (!g) return false;
+    var fileMatch = !!g.sourceFile && files.has(g.sourceFile);
+    var sheetMatch = !!g.sourceSheetName && sheets.has(g.sourceSheetName);
+    return !(fileMatch || sheetMatch);
+  });
+  var removed = before - _V.gallery.length;
+  if (!removed) return 0;
+  if (Array.isArray(_V._selectedForReport)) {
+    var kept = {};
+    _V.gallery.forEach(function(g){ kept[g.id] = true; });
+    _V._selectedForReport = _V._selectedForReport.filter(function(id){ return kept[id]; });
+    if (!_V._selectedForReport.length) _V._selectedForReport = null;
+  }
+  if (typeof _V_saveGallery === 'function') _V_saveGallery();
+  if (typeof vizRefreshGallery === 'function') vizRefreshGallery();
+  return removed;
+}
+
 // Borra de Trabajo y Análisis los datasets indicados. Reportes y Firmas ya
 // generados no se tocan: no se limpia __report_form_state ni __firma_*.
 function _borrarDatasetsCompletos(names) {
@@ -697,7 +723,8 @@ function _borrarDatasetsCompletos(names) {
     datosPage = 0;
   }
 
-  if (!removedSheets.length && !eraActual) return removedSheets;
+  var chartsRemoved = _borrarGraficosDataset(names, removedSheets);
+  if (!removedSheets.length && !eraActual && !chartsRemoved) return removedSheets;
 
   if (typeof invalidarAnalisisPorCambioDeFoco === 'function' && (borroActiva || borroOrigen)) {
     invalidarAnalisisPorCambioDeFoco({ keepSelectedTest: false, notify: false });
