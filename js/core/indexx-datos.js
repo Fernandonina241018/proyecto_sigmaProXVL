@@ -112,7 +112,7 @@ function pedirConfLimpiar() {
   var fila = document.getElementById('filaLimpiar');
   var conf = document.getElementById('confLimpiar');
   if (!fila || !conf) { limpiarDataset(); return; } // sin markup nuevo: flujo anterior
-  // Aviso C: si hay gráficos del dataset, se archivan al limpiar.
+  // Aviso C: si hay gráficos del dataset, se eliminan al limpiar.
   var nCharts = 0;
   try {
     if (typeof Visualizacion !== 'undefined' && Visualizacion._countChartsForFile) {
@@ -125,7 +125,7 @@ function pedirConfLimpiar() {
       ? '¿Limpiar dataset? · ' + nCharts + (nCharts === 1 ? ' gráfico' : ' gráficos')
       : '¿Limpiar el dataset?';
     label.title = nCharts > 0
-      ? 'Los gráficos de este dataset quedarán archivados y no podrán incluirse en reportes.'
+      ? 'Los gráficos de este dataset se eliminarán de la galería.'
       : '';
   }
   fila.hidden = true;

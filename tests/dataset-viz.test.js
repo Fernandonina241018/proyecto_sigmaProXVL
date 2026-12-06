@@ -72,12 +72,13 @@ function loadHarness(opts = {}) {
 }
 
 describe('Borrado de datos · avisos de gráficos (C)', () => {
-  it('limpiarDataset pide confirmación mencionando los gráficos del dataset', () => {
+  it('limpiarDataset pide confirmación y elimina los gráficos del dataset', () => {
     const h = loadHarness({ fileCharts: 3 });
     h.sandbox.limpiarDataset(false);
     expect(h.calls.confirm.length).toBe(1);
     expect(h.calls.confirm[0]).toContain('3 gráficos');
-    expect(h.calls.confirm[0]).toContain('archivados');
+    expect(h.calls.confirm[0]).toContain('se eliminarán');
+    expect(h.calls.removeCharts).toEqual([[['datos_prueba.csv'], ['datos_prueba', 'Hoja2']]]);
   });
 
   it('limpiarDataset en singular usa "1 gráfico"', () => {
@@ -99,6 +100,7 @@ describe('Borrado de datos · avisos de gráficos (C)', () => {
     expect(h.sandbox.datosCurrentData).not.toBeNull();
     expect(h.calls.persist).toBe(0);
     expect(h.calls.loadPage.length).toBe(0);
+    expect(h.calls.removeCharts).toEqual([]);
   });
 
   it('clearCurrentSheet avisa de los gráficos de la hoja', () => {
@@ -135,7 +137,7 @@ describe('Borrado de datos · avisos de gráficos (C)', () => {
 });
 
 describe('Borrado de datos · coherencia con Visualización (A)', () => {
-  it('limpiarDataset limpia el nombre del archivo (los gráficos pasan a hold)', () => {
+  it('limpiarDataset limpia el nombre del archivo', () => {
     const h = loadHarness({ fileCharts: 1 });
     h.sandbox.limpiarDataset(true);
     expect(h.sandbox.datosCurrentFileName).toBe('');
