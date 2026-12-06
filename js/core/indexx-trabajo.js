@@ -1611,9 +1611,10 @@ function clearCurrentSheet() {
   } catch (e) {}
   var _msg = '¿Limpiar todos los datos de "' + sheet.name + '"?';
   if (_nCharts > 0) {
-    _msg += '\n\nHay ' + _nCharts + (_nCharts === 1 ? ' gráfico' : ' gráficos') + ' de esta hoja: quedarán vacíos hasta que vuelvas a cargar datos.';
+    _msg += '\n\nHay ' + _nCharts + (_nCharts === 1 ? ' gráfico' : ' gráficos') + ' de esta hoja: se eliminarán de la galería.';
   }
   if (!confirm(_msg)) return;
+  if (typeof _borrarGraficosDataset === 'function') _borrarGraficosDataset([], [sheet.name]);
   pushUndo();
   sheet.rows = sheet.rows.map(function(){ return Array.from({length: sheet.headers.length}, function(){ return ''; }); });
   invalidarAnalisisPorCambioDeFoco();

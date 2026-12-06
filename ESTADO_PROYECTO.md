@@ -90,6 +90,16 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-06 (395): Vaciar hoja — elimina sus gráficos
+
+**Qué:** `clearCurrentSheet` ahora elimina de la galería los gráficos de la hoja que se vacía y el aviso dice “se eliminarán” en vez de “quedarán vacíos”. La hoja sigue existiendo con las filas vacías; los gráficos de otras hojas se conservan. Se persiste la galería y se filtra `_selectedForReport`.
+
+**Archivos:** `js/core/indexx-trabajo.js`, `tests/dataset-viz.test.js`, `e2e/datos-send.spec.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1336**, backend **154**, E2E **19**. Unitario: `clearCurrentSheet` invoca el borrado con la hoja y conserva las demás. E2E: al vaciar `HojaClear` desaparece `clear-chart`, queda `keep-chart-2` y las filas quedan vacías.
+
+**Pendiente:** los gráficos sin `sourceFile`/`sourceSheetName` no se pueden asociar y se conservan. No queda ningún flujo de borrado/vaciado que archive gráficos.
+
 ### 2026-12-06 (394): Limpiar dataset — eliminar gráficos, no archivarlos
 
 **Qué:** `limpiarDataset` ahora elimina de la galería los gráficos del dataset actual antes de resetear la hoja. La coincidencia es por `sourceFile` y por las hojas existentes (`sourceSheetName`); se persiste la galería y se filtra `_selectedForReport`. Los gráficos de otros datasets se conservan. El confirm nativo y el aviso inline de Gestión de Datos ahora dicen “se eliminarán” en vez de “quedarán archivados”.
