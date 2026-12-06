@@ -90,6 +90,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-05 (388): Núcleo Rust/WASM aislado — bootstrap de la media
+
+**Qué:** primer módulo Rust compilado a `wasm32-unknown-unknown`, disponible en la app pero **sin conectar** al motor estadístico. Implementa bootstrap de la media con el mismo PRNG (mulberry32) y orden de suma que `indexx-stats-core.js`, para paridad numérica exacta.
+
+- `wasm/stats-core/` — crate sin dependencias; ABI C plana (`stats_abi_version`, `stats_alloc_f64`, `stats_free_f64`, `bootstrap_mean`); perfil release con LTO/strip. Artefacto: `js/wasm/stats_core.wasm` (16 KB).
+- `js/core/stats-wasm.js` — puente con carga diferida; `StatsWasm.load()`, `attach()` y `bootstrapMean(values, {B, seed})`; el `.wasm` no se descarga hasta la primera llamada.
+- `indexx.html` — el wrapper entra en el núcleo; ningún estadístico lo importa.
+- `scripts/build-stats-wasm.mjs` + `npm run wasm:build`.
+- Tests: `tests/stats-wasm.test.js` (ABI, paridad exacta contra `calcularBootstrap`, determinismo, validaciones, aislamiento) y `e2e/stats-wasm.spec.js` (carga HTTP diferida y cálculo en navegador).
+
+**Benchmark (Node, misma ABI):** n=100k, B=10k → Rust 3,9 s vs JS 17,6 s (**4,5×**). n=100k/B=1k → 376 ms vs 1.757 ms (4,7×). n=10k/B=1k → 68 ms vs 160 ms (2,4×). El gate propuesto (≥5× y <2 s) **no se cumple**: no se migra todavía.
+
+**Verificación:** `npm run preflight` OK — vitest **1332**, backend **154**, E2E **19**; `node --check` de los JS nuevos; `cargo build` release OK.
+
+**Pendiente:** decidir si 4,5× alcanza o si se optimiza el lazo (bounds checks/PRNG) antes de conectar un estadístico; el motor sigue usando el camino JS.
+
 ### 2026-12-03 (387): Análisis Mac — scope por tokens de panel
 
 **Qué:** la regla `#panelAnalisis *` no vencía al `font-family: var(--font-body) !important` global de `.app *`. Se reemplazó por tokens en los paneles de Análisis:
