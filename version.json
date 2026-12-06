@@ -1,1 +1,1 @@
-{"v":"0f9d525","t":"2026-12-06T19:00:01Z","m":"fix(datos): borrar reciente elimina sus gráficos (#469)","b":["Filtra la galería por sourceFile/sourceSheetName al borrar un dataset, persiste el cambio y conserva los gráficos de otros datasets. Incluye cobertura unitaria y E2E."]}
+{"v":"9b75f92","t":"2026-12-06T20:17:36Z","m":"fix(trabajo): borrar hoja elimina sus gráficos (#471)","b":["deleteSheet y deleteAllButFirstSheet eliminan de la galería los gráficos de las hojas borradas, persisten el cambio y conservan los de las hojas restantes. Incluye cobertura unitaria y E2E."]}
