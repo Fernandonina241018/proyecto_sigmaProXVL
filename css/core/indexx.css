@@ -945,6 +945,15 @@
 /* ── Stat dropdown: flyout menu (Brave-style) ── */
 #statAnalysisDropdown {
   overflow: visible !important;
+  /* El listado principal mide ~500px; el max-height global de 450px dejaba
+     items fuera del panel. La animación sin opacity evita el efecto de
+     transparencia sobre la página al abrir. */
+  max-height: min(620px, calc(100vh - 60px));
+  animation: dropdown-slide 0.12s ease;
+}
+@keyframes dropdown-slide {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(0); }
 }
 #statAnalysisDropdown .submenu {
   display: none;
