@@ -1557,7 +1557,7 @@ function deleteSheet(index, evt) {
   } catch (e) {}
   var _msg = '¿Eliminar la hoja "' + _sheetName + '"?';
   if (_nCharts > 0) {
-    _msg += '\n\nHay ' + _nCharts + (_nCharts === 1 ? ' gráfico' : ' gráficos') + ' de esta hoja: quedarán archivados y no podrán incluirse en reportes.';
+    _msg += '\n\nHay ' + _nCharts + (_nCharts === 1 ? ' gráfico' : ' gráficos') + ' de esta hoja: se eliminarán de la galería.';
   }
   if (!confirm(_msg)) return;
   var _borraActiva = index === trabajoActiveSheetIndex;
@@ -1569,29 +1569,33 @@ function deleteSheet(index, evt) {
     // Al borrar una hoja anterior, la activa se desplaza: conservarla enfocada.
     trabajoActiveSheetIndex--;
   }
+  if (typeof _borrarGraficosDataset === 'function') _borrarGraficosDataset([], [_sheetName]);
   _invalidarVizActual();
   _persistAllData();
   loadPage('trabajo');
 }
 function deleteAllButFirstSheet() {
   if (trabajoSheets.length <= 1) { showToast('⚠️ Solo hay una hoja.'); return; }
+  var _sheetNames = [];
+  for (var _si = 1; _si < trabajoSheets.length; _si++) _sheetNames.push(trabajoSheets[_si].name);
   var _nCharts = 0;
   try {
     if (typeof Visualizacion !== 'undefined' && Visualizacion._countChartsForSheet) {
-      for (var _si = 1; _si < trabajoSheets.length; _si++) {
-        _nCharts += Visualizacion._countChartsForSheet(trabajoSheets[_si].name, datosCurrentFileName) || 0;
+      for (var _si2 = 1; _si2 < trabajoSheets.length; _si2++) {
+        _nCharts += Visualizacion._countChartsForSheet(trabajoSheets[_si2].name, datosCurrentFileName) || 0;
       }
     }
   } catch (e) {}
   var _msg = '¿Eliminar TODAS las hojas excepto la primera (' + trabajoSheets[0].name + ')?';
   if (_nCharts > 0) {
-    _msg += '\n\nHay ' + _nCharts + (_nCharts === 1 ? ' gráfico' : ' gráficos') + ' de esas hojas: quedarán archivados y no podrán incluirse en reportes.';
+    _msg += '\n\nHay ' + _nCharts + (_nCharts === 1 ? ' gráfico' : ' gráficos') + ' de esas hojas: se eliminarán de la galería.';
   }
   if (!confirm(_msg)) return;
   var _focoCambia = trabajoActiveSheetIndex !== 0;
   for (var i = trabajoSheets.length - 1; i >= 1; i--) trabajoSheets.splice(i, 1);
   trabajoActiveSheetIndex = 0;
   if (_focoCambia) invalidarAnalisisPorCambioDeFoco();
+  if (typeof _borrarGraficosDataset === 'function') _borrarGraficosDataset([], _sheetNames);
   _invalidarVizActual();
   _persistAllData();
   loadPage('trabajo');
