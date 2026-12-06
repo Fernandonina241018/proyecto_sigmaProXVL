@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-06 (392): Recientes — también se eliminan los gráficos del dataset
+
+**Qué:** al borrar un dataset desde Recientes o “Borrar todo”, se eliminan de la galería de Visualización los gráficos asociados:
+- coincide `sourceFile` con el archivo borrado, o `sourceSheetName` con una hoja eliminada;
+- se persiste la galería y se refresca la tira; `_selectedForReport` se filtra a los gráficos que quedan;
+- los gráficos de otros datasets y los que no tienen metadatos de origen se conservan.
+
+**Archivos:** `js/core/indexx-datos.js`, `tests/datos-panel.test.js`, `e2e/datos-send.spec.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1335**, backend **154**, E2E **19**. Unitario: elimina el gráfico del dataset borrado, conserva el de otro dataset y el huérfano, y filtra la selección. E2E: el gráfico sintético de `e2e_datos.csv` desaparece y `otro-chart` permanece.
+
+**Pendiente:** `limpiarDataset` y `deleteSheet` directos siguen archivando los gráficos en lugar de eliminarlos; este cambio cubre el borrado desde Recientes. Si se quiere el mismo comportamiento en esos flujos, es un cambio aparte.
+
 ### 2026-12-06 (391): Recientes — borrar dataset limpia Trabajo y Análisis
 
 **Qué:** al quitar un dataset de **Recientes** (o usar “Borrar todo”), ya no queda cargado en la vista principal. Se elimina en cascada:

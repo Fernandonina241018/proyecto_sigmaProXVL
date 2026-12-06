@@ -208,6 +208,37 @@ describe('Panel datos F3: recientes', () => {
     expect(await vm.runInContext('datosRecentFiles.length', sandbox)).toBe(1);
   });
 
+  test('quitar un dataset elimina sus gráficos y conserva los de otro', async () => {
+    const { sandbox, document, calls } = await seedHarness();
+    sandbox.trabajoSheets = [
+      { name: 'a', sourceName: 'a', headers: ['h'], rows: [[1]] },
+      { name: 'b', sourceName: 'b', headers: ['h'], rows: [[2]] },
+    ];
+    sandbox.trabajoActiveSheetIndex = 0;
+    sandbox.datosCurrentData = { headers: ['h'], rows: [[1]] };
+    sandbox.datosCurrentFileName = 'a.csv';
+    sandbox.analisisResultOrigin = { name: 'a' };
+    sandbox.invalidarAnalisisPorCambioDeFoco = (opts) => calls.push(['invalidar', opts]);
+    sandbox._V = {
+      gallery: [
+        { id: 'a1', sourceFile: 'a.csv', sourceSheetName: 'a' },
+        { id: 'b1', sourceFile: 'b.json', sourceSheetName: 'b' },
+        { id: 'orphan', sourceFile: '', sourceSheetName: '' },
+      ],
+      _selectedForReport: ['a1', 'b1'],
+    };
+    sandbox._V_saveGallery = () => calls.push(['saveGallery']);
+    sandbox.vizRefreshGallery = () => calls.push(['refreshGallery']);
+    await vm.runInContext('initDatosPage()', sandbox);
+
+    document.querySelector('[data-quitar="a.csv"]').click();
+
+    expect(await vm.runInContext('_V.gallery.map(function(g){ return g.id; })', sandbox)).toEqual(['b1', 'orphan']);
+    expect(await vm.runInContext('_V._selectedForReport', sandbox)).toEqual(['b1']);
+    expect(calls).toContainEqual(['saveGallery']);
+    expect(calls).toContainEqual(['refreshGallery']);
+  });
+
   test('borrar todo elimina los datasets de Trabajo y conserva hojas manuales', async () => {
     const { sandbox, document, calls } = await seedHarness();
     sandbox.trabajoSheets = [
