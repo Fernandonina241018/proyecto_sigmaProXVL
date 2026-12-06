@@ -3,6 +3,7 @@ node_modules/
 
 # Compiled output
 dist/
+wasm/*/target/
 
 # Python virtual env
 .venv/
