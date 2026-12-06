@@ -206,6 +206,7 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
       _V.gallery = [
         { id: 'e2e-chart', title: 'E2E', type: 'barras', sourceFile: datosCurrentFileName, sourceSheetName: sheetName },
         { id: 'otro-chart', title: 'Otro', type: 'barras', sourceFile: 'otro.csv', sourceSheetName: 'otro' },
+        { id: 'orphan-chart', title: 'Huérfano', type: 'barras' },
       ];
       _V._selectedForReport = ['e2e-chart', 'otro-chart'];
     }

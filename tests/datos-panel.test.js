@@ -225,7 +225,7 @@ describe('Panel datos F3: recientes', () => {
         { id: 'b1', sourceFile: 'b.json', sourceSheetName: 'b' },
         { id: 'orphan', sourceFile: '', sourceSheetName: '' },
       ],
-      _selectedForReport: ['a1', 'b1'],
+      _selectedForReport: ['a1', 'b1', 'orphan'],
     };
     sandbox._V_saveGallery = () => calls.push(['saveGallery']);
     sandbox.vizRefreshGallery = () => calls.push(['refreshGallery']);
@@ -233,7 +233,7 @@ describe('Panel datos F3: recientes', () => {
 
     document.querySelector('[data-quitar="a.csv"]').click();
 
-    expect(await vm.runInContext('_V.gallery.map(function(g){ return g.id; })', sandbox)).toEqual(['b1', 'orphan']);
+    expect(await vm.runInContext('_V.gallery.map(function(g){ return g.id; })', sandbox)).toEqual(['b1']);
     expect(await vm.runInContext('_V._selectedForReport', sandbox)).toEqual(['b1']);
     expect(calls).toContainEqual(['saveGallery']);
     expect(calls).toContainEqual(['refreshGallery']);

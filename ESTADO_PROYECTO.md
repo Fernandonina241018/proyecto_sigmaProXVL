@@ -90,6 +90,16 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-06 (396): Gráficos sin origen también se eliminan
+
+**Qué:** `_borrarGraficosDataset` ahora elimina también los gráficos sin `sourceFile`/`sourceSheetName` (legacy/huérfanos) cuando se borra o vacía un dataset u hoja. Como no se pueden atribuir a otro dataset, se descartan para no dejar remanentes. Los gráficos de otros datasets con metadata se conservan.
+
+**Archivos:** `js/core/indexx-datos.js`, `tests/datos-panel.test.js`, `e2e/datos-send.spec.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1336**, backend **154**, E2E **19**. Unitario: al borrar el dataset, `orphan` también desaparece y la selección queda filtrada. E2E: el reciente sembrado con `orphan-chart` deja solo `otro-chart`.
+
+**Pendiente:** ninguno de los flujos de borrado/vaciado deja gráficos archivados u huérfanos. Trade-off: un gráfico legacy sin metadata de otro dataset se elimina junto con el borrado actual, porque no hay forma segura de distinguirlo.
+
 ### 2026-12-06 (395): Vaciar hoja — elimina sus gráficos
 
 **Qué:** `clearCurrentSheet` ahora elimina de la galería los gráficos de la hoja que se vacía y el aviso dice “se eliminarán” en vez de “quedarán vacíos”. La hoja sigue existiendo con las filas vacías; los gráficos de otras hojas se conservan. Se persiste la galería y se filtra `_selectedForReport`.
