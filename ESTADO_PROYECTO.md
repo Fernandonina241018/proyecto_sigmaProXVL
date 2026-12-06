@@ -90,6 +90,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-06 (391): Recientes — borrar dataset limpia Trabajo y Análisis
+
+**Qué:** al quitar un dataset de **Recientes** (o usar “Borrar todo”), ya no queda cargado en la vista principal. Se elimina en cascada:
+- **Gestión de Datos:** se limpia `datosCurrentData`, el nombre y los filtros si el borrado es el actual.
+- **Trabajo:** se eliminan las hojas nacidas de ese archivo (`sourceName`); si no queda ninguna, se recrea la hoja vacía. Las hojas manuales se conservan.
+- **Análisis:** si se borra la hoja activa o la hoja que originó el resultado, se descarta el resultado, la selección y `StateManager.ultimosResultados`.
+- **Reportes/Firmas:** no se tocan `__report_form_state`, `__firma_current_html` ni las firmas del backend. Lo ya generado/firmado permanece.
+- Los gráficos de Visualización quedan archivados, igual que en `deleteSheet`; no se borran de la galería.
+
+**Archivos:** `js/core/indexx-datos.js`, `tests/datos-panel.test.js`, `e2e/datos-send.spec.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1334**, backend **154**, E2E **19**. El E2E borra `e2e_datos.csv`, verifica que desaparece de Datos/Trabajo/Análisis y que las claves de Reportes/Firmas siguen intactas.
+
+**Pendiente:** decidir si los gráficos archivados de ese dataset también deben eliminarse de la galería. El editor de Reportes pierde la fuente viva del análisis; los reportes ya generados/descargados y las firmas no se modifican.
+
 ### 2026-12-05 (390): Menú Análisis — dropdown sin transparencia ni recorte
 
 **Qué:** el desplegable de Análisis heredaba `max-height: 450px` con `overflow: visible` y animaba `opacity`; el contenido (~500px) se salía del panel y al abrirse dejaba ver la página detrás. Se ajustó solo `#statAnalysisDropdown`:

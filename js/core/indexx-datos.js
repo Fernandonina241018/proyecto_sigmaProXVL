@@ -611,6 +611,8 @@ function addToRecentFiles(info, data) {
 function clearRecentFiles(skipConfirm) {
   // skipConfirm: el panel .datos ya confirmó inline en 2 pasos.
   if (!skipConfirm && !confirm('¿Eliminar todo el historial?')) return;
+  var names = datosRecentFiles.map(function(f){ return f.name; });
+  _borrarDatasetsCompletos(names);
   datosRecentFiles = [];
   try { localStorage.setItem('datosRecentFiles', '[]'); } catch(e){}
   renderRecentFiles();
@@ -645,8 +647,71 @@ function renderRecentFiles() {
   }).join('');
 }
 
+// Borra de Trabajo y Análisis los datasets indicados. Reportes y Firmas ya
+// generados no se tocan: no se limpia __report_form_state ni __firma_*.
+function _borrarDatasetsCompletos(names) {
+  names = names || [];
+  var bases = names.map(function(n){ return String(n || '').replace(/\.[^.]+$/, ''); });
+  var eraActual = typeof datosCurrentFileName !== 'undefined' && names.indexOf(datosCurrentFileName) !== -1;
+  var active = (typeof trabajoSheets !== 'undefined' && trabajoSheets) ? trabajoSheets[trabajoActiveSheetIndex] : null;
+  var removedSheets = [];
+  var borroActiva = false;
+  var borroOrigen = false;
+
+  if (typeof trabajoSheets !== 'undefined' && Array.isArray(trabajoSheets) && trabajoSheets.length > 0) {
+    trabajoSheets = trabajoSheets.filter(function(sh) {
+      var borrar = bases.some(function(base){ return _hojaNacidaDe(sh, base); });
+      if (borrar) removedSheets.push(sh.name);
+      return !borrar;
+    });
+    borroActiva = !!active && removedSheets.indexOf(active.name) !== -1;
+    if (removedSheets.length > 0) {
+      if (!trabajoSheets.length) {
+        trabajoSheets = (typeof _defaultTrabajoSheets === 'function')
+          ? _defaultTrabajoSheets()
+          : [{ name:'Hoja1', headers:['Columna1','Columna2','Columna3','Columna4'], rows:Array.from({length:20}, function(){ return ['','','','']; }), locked:false }];
+        trabajoActiveSheetIndex = 0;
+      } else if (active && trabajoSheets.indexOf(active) !== -1) {
+        trabajoActiveSheetIndex = trabajoSheets.indexOf(active);
+      } else {
+        trabajoActiveSheetIndex = Math.min(trabajoActiveSheetIndex, trabajoSheets.length - 1);
+      }
+      if (borroActiva) {
+        trabajoActiveCell = { row: 0, col: 0 };
+        if (typeof trabajoPage !== 'undefined') trabajoPage = 0;
+      }
+    }
+  }
+
+  var analysisName = (typeof analisisResultOrigin !== 'undefined' && analisisResultOrigin) ? analisisResultOrigin.name : null;
+  borroOrigen = !!analysisName && removedSheets.indexOf(analysisName) !== -1;
+
+  if (eraActual) {
+    datosCurrentData = null;
+    datosCurrentFileName = '';
+    datosSourceType = 'none';
+    datosFilters = [];
+    datosFilteredRows = [];
+    datosSortCol = -1;
+    datosSortAsc = true;
+    datosPage = 0;
+  }
+
+  if (!removedSheets.length && !eraActual) return removedSheets;
+
+  if (typeof invalidarAnalisisPorCambioDeFoco === 'function' && (borroActiva || borroOrigen)) {
+    invalidarAnalisisPorCambioDeFoco({ keepSelectedTest: false, notify: false });
+  }
+  if (typeof _invalidarVizActual === 'function') _invalidarVizActual();
+  if (typeof _persistAllData === 'function') _persistAllData();
+  if (typeof updateDatosUI === 'function') updateDatosUI();
+  else if (typeof datosSyncPanel === 'function') datosSyncPanel();
+  return removedSheets;
+}
+
 // F3 — quitar un reciente (nuevo; antes solo existía borrar todo).
 function quitarReciente(name) {
+  _borrarDatasetsCompletos([name]);
   datosRecentFiles = datosRecentFiles.filter(function(f){ return f.name !== name; });
   try { localStorage.setItem('datosRecentFiles', JSON.stringify(datosRecentFiles)); } catch(e){}
   renderRecentFiles();

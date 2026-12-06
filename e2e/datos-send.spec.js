@@ -194,5 +194,42 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   await expect(page.locator('#wasmCompareBootstrap')).toContainText('no implementa', { timeout: 10000 });
   await expect(page.locator('#wasmCompareBootstrap')).not.toContainText('Resultados idénticos');
 
+  // Borrar el dataset desde Recientes: debe desaparecer de Datos, Trabajo y
+  // Análisis, pero los artefactos de Reportes/Firmas ya hechos se conservan.
+  await page.click('.snav-card[data-page="datos"]');
+  await expect(page.locator('#panelDatos')).toHaveAttribute('data-datos-init', '1', { timeout: 10000 });
+  await page.evaluate(() => {
+    localStorage.setItem('__firma_current_html', '<p>firma-e2e</p>');
+    localStorage.setItem('__report_form_state', '{"rep-org":"E2E"}');
+  });
+  await expect(page.locator('[data-quitar="e2e_datos.csv"]')).toBeVisible({ timeout: 10000 });
+  await page.click('[data-quitar="e2e_datos.csv"]');
+
+  await expect(page.locator('#datosRecordBadge')).toHaveText('Sin datos', { timeout: 10000 });
+  await expect(page.locator('[data-quitar="e2e_datos.csv"]')).toHaveCount(0);
+  const postBorrado = await page.evaluate(() => ({
+    sheets: trabajoSheets.map((s) => s.name),
+    current: datosCurrentFileName,
+    data: datosCurrentData,
+    analysis: {
+      content: analisisResultContent,
+      last: analisisLastResult,
+      origin: analisisResultOrigin,
+      ultimos: StateManager.getUltimosResultados(),
+    },
+    firma: localStorage.getItem('__firma_current_html'),
+    report: localStorage.getItem('__report_form_state'),
+  }));
+  expect(postBorrado.sheets).not.toContain('e2e_datos');
+  expect(postBorrado.sheets).toContain('Hoja1');
+  expect(postBorrado.current).toBe('');
+  expect(postBorrado.data).toBeNull();
+  expect(postBorrado.analysis.content).toBeNull();
+  expect(postBorrado.analysis.last).toBeNull();
+  expect(postBorrado.analysis.origin).toBeNull();
+  expect(postBorrado.analysis.ultimos).toBeNull();
+  expect(postBorrado.firma).toBe('<p>firma-e2e</p>');
+  expect(postBorrado.report).toBe('{"rep-org":"E2E"}');
+
   expect(fatales).toEqual([]);
 });

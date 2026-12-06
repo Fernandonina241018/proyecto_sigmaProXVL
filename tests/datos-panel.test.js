@@ -181,6 +181,58 @@ describe('Panel datos F3: recientes', () => {
     expect(document.querySelectorAll('#listaRec .rr').length).toBe(1);
   });
 
+  test('quitar el dataset actual limpia Datos, Trabajo y Análisis; conserva reportes/firmas', async () => {
+    const { sandbox, document, calls } = await seedHarness();
+    sandbox.trabajoSheets = [
+      { name: 'a', sourceName: 'a', headers: ['h'], rows: [[1]] },
+      { name: 'manual', headers: ['h'], rows: [[2]] },
+    ];
+    sandbox.trabajoActiveSheetIndex = 0;
+    sandbox.datosCurrentData = { headers: ['h'], rows: [[1]] };
+    sandbox.datosCurrentFileName = 'a.csv';
+    sandbox.analisisResultOrigin = { name: 'a' };
+    sandbox.invalidarAnalisisPorCambioDeFoco = (opts) => calls.push(['invalidar', opts]);
+    sandbox.localStorage.setItem('__firma_current_html', '<p>firma</p>');
+    sandbox.localStorage.setItem('__report_form_state', '{"rep-org":"X"}');
+    await vm.runInContext('initDatosPage()', sandbox);
+
+    document.querySelector('[data-quitar="a.csv"]').click();
+
+    expect(await vm.runInContext('datosCurrentData', sandbox)).toBeNull();
+    expect(await vm.runInContext('datosCurrentFileName', sandbox)).toBe('');
+    expect(await vm.runInContext('trabajoSheets.map(function(s){ return s.name; })', sandbox)).toEqual(['manual']);
+    expect(await vm.runInContext('trabajoActiveSheetIndex', sandbox)).toBe(0);
+    expect(calls).toContainEqual(['invalidar', { keepSelectedTest: false, notify: false }]);
+    expect(sandbox.localStorage.getItem('__firma_current_html')).toBe('<p>firma</p>');
+    expect(sandbox.localStorage.getItem('__report_form_state')).toBe('{"rep-org":"X"}');
+    expect(await vm.runInContext('datosRecentFiles.length', sandbox)).toBe(1);
+  });
+
+  test('borrar todo elimina los datasets de Trabajo y conserva hojas manuales', async () => {
+    const { sandbox, document, calls } = await seedHarness();
+    sandbox.trabajoSheets = [
+      { name: 'a', sourceName: 'a', headers: ['h'], rows: [[1]] },
+      { name: 'b', sourceName: 'b', headers: ['h'], rows: [[2]] },
+      { name: 'manual', headers: ['h'], rows: [[3]] },
+    ];
+    sandbox.trabajoActiveSheetIndex = 1;
+    sandbox.datosCurrentData = { headers: ['h'], rows: [[2]] };
+    sandbox.datosCurrentFileName = 'b.json';
+    sandbox.analisisResultOrigin = { name: 'b' };
+    sandbox.invalidarAnalisisPorCambioDeFoco = (opts) => calls.push(['invalidar', opts]);
+    await vm.runInContext('initDatosPage()', sandbox);
+
+    const bt = document.getElementById('borrarTodo');
+    bt.click();
+    bt.click();
+    await new Promise((r) => setTimeout(r, 30));
+
+    expect(await vm.runInContext('datosRecentFiles.length', sandbox)).toBe(0);
+    expect(await vm.runInContext('trabajoSheets.map(function(s){ return s.name; })', sandbox)).toEqual(['manual']);
+    expect(await vm.runInContext('datosCurrentFileName', sandbox)).toBe('');
+    expect(calls).toContainEqual(['invalidar', { keepSelectedTest: false, notify: false }]);
+  });
+
   test('clic en fila carga el reciente (marca act)', async () => {
     const { sandbox, document } = await seedHarness();
     await vm.runInContext('initDatosPage()', sandbox);
