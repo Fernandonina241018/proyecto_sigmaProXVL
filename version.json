@@ -1,1 +1,1 @@
-{"v":"96573d7","t":"2026-12-06T22:46:05Z","m":"fix(trabajo): vaciar hoja elimina sus gráficos (#475)","b":["clearCurrentSheet borra de la galería los gráficos de la hoja vaciada, persiste el cambio y conserva los de otras hojas. Incluye cobertura unitaria y E2E."]}
+{"v":"47fe527","t":"2026-12-06T23:42:50Z","m":"fix(graficos): eliminar también los gráficos sin origen (#477)","b":["Al borrar o vaciar un dataset/hoja, los gráficos sin sourceFile/sourceSheetName se eliminan porque no se pueden atribuir a otro dataset. Incluye cobertura unitaria y E2E."]}
