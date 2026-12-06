@@ -1,1 +1,1 @@
-{"v":"0d7e582","t":"2026-12-06T21:48:55Z","m":"fix(datos): limpiar dataset elimina sus gráficos (#473)","b":["limpiarDataset borra de la galería los gráficos del dataset actual antes de resetear la hoja; actualiza los avisos y conserva los gráficos de otros datasets. Incluye cobertura unitaria y E2E."]}
+{"v":"96573d7","t":"2026-12-06T22:46:05Z","m":"fix(trabajo): vaciar hoja elimina sus gráficos (#475)","b":["clearCurrentSheet borra de la galería los gráficos de la hoja vaciada, persiste el cambio y conserva los de otras hojas. Incluye cobertura unitaria y E2E."]}
