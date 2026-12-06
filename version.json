@@ -1,1 +1,1 @@
-{"v":"82b1240","t":"2026-12-06T16:59:50Z","m":"fix(datos): borrar reciente limpia Trabajo y Análisis (#467)","b":["Al quitar un dataset de Recientes se eliminan sus hojas de Trabajo y el resultado de Análisis asociado. Se conservan reportes y firmas ya generados. Incluye cobertura unitaria y E2E."]}
+{"v":"0f9d525","t":"2026-12-06T19:00:01Z","m":"fix(datos): borrar reciente elimina sus gráficos (#469)","b":["Filtra la galería por sourceFile/sourceSheetName al borrar un dataset, persiste el cambio y conserva los gráficos de otros datasets. Incluye cobertura unitaria y E2E."]}
