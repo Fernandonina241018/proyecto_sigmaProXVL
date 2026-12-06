@@ -2094,11 +2094,18 @@ function limpiarDataset(skipConfirm) {
       _nCharts = Visualizacion._countChartsForFile(datosCurrentFileName);
     }
   } catch (e) {}
+  var _fileName = datosCurrentFileName;
+  var _sheetNames = [];
+  for (var _si = 0; _si < trabajoSheets.length; _si++) _sheetNames.push(trabajoSheets[_si].name);
   var _msg = '¿Limpiar el dataset actual? Se perderán los datos en la hoja de trabajo.';
   if (_nCharts > 0) {
-    _msg += '\n\nHay ' + _nCharts + (_nCharts === 1 ? ' gráfico' : ' gráficos') + ' de este dataset: quedarán archivados y no podrán incluirse en reportes.';
+    _msg += '\n\nHay ' + _nCharts + (_nCharts === 1 ? ' gráfico' : ' gráficos') + ' de este dataset: se eliminarán de la galería.';
   }
   if (!skipConfirm && !confirm(_msg)) return;
+  var _chartsRemoved = 0;
+  if (typeof _borrarGraficosDataset === 'function') {
+    _chartsRemoved = _borrarGraficosDataset([_fileName], _sheetNames);
+  }
   invalidarAnalisisPorCambioDeFoco();
   datosCurrentData = null;
   trabajoSheets = [{ name:'Hoja1', headers:['Columna1','Columna2','Columna3','Columna4'], rows:Array.from({length:20}, function(){ return ['','','','']; }) }];
@@ -2114,7 +2121,7 @@ function limpiarDataset(skipConfirm) {
   _invalidarVizActual();
   updateDatosUI();
   _persistAllData();
-  try { if (typeof Logger !== 'undefined') Logger.log('DATASET:CLEAR', Logger.MODULES.DATOS, { chartsArchived: _nCharts }); } catch (e) {}
+  try { if (typeof Logger !== 'undefined') Logger.log('DATASET:CLEAR', Logger.MODULES.DATOS, { chartsRemoved: _chartsRemoved }); } catch (e) {}
   loadPage('trabajo');
   showToast('🧹 Dataset limpiado');
 }

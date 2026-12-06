@@ -267,5 +267,27 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   expect(postDeleteSheet.gallery).toEqual(['keep-chart']);
   expect(postDeleteSheet.selected).toEqual(['keep-chart']);
 
+  // Limpiar dataset: elimina sus gráficos, no los archiva.
+  const postLimpiarDataset = await page.evaluate(() => {
+    trabajoSheets = [{ name: 'HojaLimpiar', headers: ['A'], rows: [['1']] }];
+    trabajoActiveSheetIndex = 0;
+    datosCurrentData = { headers: ['A'], rows: [['1']] };
+    datosCurrentFileName = 'limpiar.csv';
+    _V.gallery = [
+      { id: 'limpiar-chart', sourceFile: 'limpiar.csv', sourceSheetName: 'HojaLimpiar' },
+      { id: 'otro-chart-2', sourceFile: 'otro2.csv', sourceSheetName: 'Otra' },
+    ];
+    _V._selectedForReport = ['limpiar-chart', 'otro-chart-2'];
+    limpiarDataset(true);
+    return {
+      sheets: trabajoSheets.map((s) => s.name),
+      gallery: _V.gallery.map((g) => g.id),
+      selected: _V._selectedForReport,
+    };
+  });
+  expect(postLimpiarDataset.sheets).toEqual(['Hoja1']);
+  expect(postLimpiarDataset.gallery).toEqual(['otro-chart-2']);
+  expect(postLimpiarDataset.selected).toEqual(['otro-chart-2']);
+
   expect(fatales).toEqual([]);
 });

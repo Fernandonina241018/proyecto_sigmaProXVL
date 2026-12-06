@@ -90,6 +90,16 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-06 (394): Limpiar dataset — eliminar gráficos, no archivarlos
+
+**Qué:** `limpiarDataset` ahora elimina de la galería los gráficos del dataset actual antes de resetear la hoja. La coincidencia es por `sourceFile` y por las hojas existentes (`sourceSheetName`); se persiste la galería y se filtra `_selectedForReport`. Los gráficos de otros datasets se conservan. El confirm nativo y el aviso inline de Gestión de Datos ahora dicen “se eliminarán” en vez de “quedarán archivados”.
+
+**Archivos:** `js/core/indexx-trabajo.js`, `js/core/indexx-datos.js`, `tests/dataset-viz.test.js`, `e2e/datos-send.spec.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1336**, backend **154**, E2E **19**. Unitario: `limpiarDataset` invoca el borrado con el archivo y las hojas; cancelar no borra. E2E: limpia el dataset, desaparece `limpiar-chart`, queda `otro-chart-2` y la hoja vuelve a `Hoja1`.
+
+**Pendiente:** `clearCurrentSheet` (vaciar los datos de una hoja sin eliminarla) sigue conservando sus gráficos. Si se quiere el mismo borrado al vaciar una hoja, es un cambio aparte.
+
 ### 2026-12-06 (393): Trabajo — eliminar hoja también elimina sus gráficos
 
 **Qué:** al eliminar una hoja desde Trabajo (o “borrar todas menos la primera”), se eliminan de la galería los gráficos cuyo `sourceSheetName` coincide con las hojas borradas. Se persiste la galería y se filtra `_selectedForReport`; los gráficos de las hojas que quedan se conservan. Los avisos ahora dicen “se eliminarán” en vez de “quedarán archivados”.
