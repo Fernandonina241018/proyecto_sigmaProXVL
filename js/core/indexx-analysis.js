@@ -807,6 +807,7 @@ function runSingleStat(nombre) {
   rightPaneBody.innerHTML = rightPanels.analisis();
 
   var _t0 = Date.now();
+  var comparacionWasm = null;
   try {
     var hc = {};
     var saved = StateManager.getHypothesisConfig(nombre);
@@ -815,6 +816,10 @@ function runSingleStat(nombre) {
     if (paramSaved) hc[nombre] = paramSaved;
     var resultados = EstadisticaDescriptiva.ejecutarAnalisis(data, [nombre], hc);
     var html = EstadisticaDescriptiva.generarHTML(resultados);
+    if (nombre === 'Bootstrap' && hc.Bootstrap && resultados.resultados.Bootstrap && !resultados.resultados.Bootstrap.error) {
+      html += _montajeComparacionBootstrap();
+      comparacionWasm = { cfg: hc.Bootstrap, res: resultados.resultados.Bootstrap };
+    }
     analisisResultContent = html;
     StateManager.setUltimosResultados(resultados);
     captureAnalisisFocus();
@@ -851,6 +856,7 @@ function runSingleStat(nombre) {
   }
 
   rightPaneBody.innerHTML = rightPanels.analisis();
+  if (comparacionWasm) _compararMotoresBootstrap(data, comparacionWasm.cfg, comparacionWasm.res);
 }
 
 function runEDA() {
@@ -917,6 +923,7 @@ function runBatchAnalysis() {
   analisisResultContent = null;
   rightPaneBody.innerHTML = rightPanels.analisis();
 
+  var comparacionWasm = null;
   try {
     var hc = StateManager.getAllHypothesisConfig();
     selected.forEach(function(n) {
@@ -927,6 +934,10 @@ function runBatchAnalysis() {
     });
     var resultados = EstadisticaDescriptiva.ejecutarAnalisis(data, selected, hc);
     var html = EstadisticaDescriptiva.generarHTML(resultados);
+    if (selected.indexOf('Bootstrap') !== -1 && hc.Bootstrap && resultados.resultados.Bootstrap && !resultados.resultados.Bootstrap.error) {
+      html += _montajeComparacionBootstrap();
+      comparacionWasm = { cfg: hc.Bootstrap, res: resultados.resultados.Bootstrap };
+    }
     analisisResultContent = html;
     analisisSelectedTest = selected.join(', ');
     StateManager.setUltimosResultados(resultados);
@@ -942,6 +953,183 @@ function runBatchAnalysis() {
   }
 
   rightPaneBody.innerHTML = rightPanels.analisis();
+  if (comparacionWasm) _compararMotoresBootstrap(data, comparacionWasm.cfg, comparacionWasm.res);
+}
+
+// ── Comparación informativa JS vs Rust/WASM ──
+// Solo Bootstrap/media: es lo único implementado en wasm/stats-core. Corre
+// después del render y no reemplaza el resultado oficial del motor JS.
+var _wasmCompareSeq = 0;
+var _WASM_COMPARE_PLACEHOLDER = '<div id="wasmCompareBootstrap" style="margin-top:12px"><div class="ar-kpi-card ar-kpi-multi"><div class="ar-kpi-col-label">🔬 Comparación de motores — Bootstrap</div><div class="ar-kpi-sub" style="justify-content:flex-start;border:none;color:var(--text-muted)">Calculando resultado Rust/WASM…</div></div></div>';
+
+function _montajeComparacionBootstrap() {
+  return _WASM_COMPARE_PLACEHOLDER;
+}
+
+function _setComparacionBootstrap(innerHTML) {
+  var el = document.getElementById('wasmCompareBootstrap');
+  if (el) el.innerHTML = innerHTML;
+  if (typeof analisisResultContent === 'string') {
+    analisisResultContent = analisisResultContent.replace(
+      _WASM_COMPARE_PLACEHOLDER,
+      '<div id="wasmCompareBootstrap" style="margin-top:12px">' + innerHTML + '</div>'
+    );
+  }
+}
+
+function _mensajeComparacionBootstrap(msg) {
+  return '<div class="ar-kpi-card ar-kpi-multi">' +
+    '<div class="ar-kpi-col-label">🔬 Comparación de motores — Bootstrap</div>' +
+    '<div class="ar-kpi-sub" style="justify-content:flex-start;border:none;color:var(--text-muted)">' + escapeHtml(msg) + '</div>' +
+  '</div>';
+}
+
+function _valoresNumericosComparacion(data, col) {
+  if (!data || !data.headers || !data.data || !col) return [];
+  var idx = data.headers.indexOf(col);
+  if (idx === -1) return [];
+  var out = [];
+  for (var i = 0; i < data.data.length; i++) {
+    var row = data.data[i];
+    var raw = Array.isArray(row) ? row[idx] : row[col];
+    var v = (typeof StatsUtils !== 'undefined' && StatsUtils.parseNumeric)
+      ? StatsUtils.parseNumeric(raw)
+      : parseFloat(raw);
+    if (v !== null && isFinite(v)) out.push(v);
+  }
+  return out;
+}
+
+function _compararMotoresBootstrap(data, cfg, jsRes) {
+  var mount = document.getElementById('wasmCompareBootstrap');
+  if (!mount) return;
+  cfg = cfg || {};
+  if (!jsRes || jsRes.error) return;
+  if (typeof StatsWasm === 'undefined' || !StatsWasm.bootstrapMean) {
+    _setComparacionBootstrap(_mensajeComparacionBootstrap('Rust/WASM no disponible en esta sesión.'));
+    return;
+  }
+  if ((cfg.estadistico || 'media') !== 'media') {
+    _setComparacionBootstrap(_mensajeComparacionBootstrap('Rust/WASM aún no implementa el estimador "' + (cfg.estadistico || 'media') + '". Solo está disponible media.'));
+    return;
+  }
+
+  var col = cfg.numericCol;
+  if (!col && typeof StatsUtils !== 'undefined' && StatsUtils.getNumericColumns) {
+    var cols = StatsUtils.getNumericColumns(data);
+    col = cols.length ? cols[0] : null;
+  }
+  var values = _valoresNumericosComparacion(data, col);
+  if (values.length < 10) {
+    _setComparacionBootstrap(_mensajeComparacionBootstrap('No hay suficientes observaciones numéricas para comparar.'));
+    return;
+  }
+
+  var B = parseInt(cfg.iteraciones, 10) || 1000;
+  var semilla = parseInt(cfg.semilla, 10);
+  var token = ++_wasmCompareSeq;
+  var prom;
+
+  try {
+    prom = StatsWasm.bootstrapMean(values, { B: B, seed: Number.isFinite(semilla) ? semilla : 12345 });
+  } catch (err) {
+    _setComparacionBootstrap(_mensajeComparacionBootstrap('No se pudo ejecutar Rust/WASM: ' + (err && err.message ? err.message : err)));
+    return;
+  }
+
+  prom.then(function(muestras) {
+    if (token !== _wasmCompareSeq) return;
+    var resumen = _resumenBootstrapWasm(muestras, jsRes.estimacion, jsRes.ic && jsRes.ic.nivel);
+    _setComparacionBootstrap(_htmlComparacionBootstrap(jsRes, resumen, B));
+  }).catch(function(err) {
+    if (token !== _wasmCompareSeq) return;
+    _setComparacionBootstrap(_mensajeComparacionBootstrap('No se pudo ejecutar Rust/WASM: ' + (err && err.message ? err.message : err)));
+  });
+}
+
+function _resumenBootstrapWasm(muestras, estimacion, nivel) {
+  var s = Float64Array.from(muestras).sort();
+  var B = s.length;
+  var media = 0;
+  for (var i = 0; i < B; i++) media += s[i];
+  media /= B;
+  var suma = 0;
+  for (var j = 0; j < B; j++) suma += Math.pow(s[j] - media, 2);
+  var alfa = 1 - (Number.isFinite(nivel) ? nivel : 0.95);
+  return {
+    se_bootstrap: Math.sqrt(suma / (B - 1)),
+    sesgo: media - estimacion,
+    ic: {
+      inferior: s[Math.floor(B * alfa / 2)],
+      superior: s[Math.floor(B * (1 - alfa / 2))]
+    },
+    distribucion: {
+      min: s[0],
+      p25: s[Math.floor(B * 0.25)],
+      mediana: s[Math.floor(B * 0.5)],
+      p75: s[Math.floor(B * 0.75)],
+      max: s[B - 1]
+    }
+  };
+}
+
+function _fmtComparacion(v) {
+  return Number.isFinite(v) ? Number(v).toFixed(6) : '—';
+}
+
+function _htmlComparacionBootstrap(jsRes, wasmRes, B) {
+  var filas = [
+    ['SE bootstrap', jsRes.se_bootstrap, wasmRes.se_bootstrap],
+    ['Sesgo', jsRes.sesgo, wasmRes.sesgo],
+    ['IC inferior', jsRes.ic && jsRes.ic.inferior, wasmRes.ic.inferior],
+    ['IC superior', jsRes.ic && jsRes.ic.superior, wasmRes.ic.superior],
+    ['Mín', jsRes.distribucion && jsRes.distribucion.min, wasmRes.distribucion.min],
+    ['P25', jsRes.distribucion && jsRes.distribucion.p25, wasmRes.distribucion.p25],
+    ['Mediana', jsRes.distribucion && jsRes.distribucion.mediana, wasmRes.distribucion.mediana],
+    ['P75', jsRes.distribucion && jsRes.distribucion.p75, wasmRes.distribucion.p75],
+    ['Máx', jsRes.distribucion && jsRes.distribucion.max, wasmRes.distribucion.max]
+  ];
+  var maxDelta = 0;
+  var todosFinitos = true;
+  var body = filas.map(function(f) {
+    var a = f[1], b = f[2];
+    var delta = Math.abs(a - b);
+    if (!Number.isFinite(a) || !Number.isFinite(b)) todosFinitos = false;
+    if (Number.isFinite(delta) && delta > maxDelta) maxDelta = delta;
+    return '<tr>' +
+      '<td style="padding:3px 6px;border-bottom:1px solid var(--border);text-align:left;color:var(--text-muted)">' + f[0] + '</td>' +
+      '<td style="padding:3px 6px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--font-mono);white-space:nowrap">' + _fmtComparacion(a) + '</td>' +
+      '<td style="padding:3px 6px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--font-mono);white-space:nowrap">' + _fmtComparacion(b) + '</td>' +
+      '<td style="padding:3px 6px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--font-mono);white-space:nowrap">' + (Number.isFinite(delta) ? (delta === 0 ? '0' : delta.toExponential(2)) : '—') + '</td>' +
+    '</tr>';
+  }).join('');
+  var identico = todosFinitos && maxDelta <= 1e-12;
+  var badge = !todosFinitos
+    ? '<div class="ar-kpi-badge ar-badge-warn">⚠ No comparable</div>'
+    : (maxDelta === 0
+      ? '<div class="ar-kpi-badge ar-badge-ok">✓ Resultados idénticos (Δmáx = 0)</div>'
+      : (identico
+        ? '<div class="ar-kpi-badge ar-badge-ok">✓ Resultados equivalentes (Δmáx = ' + maxDelta.toExponential(2) + ')</div>'
+        : '<div class="ar-kpi-badge ar-badge-warn">⚠ Diferencia numérica (Δmáx = ' + maxDelta.toExponential(2) + ')</div>'));
+  var nivel = jsRes.ic && jsRes.ic.nivel ? Math.round(jsRes.ic.nivel * 100) : 95;
+
+  return '<div class="ar-kpi-card ar-kpi-multi">' +
+    '<div class="ar-kpi-col-label">🔬 Comparación de motores — Bootstrap (media)</div>' +
+    '<div class="ar-kpi-sub" style="justify-content:flex-start;border:none;color:var(--text-muted)">n=' + (jsRes.n == null ? '—' : jsRes.n) + ' · B=' + (jsRes.B == null ? B : jsRes.B) + ' · IC ' + nivel + '% · semilla=' + (jsRes.semilla == null ? '—' : jsRes.semilla) + '</div>' +
+    '<div style="overflow-x:auto;margin-top:6px">' +
+      '<table aria-label="Comparación de resultados JS y Rust/WASM" style="width:100%;border-collapse:collapse;font-size:11px">' +
+        '<thead><tr>' +
+          '<th scope="col" style="padding:3px 6px;border-bottom:1px solid var(--border);text-align:left;color:var(--text-faint);font-size:10px">Métrica</th>' +
+          '<th scope="col" style="padding:3px 6px;border-bottom:1px solid var(--border);text-align:right;color:var(--text-faint);font-size:10px">JS actual</th>' +
+          '<th scope="col" style="padding:3px 6px;border-bottom:1px solid var(--border);text-align:right;color:var(--text-faint);font-size:10px">Rust/WASM</th>' +
+          '<th scope="col" style="padding:3px 6px;border-bottom:1px solid var(--border);text-align:right;color:var(--text-faint);font-size:10px">|Δ|</th>' +
+        '</tr></thead>' +
+        '<tbody>' + body + '</tbody>' +
+      '</table>' +
+    '</div>' +
+    '<div style="margin-top:6px">' + badge + '</div>' +
+    '<div class="ar-formula" style="margin-top:10px"><span class="ar-formula-icon">ℹ️</span><div><div class="ar-formula-desc">Comparación informativa. El resultado oficial sigue siendo el motor JS; Rust/WASM no se usa en reportes ni exportaciones.</div></div></div>' +
+  '</div>';
 }
 
 // ── Utility ──

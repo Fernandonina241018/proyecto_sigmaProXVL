@@ -8,6 +8,14 @@ const { test, expect } = require('@playwright/test');
 
 const ADMIN = { user: 'e2e_admin', pass: 'E2ePass123!' };
 
+function csvTreintaFilas() {
+  const filas = ['Grupo,Valor'];
+  for (let i = 0; i < 30; i++) {
+    filas.push((i % 3 === 0 ? 'A' : (i % 3 === 1 ? 'B' : 'C')) + ',' + (10 + i));
+  }
+  return filas.join('\n');
+}
+
 async function loginAdmin(page) {
   await page.goto('/indexx.html');
   await page.fill('#auth-user', ADMIN.user);
@@ -46,16 +54,16 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   await page.setInputFiles('#fileInput', {
     name: 'e2e_datos.csv',
     mimeType: 'text/csv',
-    buffer: Buffer.from('Grupo,Valor\nA,10\nA,12\nB,20\nB,22\n'),
+    buffer: Buffer.from(csvTreintaFilas()),
   });
-  await expect(page.locator('#datosRecordBadge')).toContainText('4 filas', { timeout: 10000 });
+  await expect(page.locator('#datosRecordBadge')).toContainText('30 filas', { timeout: 10000 });
 
   await page.click('#btnSendToTrabajo');
 
   await expect(page.locator('#navCurrentPage')).toContainText('Hoja de Trabajo', { timeout: 10000 });
   await expect(page.locator('#trabajoTable')).toBeVisible({ timeout: 10000 });
   await expect(page.locator('#trabajoTable thead')).toContainText('Grupo');
-  await expect(page.locator('body')).toContainText('4 filas');
+  await expect(page.locator('body')).toContainText('30 filas');
 
   // P0 a11y: reutiliza este login para no agotar el rate limit (20/15 min).
   await page.click('.snav-card[data-page="datos"]');
@@ -142,6 +150,41 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   await page.click('#btnNext');
   await expect(page.locator('#rightPaneTitle')).toHaveText('Análisis Estadístico');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+
+  // Comparación JS vs Rust/WASM (Bootstrap/media), reutilizando este login
+  // para no cruzar el rate limit de /api/login.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.evaluate(() => {
+    StateManager.setHypothesisConfig('Bootstrap', {
+      numericCol: 'Valor',
+      estadistico: 'media',
+      iteraciones: 200,
+      nivelConfianza: 0.95,
+      semilla: 12345,
+    });
+    runSingleStat('Bootstrap');
+  });
+  const comparacion = page.locator('#wasmCompareBootstrap');
+  await expect(comparacion).toBeVisible({ timeout: 15000 });
+  await expect(comparacion).toContainText('JS actual');
+  await expect(comparacion).toContainText('Rust/WASM');
+  await expect(comparacion.locator('.ar-kpi-badge')).toContainText('Resultados idénticos', { timeout: 20000 });
+  await expect(comparacion).toContainText('Δmáx = 0');
+  await expect(page.locator('.anl-result-body')).toContainText('Distribución Bootstrap');
+
+  // Estimador no implementado en Rust: se avisa, no se inventa comparación.
+  await page.evaluate(() => {
+    StateManager.setHypothesisConfig('Bootstrap', {
+      numericCol: 'Valor',
+      estadistico: 'mediana',
+      iteraciones: 100,
+      nivelConfianza: 0.95,
+      semilla: 12345,
+    });
+    runSingleStat('Bootstrap');
+  });
+  await expect(page.locator('#wasmCompareBootstrap')).toContainText('no implementa', { timeout: 10000 });
+  await expect(page.locator('#wasmCompareBootstrap')).not.toContainText('Resultados idénticos');
 
   expect(fatales).toEqual([]);
 });

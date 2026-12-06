@@ -90,6 +90,18 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-05 (389): Bootstrap — comparación JS vs Rust/WASM en el panel
+
+**Qué:** al ejecutar Bootstrap con estimador `media`, el panel de resultados muestra una tarjeta informativa con el resultado del motor JS y el de Rust/WASM, más la diferencia (`|Δ|`) de SE, sesgo, IC y cuantiles. El resultado oficial sigue siendo JS; no se usa en reportes ni exportaciones.
+
+- `js/core/indexx-analysis.js`: montaje de la comparación en análisis individual y por lote; ejecución asíncrona después del render; token para descartar resultados viejos; aviso para estimadores no implementados (mediana/desviación/varianza) y si WASM no está disponible.
+- `e2e/datos-send.spec.js`: dataset de 30 filas y verificación de paridad exacta en navegador; aviso de "no implementa" para mediana. Se reutiliza el login para no cruzar el rate limit de `/api/login`.
+- Sin cambios en `EstadisticaDescriptiva.js` ni en el motor; la comparación es solo de UI.
+
+**Verificación:** `npm run preflight` OK — vitest **1332**, backend **154**, E2E **19**. `node --check js/core/indexx-analysis.js`.
+
+**Pendiente:** decidir si se migra algún estadístico al motor Rust (el gate medido fue 4,5×, no 5×) y si la comparación debe incluir reportes/exportaciones. El cálculo WASM bloquea el hilo durante su ejecución, igual que el motor JS actual.
+
 ### 2026-12-05 (388): Núcleo Rust/WASM aislado — bootstrap de la media
 
 **Qué:** primer módulo Rust compilado a `wasm32-unknown-unknown`, disponible en la app pero **sin conectar** al motor estadístico. Implementa bootstrap de la media con el mismo PRNG (mulberry32) y orden de suma que `indexx-stats-core.js`, para paridad numérica exacta.
