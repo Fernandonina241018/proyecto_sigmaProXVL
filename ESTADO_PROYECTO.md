@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-05 (390): Menú Análisis — dropdown sin transparencia ni recorte
+
+**Qué:** el desplegable de Análisis heredaba `max-height: 450px` con `overflow: visible` y animaba `opacity`; el contenido (~500px) se salía del panel y al abrirse dejaba ver la página detrás. Se ajustó solo `#statAnalysisDropdown`:
+- `max-height: min(620px, calc(100vh - 60px))` para que el listado principal entre completo.
+- Animación `dropdown-slide` solo con `translateY`, sin `opacity`, para que el panel sea opaco desde el primer frame.
+- El flyout de Extras sigue funcionando; Bootstrap queda visible también desde el buscador.
+
+**Archivos:** `css/core/indexx.css`, `e2e/datos-send.spec.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npx playwright test e2e/datos-send.spec.js` OK; el menú computa `opacity: 1`, sin overflow y el buscador encuentra Bootstrap. `npm run preflight` OK — vitest **1332**, backend **154**, E2E **19**.
+
+**Pendiente:** el menú sigue siendo un flyout por hover; en pantallas táctiles no hay hover. No se cambió esa interacción en este fix.
+
 ### 2026-12-05 (389): Bootstrap — comparación JS vs Rust/WASM en el panel
 
 **Qué:** al ejecutar Bootstrap con estimador `media`, el panel de resultados muestra una tarjeta informativa con el resultado del motor JS y el de Rust/WASM, más la diferencia (`|Δ|`) de SE, sesgo, IC y cuantiles. El resultado oficial sigue siendo JS; no se usa en reportes ni exportaciones.

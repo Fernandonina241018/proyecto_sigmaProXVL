@@ -46,9 +46,17 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   // P1-L2: el menú de tests se puede buscar.
   await page.click('.menu-item[data-submenu="Statistical Analysis"]');
   await expect(page.locator('#statAnalysisDropdown')).toBeVisible();
+  const menuMetrics = await page.locator('#statAnalysisDropdown').evaluate((el) => ({
+    opacity: getComputedStyle(el).opacity,
+    overflow: el.scrollHeight - el.clientHeight,
+  }));
+  expect(menuMetrics.opacity).toBe('1');
+  expect(menuMetrics.overflow).toBeLessThanOrEqual(2);
   await page.fill('#statMenuSearch', 'shapiro');
   await expect(page.locator('[data-stat-item]').filter({ hasText: 'Shapiro' })).toBeVisible();
   await expect(page.locator('[data-stat-item]').filter({ hasText: 'Media Aritmética' })).toBeHidden();
+  await page.fill('#statMenuSearch', 'bootstrap');
+  await expect(page.locator('[data-stat-item]').filter({ hasText: 'Bootstrap' })).toBeVisible();
   await page.evaluate(() => document.body.click());
 
   await page.setInputFiles('#fileInput', {
