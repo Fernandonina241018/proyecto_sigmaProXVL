@@ -90,6 +90,18 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-07 (399): Fase 1 — acciones de GitHub
+
+**Qué:** actualiza las acciones pineadas por SHA:
+- `github/codeql-action/init` y `/analyze` → v4.39.5.
+- `actions/dependency-review-action` → v5.0.1.
+
+**Archivos:** `.github/workflows/codeql.yml`, `.github/workflows/dependency-review.yml`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** CI del PR (CodeQL, dependency-review, frontend/backend/E2E).
+
+**Pendiente:** majors de dependencias y el resto de Fase 1 (staging, observabilidad, gates P2).
+
 ### 2026-12-07 (398): Fase 1 — lote de dependencias patch/minor
 
 **Qué:** actualiza dependencias patch/minor en un solo lote:
