@@ -1,1 +1,1 @@
-{"v":"ada29a4","t":"2026-12-07T02:26:11Z","m":"chore(ci): gate de tokens CSS en preflight (#486)","b":["Agrega lint de var(--x) sin fallback no definidos ni seteados dinámicamente; se ejecuta antes de los tests."]}
+{"v":"308ecba","t":"2026-12-07T02:51:55Z","m":"test(e2e): axe y regresión visual de Fase 1 (#488)","b":["Agrega axe WCAG 2A/AA en login y Datos, y capturas estables de login y Datos con CSV determinista. Incluye baselines Linux."]}
