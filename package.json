@@ -15,6 +15,7 @@
     "urs:gen": "node scripts/generar-urs-ar-sistemas.mjs",
     "doctor": "npx react-doctor@latest",
     "preflight": "node scripts/preflight.mjs",
+    "tokens:check": "node scripts/lint-css-tokens.mjs",
     "wasm:build": "node scripts/build-stats-wasm.mjs",
     "version:stamp": "node scripts/stamp-version.mjs",
     "setup:hooks": "node scripts/install-hooks.mjs"
