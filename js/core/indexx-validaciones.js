@@ -1629,6 +1629,18 @@ const Validaciones = (() => {
     return { valor: v, manual: true };
   }
 
+  // Valores a pintar en la planilla: toda clave del esquema que el borrador
+  // de la entidad no trae queda vacía. Evita arrastrar datos del equipo
+  // anterior (marca, serie, parámetros de otra familia, etc.).
+  function valoresDesdeBorrador(schema, draft) {
+    const d = draft || {};
+    const out = {};
+    (schema || []).forEach(function (f) {
+      out[f.k] = (f.tipo === 'file' || d[f.k] == null) ? '' : String(d[f.k]);
+    });
+    return out;
+  }
+
   function bindEntidad(main, catId) {
     const schema = getSchema(catId);
     const step2 = main.querySelector('.v7-step[data-step="2"]');
@@ -1755,13 +1767,16 @@ const Validaciones = (() => {
     }
 
     function cargar(data) {
-      schemaTotal().forEach((f) => {
+      const sch = schemaTotal();
+      const vals = valoresDesdeBorrador(sch, data);
+      sch.forEach((f) => {
         const el = form.querySelector('[data-k="' + f.k + '"]');
-        if (el && f.tipo !== 'file' && data[f.k] != null) el.value = data[f.k];
-        if (el && el.setCustomValidity) el.setCustomValidity('');
+        if (!el) return;
+        el.value = vals[f.k];
+        if (el.setCustomValidity) el.setCustomValidity('');
         // El calendario flotante no se entera de value directo: sincronizar.
         try {
-          if (el && el._flatpickr) el._flatpickr.setDate(el.value || null);
+          if (el._flatpickr) el._flatpickr.setDate(el.value || null);
         } catch (e) {}
       });
       const tren = Array.isArray(data.trenEquipos) ? data.trenEquipos : [];
@@ -1843,7 +1858,15 @@ const Validaciones = (() => {
     function pintarParametros(draft) {
       let box = form.querySelector('.v7-params');
       const ps = famParams().filter(function (p) { return p.clave !== 'tren_equipos'; });
-      if (!ps.length) { if (box) box.hidden = true; return; }
+      if (!ps.length) {
+        // Sin parámetros propios: la familia anterior no deja campos en el DOM.
+        if (box) {
+          box.hidden = true;
+          const g = box.querySelector('.v7-grid');
+          if (g) g.innerHTML = '';
+        }
+        return;
+      }
       if (!box && form.insertAdjacentHTML) {
         const acts = form.querySelector('.v7-form-actions');
         const html = catId === 'procesos'
@@ -2290,6 +2313,11 @@ const Validaciones = (() => {
       aplicarCondicionesAlmacen(draft);
       pintarDescripcion();
       if (conGen) {
+        // Firmantes de la entidad nueva: lo elegido para otro equipo no se hereda.
+        const rev = form.querySelector('[data-k="revisorGerente"]');
+        if (rev) rev.value = '';
+        const ger = form.querySelector('[data-k="gerenciaArea"]');
+        if (ger) ger.value = '';
         await cargarFirmantes(draft);
         if (token !== cargaToken) return false;
       }
@@ -2766,7 +2794,7 @@ const Validaciones = (() => {
 
   return {
     CATS, ROUTES, DOCS, ENTIDADES, GRUPOS_PROCESOS, TREN_EQUIPOS, SCHEMAS, FASES_GEN, GEN_FASES, AREAS_GERENCIA, parseRoute, catById, getSchema, getEntidades, trenHtml, claseEstadoCampo, faseLabel,
-    entidadPorNombre, datosAlmacen, sinTablaPreaprobada, faltantesParametrosBanco, estadoIntegridad,
+    entidadPorNombre, valoresDesdeBorrador, datosAlmacen, sinTablaPreaprobada, faltantesParametrosBanco, estadoIntegridad,
     puestoGerente, areaDesdeCargo, firmantesHtml, saveDraft, loadDraft, cargarBorrador, guardarBorrador, validarDatos, saveGen, loadGen, viewEntidad, show, hide, apply, currentArea, render, contarGen, tieneBancoFam, estadoBancoFam, resolverDescripcion, mejorarFecha, manifest, viewProtocolos,
     viewDocumentacion, viewReportes, viewConfiguracion, viewAyuda, viewCalendario, chartHtml, reportHtml, calendarHtml, cargarResumen, cargarCalendario, cargarReportes, bindConfiguracion,
   };
