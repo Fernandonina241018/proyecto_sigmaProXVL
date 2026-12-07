@@ -90,6 +90,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-07 (401): Fase 1 — axe + regresión visual
+
+**Qué:**
+- `@axe-core/playwright` + `e2e/a11y.spec.js`: login sin violaciones WCAG 2A/AA.
+- Escaneo axe de Datos dentro de `datos-send` (reutiliza el login existente).
+- `e2e/visual.spec.js`: captura estable del login, ocultando versión/sesión recordada.
+- `datos-send`: captura de Datos con el CSV determinista de 30 filas.
+- Baselines `login-linux.png` y `datos-con-csv-linux.png`; tolerancia 2%.
+
+**Archivos:** `e2e/a11y.spec.js`, `e2e/visual.spec.js`, `e2e/datos-send.spec.js`, `e2e/*-snapshots/*.png`, `package.json`, `package-lock.json`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1337**, backend **154**, E2E **21**. Axe: 0 violaciones. Snapshots coinciden en Linux local.
+
+**Pendiente:** confirmar que CI (Ubuntu) reproduce las capturas; si no, ajustar tolerancia/máscaras. Staging y observabilidad siguen pendientes.
+
 ### 2026-12-07 (400): Fase 1 — gate de tokens CSS
 
 **Qué:** nuevo `scripts/lint-css-tokens.mjs` + `npm run tokens:check`. Falla si un `var(--x)` sin fallback no está definido en CSS ni se setea dinámicamente desde JS. Se agregó al `preflight` antes de los tests.
