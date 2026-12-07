@@ -90,6 +90,16 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-07 (400): Fase 1 — gate de tokens CSS
+
+**Qué:** nuevo `scripts/lint-css-tokens.mjs` + `npm run tokens:check`. Falla si un `var(--x)` sin fallback no está definido en CSS ni se setea dinámicamente desde JS. Se agregó al `preflight` antes de los tests.
+
+**Archivos:** `scripts/lint-css-tokens.mjs`, `scripts/preflight.mjs`, `package.json`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run tokens:check` OK — 173 tokens definidos, 143 usados. `npm run preflight` OK — vitest **1337**, backend **154**, E2E **19**.
+
+**Pendiente:** gates axe/a11y y regresión visual; staging/observabilidad.
+
 ### 2026-12-07 (399): Fase 1 — acciones de GitHub
 
 **Qué:** actualiza las acciones pineadas por SHA:

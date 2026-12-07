@@ -31,6 +31,11 @@ const STEPS = [
     args: ['run', 'urs:check'],
   },
   {
+    name: 'Tokens CSS (definidos/usados)',
+    cmd: 'npm',
+    args: ['run', 'tokens:check'],
+  },
+  {
     name: 'Frontend unit (vitest)',
     cmd: 'npm',
     args: ['test'],
