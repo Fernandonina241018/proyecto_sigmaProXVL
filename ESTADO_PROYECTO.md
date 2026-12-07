@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-07 (398): Fase 1 — lote de dependencias patch/minor
+
+**Qué:** actualiza dependencias patch/minor en un solo lote:
+- Root: `docx 9.16.2`, `papaparse 5.7.1`, `@playwright/test 1.65.2`, `vitest`/`@vitest/coverage-v8 5.1.2`, `react-doctor 0.9.23`.
+- Backend: `@simplewebauthn/server 14.1.0`, `dotenv 18.0.10`, `express-rate-limit 8.7.5`, `otplib 13.6.0`.
+- ML: `fastapi >=0.165.0`, `pydantic >=2.14.4`, `pandas >=3.1.1`, `numpy >=2.5.5`, `python-multipart >=0.0.34`.
+- `npm audit fix` actualiza transitivas: `cross-spawn 7.1.2` y `ws 8.23.1`; auditoría en **0 vulnerabilidades**.
+
+**Archivos:** `package.json`, `package-lock.json`, `backend/package.json`, `backend/package-lock.json`, `ml_service/requirements.txt`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm test` 1337 OK; backend 154 OK; `npm run preflight` OK con E2E 19. `npx playwright install chromium` actualizado para Playwright 1.65.
+
+**Pendiente:** acciones de GitHub (CodeQL/dependency-review) y majors quedan aparte. Cerrar los PRs de Dependabot equivalentes al mergear. Staging, observabilidad y gates P2 siguen pendientes.
+
 ### 2026-12-07 (397): Validaciones — planilla limpia al cambiar de equipo
 
 **Qué:** al elegir otra entidad, `cargar()` pinta todas las claves del esquema desde el borrador; las ausentes quedan vacías y los file inputs se limpian. La grilla de parámetros se vacía si la familia no tiene parámetros y los firmantes se repintan desde el borrador de la entidad, sin heredar los del equipo anterior.
