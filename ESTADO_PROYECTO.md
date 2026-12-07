@@ -90,6 +90,16 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-07 (397): Validaciones — planilla limpia al cambiar de equipo
+
+**Qué:** al elegir otra entidad, `cargar()` pinta todas las claves del esquema desde el borrador; las ausentes quedan vacías y los file inputs se limpian. La grilla de parámetros se vacía si la familia no tiene parámetros y los firmantes se repintan desde el borrador de la entidad, sin heredar los del equipo anterior.
+
+**Archivos:** `js/core/indexx-validaciones.js`, `tests/validaciones-panel.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1337**, backend **154**, E2E **19**. Test nuevo: `valoresDesdeBorrador` devuelve vacías las claves ausentes y limpia archivos.
+
+**Pendiente:** ninguno.
+
 ### 2026-12-06 (396): Gráficos sin origen también se eliminan
 
 **Qué:** `_borrarGraficosDataset` ahora elimina también los gráficos sin `sourceFile`/`sourceSheetName` (legacy/huérfanos) cuando se borra o vacía un dataset u hoja. Como no se pueden atribuir a otro dataset, se descartan para no dejar remanentes. Los gráficos de otros datasets con metadata se conservan.
