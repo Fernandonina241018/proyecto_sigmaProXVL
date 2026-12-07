@@ -21,6 +21,7 @@
     "setup:hooks": "node scripts/install-hooks.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@vitest/coverage-v8": "^5.1.2",
     "happy-dom": "^21.0.4",

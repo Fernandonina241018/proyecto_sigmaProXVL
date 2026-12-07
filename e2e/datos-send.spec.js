@@ -5,6 +5,7 @@
 // a data-act). Este test recorre el flujo real y comprueba que el dataset
 // llega a la hoja de trabajo y se puede editar.
 const { test, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 const ADMIN = { user: 'e2e_admin', pass: 'E2ePass123!' };
 
@@ -43,6 +44,9 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
 
   await loginAdmin(page);
 
+  const a11y = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(a11y.violations).toEqual([]);
+
   // P1-L2: el menú de tests se puede buscar.
   await page.click('.menu-item[data-submenu="Statistical Analysis"]');
   await expect(page.locator('#statAnalysisDropdown')).toBeVisible();
@@ -57,7 +61,8 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   await expect(page.locator('[data-stat-item]').filter({ hasText: 'Media Aritmética' })).toBeHidden();
   await page.fill('#statMenuSearch', 'bootstrap');
   await expect(page.locator('[data-stat-item]').filter({ hasText: 'Bootstrap' })).toBeVisible();
-  await page.evaluate(() => document.body.click());
+  await page.mouse.click(900, 200);
+  await expect(page.locator('#statAnalysisDropdown')).toBeHidden();
 
   await page.setInputFiles('#fileInput', {
     name: 'e2e_datos.csv',
@@ -65,6 +70,12 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
     buffer: Buffer.from(csvTreintaFilas()),
   });
   await expect(page.locator('#datosRecordBadge')).toContainText('30 filas', { timeout: 10000 });
+
+  await expect(page).toHaveScreenshot('datos-con-csv.png', {
+    animations: 'disabled',
+    caret: 'hide',
+    maxDiffPixelRatio: 0.02,
+  });
 
   await page.click('#btnSendToTrabajo');
 
