@@ -90,6 +90,16 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-07 (403): Fase 1 — guía de estructura y revisión de ramas
+
+**Qué:** `GUIA_ESTRUCTURA_FUERTE.md` ahora aclara que es una propuesta histórica y que la app actual vive en la raíz, con prototipos en `docs/prototipos/`. Revisión de ramas: solo `backup/antes-revert-completo` está totalmente mergeada; el resto tiene commits únicos y no se borra sin decisión para no perder trabajo.
+
+**Archivos:** `GUIA_ESTRUCTURA_FUERTE.md`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** cambio solo de documentación; no toca runtime ni tests.
+
+**Pendiente:** decidir qué ramas viejas con commits únicos se archivan/eliminan. Nuevos PRs de Dependabot (#490–#493) quedan para el próximo lote.
+
 ### 2026-12-07 (402): Fase 1 — a11y en Análisis, Reportes y Firma
 
 **Qué:**
