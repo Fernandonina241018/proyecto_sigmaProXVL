@@ -59,7 +59,7 @@ describe('Perfil compartido', () => {
   });
 
   test('logout sale de Validaciones antes de mostrar el login', () => {
-    expect(auth).toMatch(/function logout\(\)\s*\{\s*_closeAllModals\(\);\s*_salirDeValidaciones\(\);/);
+    expect(auth).toMatch(/function logout\(\)\s*\{\s*_exitFullscreen\(\);\s*_closeAllModals\(\);\s*_salirDeValidaciones\(\);/);
   });
 
   test('el perfil no muestra el código de firma (clave clasificada)', () => {

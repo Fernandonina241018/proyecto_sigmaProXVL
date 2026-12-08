@@ -1442,7 +1442,12 @@ function _initIndexxApp() {
         }
       }
       buildRibbonNavPopup();
-      loadPage('datos');
+      var _lastPage = 'datos';
+      try {
+        var _lp = _storageScope().sGet('sigmaPro_lastPage');
+        if (_lp) _lastPage = JSON.parse(_lp) || 'datos';
+      } catch (e) {}
+      loadPage(_lastPage);
       // FASE 2 — aviso de documentos pendientes de firma (no bloquea login)
       try { if (typeof firmaNotifyPending === 'function') firmaNotifyPending(); } catch (e) {}
     },

@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-08 (405): Login — restaurar página/hoja y salir de pantalla completa al expirar
+
+**Qué:**
+- `loadPage()` guarda `sigmaPro_lastPage` por usuario; `onLogin` restaura esa página en vez de forzar `datos`.
+- `_persistAllData()` guarda `sigmaPro_activeSheet`; `_restoreAllData()` reactiva la hoja por nombre. Si la hoja ya no existe, cae en la primera.
+- `StorageScope` incluye ambas claves para que `clearMine()` no las filtre entre usuarios.
+- `Auth` sale de la Fullscreen API al expirar la sesión y al cerrar sesión, antes de mostrar el login.
+
+**Archivos:** `js/core/StorageScope.js`, `js/core/indexx-globals.js`, `js/core/indexx-ui.js`, `js/core/indexx-analysis.js`, `js/core/auth.js`, `tests/auth-timeout.test.js`, `tests/persistencia-login.test.js`, `tests/perfil-modal.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1340**, backend **154**, E2E **21**. Unitarios: restaura hoja activa y sale de fullscreen al expirar. E2E manual de dos logins: vuelve a `analisis` con la hoja `restore`.
+
+**Pendiente:** se restaura página y hoja, no la celda/scroll exactos dentro de la hoja. Si se quiere precisión total, es un cambio aparte.
+
 ### 2026-12-08 (404): Fase 1 — segundo lote de dependencias
 
 **Qué:**

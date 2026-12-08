@@ -229,6 +229,17 @@ const Auth = (() => {
         });
     }
 
+    // El reporte/gráfico en pantalla completa usa la Fullscreen API, no un
+    // modal: hay que salir explícitamente para que el login quede visible.
+    function _exitFullscreen() {
+        try {
+            if (document.fullscreenElement && document.exitFullscreen) {
+                var p = document.exitFullscreen();
+                if (p && p.catch) p.catch(function () {});
+            }
+        } catch (e) {}
+    }
+
     // Al expirar en Validaciones: salir del módulo (ocultar shell + limpiar
     // área) antes del login. Los borradores en sessionStorage se conservan.
     // Sin condición de área: el shell de Validaciones vive en z-index 90000 y
@@ -238,7 +249,7 @@ const Auth = (() => {
         try { if (typeof AreaSelect !== 'undefined' && AreaSelect.clearArea) AreaSelect.clearArea(); } catch (e) {}
     }
 
-    function _expireSession(reason='timeout') { _closeAllModals(); _salirDeValidaciones(); _clearSession(); showLogin(reason); if(_onLogout) _onLogout(reason); }
+    function _expireSession(reason='timeout') { _exitFullscreen(); _closeAllModals(); _salirDeValidaciones(); _clearSession(); showLogin(reason); if(_onLogout) _onLogout(reason); }
     function _checkExpiry() { const s=_getSession(); if(s && Date.now()>=s.expiresAt) _expireSession(); }
 
     // ── Intentos ──────────────────────────
@@ -1859,6 +1870,7 @@ const Auth = (() => {
     }
 
     function logout(){
+        _exitFullscreen();
         _closeAllModals();
         _salirDeValidaciones();
         fetchWithTimeout(`${CFG.API_URL}/api/logout`,{method:'POST',credentials:'include',headers:{Authorization:'Bearer '+(_token||'')}}).catch(()=>{});

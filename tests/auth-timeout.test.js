@@ -37,6 +37,8 @@ function loadAuth(area) {
         return el;
       },
       body: { appendChild: (el) => { els[el.id] = el; } },
+      fullscreenElement: null,
+      exitFullscreen: vi.fn(() => Promise.resolve()),
     },
     AreaSelect: { getArea: () => area, clearArea: vi.fn() },
     Validaciones: { hide: vi.fn() },
@@ -87,6 +89,15 @@ describe('timeout por área', () => {
     expect(store.auth_session).toBeUndefined();
     try { Auth.expire(); } catch (_e) {} // segunda petición en vuelo: no-op
     expect(store.auth_session).toBeUndefined();
+  });
+
+  test('expirar sale de pantalla completa antes de mostrar el login', () => {
+    vi.setSystemTime(new Date('2026-09-30T12:00:00'));
+    const { Auth, sb, store } = loadAuth('estadistica');
+    store.auth_session = JSON.stringify({ username: 'a', role: 'admin', expiresAt: Date.now() + 60000 });
+    sb.document.fullscreenElement = { id: 'firmaPreview' };
+    try { Auth.expire(); } catch (_e) {}
+    expect(sb.document.exitFullscreen).toHaveBeenCalledTimes(1);
   });
 
   test('el aviso de expiración vive fuera del login y se muestra antes de expirar', () => {

@@ -21,6 +21,8 @@ var StorageScope = (function() {
   var KNOWN_KEYS = [
     'sigmaPro_trabajoSheets',
     'sigmaPro_trabajoLimits',
+    'sigmaPro_activeSheet',
+    'sigmaPro_lastPage',
     'sigmaPro_datosSourceType',
     'sigmaPro_datosCurrentData', // legacy (ya no se escribe; solo limpieza)
     'sigmaPro_vizGallery',
