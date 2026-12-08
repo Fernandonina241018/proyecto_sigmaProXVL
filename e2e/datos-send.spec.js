@@ -122,6 +122,9 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   await expect(page.locator('#rightPaneTitle')).toHaveText('Análisis Estadístico');
   await page.evaluate(() => { if (typeof runEDA === 'function') runEDA(); });
   await expect(page.locator('.eda-header')).toBeVisible({ timeout: 25000 });
+  await expect(page.locator('#utils-toast')).toHaveCount(0, { timeout: 8000 });
+  const a11yAnalisis = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(a11yAnalisis.violations).toEqual([]);
   await expect(page.locator('#analisisLastTest')).toHaveText('Análisis Exploratorio (EDA)');
   await expect(page.locator('#analisisLastDecision')).toHaveText('—');
   await expect(page.locator('.anl-result-summary .anl-sum-decision')).toHaveText('—');
@@ -149,6 +152,8 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   // El formulario de Reportes acepta el resultado EDA (sin “sin datos”).
   await page.click('.snav-card[data-page="reportes"]');
   await expect(page.locator('#reportes-editor-container .rep-layout')).toBeVisible({ timeout: 25000 });
+  const a11yReportes = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(a11yReportes.violations).toEqual([]);
   await expect(page.locator('.rep-no-data-msg')).toHaveCount(0);
 
   await page.click('.snav-card[data-page="datos"]');

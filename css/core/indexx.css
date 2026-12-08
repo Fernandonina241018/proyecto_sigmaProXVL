@@ -3088,3 +3088,13 @@ body > .sigma-notch:hover { height: 30px; background: var(--item-bg); color: var
 @media (max-width: 720px) {
   .sheet-footer > div:last-child > span:first-child { display: none; }
 }
+
+/* A11Y: blanco sobre azul oscuro para el botón de bandeja de firmas */
+#firmaOpenBandejaBtn.fglass-btn.is-primary {
+  background: #1f6feb;
+  border-color: #1f6feb;
+}
+#firmaOpenBandejaBtn.fglass-btn.is-primary:hover {
+  background: #1858c4;
+  border-color: #1858c4;
+}

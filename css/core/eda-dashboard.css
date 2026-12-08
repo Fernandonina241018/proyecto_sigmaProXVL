@@ -777,3 +777,18 @@
 .anl-result-card .eda-header { padding: 10px 18px; }
 .anl-result-card .eda-header-title { display: none; }
 .eda-stats-table th { font-size: 11px; }
+
+/* A11Y: contraste AA del texto secundario EDA sobre fondo oscuro */
+.eda-dashboard .eda-header-info,
+.eda-dashboard .eda-summary-kpi .eda-kpi-label,
+.eda-dashboard .eda-section-badge,
+.eda-dashboard .eda-section-content th,
+.eda-dashboard .eda-btn-export {
+  color: #9aa4b2;
+}
+.eda-dashboard .eda-section-content p {
+  color: #9aa4b2 !important;
+}
+.eda-dashboard .eda-btn-export:hover {
+  color: #c9d1d9;
+}

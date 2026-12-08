@@ -90,6 +90,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-07 (402): Fase 1 — a11y en Análisis, Reportes y Firma
+
+**Qué:**
+- Axe WCAG 2A/AA en Análisis (EDA), Reportes, Firma y bandeja de firmas. **0 violaciones** en las cinco vistas.
+- Reportes: `for` en los labels de `rep-org`, `rep-dept`, `rep-fase`, `rep-version`, `rep-conf` y `rep-collect`.
+- EDA: contraste AA del texto secundario (`#9aa4b2`) y `tabindex="0"` en los contenedores con scroll horizontal.
+- Firma: azul más oscuro (`#1f6feb`) en “Abrir bandeja de firmas” para que el blanco cumpla contraste.
+- Firma: el texto vacío del preview pasa de `--text-faint` a `--text-muted` (contraste AA en ambos temas).
+
+**Archivos:** `e2e/datos-send.spec.js`, `e2e/sign-flow.spec.js`, `js/managers/ReporteManager.js`, `js/managers/EDAManager.js`, `css/core/eda-dashboard.css`, `css/core/indexx.css`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1337**, backend **154**, E2E **21**. Axe: 0 en login, Datos, Análisis, Reportes, Firma y bandeja.
+
+**Pendiente:** cobertura: el 7% global no es un gate válido porque los tests cargan por `vm`; no se fija umbral. Staging/observabilidad siguen pendientes.
+
 ### 2026-12-07 (401): Fase 1 — axe + regresión visual
 
 **Qué:**
