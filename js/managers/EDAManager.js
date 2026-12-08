@@ -522,7 +522,7 @@ const EDAManager = (function () {
         if (!cols.length) return '';
 
         let html = buildSectionHeader(edaIcon('section'), 'Estadísticas Descriptivas', `${cols.length} columnas`);
-        html += `<div class="eda-section-content"><div style="overflow-x:auto;">
+        html += `<div class="eda-section-content"><div style="overflow-x:auto;" tabindex="0">
                  <table class="eda-stats-table">
                      <thead><tr>
                          <th>Columna</th><th>N</th><th>Media</th><th>Mediana</th>
@@ -555,7 +555,7 @@ const EDAManager = (function () {
                      Se aplicaron 5 tests de normalidad. H₀: la distribución es normal. Rechazar si p ≤ 0.05.
                      <strong>Verde</strong> = Normal, <strong>Rojo</strong> = No Normal.
                  </p>
-                 <div style="overflow-x:auto;">
+                 <div style="overflow-x:auto;" tabindex="0">
                  <table class="eda-stats-table" style="font-size:0.75rem;">
                      <thead><tr>
                          <th>Columna</th>
@@ -655,7 +655,7 @@ const EDAManager = (function () {
                          <span>+1.0 (Positiva)</span>
                      </div>
                  </div>
-                 <div style="overflow-x:auto;margin-top:16px;">
+                 <div style="overflow-x:auto;margin-top:16px;" tabindex="0">
                  <table class="eda-corr-table">
                      <thead><tr><th></th>`;
 

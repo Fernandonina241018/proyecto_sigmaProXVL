@@ -2320,7 +2320,7 @@ tr:hover td{background:#f7faff}
               <div class="rep-form-grid">
 
                 <div class="rep-field">
-                  <label>${t('ui_org')}</label>
+                  <label for="rep-org">${t('ui_org')}</label>
                   <select id="rep-org">
                     <option value="">— ${currentLang==='es'?'Seleccionar':'Select'} —</option>
                     <option>Laboratorio SUED S.R.L.</option>
@@ -2331,7 +2331,7 @@ tr:hover td{background:#f7faff}
                 </div>
 
                 <div class="rep-field">
-                  <label>${t('ui_dept')}</label>
+                  <label for="rep-dept">${t('ui_dept')}</label>
                   <select id="rep-dept">
                     <option value="">— ${currentLang==='es'?'Seleccionar':'Select'} —</option>
                     <option>Validaciones</option>
@@ -2370,7 +2370,7 @@ tr:hover td{background:#f7faff}
                 </div>
 
                 <div class="rep-field">
-                  <label>${t('ui_phase')}</label>
+                  <label for="rep-fase">${t('ui_phase')}</label>
                   <select id="rep-fase">
                     <option value="">— ${currentLang==='es'?'Seleccionar':'Select'} —</option>
                     <option>DQ</option>
@@ -2395,12 +2395,12 @@ tr:hover td{background:#f7faff}
                 </div>
 
                 <div class="rep-field">
-                  <label>${t('ui_version')}</label>
+                  <label for="rep-version">${t('ui_version')}</label>
                   <input id="rep-version" value="1.0">
                 </div>
 
                 <div class="rep-field">
-                  <label>${t('ui_conf')}</label>
+                  <label for="rep-conf">${t('ui_conf')}</label>
                   <select id="rep-conf">
                     <option value="CONFIDENTIAL — FOR INTERNAL USE ONLY">${t('ui_conf_internal')}</option>
                     <option value="STRICTLY CONFIDENTIAL — RESTRICTED ACCESS">${t('ui_conf_strict')}</option>
@@ -2424,7 +2424,7 @@ tr:hover td{background:#f7faff}
                 <div class="rep-field"><label>${t('ui_dataset')}</label><input id="rep-dataset" value="${dsName}" placeholder="Nombre_Dataset"></div>
                 <div class="rep-field"><label>${t('ui_file')}</label><input id="rep-file" value="${fileLabel}" placeholder="datos.csv"></div>
                 <div class="rep-field">
-                  <label>${t('ui_collect')}</label>
+                  <label for="rep-collect">${t('ui_collect')}</label>
                   <input id="rep-collect" type="date" value="${todayISO()}">
                 </div>
                 <div class="rep-field">

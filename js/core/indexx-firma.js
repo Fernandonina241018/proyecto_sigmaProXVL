@@ -251,7 +251,7 @@ function initFirmarReportePage() {
   _firmaOriginalName = '';
 
   // Reset UI
-  if (preview) preview.innerHTML = '<div style="color:var(--text-faint);font-size:13px">Carga un reporte .html para previsualizarlo aquí</div>';
+  if (preview) preview.innerHTML = '<div style="color:var(--text-muted);font-size:13px">Carga un reporte .html para previsualizarlo aquí</div>';
   if (status) { status.style.display = 'none'; status.innerHTML = ''; }
   if (actions) { actions.style.display = 'none'; }
 
@@ -1382,7 +1382,7 @@ function firmaClearMainView() {
   _firmaSessionStatus = null;
   _firmaSessionAssignees = { reviewer: null, approver: null };
   var preview = document.getElementById('firmaPreview');
-  if (preview) preview.innerHTML = '<div style="color:var(--text-faint);font-size:13px">Carga un reporte .html para previsualizarlo aquí</div>';
+  if (preview) preview.innerHTML = '<div style="color:var(--text-muted);font-size:13px">Carga un reporte .html para previsualizarlo aquí</div>';
   var editor = document.getElementById('firmaSignatureEditor');
   if (editor) editor.innerHTML = '';
   var status = document.getElementById('firmaStatus');

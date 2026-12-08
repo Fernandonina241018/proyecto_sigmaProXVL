@@ -1,6 +1,7 @@
 // LOTE E — E2E flujo crítico: login → bandeja pendientes → abrir → firmar.
 // Semilla vía API (backend real, store local efímero).
 const { test, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 const API = 'http://localhost:3000';
 const PASS = 'Pass123!';
@@ -158,9 +159,13 @@ test('revisor ve pendiente, abre y firma; sale de sus pendientes', async ({ page
   // La bandeja ahora se abre en un modal (reemplaza la pastilla de tabs).
   const openBtn = page.locator('#firmaOpenBandejaBtn');
   await expect(openBtn).toBeVisible({ timeout: 15000 });
+  const a11yFirma = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(a11yFirma.violations).toEqual([]);
   await openBtn.click();
   const bandeja = page.locator('#firmaModalList');
   await expect(bandeja).toBeVisible({ timeout: 15000 });
+  const a11yBandeja = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(a11yBandeja.violations).toEqual([]);
 
   const item = bandeja.locator('.fbandeja-record', { hasText: sessionName });
   await expect(item).toBeVisible({ timeout: 15000 });
