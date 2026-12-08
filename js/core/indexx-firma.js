@@ -102,7 +102,7 @@ function firmaRestoreState() {
 
     var preview = document.getElementById('firmaPreview');
     if (preview) {
-      preview.innerHTML = '<iframe sandbox="allow-same-origin" srcdoc="' + escapeHtml(_firmaPreviewSrcdoc(html)).replace(/"/g,'&quot;') + '" style="width:100%;height:100%;border:none;min-height:70vh"></iframe>';
+      preview.innerHTML = '<iframe sandbox="allow-same-origin" onload="_firmaBindPreviewToc(this)" srcdoc="' + escapeHtml(_firmaPreviewSrcdoc(html)).replace(/"/g,'&quot;') + '" style="width:100%;height:100%;border:none;min-height:70vh"></iframe>';
     }
 
     firmaRenderEditor();
@@ -777,6 +777,35 @@ function _firmaPreviewSetHtml(iframe, html) {
     }, { once: true });
   } catch (e) { /* sin same-origin: se pierde la posición, igual que antes */ }
   iframe.srcdoc = _firmaPreviewSrcdoc(html);
+}
+
+// El iframe de firma no permite scripts (sandbox sin allow-scripts), pero sí
+// same-origin: el padre puede escuchar el doble clic en el documento interno.
+// Doble clic en un acápite → vuelve al índice (sec01).
+function _firmaBindPreviewToc(iframe) {
+  if (!iframe) return;
+  var doc;
+  try { doc = iframe.contentDocument; } catch (e) { return; }
+  if (!doc || doc.__firmaTocBound) return;
+  doc.__firmaTocBound = true;
+  doc.addEventListener('dblclick', function (e) {
+    var title = e.target && e.target.closest ? e.target.closest('.sec-title') : null;
+    if (!title) return;
+    var sec = title.closest('[id^="sec"]');
+    if (!sec || sec.id === 'sec01') return;
+    e.preventDefault();
+    var toc = doc.getElementById('sec01');
+    if (toc) toc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  try {
+    var en = (doc.documentElement && doc.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    doc.querySelectorAll('.sec-title').forEach(function (el) {
+      var sec = el.closest('[id^="sec"]');
+      if (sec && sec.id !== 'sec01') {
+        el.title = en ? 'Double-click to return to the index' : 'Doble clic para volver al índice';
+      }
+    });
+  } catch (e) {}
 }
 
 function firmaUpdatePreview(role, field, value) {
