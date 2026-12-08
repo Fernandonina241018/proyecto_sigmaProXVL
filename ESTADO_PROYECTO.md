@@ -90,6 +90,18 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-08 (404): Fase 1 — segundo lote de dependencias
+
+**Qué:**
+- ML: `fastapi >=0.165.1`, `pandas >=3.1.2`, `uvicorn >=0.55.0`.
+- GitHub Actions: `actions/setup-node` v7.2.0 (SHA `8fccf151…`) en `ci.yml`, `deploy.yml` y `version.yml`.
+
+**Archivos:** `ml_service/requirements.txt`, `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, `.github/workflows/version.yml`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1337**, backend **154**, E2E **21**. CI del PR valida el nuevo setup-node.
+
+**Pendiente:** ninguno de este lote; staging/observabilidad siguen pendientes de Fase 1.
+
 ### 2026-12-07 (403): Fase 1 — guía de estructura y revisión de ramas
 
 **Qué:** `GUIA_ESTRUCTURA_FUERTE.md` ahora aclara que es una propuesta histórica y que la app actual vive en la raíz, con prototipos en `docs/prototipos/`. Revisión de ramas: solo `backup/antes-revert-completo` está totalmente mergeada; el resto tiene commits únicos y no se borra sin decisión para no perder trabajo.
