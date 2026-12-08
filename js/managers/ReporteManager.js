@@ -2188,7 +2188,11 @@ tr:hover td{background:#f7faff}
     <div style="text-align:right">${REGULATORY.standard}<br>${todayFormatted()}</div>
   </div>
 </div>
-<script>document.addEventListener('click',function(e){var e2=e.target.closest('.toc-entry');if(e2){e.preventDefault();var id=e2.getAttribute('href').replace(/^#/,'');var t=document.querySelector('[data-id="'+id+'"]')||document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}})</script>
+<script>
+document.addEventListener('click',function(e){var e2=e.target.closest('.toc-entry');if(e2){e.preventDefault();var id=e2.getAttribute('href').replace(/^#/,'');var t=document.querySelector('[data-id="'+id+'"]')||document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
+document.addEventListener('dblclick',function(e){var title=e.target.closest('.sec-title');if(!title)return;var sec=title.closest('[id^="sec"]');if(!sec||sec.id==='sec01')return;e.preventDefault();var toc=document.getElementById('sec01');if(toc)toc.scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('.sec-title').forEach(function(el){var sec=el.closest('[id^="sec"]');if(sec&&sec.id!=='sec01')el.title='${lang === 'es' ? 'Doble clic para volver al índice' : 'Double-click to return to the index'}';});
+</script>
 </body></html>`;
     }
 

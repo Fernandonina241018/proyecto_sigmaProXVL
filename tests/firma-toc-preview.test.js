@@ -41,4 +41,11 @@ describe('vista previa de firma: índice del reporte', () => {
     expect(d).toContain('_firmaCurrentDoc.documentElement.outerHTML');
     expect(d).not.toContain('_firmaPreviewSrcdoc');
   });
+  test('el iframe enlaza doble clic al índice sin permitir scripts', () => {
+    expect(firma).toContain('onload="_firmaBindPreviewToc(this)"');
+    expect(firma).toContain('function _firmaBindPreviewToc(');
+    expect(firma).toContain("getElementById('sec01')");
+    expect(firma).toContain("closest('[id^=\"sec\"]')");
+    expect(firma).not.toMatch(/sandbox="[^"]*allow-scripts/);
+  });
 });

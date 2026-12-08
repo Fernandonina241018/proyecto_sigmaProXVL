@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-08 (406): Reporte — doble clic en un acápite vuelve al índice
+
+**Qué:** el índice del reporte sigue llevando al acápite con un clic. Ahora, **doble clic en el título del acápite** vuelve al índice (`sec01`).
+- En el HTML descargado/standalone: listener `dblclick` inline en el reporte.
+- En la vista previa de Firma: el iframe no permite scripts, así que el padre enlaza el evento sobre `contentDocument` (mismo origen). No se agregó `allow-scripts`.
+- Tooltip bilingüe “Doble clic para volver al índice” / “Double-click to return to the index”.
+
+**Archivos:** `js/managers/ReporteManager.js`, `js/core/indexx-firma.js`, `tests/reporte-firmas.test.js`, `tests/firma-toc-preview.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1342**, backend **154**, E2E **21**. Prueba real en iframe sandbox: scroll 500 → 0 y tooltip correcto.
+
+**Pendiente:** en móvil, el doble toque puede hacer zoom; no se agregó un gesto alternativo.
+
 ### 2026-12-08 (405): Login — restaurar página/hoja y salir de pantalla completa al expirar
 
 **Qué:**

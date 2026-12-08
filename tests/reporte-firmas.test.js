@@ -134,4 +134,11 @@ describe('generarHTML — el reporte conserva sus firmas', () => {
     expect(html).not.toMatch(/>undefined</);
     expect(html).not.toContain('undefined undefined');
   });
+
+  test('TOC: doble clic en un acápite vuelve al índice', async () => {
+    const html = await generar();
+    expect(html).toMatch(/addEventListener\('dblclick'/);
+    expect(html).toContain("getElementById('sec01')");
+    expect(html).toContain("closest('[id^=\"sec\"]')");
+  });
 });
