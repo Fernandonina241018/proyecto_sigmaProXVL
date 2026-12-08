@@ -84,6 +84,8 @@ function _persistAllData() {
         throw quotaErr;
       }
       SS.sSet('sigmaPro_trabajoLimits', JSON.stringify({ limits: trabajoLimits, mode: trabajoLimitsMode }));
+      var _active = trabajoSheets[trabajoActiveSheetIndex];
+      SS.sSet('sigmaPro_activeSheet', JSON.stringify(_active ? _active.name : ''));
       // FIX: Remover datosCurrentData de localStorage para evitar duplicación con 19K+ filas
       // datosCurrentData ya está incluido en trabajoSheets, guardarla por separado era redundante
       // y causaba QuotaExceededError en datasets grandes (19K+ rows)
@@ -141,6 +143,13 @@ function _restoreAllData() {
       var parsedTL = JSON.parse(tl);
       trabajoLimits = parsedTL.limits || null;
       trabajoLimitsMode = parsedTL.mode || 'global';
+    }
+    var as = SS.sGet('sigmaPro_activeSheet');
+    if (as) {
+      var activeName = JSON.parse(as);
+      for (var ai = 0; ai < trabajoSheets.length; ai++) {
+        if (trabajoSheets[ai].name === activeName) { trabajoActiveSheetIndex = ai; break; }
+      }
     }
     var dst = SS.sGet('sigmaPro_datosSourceType');
     if(dst) datosSourceType = JSON.parse(dst);

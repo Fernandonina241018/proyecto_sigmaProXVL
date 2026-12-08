@@ -1426,6 +1426,7 @@ function loadPage(name, _retry) {
     return;
   }
   currentPage = name;
+  try { if (typeof _storageScope === 'function') _storageScope().sSet('sigmaPro_lastPage', JSON.stringify(name)); } catch (e) {}
   document.querySelectorAll('.snav-card').forEach(function(n){ n.classList.remove('active'); n.removeAttribute('aria-current'); });
   var navEl = document.querySelector('.snav-card[data-page="' + name + '"]');
   if (navEl) { navEl.classList.add('active'); navEl.setAttribute('aria-current', 'page'); }
