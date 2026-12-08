@@ -1,1 +1,1 @@
-{"v":"2750b8f","t":"2026-12-08T01:39:03Z","m":"chore(deps): segundo lote patch/minor de Fase 1 (#498)","b":["Actualiza fastapi, pandas y uvicorn; sube setup-node a v7.2.0. Cierra #490-#493."]}
+{"v":"35bd5e0","t":"2026-12-08T01:57:49Z","m":"feat(sesión): restaurar página/hoja y salir de fullscreen al expirar (#500)","b":["Actualiza fastapi, pandas y uvicorn; sube setup-node a v7.2.0. Cierra #490-#493.","Guarda última página y hoja activa por usuario; al login restaura ambas. Auth sale de la Fullscreen API al expirar o cerrar sesión para que el login quede visible."]}
