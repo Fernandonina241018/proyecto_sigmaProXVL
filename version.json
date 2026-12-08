@@ -1,1 +1,1 @@
-{"v":"4e4c237","t":"2026-12-08T01:24:39Z","m":"docs(fase1): aclarar estructura actual y prototipos (#496)","b":["La guía histórica ahora indica que la app vive en la raíz y los prototipos en docs/prototipos/. No se borran ramas con commits únicos."]}
+{"v":"2750b8f","t":"2026-12-08T01:39:03Z","m":"chore(deps): segundo lote patch/minor de Fase 1 (#498)","b":["Actualiza fastapi, pandas y uvicorn; sube setup-node a v7.2.0. Cierra #490-#493."]}
