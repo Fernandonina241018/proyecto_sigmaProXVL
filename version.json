@@ -1,1 +1,1 @@
-{"v":"0aa106a","t":"2026-12-08T01:16:03Z","m":"fix(a11y): axe en Análisis, Reportes y Firma (#494)","b":["Corrige labels de Reportes, contraste/foco de EDA y contraste del botón de bandeja; agrega gates axe en Análisis, Reportes, Firma y bandeja."]}
+{"v":"4e4c237","t":"2026-12-08T01:24:39Z","m":"docs(fase1): aclarar estructura actual y prototipos (#496)","b":["La guía histórica ahora indica que la app vive en la raíz y los prototipos en docs/prototipos/. No se borran ramas con commits únicos."]}
