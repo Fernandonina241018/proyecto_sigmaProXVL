@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-09 (409): ML y Modelo Stats solo para admin
+
+**Qué:** “ML Analysis” y “Modelo Estadístico” pasan del grupo Módulos al grupo **Administración** y sus roles quedan solo en `admin`:
+- El sidebar oculta ambas tarjetas a analistas/usuarios y oculta la sección Administración si el rol no tiene ninguna página de ese grupo.
+- El buscador de comandos filtra las páginas por `_getAllowedPages()`, así que un no-admin tampoco ve “ML Analysis” al buscar.
+- No cambia el backend ni la lógica de los modelos; el acceso ya estaba protegido por `loadPage()` y ahora también se oculta en la UI.
+
+**Archivos:** `js/core/pages.js`, `js/core/indexx-analysis.js`, `js/core/indexx-palette.js`, `tests/pages-registry.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1343**, backend **154**, E2E **21**. Prueba en navegador: admin ve ML/Modelo bajo Administración y el comando “ML” en el palette; analista no ve las tarjetas, ni la sección, ni el comando.
+
+**Pendiente:** nada funcional. Si se quiere, ordenar ML/Modelo después de Dispositivos dentro del grupo (hoy aparecen primero por el orden de `SIGMA_PAGES`).
+
 ### 2026-12-08 (408): Pestañas — orden del menú y activa visible en móvil
 
 **Qué:** en móvil solo se veía la pestaña de la página anterior; las demás quedaban fuera de pantalla y se descubrían al deslizar, en orden de visita:
