@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-09 (411): Sidebar rail — una sola lupa
+
+**Qué:** con el sidebar colapsado en escritorio se veían dos lupas seguidas: el icono “Comandos” del ribbon y el cuadro de búsqueda reducido del sidebar. Ahora:
+- En modo rail (escritorio) se oculta el cuadro de búsqueda del sidebar; queda solo la lupa de “Comandos” del ribbon.
+- Con el sidebar expandido y en móvil, la búsqueda sigue visible como antes.
+- El sidebar se puede seguir expandiendo con el botón de la barra inferior o Ctrl+B.
+
+**Archivos:** `css/core/indexx.css`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1343**, backend **154**, E2E **21**. En navegador: rail con `search-box: none` y **1** icono de búsqueda visible; expandido y móvil con `search-box: flex`.
+
+**Pendiente:** nada funcional. Si se prefiere conservar la lupa del sidebar en rail, habría que ocultar el icono Comandos del ribbon en ese estado (cambio alternativo).
+
 ### 2026-12-09 (410): Pestañas sin anillo azul y badge de pendientes con contraste invertido
 
 **Qué:**
