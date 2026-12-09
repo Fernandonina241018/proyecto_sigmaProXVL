@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-08 (408): Pestañas — orden del menú y activa visible en móvil
+
+**Qué:** en móvil solo se veía la pestaña de la página anterior; las demás quedaban fuera de pantalla y se descubrían al deslizar, en orden de visita:
+- Las pestañas de página se insertan según `SIGMA_PAGES` (orden del menú), no según el orden en que se abren.
+- `makeTabActive()` desplaza la pestaña activa a la vista (`scrollIntoView`).
+- `syncSheetTabsOverflow()` hace lo mismo con la hoja activa de Trabajo.
+- No cambia la persistencia: se sigue restaurando solo página/hoja activa al entrar; no se reabren pestañas cerradas.
+
+**Archivos:** `js/core/indexx-ui.js`, `e2e/datos-send.spec.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1342**, backend **154**, E2E **21**; prueba móvil 390 px: pestañas `datos, trabajo, analisis, reportes`, activa visible con `scrollLeft > 0`, y Hoja3 visible al cambiar.
+
+**Pendiente:** el orden de las hojas sigue siendo el de creación (como Excel); no se reordenan por nombre.
+
 ### 2026-12-08 (407): Reporte — doble clic/tap sin zoom ni selección
 
 **Qué:** el doble clic en un acápite vuelve al índice también en móvil y Edge:
