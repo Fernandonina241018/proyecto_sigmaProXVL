@@ -8,15 +8,15 @@
 // ════════════════════════════════════════════════════════════════
 var COMMANDS = [
   // Pages
-  { id:'page-datos',       label:'Abrir Datos',       icon:'📊', cat:'Páginas',     action:function(){ loadPage('datos'); } },
-  { id:'page-trabajo',     label:'Abrir Trabajo',     icon:'📋', cat:'Páginas',     action:function(){ loadPage('trabajo'); } },
-  { id:'page-analisis',    label:'Abrir Análisis',    icon:'🔬', cat:'Páginas',     action:function(){ loadPage('analisis'); } },
-  { id:'page-visualizacion',label:'Abrir Visualización',icon:'📈', cat:'Páginas',   action:function(){ loadPage('visualizacion'); } },
-  { id:'page-reportes',    label:'Abrir Reportes',    icon:'📄', cat:'Páginas',     action:function(){ loadPage('reportes'); } },
-  { id:'page-firmar',      label:'Firmar Reporte',    icon:'✍️', cat:'Páginas',     action:function(){ loadPage('firmarReporte'); } },
-  { id:'page-ml',          label:'ML Analysis',       icon:'🧠', cat:'Páginas',     action:function(){ loadPage('ml'); } },
-  { id:'page-auditoria',   label:'Auditoría',         icon:'📋', cat:'Páginas',     action:function(){ loadPage('auditoria'); } },
-  { id:'page-usuarios',    label:'Usuarios',          icon:'👥', cat:'Páginas',     action:function(){ loadPage('usuarios'); } },
+  { id:'page-datos',       label:'Abrir Datos',       icon:'📊', cat:'Páginas',     page:'datos',       action:function(){ loadPage('datos'); } },
+  { id:'page-trabajo',     label:'Abrir Trabajo',     icon:'📋', cat:'Páginas',     page:'trabajo',     action:function(){ loadPage('trabajo'); } },
+  { id:'page-analisis',    label:'Abrir Análisis',    icon:'🔬', cat:'Páginas',     page:'analisis',    action:function(){ loadPage('analisis'); } },
+  { id:'page-visualizacion',label:'Abrir Visualización',icon:'📈', cat:'Páginas',   page:'visualizacion', action:function(){ loadPage('visualizacion'); } },
+  { id:'page-reportes',    label:'Abrir Reportes',    icon:'📄', cat:'Páginas',     page:'reportes',    action:function(){ loadPage('reportes'); } },
+  { id:'page-firmar',      label:'Firmar Reporte',    icon:'✍️', cat:'Páginas',     page:'firmarReporte', action:function(){ loadPage('firmarReporte'); } },
+  { id:'page-ml',          label:'ML Analysis',       icon:'🧠', cat:'Páginas',     page:'ml',          action:function(){ loadPage('ml'); } },
+  { id:'page-auditoria',   label:'Auditoría',         icon:'📋', cat:'Páginas',     page:'auditoria',   action:function(){ loadPage('auditoria'); } },
+  { id:'page-usuarios',    label:'Usuarios',          icon:'👥', cat:'Páginas',     page:'usuarios',    action:function(){ loadPage('usuarios'); } },
   { id:'toggle-sidebar',   label:'Toggle Sidebar',    icon:'📌', cat:'Páginas',     action:function(){ toggleSidebar(); } },
   // Data
   { id:'import-csv',       label:'Cargar dataset',    icon:'📁', cat:'Datos',       action:function(){ document.getElementById('fileInput').click(); } },
@@ -150,12 +150,17 @@ function initCommandPalette() {
     dropdown.style.width = Math.max(rect.width, 240) + 'px';
   }
 
+  function _cmdVisible(cmd) {
+    if (!cmd.page || typeof _getAllowedPages !== 'function') return true;
+    return _getAllowedPages().indexOf(cmd.page) !== -1;
+  }
+
   function filterCommands(query) {
     if (!query || query.trim() === '') return [];
     var q = query.toLowerCase().trim();
     return COMMANDS.filter(function(cmd) {
-      return cmd.label.toLowerCase().indexOf(q) !== -1
-        || cmd.cat.toLowerCase().indexOf(q) !== -1;
+      return _cmdVisible(cmd) && (cmd.label.toLowerCase().indexOf(q) !== -1
+        || cmd.cat.toLowerCase().indexOf(q) !== -1);
     });
   }
 
@@ -270,7 +275,7 @@ function openCommandPalette() {
     var q = input.value;
     var results = q.trim() ? COMMANDS.filter(function(cmd) {
       var lq = q.toLowerCase();
-      return cmd.label.toLowerCase().indexOf(lq) !== -1 || cmd.cat.toLowerCase().indexOf(lq) !== -1;
+      return _cmdVisible(cmd) && (cmd.label.toLowerCase().indexOf(lq) !== -1 || cmd.cat.toLowerCase().indexOf(lq) !== -1);
     }) : [];
     renderModalResults(results);
   });

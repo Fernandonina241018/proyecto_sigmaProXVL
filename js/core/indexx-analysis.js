@@ -1437,7 +1437,9 @@ function _initIndexxApp() {
         // por error el primer título y quedaba la tarjeta vacía).
         var adminSec = document.querySelector('.snav-group[aria-label="Administración"]');
         if (adminSec) {
-          var hasAdminPages = allowed.indexOf('auditoria') !== -1 || allowed.indexOf('usuarios') !== -1 || allowed.indexOf('dispositivos') !== -1;
+          var hasAdminPages = (typeof SIGMA_PAGES !== 'undefined' ? SIGMA_PAGES : []).some(function(p) {
+            return p.group === 'admin' && allowed.indexOf(p.id) !== -1;
+          });
           adminSec.style.display = hasAdminPages ? '' : 'none';
         }
       }

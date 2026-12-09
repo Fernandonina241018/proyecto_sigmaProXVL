@@ -53,12 +53,24 @@ describe('registro de páginas', () => {
     ]);
     expect(ALLOWED_PAGES.analista).toEqual([
       'datos', 'trabajo', 'analisis', 'visualizacion', 'reportes',
-      'firmarReporte', 'ml', 'modelo-estadistico'
+      'firmarReporte'
     ]);
     expect(ALLOWED_PAGES.user).toEqual(ALLOWED_PAGES.analista);
     expect(ALLOWED_PAGES.supervisor).toEqual(['firmarReporte']);
     expect(ALLOWED_PAGES.gerente).toEqual(['firmarReporte']);
     expect(ALLOWED_PAGES.coordinador).toEqual(['firmarReporte']);
     expect(ALLOWED_PAGES.readonly).toEqual([]);
+  });
+
+  test('ML y Modelo Stats viven en Administración y son solo para admin', () => {
+    const { SIGMA_PAGES } = load();
+    ['ml', 'modelo-estadistico'].forEach((id) => {
+      const p = SIGMA_PAGES.find((x) => x.id === id);
+      expect(p.group).toBe('admin');
+      expect(p.roles).toEqual(['admin']);
+    });
+    expect(SIGMA_PAGES.filter((p) => p.group === 'admin').map((p) => p.id)).toEqual([
+      'ml', 'modelo-estadistico', 'auditoria', 'usuarios', 'dispositivos'
+    ]);
   });
 });

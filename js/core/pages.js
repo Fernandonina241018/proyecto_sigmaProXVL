@@ -94,8 +94,8 @@ var SIGMA_PAGES = [
     title: 'ML Analysis',
     icon: '🧠',
     desc: 'Modelos predictivos y machine learning',
-    group: 'modules',
-    roles: ['admin', 'analista', 'user'],
+    group: 'admin',
+    roles: ['admin'],
     paneWidth: 160,
     lazyGroup: 'ml'
   },
@@ -105,8 +105,8 @@ var SIGMA_PAGES = [
     title: 'Modelo Estadístico',
     icon: '🧠',
     desc: 'Modelos estadísticos y pronósticos',
-    group: 'modules',
-    roles: ['admin', 'analista', 'user'],
+    group: 'admin',
+    roles: ['admin'],
     paneWidth: 160
   },
   {
