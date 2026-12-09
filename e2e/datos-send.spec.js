@@ -175,6 +175,44 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   await expect(page.locator('#rightPaneTitle')).toHaveText('Análisis Estadístico');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 
+  // Pestañas de página: orden del menú y la activa siempre a la vista en 390px.
+  const tabsMovil = await page.evaluate(() => {
+    const bar = document.getElementById('tabbar');
+    const act = bar.querySelector('.tab.active');
+    const a = act.getBoundingClientRect();
+    const b = bar.getBoundingClientRect();
+    return {
+      order: Array.from(bar.querySelectorAll('.tab[data-page-tab]')).map((t) => t.dataset.pageTab),
+      visible: a.left >= b.left - 1 && a.right <= b.right + 1,
+      scrolled: bar.scrollLeft > 0,
+    };
+  });
+  expect(tabsMovil.order).toEqual(['datos', 'trabajo', 'analisis', 'reportes']);
+  expect(tabsMovil.visible).toBe(true);
+  expect(tabsMovil.scrolled).toBe(true);
+
+  // Hojas: al cambiar a la última, su pestaña también queda a la vista.
+  await page.evaluate(() => {
+    trabajoSheets.push({ name: 'Hoja2', headers: ['A'], rows: [['']] });
+    trabajoSheets.push({ name: 'Hoja3', headers: ['A'], rows: [['']] });
+    switchToSheet(trabajoSheets.length - 1);
+  });
+  await expect(page.locator('#rightPaneTitle')).toHaveText('Hoja de Trabajo');
+  await expect.poll(async () => page.evaluate(() => {
+    const el = document.getElementById('sheetTabsScroll');
+    const act = el && el.querySelector('.sheet-tab.active');
+    if (!act) return null;
+    const a = act.getBoundingClientRect();
+    const b = el.getBoundingClientRect();
+    return { name: act.textContent.replace('×', '').trim(), visible: a.left >= b.left - 1 && a.right <= b.right + 1 };
+  })).toEqual({ name: 'Hoja3', visible: true });
+  // Vuelve a la hoja del dataset para el análisis comparativo JS/WASM.
+  await page.evaluate(() => {
+    const idx = trabajoSheets.findIndex((s) => s.name === 'e2e_datos');
+    switchToSheet(idx >= 0 ? idx : 0);
+    loadPage('analisis');
+  });
+
   // Comparación JS vs Rust/WASM (Bootstrap/media), reutilizando este login
   // para no cruzar el rate limit de /api/login.
   await page.setViewportSize({ width: 1280, height: 800 });

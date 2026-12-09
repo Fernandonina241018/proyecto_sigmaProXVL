@@ -681,7 +681,12 @@ function syncTabOverflow(el) {
   el.classList.toggle('is-overflowing', el.scrollWidth > el.clientWidth + 1);
 }
 function syncTabbarOverflow() { syncTabOverflow(tabbar); }
-function syncSheetTabsOverflow() { syncTabOverflow(document.getElementById('sheetTabsScroll')); }
+function syncSheetTabsOverflow() {
+  var el = document.getElementById('sheetTabsScroll');
+  syncTabOverflow(el);
+  var act = el ? el.querySelector('.sheet-tab.active') : null;
+  if (act) { try { act.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
+}
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   window.addEventListener('resize', function(){ syncTabbarOverflow(); syncSheetTabsOverflow(); });
 }
@@ -690,6 +695,7 @@ function makeTabActive(tab) {
   tab.classList.add('active');
   tab.setAttribute('aria-selected','true');
   syncTabbarOverflow();
+  try { tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
 }
 function initTabEl(t) {
   t.setAttribute('role','tab');
@@ -1382,10 +1388,12 @@ var rightPanels = {
 var _PAGES = (typeof SIGMA_PAGES !== 'undefined') ? SIGMA_PAGES : [];
 var pageIcons = {};
 var pageTitles = {};
+var pageOrder = {};
 var _SIGMA_PAGE_GROUP = {};
-_PAGES.forEach(function(p) {
+_PAGES.forEach(function(p, i) {
   pageIcons[p.id] = p.icon;
   pageTitles[p.id] = p.title;
+  pageOrder[p.id] = i;
   if (p.lazyGroup) _SIGMA_PAGE_GROUP[p.id] = p.lazyGroup;
 });
 
@@ -1434,7 +1442,16 @@ function loadPage(name, _retry) {
   if (!pageTab) {
     pageTab = document.createElement('div'); pageTab.className = 'tab'; pageTab.dataset.pageTab = name;
     pageTab.innerHTML = pageTitles[name] + ' <span class="tab-close" aria-hidden="true">×</span>';
-    tabbar.insertBefore(pageTab, tabbar.querySelector('.tabbar-spacer'));
+    var _ref = tabbar.querySelector('.tabbar-spacer');
+    var _order = pageOrder[name];
+    if (_order !== undefined) {
+      var _tabs = tabbar.querySelectorAll('.tab[data-page-tab]');
+      for (var _i = 0; _i < _tabs.length; _i++) {
+        var _other = pageOrder[_tabs[_i].dataset.pageTab];
+        if (_other !== undefined && _other > _order) { _ref = _tabs[_i]; break; }
+      }
+    }
+    tabbar.insertBefore(pageTab, _ref);
     initTabEl(pageTab);
     pageTab.querySelector('.tab-close').addEventListener('click', function(e){ closeTab(pageTab, e); });
     pageTab.addEventListener('click', function(e){ if (!e.target.classList.contains('tab-close')) { makeTabActive(pageTab); try{loadPage(name)}catch(ex){showToast('Error: '+ex.message,1)} } });
