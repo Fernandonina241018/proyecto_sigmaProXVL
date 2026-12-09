@@ -46,6 +46,7 @@ describe('vista previa de firma: índice del reporte', () => {
     expect(firma).toContain('function _firmaBindPreviewToc(');
     expect(firma).toContain("getElementById('sec01')");
     expect(firma).toContain("closest('[id^=\"sec\"]')");
+    expect(firma).toMatch(/addEventListener\('touchend'/);
     expect(firma).not.toMatch(/sandbox="[^"]*allow-scripts/);
   });
 });

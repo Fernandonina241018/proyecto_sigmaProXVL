@@ -1433,7 +1433,7 @@ body{font-family:'Source Serif 4',Georgia,serif;font-size:11pt;color:#1a202c;bac
 
 .doc{max-width:880px;margin:0 auto;padding:28px 50px}
 .sec{margin-bottom:20px}
-.sec-title{font-family:'JetBrains Mono',monospace;font-size:7.5pt;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:6px;margin-bottom:16px;display:flex;align-items:baseline;gap:10px}
+.sec-title{font-family:'JetBrains Mono',monospace;font-size:7.5pt;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:6px;margin-bottom:16px;display:flex;align-items:baseline;gap:10px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .sec-num{background:#1a3a6b;color:white;font-size:7pt;padding:2px 7px;border-radius:2px}
 .meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 32px}
 .ml{font-family:'JetBrains Mono',monospace;font-size:7pt;color:#718096;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:2px}
@@ -2191,6 +2191,7 @@ tr:hover td{background:#f7faff}
 <script>
 document.addEventListener('click',function(e){var e2=e.target.closest('.toc-entry');if(e2){e.preventDefault();var id=e2.getAttribute('href').replace(/^#/,'');var t=document.querySelector('[data-id="'+id+'"]')||document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
 document.addEventListener('dblclick',function(e){var title=e.target.closest('.sec-title');if(!title)return;var sec=title.closest('[id^="sec"]');if(!sec||sec.id==='sec01')return;e.preventDefault();var toc=document.getElementById('sec01');if(toc)toc.scrollIntoView({behavior:'smooth',block:'start'})});
+(function(){var last=0,lastSec=null;document.addEventListener('touchend',function(e){var t=e.target.closest('.sec-title');if(!t)return;var s=t.closest('[id^="sec"]');if(!s||s.id==='sec01')return;var n=Date.now();if(lastSec===s&&n-last<400){e.preventDefault();var toc=document.getElementById('sec01');if(toc)toc.scrollIntoView({behavior:'smooth',block:'start'});last=0;lastSec=null;}else{last=n;lastSec=s;}},{passive:false});})();
 document.querySelectorAll('.sec-title').forEach(function(el){var sec=el.closest('[id^="sec"]');if(sec&&sec.id!=='sec01')el.title='${lang === 'es' ? 'Doble clic para volver al índice' : 'Double-click to return to the index'}';});
 </script>
 </body></html>`;

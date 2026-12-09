@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-08 (407): Reporte — doble clic/tap sin zoom ni selección
+
+**Qué:** el doble clic en un acápite vuelve al índice también en móvil y Edge:
+- `.sec-title` con `touch-action: manipulation` (sin zoom por doble toque), `user-select: none` (sin subrayado/selección en Edge) y tap highlight transparente.
+- Respaldo `touchend`: dos toques en el mismo acápite dentro de 400 ms vuelven a `sec01`.
+- Aplica al HTML descargado (script inline) y a la vista previa de Firma (listener del padre sobre `contentDocument`, sin `allow-scripts`).
+- El texto vacío del preview usa `--text-primary` para cumplir contraste AA en ambos temas.
+
+**Archivos:** `js/managers/ReporteManager.js`, `js/core/indexx-firma.js`, `tests/reporte-firmas.test.js`, `tests/firma-toc-preview.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1342**, backend **154**, E2E **21**. Prueba real en iframe sandbox: doble clic 500→0, doble toque 1000→0; `touch-action: manipulation` y `user-select: none`.
+
+**Pendiente:** no hay Edge instalado en el entorno; verificado en Chromium (misma base). Confirmar en Edge y móvil físico.
+
 ### 2026-12-08 (406): Reporte — doble clic en un acápite vuelve al índice
 
 **Qué:** el índice del reporte sigue llevando al acápite con un clic. Ahora, **doble clic en el título del acápite** vuelve al índice (`sec01`).

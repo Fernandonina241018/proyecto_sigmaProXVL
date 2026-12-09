@@ -140,5 +140,8 @@ describe('generarHTML — el reporte conserva sus firmas', () => {
     expect(html).toMatch(/addEventListener\('dblclick'/);
     expect(html).toContain("getElementById('sec01')");
     expect(html).toContain("closest('[id^=\"sec\"]')");
+    expect(html).toContain('touch-action:manipulation');
+    expect(html).toContain('user-select:none');
+    expect(html).toMatch(/addEventListener\('touchend'/);
   });
 });
