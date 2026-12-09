@@ -1508,7 +1508,6 @@ function _firmaSetNavBadge(n) {
         if (!b) {
           b = document.createElement('span');
           b.className = 'firma-nav-badge';
-          b.style.cssText = 'margin-left:auto;font-size:9px;padding:1px 7px;border-radius:99px;background:rgba(239,68,68,.15);color:#f87171;font-weight:700';
           el.appendChild(b);
         }
         b.textContent = n > 99 ? '99+' : String(n);

@@ -252,7 +252,9 @@
   .snav-card:hover .snav-chev, .snav-card.active .snav-chev { opacity:.8; }
   .snav-card.active .snav-chev { color:var(--accent); }
   .snav-card .firma-nav-badge { margin-left:auto; }
-  .snav-card:focus-visible, .tab:focus-visible, .step-dot:focus-visible, .footer-icon:focus-visible, .ribbon-icon:focus-visible, .ribbon-toggle:focus-visible, #rightPaneTitle:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+  .firma-nav-badge { display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:#fff; color:#000; font-size:10px; font-weight:800; line-height:1; }
+  [data-theme="light"] .firma-nav-badge { background:#000; color:#fff; }
+  .snav-card:focus-visible, .step-dot:focus-visible, .footer-icon:focus-visible, .ribbon-icon:focus-visible, .ribbon-toggle:focus-visible, #rightPaneTitle:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
   [data-theme="light"] .snav-group { background:rgba(255,255,255,.72); border-color:rgba(20,22,40,.12);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(0,0,0,.1); }
   [data-theme="light"] .snav-card { background:rgba(255,255,255,.6); border-color:rgba(20,22,40,.1); }
@@ -1139,7 +1141,7 @@
   .sidebar.rail .snav-card { padding:10px 12px; justify-content:flex-start; }
   .sidebar.rail .snav-card .snav-tx { display:block; }
   .sidebar.rail .snav-card .snav-chev { display:block; }
-  .sidebar.rail .snav-card .firma-nav-badge { position:static; margin-left:auto; border:none; min-width:0; height:auto; display:block; }
+  .sidebar.rail .snav-card .firma-nav-badge { position:static; margin-left:auto; border:none; }
   .sidebar.rail .sidebar-footer { justify-content:space-between; padding:10px 12px; }
   .sidebar.rail .sidebar-footer .vault-name { display:flex; }
   .sidebar.rail .sidebar-header { justify-content:flex-start; padding:8px 10px; }
@@ -1294,7 +1296,8 @@
 .fp-acc>summary::-webkit-details-marker{display:none}
 .fp-acc>summary::before{content:"▸";color:var(--fp-muted);transition:transform .15s}
 .fp-acc[open]>summary::before{transform:rotate(90deg)}
-.fp-badge{margin-left:auto;min-width:20px;padding:1px 7px;border-radius:10px;background:rgba(47,129,247,.2);color:var(--fp-accent2);font-size:11.5px;text-align:center}
+.fp-badge{margin-left:auto;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#fff;color:#000;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+html[data-theme="light"] .fp-badge{background:#000;color:#fff}
 .fp-acc-body{padding:0 12px 12px;display:grid;gap:8px}
 /* Los hijos del grid nunca desbordan el recuadro: sin esto la fila de tabs
    empujaba el botón ↻ fuera en anchos donde la píldora no cabía. */
@@ -2342,6 +2345,7 @@ body > .sigma-notch:hover { height: 30px; background: var(--item-bg); color: var
   transition: color .15s ease;
 }
 .tab:hover { background: transparent; color: var(--text-muted); }
+.tab:focus, .tab:focus-visible { outline: none; }
 .tab.active {
   background: var(--bg-panel);
   color: var(--text-primary);

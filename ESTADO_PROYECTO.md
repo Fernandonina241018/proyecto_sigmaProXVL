@@ -90,6 +90,18 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-09 (410): Pestañas sin anillo azul y badge de pendientes con contraste invertido
+
+**Qué:**
+- Las pestañas superiores (`.tab`) ya no muestran el anillo azul de foco: se quitó `.tab:focus-visible` del selector compartido y se agregó `.tab:focus, .tab:focus-visible { outline:none }`. El resto de elementos conserva su anillo accesible.
+- La notificación de reportes pendientes (`firma-nav-badge` del sidebar y `fp-badge` de la bandeja) ahora es un círculo blanco con texto negro en tema oscuro y negro con texto blanco en tema claro. Se quitó el estilo inline rojo/azul; la forma se mantiene en escritorio, rail y móvil.
+
+**Archivos:** `css/core/indexx.css`, `js/core/indexx-firma.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1343**, backend **154**, E2E **21**. En navegador: badge 20×20 en escritorio (18×18 en rail/móvil), fondo `#fff`/texto `#000` en oscuro y `#000`/`#fff` en claro; `.tab` enfocada con `outline: none`.
+
+**Pendiente:** quitar el anillo de foco de las pestañas elimina el indicador para navegación por teclado (WCAG 2.4.7), según lo solicitado. Si se quiere recuperar accesibilidad, basta un anillo sutil solo en `:focus-visible`.
+
 ### 2026-12-09 (409): ML y Modelo Stats solo para admin
 
 **Qué:** “ML Analysis” y “Modelo Estadístico” pasan del grupo Módulos al grupo **Administración** y sus roles quedan solo en `admin`:
