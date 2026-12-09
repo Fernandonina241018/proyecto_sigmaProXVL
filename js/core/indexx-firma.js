@@ -251,7 +251,7 @@ function initFirmarReportePage() {
   _firmaOriginalName = '';
 
   // Reset UI
-  if (preview) preview.innerHTML = '<div style="color:var(--text-muted);font-size:13px">Carga un reporte .html para previsualizarlo aquí</div>';
+  if (preview) preview.innerHTML = '<div style="color:var(--text-primary);font-size:13px">Carga un reporte .html para previsualizarlo aquí</div>';
   if (status) { status.style.display = 'none'; status.innerHTML = ''; }
   if (actions) { actions.style.display = 'none'; }
 
@@ -797,6 +797,24 @@ function _firmaBindPreviewToc(iframe) {
     var toc = doc.getElementById('sec01');
     if (toc) toc.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  var lastTap = 0, lastSec = null;
+  doc.addEventListener('touchend', function (e) {
+    var title = e.target && e.target.closest ? e.target.closest('.sec-title') : null;
+    if (!title) return;
+    var sec = title.closest('[id^="sec"]');
+    if (!sec || sec.id === 'sec01') return;
+    var now = Date.now();
+    if (lastSec === sec && now - lastTap < 400) {
+      e.preventDefault();
+      var toc = doc.getElementById('sec01');
+      if (toc) toc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      lastTap = 0;
+      lastSec = null;
+    } else {
+      lastTap = now;
+      lastSec = sec;
+    }
+  }, { passive: false });
   try {
     var en = (doc.documentElement && doc.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
     doc.querySelectorAll('.sec-title').forEach(function (el) {
@@ -1411,7 +1429,7 @@ function firmaClearMainView() {
   _firmaSessionStatus = null;
   _firmaSessionAssignees = { reviewer: null, approver: null };
   var preview = document.getElementById('firmaPreview');
-  if (preview) preview.innerHTML = '<div style="color:var(--text-muted);font-size:13px">Carga un reporte .html para previsualizarlo aquí</div>';
+  if (preview) preview.innerHTML = '<div style="color:var(--text-primary);font-size:13px">Carga un reporte .html para previsualizarlo aquí</div>';
   var editor = document.getElementById('firmaSignatureEditor');
   if (editor) editor.innerHTML = '';
   var status = document.getElementById('firmaStatus');
