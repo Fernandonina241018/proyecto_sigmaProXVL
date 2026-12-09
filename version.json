@@ -1,1 +1,1 @@
-{"v":"acaa2bd","t":"2026-12-08T02:18:12Z","m":"feat(reporte): doble clic en acápite vuelve al índice (#502)","b":["Agrega dblclick en el HTML del reporte y, para el iframe sin scripts de Firma, un listener del padre sobre contentDocument. Mantiene el sandbox sin allow-scripts."]}
+{"v":"1ac7bc0","t":"2026-12-09T00:36:38Z","m":"fix(reporte): doble clic/tap sin zoom ni selección (#504)","b":["Agrega touch-action manipulation y user-select none en .sec-title; respaldo touchend para volver al índice. Aplica en HTML descargado y visor de Firma sin allow-scripts."]}
