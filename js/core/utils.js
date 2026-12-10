@@ -9,7 +9,12 @@
 // API URL (centralizada)
 // ========================================
 
-const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'http://localhost:3000' : 'https://sigmaproxvl-backend.fly.dev';
+// Fuente: js/core/config.js. El fallback mantiene la beta operativa si
+// ese archivo no llegara a cargar.
+const API_URL = (window.SIGMA_CONFIG && window.SIGMA_CONFIG.API_URL) ||
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:3000'
+    : 'https://sigmaproxvl-backend.fly.dev');
 
 // ========================================
 // ESCAPE HTML
