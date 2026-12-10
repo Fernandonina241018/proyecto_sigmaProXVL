@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-10 (413): Cookie de sesión configurable para migrar a un solo origen
+
+**Qué:** la cookie de sesión deja de tener `sameSite:'none'` fijo:
+- `backend/auth-cookie.js` resuelve `COOKIE_SAMESITE` (`none` | `lax` | `strict`, default `none`).
+- Login, verificación 2FA, login por passkey y logout usan la misma opción; el `clearCookie` coincide con la cookie.
+- La beta sigue igual (`none`, GitHub Pages → Fly). En single-origin se pone `COOKIE_SAMESITE=lax` sin tocar código.
+- `.env.example` documenta la variable.
+
+**Archivos:** `backend/auth-cookie.js` (nuevo), `backend/server.js`, `backend/.env.example`, `backend/tests/auth-cookie.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1348**, backend **158**, E2E **21**. Tests de cookie: default `none`, `lax`/`strict`, valor inválido y opciones httpOnly/secure.
+
+**Pendiente:** el token-en-body de login y `/api/me` se mantiene porque el frontend lo usa en Auditoría, PDF y registro de dispositivos. Quitarlo exige adaptar esos llamados a cookie-only; no se hizo para no romper la beta. CORS, WebAuthn y `DATABASE_URL` ya son env y se ajustan al migrar.
+
 ### 2026-12-09 (412): Config central de API para facilitar la migración
 
 **Qué:** la URL del backend deja de estar hardcodeada en `utils.js` y pasa a una única fuente:
