@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-10 (414): Runbook y verificación de migración de base de datos
+
+**Qué:** la base ya era portable (`pg` + `DATABASE_URL`, sin features de Supabase); faltaba el procedimiento verificable:
+- `docs/MIGRACION_BD.md`: congelar escrituras, dump, restore, verificación, cutover y rollback.
+- `scripts/db-verify.sh`: compara tablas y conteos entre origen y destino; falla si difieren. Solo lee y enmascara credenciales en la salida.
+- `backend/.env.example`: aclara que `DATABASE_URL` sirve para Supabase, RDS, Cloud SQL, Azure o local, y remite al runbook.
+
+**Archivos:** `docs/MIGRACION_BD.md` (nuevo), `scripts/db-verify.sh` (nuevo), `backend/.env.example`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `bash -n` OK. Prueba con `psql` simulado: caso feliz (`✅ Migración verificada`, exit 0) y conteo distinto (`❌`, exit 1). `npm run preflight` OK — vitest **1348**, backend **158**, E2E **21**.
+
+**Pendiente:** no hay `pg_dump`/`psql` en este entorno, así que el runbook no se ejecutó contra un Postgres real. Antes de migrar, correrlo en un destino de staging y medir el tiempo de corte. `scripts/backup-db.sh` (GPG) requiere descifrar antes de usar `backup-restore.sh`; el runbook usa `backup.sh` (gzip + checksum), que sí es compatible.
+
 ### 2026-12-10 (413): Cookie de sesión configurable para migrar a un solo origen
 
 **Qué:** la cookie de sesión deja de tener `sameSite:'none'` fijo:
