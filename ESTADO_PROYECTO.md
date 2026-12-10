@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-09 (412): Config central de API para facilitar la migración
+
+**Qué:** la URL del backend deja de estar hardcodeada en `utils.js` y pasa a una única fuente:
+- `js/core/config.js` define `API_URL` (localhost → `http://localhost:3000`; beta → backend actual de Fly).
+- Un `window.SIGMA_CONFIG` previo (inyectado por el hosting) tiene prioridad, sin reescribir archivos al desplegar.
+- `js/core/utils.js` consume `window.SIGMA_CONFIG.API_URL` con fallback al comportamiento anterior para no dejar la beta sin API si `config.js` no carga.
+- El cargador de `indexx.html` carga `config.js` primero; se quitó el comentario obsoleto “ML Service URL (Fly.io)”.
+
+**Archivos:** `js/core/config.js` (nuevo), `js/core/utils.js`, `indexx.html`, `tests/config-url.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1348**, backend **154**, E2E **21**. Pruebas: localhost, producción, override y fallback.
+
+**Pendiente:** al migrar, además de `config.js` hay que actualizar `CORS_ORIGINS`, `WEBAUTHN_RP_ID`/`WEBAUTHN_ORIGIN` y el `DATABASE_URL` del backend. El ML no tiene URL propia en el frontend: va por el proxy `/api/ml`.
+
 ### 2026-12-09 (411): Sidebar rail — una sola lupa
 
 **Qué:** con el sidebar colapsado en escritorio se veían dos lupas seguidas: el icono “Comandos” del ribbon y el cuadro de búsqueda reducido del sidebar. Ahora:
