@@ -37,6 +37,7 @@ const cookieParser = require('cookie-parser');
 const rateLimit = require('express-rate-limit');
 const { ipKeyGenerator } = rateLimit;
 const { perfilPublico } = require('./me-profile');
+const { cookieBase, cookieOptions } = require('./auth-cookie');
 const helmet  = require('helmet');
 const compression = require('compression');
 // otplib v13 eliminó `authenticator`: API funcional + verificación explícita.
@@ -635,12 +636,7 @@ app.post('/api/login', loginLimiter, async (req, res) => {
         );
 
         // Enviar token como cookie httpOnly (cross-origen: GitHub Pages → Fly.io)
-        res.cookie('token', token, {
-            httpOnly: true,
-            secure: true,
-            sameSite: 'none',
-            maxAge: 8 * 60 * 60 * 1000 // 8 horas
-        });
+        res.cookie('token', token, cookieOptions(process.env));
 
         // FIX SEGURIDAD #1: Nunca retornar password en la respuesta
         return res.json({ ok: true, token, username: user.username, role: user.role, mustChangePassword });
@@ -664,7 +660,7 @@ app.post('/api/logout', requireAuth, async (req, res) => {
     if (req.rawToken) {
         await db.blacklistToken(req.rawToken);
     }
-    res.clearCookie('token', { httpOnly: true, secure: true, sameSite: 'none' });
+    res.clearCookie('token', cookieBase(process.env));
     res.json({ ok: true });
 });
 
@@ -1120,10 +1116,7 @@ app.post('/api/2fa/verify-login', tfaLimiter, async (req, res) => {
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES_IN || '8h', issuer: 'sigmaproxvl', audience: 'sigmaproxvl-api' }
         );
-        res.cookie('token', realToken, {
-            httpOnly: true, secure: true, sameSite: 'none',
-            maxAge: 8 * 60 * 60 * 1000
-        });
+        res.cookie('token', realToken, cookieOptions(process.env));
         await db.logAccess({ username: payload.username, action: 'LOGIN', success: true, ip: getClientIP(req), userAgent: req.headers['user-agent'] });
         res.json({ ok: true, token: realToken, username: payload.username, role: payload.role });
     } catch (err) {
@@ -1322,9 +1315,7 @@ app.post('/api/webauthn/login/verify', tfaLimiter, async (req, res) => {
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES_IN || '8h', issuer: 'sigmaproxvl', audience: 'sigmaproxvl-api' }
         );
-        res.cookie('token', realToken, {
-            httpOnly: true, secure: true, sameSite: 'none', maxAge: 8 * 60 * 60 * 1000,
-        });
+        res.cookie('token', realToken, cookieOptions(process.env));
         await db.logAccess({ username: payload.username, action: 'LOGIN_WEBAUTHN', success: true, ip: getClientIP(req), userAgent: req.headers['user-agent'] });
         await db.logAuditEvent({
             username: payload.username, action: 'WEBAUTHN_LOGIN_OK', success: 1,
