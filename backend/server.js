@@ -1094,8 +1094,10 @@ app.get('/api/me', requireAuth, async (req, res) => {
             return res.json({ ok: true, username: req.user.username, role: req.user.role, empresa: req.user.empresa || 'general', token, profile, has2FA, mustChangePassword: !!(user.password_temp === 1) });
         }
     } catch (_) { /* fallback: omitir perfil */ }
-    const has2FA = await db.has2FAEnabled(req.user.username).catch(() => false);
-    const current = await db.getUserByUsername(req.user.username).catch(() => null);
+    const [has2FA, current] = await Promise.all([
+        db.has2FAEnabled(req.user.username).catch(() => false),
+        db.getUserByUsername(req.user.username).catch(() => null),
+    ]);
     res.json({ ok: true, username: req.user.username, role: req.user.role, empresa: req.user.empresa || 'general', token, has2FA, mustChangePassword: !!(current && current.password_temp === 1) });
 });
 
