@@ -14,6 +14,13 @@ test('los tres endpoints existen y exigen admin', () => {
     assert.match(SERVER, /app\.post\('\/api\/admin\/deployment\/apply',\s*requireAuth,\s*requireAdmin/);
 });
 
+test('la migración de datos es admin-only y tiene estado', () => {
+    assert.match(SERVER, /app\.post\('\/api\/admin\/deployment\/migrate',\s*requireAuth,\s*requireAdmin/);
+    assert.match(SERVER, /app\.get\('\/api\/admin\/deployment\/migrate\/:id',\s*requireAuth,\s*requireAdmin/);
+    assert.match(SERVER, /DEPLOYMENT_MIGRATION_STARTED/);
+    assert.match(SERVER, /DEPLOYMENT_MIGRATION_FINISHED/);
+});
+
 test('apply rechaza databaseUrl y remite a la migración', () => {
     assert.match(SERVER, /databaseUrl no se aplica en Fase 1/);
     assert.match(SERVER, /restartRequired:\s*true/);

@@ -90,6 +90,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-12 (417): Fase 3 — job de migración de datos desde el panel
+
+**Qué:** el paso 5 de **Administración → Despliegue** copia la base actual a una base destino vacía:
+- `backend/db-migrate.js`: `pg_dump` → `psql` → comparación de tablas/filas; limpia el dump temporal; no escribe en el origen.
+- Endpoints admin `POST /api/admin/deployment/migrate` y `GET .../migrate/:id`; estado en memoria (fase, resultado, error, mismatch) y auditoría de inicio/fin.
+- La contraseña de las URLs se pasa por `PGPASSWORD`, no por `argv`; stderr se redacta.
+- UI paso 5 con ayuda, confirmación, polling de estado y resultado por tabla. No cambia la conexión activa: el cutover sigue siendo `DATABASE_URL` + reinicio.
+- `backend/Dockerfile` instala `postgresql-client`.
+
+**Archivos:** `backend/db-migrate.js` (nuevo), `backend/server.js`, `backend/Dockerfile`, `backend/tests/db-migrate.test.js` (nuevo), `backend/tests/deployment-endpoints.test.js`, `js/core/indexx-despliegue.js`, `e2e/datos-send.spec.js`, `docs/CONFIG_DESPLIEGUE.md`, `docs/MIGRACION_BD.md`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1348**, backend **181**, E2E **21**. Tests de `db-migrate` con clientes/spawn simulados: éxito, destino no vacío, conteos distintos, misma base y URLs inválidas. E2E del panel: el paso 5 existe, muestra ayuda y rechaza un destino inválido; axe sin violaciones.
+
+**Pendiente:** no hay PostgreSQL ni `pg_dump`/`psql` en este entorno, así que la copia real no se ejecutó. Probar en staging con una base destino vacía y medir el corte. Si el backend se reinicia durante el job, se pierde el seguimiento y el destino puede quedar parcial; recrearlo. El cutover no es automático.
+
 ### 2026-12-12 (416): Fase 2 — página admin “Despliegue” con ayuda por paso
 
 **Qué:** UI para la configuración de despliegue, solo admin, en **Administración → Despliegue**:
