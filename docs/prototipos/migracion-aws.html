@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migración completa a AWS — StatAnalyzer Pro</title>
+<style>
+  :root {
+    --bg: #0b0e13;
+    --bg2: #0f141d;
+    --panel: #121824;
+    --panel2: #0d121b;
+    --line: #263041;
+    --text: #e8edf5;
+    --muted: #a1adbf;
+    --faint: #758297;
+    --accent: #2f81f7;
+    --accent2: #58a6ff;
+    --accent-bg: rgba(47, 129, 247, .14);
+    --ok: #3fb950;
+    --ok-bg: rgba(63, 185, 80, .12);
+    --warn: #d29922;
+    --warn-bg: rgba(210, 153, 34, .12);
+    --danger: #f85149;
+    --danger-bg: rgba(248, 81, 73, .12);
+    --radius: 16px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    --bg: #f3f5f9;
+    --bg2: #e9edf4;
+    --panel: #ffffff;
+    --panel2: #f8fafc;
+    --line: #d7dee9;
+    --text: #172033;
+    --muted: #516079;
+    --faint: #6b7a91;
+    --accent: #0969da;
+    --accent2: #0550ae;
+    --accent-bg: rgba(9, 105, 218, .10);
+    --ok: #1a7f37;
+    --ok-bg: rgba(26, 127, 55, .10);
+    --warn: #9a6700;
+    --warn-bg: rgba(154, 103, 0, .10);
+    --danger: #cf222e;
+    --danger-bg: rgba(207, 34, 46, .10);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 520px at 15% -10%, var(--accent-bg), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(63, 185, 80, .06), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  button { font: inherit; }
+  a { color: var(--accent2); }
+  .app { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+  .rail {
+    position: sticky; top: 0; height: 100vh; overflow: auto;
+    padding: 20px 14px;
+    border-right: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--panel), var(--panel2));
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 10px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+    background: linear-gradient(145deg, var(--accent), var(--accent2)); color: #fff;
+    font-weight: 800; font-size: 18px; box-shadow: 0 8px 24px rgba(47, 129, 247, .25);
+  }
+  .brand b { display: block; font-size: 13.5px; letter-spacing: .1px; }
+  .brand small { display: block; color: var(--faint); font-size: 10.5px; text-transform: uppercase; letter-spacing: .12em; }
+  .progress-card {
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+    background: var(--panel2);
+  }
+  .progress-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; color: var(--muted); }
+  .progress-top b { color: var(--text); font-size: 18px; font-variant-numeric: tabular-nums; }
+  .progress-track { height: 7px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 8px; }
+  .progress-bar { height: 100%; width: 0%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width .3s ease; }
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .nav-step {
+    width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+    padding: 9px 10px; border-radius: 9px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); cursor: pointer; transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-step:hover { background: var(--accent-bg); color: var(--text); }
+  .nav-step[aria-current="step"] { background: var(--accent-bg); border-color: rgba(47, 129, 247, .35); color: var(--text); }
+  .nav-num {
+    width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--line); color: var(--muted); font-size: 11px; font-weight: 700; flex: none;
+  }
+  .nav-step.done .nav-num { background: var(--ok-bg); color: var(--ok); }
+  .nav-step[aria-current="step"] .nav-num { background: #1f6feb; color: #fff; }
+  .nav-title { font-size: 12px; line-height: 1.25; flex: 1; }
+  .nav-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); flex: none; }
+  .nav-step.done .nav-dot { background: var(--ok); }
+  .rail-actions { margin-top: auto; display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .btn {
+    border: 1px solid var(--line); background: var(--panel2); color: var(--text);
+    border-radius: 9px; padding: 9px 12px; cursor: pointer; font-size: 12px; font-weight: 600;
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .btn:hover { border-color: var(--accent); background: var(--accent-bg); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  .btn.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  .btn.primary:hover { background: #1a5fce; border-color: #1a5fce; }
+  html[data-theme="light"] .btn.primary { background: #0969da; border-color: #0969da; }
+  html[data-theme="light"] .btn.primary:hover { background: #0550ae; border-color: #0550ae; }
+  .btn.ghost { background: transparent; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .rail-row { display: flex; gap: 8px; }
+  .rail-row .btn { flex: 1; }
+  .stage { min-width: 0; padding: clamp(18px, 3.5vw, 46px); max-width: 1180px; }
+  .top { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 18px; }
+  .top-main { flex: 1; min-width: 0; }
+  .kicker { color: var(--accent2); font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .top h1 { margin: 6px 0 0; font-size: clamp(24px, 3vw, 38px); line-height: 1.12; letter-spacing: -.03em; }
+  .top p { margin: 8px 0 0; color: var(--muted); max-width: 75ch; }
+  .top-actions { display: flex; gap: 8px; flex: none; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 16px;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .slide { animation: slideIn .28s ease both; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .slide-head { margin-bottom: 18px; }
+  .slide-head h2 { margin: 0; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.02em; }
+  .slide-head .lead { margin: 8px 0 0; color: var(--muted); max-width: 80ch; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px;
+    background: var(--accent-bg); color: var(--accent2); font-size: 10.5px; font-weight: 800;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .card {
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+    padding: 16px; min-width: 0;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .card p { margin: 0; color: var(--muted); }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; }
+  .card li::marker { color: var(--accent2); }
+  .tasks { display: grid; gap: 8px; }
+  .task {
+    display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-radius: 9px;
+    border: 1px solid var(--line); background: var(--panel2); cursor: pointer; color: var(--muted);
+    transition: border-color .15s, background .15s;
+  }
+  .task:hover { border-color: rgba(47, 129, 247, .4); }
+  .task input { margin: 2px 0 0; width: 16px; height: 16px; accent-color: var(--ok); flex: none; }
+  .task:has(input:checked) { border-color: rgba(63, 185, 80, .4); background: var(--ok-bg); color: var(--text); }
+  .task:has(input:checked) span { text-decoration: line-through; text-decoration-color: var(--ok); }
+  .task:focus-within { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  .callout {
+    margin-top: 12px; border-radius: 12px; padding: 12px 14px; border: 1px solid var(--line);
+    border-left: 4px solid var(--accent); background: var(--panel2); color: var(--muted); font-size: 13px;
+  }
+  .callout b { color: var(--text); }
+  .callout.risk { border-left-color: var(--warn); background: var(--warn-bg); }
+  .callout.info { border-left-color: var(--accent); background: var(--accent-bg); }
+  .code {
+    position: relative; margin-top: 12px; border: 1px solid var(--line); border-radius: 12px;
+    background: #070a10; overflow: hidden;
+  }
+  html[data-theme="light"] .code { background: #0f172a; }
+  .code pre {
+    margin: 0; padding: 14px 14px 14px; color: #d7e2f0; font-family: var(--mono); font-size: 12px;
+    line-height: 1.6; overflow: auto; white-space: pre;
+  }
+  .copy {
+    position: absolute; top: 8px; right: 8px; border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.08); color: #fff; border-radius: 7px; padding: 4px 8px;
+    font-size: 10.5px; cursor: pointer;
+  }
+  .copy:hover { background: rgba(255,255,255,.16); }
+  .bottom { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .hint { color: var(--faint); font-size: 11px; flex: 1; }
+  .dots { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--line); background: transparent; padding: 0; cursor: pointer; }
+  .dot.active { background: var(--accent); border-color: var(--accent); }
+  .dot.done { background: var(--ok); border-color: var(--ok); }
+  .footer-nav { display: flex; gap: 8px; }
+  .summary-dialog {
+    border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--text);
+    padding: 0; width: min(720px, 92vw); max-height: 86vh; box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  }
+  .summary-dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(3px); }
+  .summary-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .summary-head h2 { margin: 0; font-size: 16px; flex: 1; }
+  .summary-body { padding: 14px 18px; overflow: auto; max-height: 60vh; display: grid; gap: 8px; }
+  .summary-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel2); }
+  .summary-row .state { font-size: 12px; font-weight: 700; flex: none; width: 54px; }
+  .summary-row.done .state { color: var(--ok); }
+  .summary-row.pending .state { color: var(--warn); }
+  .summary-row b { font-size: 12.5px; display: block; }
+  .summary-row small { color: var(--faint); font-size: 11px; }
+  .summary-foot { padding: 12px 18px 16px; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    .rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 14px; }
+    .nav { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+    .nav-step { min-width: 190px; }
+    .rail-actions { margin-top: 8px; }
+    .stage { padding: 18px 14px 30px; }
+    .top { flex-direction: column; }
+    .top-actions { width: 100%; justify-content: flex-end; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media print {
+    .rail, .top-actions, .bottom, .copy { display: none !important; }
+    .app { display: block; }
+    body { background: #fff; color: #000; }
+    .card, .task, .callout { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="Fases de la migración">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">Σ</div>
+      <div><b>Migración AWS</b><small>StatAnalyzer Pro</small></div>
+    </div>
+    <div class="progress-card">
+      <div class="progress-top"><span>Progreso</span><b id="progressPct">0%</b></div>
+      <div class="progress-track" role="progressbar" aria-label="Progreso de la migración" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-top" style="margin-top:6px"><span id="progressCount">0 de 0 pasos</span><span>checklist</span></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Pasos"></nav>
+    <div class="rail-actions">
+      <div class="rail-row">
+        <button type="button" class="btn" id="summaryBtn">Resumen</button>
+        <button type="button" class="btn" id="resetBtn">Reiniciar</button>
+      </div>
+      <div class="rail-row">
+        <button type="button" class="btn ghost" id="themeBtn">Tema claro</button>
+        <button type="button" class="btn ghost" id="fullBtn">Pantalla completa</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <header class="top">
+      <div class="top-main">
+        <div class="kicker">StatAnalyzer Pro · Migración a AWS · <span id="stepCounter">Paso 1 de 10</span></div>
+        <h1 id="deckTitle">De la beta a AWS, sin sorpresas</h1>
+        <p>Checklist interactivo: marca cada tarea, avanza con ← → y conserva el progreso en este navegador. Los comandos son orientativos; los valores reales salen de tu cuenta.</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="prevBtn" aria-label="Paso anterior" title="Anterior (←)">←</button>
+        <button type="button" class="icon-btn" id="nextBtn" aria-label="Paso siguiente" title="Siguiente (→)">→</button>
+      </div>
+    </header>
+
+    <section id="slide" class="slide" aria-live="polite"></section>
+
+    <footer class="bottom">
+      <div class="hint" id="hint">Usa ← →, los botones o el menú lateral.</div>
+      <div class="dots" id="dots" aria-label="Ir a un paso"></div>
+      <div class="footer-nav">
+        <button type="button" class="btn" id="prevBtn2">Anterior</button>
+        <button type="button" class="btn primary" id="nextBtn2">Siguiente</button>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<dialog class="summary-dialog" id="summaryDialog" aria-labelledby="summaryTitle">
+  <div class="summary-head">
+    <h2 id="summaryTitle">Resumen de la migración</h2>
+    <button type="button" class="icon-btn" id="closeSummary" aria-label="Cerrar">×</button>
+  </div>
+  <div class="summary-body" id="summaryBody"></div>
+  <div class="summary-foot">
+    <button type="button" class="btn" id="closeSummary2">Cerrar</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  var STEPS = [
+    {
+      id: 'alcance',
+      tag: 'Fase 0',
+      title: 'Define el alcance y el destino',
+      lead: 'Antes de crear recursos: qué se migra, dónde y con qué tolerancia a fallos.',
+      objective: 'Elegir una arquitectura concreta y acordar la ventana de corte. Migrar sin RTO/RPO es cambiar de proveedor, no mejorar la operación.',
+      actions: [
+        'Frontend: Amplify Hosting o S3 + CloudFront.',
+        'Backend: ECS/Fargate (recomendado, usa el Dockerfile actual) o Lambda.',
+        'Base de datos: RDS PostgreSQL (misma versión mayor que el origen).',
+        'ML: ECS/Fargate o dejarlo fuera si no entra en el alcance.',
+        'Fijar región, dominio, RTO/RPO y ventana de mantenimiento.'
+      ],
+      verify: [
+        'Hay una tabla de decisión con servicios y región.',
+        'La ventana de corte está acordada.',
+        'Los secretos y variables están inventariados (sin valores en el repo).'
+      ],
+      risk: 'No migres solo por “tener AWS”. Sin RTO/RPO y sin plan de rollback, el riesgo aumenta y el costo también.',
+      tasks: [
+        'Arquitectura elegida (frontend, backend, DB, ML).',
+        'Región y dominio definidos.',
+        'RTO/RPO y ventana de corte acordados.',
+        'Inventario de variables y secretos completo.'
+      ]
+    },
+    {
+      id: 'red',
+      tag: 'Fase 1',
+      title: 'Prepara cuenta, red e identidades',
+      lead: 'La base de todo: red, permisos y registro de imágenes.',
+      objective: 'Tener una VPC con subredes, security groups mínimos, roles IAM y un repositorio ECR para el backend.',
+      actions: [
+        'Crear VPC con subredes públicas (ALB) y privadas (backend/RDS).',
+        'Security group de RDS: puerto 5432 solo desde el backend.',
+        'Roles IAM para ECS task execution y task role (mínimo privilegio).',
+        'Crear repositorio ECR para la imagen del backend.',
+        'ALB + ACM (certificado) para el dominio de la API.'
+      ],
+      verify: [
+        'RDS no tiene endpoint público.',
+        'El security group de RDS no permite 0.0.0.0/0.',
+        'El backend puede autenticarse contra ECR.'
+      ],
+      risk: 'Abrir RDS a Internet o dar AdministratorAccess al task role. Es el error más caro y más común.',
+      tasks: [
+        'VPC y subredes creadas.',
+        'Security groups definidos (5432 solo backend).',
+        'Roles IAM de mínimo privilegio.',
+        'Repositorio ECR creado.',
+        'ALB y certificado ACM listos.'
+      ]
+    },
+    {
+      id: 'rds',
+      tag: 'Fase 2',
+      title: 'Crea RDS PostgreSQL vacío',
+      lead: 'La base destino debe estar lista antes de copiar datos.',
+      objective: 'RDS con la misma versión mayor, base vacía, SSL, backups automáticos y recuperación a un punto en el tiempo.',
+      actions: [
+        'Misma versión mayor que el Postgres actual (14–18).',
+        'Base nueva y vacía (0 tablas en public).',
+        'SSL obligatorio; guardar el CA si se usa verificación estricta.',
+        'Backups automáticos + PITR; retención según RTO/RPO.',
+        'Parameter group y extensiones necesarias (revisar el esquema actual).'
+      ],
+      verify: [
+        'SELECT version() coincide en versión mayor.',
+        'SELECT count(*) de tablas en public = 0.',
+        'El backend alcanza RDS por red y SSL.'
+      ],
+      risk: 'Versión distinta, extensión faltante o destino con tablas. El job de migración se niega a escribir si el destino no está vacío.',
+      tasks: [
+        'RDS creado en la misma versión mayor.',
+        'Base vacía verificada.',
+        'SSL y CA configurados.',
+        'Backups automáticos y PITR activos.',
+        'Conectividad backend → RDS probada.'
+      ],
+      code: 'psql "$TARGET_DATABASE_URL" -c "select version();"\npsql "$TARGET_DATABASE_URL" -c "select count(*) from information_schema.tables where table_schema=\'public\' and table_type=\'BASE TABLE\';"'
+    },
+    {
+      id: 'backend',
+      tag: 'Fase 3',
+      title: 'Construye y publica el backend',
+      lead: 'La imagen actual ya incluye Chromium y postgresql-client; falta llevarla a ECS.',
+      objective: 'Backend en ECS/Fargate detrás del ALB, con health check y logs en CloudWatch.',
+      actions: [
+        'Build de backend/Dockerfile (incluye postgresql-client para la migración).',
+        'Push a ECR con un tag inmutable (commit o versión).',
+        'Task definition con CPU/memoria, variables y secretos.',
+        'Servicio ECS con ALB target group y health check /api/health.',
+        'Logs a CloudWatch; una sola tarea al inicio para simplificar.'
+      ],
+      verify: [
+        'La tarea ECS está healthy.',
+        'GET /api/health responde 200 con database conectada.',
+        'Los logs no muestran secretos.'
+      ],
+      risk: 'Sin postgresql-client el job de migración no puede ejecutarse. No pongas JWT_SECRET ni DATABASE_URL en texto plano en la task definition.',
+      tasks: [
+        'Imagen construida y publicada en ECR.',
+        'Task definition con secretos, no valores planos.',
+        'Servicio ECS healthy detrás del ALB.',
+        'Health check /api/health en verde.',
+        'Logs en CloudWatch.'
+      ],
+      code: 'aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR"\ndocker build -f backend/Dockerfile -t "$ECR/sigmapro-backend:$TAG" .\ndocker push "$ECR/sigmapro-backend:$TAG"\naws ecs update-service --cluster "$CLUSTER" --service "$SERVICE" --force-new-deployment'
+    },
+    {
+      id: 'secretos',
+      tag: 'Fase 4',
+      title: 'Configura secretos y runtime',
+      lead: 'El backend nuevo debe hablar con la base actual hasta el cutover.',
+      objective: 'Variables y secretos cargados; login y panel admin funcionando contra el origen.',
+      actions: [
+        'Secrets Manager/SSM para JWT_SECRET, DATABASE_URL, ML_API_KEY.',
+        'Variables: CORS_ORIGINS, COOKIE_SAMESITE, WEBAUTHN_RP_ID, WEBAUTHN_ORIGIN, ML_SERVICE_URL.',
+        'Mantener DATABASE_URL apuntando al origen hasta terminar la copia.',
+        'Probar login y abrir Administración → Despliegue.'
+      ],
+      verify: [
+        'La tarea arranca sin errores de configuración.',
+        'Login funciona contra el origen.',
+        'El panel de despliegue carga la configuración actual.'
+      ],
+      risk: 'Cambiar DATABASE_URL antes de copiar deja el sistema sin datos. Un WEBAUTHN_ORIGIN incorrecto invalida passkeys.',
+      tasks: [
+        'Secretos en Secrets Manager/SSM.',
+        'Variables de runtime configuradas.',
+        'DATABASE_URL sigue apuntando al origen.',
+        'Login y panel admin probados.'
+      ]
+    },
+    {
+      id: 'datos',
+      tag: 'Fase 5',
+      title: 'Migra los datos con el panel',
+      lead: 'Administración → Despliegue → paso 5: validar destino, copiar y verificar conteos.',
+      objective: 'Copiar el esquema y los datos del origen a RDS sin escribir en el origen y sin perder filas.',
+      actions: [
+        'En “Base de datos candidata”, validar RDS: SELECT 1 y 0 tablas.',
+        'Congelar escrituras (modo mantenimiento o detener la app).',
+        'Paso 5: pegar la URL de RDS y lanzar la migración.',
+        'Esperar a que todas las tablas queden en verde.',
+        'No borrar el origen: es el rollback.'
+      ],
+      verify: [
+        'El job termina en success.',
+        'Cada tabla muestra el mismo conteo que el origen.',
+        'El origen sigue intacto.'
+      ],
+      risk: 'El estado del job vive en memoria: si el backend se reinicia, se pierde el seguimiento. Un fallo deja RDS parcial: recrearlo antes de reintentar.',
+      tasks: [
+        'RDS validado (0 tablas).',
+        'Escrituras congeladas durante la copia.',
+        'Job de migración completado.',
+        'Conteos por tabla verificados.',
+        'Origen intacto y respaldado.'
+      ],
+      code: '-- Verificación manual si hace falta\nSELECT count(*) FROM "users";\nSELECT count(*) FROM "audit_log";\n-- repetir por tabla y comparar origen vs destino'
+    },
+    {
+      id: 'cutover',
+      tag: 'Fase 6',
+      title: 'Haz el cutover de la base',
+      lead: 'Cambiar la URL y reiniciar; el código no cambia.',
+      objective: 'Backend usando RDS, con health, login, lectura y escritura comprobados.',
+      actions: [
+        'Actualizar DATABASE_URL del backend a RDS.',
+        'Forzar un nuevo deployment de ECS.',
+        'Verificar /api/health → database connected.',
+        'Probar login, una lectura y una escritura.',
+        'Monitorear errores y latencia durante la ventana.'
+      ],
+      verify: [
+        'Health en verde contra RDS.',
+        'Login y una operación de escritura funcionan.',
+        'Auditoría registra la actividad nueva.'
+      ],
+      risk: 'Sin rollback no hay cutover seguro. Si falla, vuelve DATABASE_URL al origen y reinicia; no borres el origen hasta estabilizar.',
+      tasks: [
+        'DATABASE_URL actualizado a RDS.',
+        'Servicio ECS redeployado.',
+        'Health, login y escritura probados.',
+        'Monitoreo activo durante la ventana.',
+        'Plan de rollback listo.'
+      ]
+    },
+    {
+      id: 'frontend',
+      tag: 'Fase 7',
+      title: 'Publica el frontend',
+      lead: 'El SPA es estático; cambia el hosting y la URL de la API.',
+      objective: 'Frontend en Amplify o S3 + CloudFront apuntando al backend nuevo.',
+      actions: [
+        'Subir solo el estático: indexx.html, js/, css/ y assets; nunca backend/ ni docs/.',
+        'Actualizar js/core/config.js con la URL del backend (o inyectar window.SIGMA_CONFIG).',
+        'Configurar CloudFront/Amplify con HTTPS y caché correcta.',
+        'Invalidar caché tras el deploy.',
+        'Probar login, navegación y llamadas a la API.'
+      ],
+      verify: [
+        'La app carga desde el dominio nuevo.',
+        'No hay errores CORS en la consola.',
+        'Login y una página de datos funcionan.'
+      ],
+      risk: 'La URL de la API está en config.js: si no se actualiza, el frontend sigue hablando del backend viejo. El HTML cacheado puede ocultar el cambio.',
+      tasks: [
+        'Estático identificado y subido.',
+        'config.js con la API nueva.',
+        'HTTPS y caché configurados.',
+        'Caché invalidada.',
+        'Login y navegación probados desde el dominio nuevo.'
+      ],
+      code: 'aws s3 sync <dist-estatico> "s3://$BUCKET" --delete\naws cloudfront create-invalidation --distribution-id "$DIST_ID" --paths "/*"'
+    },
+    {
+      id: 'dominio',
+      tag: 'Fase 8',
+      title: 'Cierra DNS, TLS y WebAuthn',
+      lead: 'El dominio manda: CORS, cookies y passkeys dependen de él.',
+      objective: 'Dominio y certificados estables, CORS correcto y passkeys funcionando en el dominio final.',
+      actions: [
+        'Route53/ACM para el dominio final (frontend y API).',
+        'CORS_ORIGINS con el origen exacto del frontend.',
+        'COOKIE_SAMESITE=lax/strict si todo queda bajo el mismo sitio.',
+        'WEBAUTHN_RP_ID/ORIGIN con el dominio final.',
+        'Si cambia el dominio, re-enrolar passkeys.'
+      ],
+      verify: [
+        'HTTPS sin errores de certificado.',
+        'Login con cookie funciona.',
+        'Una passkey se registra y se usa en el dominio final.'
+      ],
+      risk: 'Las passkeys están atadas al RP ID. Cambiar de dominio sin re-enrolar deja a los usuarios sin ese segundo factor.',
+      tasks: [
+        'DNS y certificados listos.',
+        'CORS con el origen final.',
+        'Cookie sameSite acorde al despliegue.',
+        'WebAuthn RP/origen actualizados.',
+        'Passkeys re-enroladas y probadas.'
+      ]
+    },
+    {
+      id: 'cierre',
+      tag: 'Fase 9',
+      title: 'Observabilidad, DR y cierre',
+      lead: 'Migrar termina cuando puedes operar y recuperarte, no cuando responde una vez.',
+      objective: 'Alertas, backups probados, rollback documentado y costo bajo control.',
+      actions: [
+        'CloudWatch: logs, errores 5xx, latencia y salud de la tarea.',
+        'Alarmas de RDS: CPU, conexiones, almacenamiento y backups.',
+        'Probar una restauración real en staging.',
+        'Presupuesto/alarma de costo en AWS Budgets.',
+        'Mantener el origen 7–30 días y documentar el rollback.'
+      ],
+      verify: [
+        'Una alarma de prueba notifica.',
+        'El runbook de restauración se ejecutó en staging.',
+        'El dashboard muestra salud y errores.',
+        'El origen sigue disponible para rollback.'
+      ],
+      risk: 'Backups sin probar no son DR. Costos sin alarma se descubren a fin de mes. No cierres el origen antes de estabilizar.',
+      tasks: [
+        'Logs y alarmas de CloudWatch.',
+        'Backups/PITR de RDS verificados.',
+        'Restauración probada en staging.',
+        'Presupuesto y alarma de costo.',
+        'Origen conservado y rollback documentado.'
+      ],
+      code: 'aws cloudwatch put-metric-alarm --alarm-name sigmapro-5xx --metric-name 5XXError --namespace AWS/ApplicationELB --statistic Sum --period 300 --threshold 1 --comparison-operator GreaterThanOrEqualToThreshold --evaluation-periods 1 --alarm-actions "$SNS_TOPIC"'
+    }
+  ];
+
+  var STORAGE_KEY = 'sigma_aws_migration_v1';
+  var checked = new Set();
+  var current = 0;
+  var theme = 'dark';
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (Array.isArray(data.checked)) checked = new Set(data.checked);
+      if (Number.isInteger(data.current)) current = Math.max(0, Math.min(STEPS.length - 1, data.current));
+      if (data.theme === 'light' || data.theme === 'dark') theme = data.theme;
+    } catch (e) { /* localStorage no disponible */ }
+  }
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ checked: Array.from(checked), current: current, theme: theme })); } catch (e) { /* noop */ }
+  }
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function key(step, i) { return step.id + ':' + i; }
+  function stepDone(step) { return step.tasks.length > 0 && step.tasks.every(function (_, i) { return checked.has(key(step, i)); }); }
+  function stepChecked(step) { return step.tasks.reduce(function (n, _, i) { return n + (checked.has(key(step, i)) ? 1 : 0); }, 0); }
+  function totalTasks() { return STEPS.reduce(function (n, s) { return n + s.tasks.length; }, 0); }
+  function totalChecked() { return STEPS.reduce(function (n, s) { return n + stepChecked(s); }, 0); }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', theme);
+    var btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = theme === 'light' ? 'Tema oscuro' : 'Tema claro';
+  }
+
+  function renderNav() {
+    var nav = document.getElementById('nav');
+    nav.innerHTML = STEPS.map(function (step, i) {
+      var done = stepDone(step);
+      var cls = 'nav-step' + (done ? ' done' : '');
+      var cur = i === current ? ' aria-current="step"' : '';
+      return '<button type="button" class="' + cls + '" data-step="' + i + '"' + cur + '>' +
+        '<span class="nav-num">' + (done ? '✓' : (i + 1)) + '</span>' +
+        '<span class="nav-title">' + esc(step.title) + '</span>' +
+        '<span class="nav-dot" aria-hidden="true"></span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderDots() {
+    var dots = document.getElementById('dots');
+    dots.innerHTML = STEPS.map(function (step, i) {
+      var cls = 'dot' + (i === current ? ' active' : '') + (stepDone(step) ? ' done' : '');
+      return '<button type="button" class="' + cls + '" data-dot="' + i + '" aria-label="Ir al paso ' + (i + 1) + '"></button>';
+    }).join('');
+  }
+
+  function renderSlide() {
+    var step = STEPS[current];
+    var slide = document.getElementById('slide');
+    var tasks = step.tasks.map(function (task, i) {
+      var id = key(step, i);
+      var isChecked = checked.has(id);
+      return '<label class="task">' +
+        '<input type="checkbox" data-task="' + esc(id) + '"' + (isChecked ? ' checked' : '') + '>' +
+        '<span>' + esc(task) + '</span>' +
+      '</label>';
+    }).join('');
+    var verify = step.verify.map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('');
+    var code = step.code ? '<div class="code"><button type="button" class="copy" data-copy>Copiar</button><pre>' + esc(step.code) + '</pre></div>' : '';
+    slide.innerHTML =
+      '<div class="slide-head">' +
+        '<span class="tag">' + esc(step.tag) + '</span>' +
+        '<h2>' + esc(step.title) + '</h2>' +
+        '<p class="lead">' + esc(step.lead) + '</p>' +
+      '</div>' +
+      '<div class="grid">' +
+        '<section class="card"><h3>Objetivo</h3><p>' + esc(step.objective) + '</p></section>' +
+        '<section class="card"><h3>Verificación</h3><ul>' + verify + '</ul></section>' +
+      '</div>' +
+      '<section class="card" style="margin-top:12px"><h3>Checklist de este paso</h3><div class="tasks">' + tasks + '</div></section>' +
+      '<div class="callout risk"><b>Ojo:</b> ' + esc(step.risk) + '</div>' +
+      (step.id === 'datos' ? '<div class="callout info"><b>Qué hace el panel:</b> valida RDS, copia datos y compara conteos. <b>Qué no hace:</b> crear RDS/ECS, DNS/TLS, desplegar el frontend ni el cutover automático.</div>' : '') +
+      code;
+    document.getElementById('stepCounter').textContent = 'Paso ' + (current + 1) + ' de ' + STEPS.length;
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('prevBtn2').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === STEPS.length - 1;
+    document.getElementById('nextBtn2').disabled = current === STEPS.length - 1;
+    document.getElementById('nextBtn2').textContent = current === STEPS.length - 1 ? 'Fin' : 'Siguiente';
+    document.getElementById('hint').textContent = 'Usa ← →, los botones o el menú lateral. El progreso se guarda en este navegador.';
+  }
+
+  function updateProgress() {
+    var total = totalTasks();
+    var done = totalChecked();
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressTrack').setAttribute('aria-valuenow', String(pct));
+    document.getElementById('progressCount').textContent = done + ' de ' + total + ' tareas';
+    renderNav();
+    renderDots();
+  }
+
+  function go(index) {
+    current = Math.max(0, Math.min(STEPS.length - 1, index));
+    save();
+    renderSlide();
+    updateProgress();
+    var slide = document.getElementById('slide');
+    if (slide) slide.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    var h = slide && slide.querySelector('h2');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+
+  function openSummary() {
+    var body = document.getElementById('summaryBody');
+    body.innerHTML = STEPS.map(function (step, i) {
+      var done = stepDone(step);
+      var n = stepChecked(step);
+      return '<div class="summary-row ' + (done ? 'done' : 'pending') + '">' +
+        '<span class="state">' + (done ? 'Listo' : 'Pendiente') + '</span>' +
+        '<div><b>' + (i + 1) + '. ' + esc(step.title) + '</b><small>' + n + ' de ' + step.tasks.length + ' tareas · ' + esc(step.tag) + '</small></div>' +
+      '</div>';
+    }).join('');
+    var dlg = document.getElementById('summaryDialog');
+    if (dlg && dlg.showModal) dlg.showModal();
+  }
+
+  document.addEventListener('click', function (e) {
+    var nav = e.target.closest('[data-step]');
+    if (nav) { go(parseInt(nav.getAttribute('data-step'), 10)); return; }
+    var dot = e.target.closest('[data-dot]');
+    if (dot) { go(parseInt(dot.getAttribute('data-dot'), 10)); return; }
+    if (e.target.closest('#prevBtn') || e.target.closest('#prevBtn2')) { go(current - 1); return; }
+    if (e.target.closest('#nextBtn') || e.target.closest('#nextBtn2')) { go(current + 1); return; }
+    if (e.target.closest('#summaryBtn')) { openSummary(); return; }
+    if (e.target.closest('#closeSummary') || e.target.closest('#closeSummary2')) {
+      var dlg = document.getElementById('summaryDialog');
+      if (dlg && dlg.close) dlg.close();
+      return;
+    }
+    if (e.target.closest('#themeBtn')) {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      applyTheme(); save();
+      return;
+    }
+    if (e.target.closest('#fullBtn')) {
+      try {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      } catch (err) { /* no disponible */ }
+      return;
+    }
+    if (e.target.closest('#resetBtn')) {
+      if (!confirm('¿Reiniciar el progreso de la presentación?')) return;
+      checked.clear();
+      current = 0;
+      save();
+      renderSlide();
+      updateProgress();
+      return;
+    }
+    var copy = e.target.closest('[data-copy]');
+    if (copy) {
+      var pre = copy.parentElement && copy.parentElement.querySelector('pre');
+      if (!pre) return;
+      var text = pre.textContent;
+      var done = function () { copy.textContent = 'Copiado'; setTimeout(function () { copy.textContent = 'Copiar'; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { copy.textContent = 'No disponible'; });
+      } else {
+        copy.textContent = 'No disponible';
+      }
+    }
+  });
+
+  document.addEventListener('change', function (e) {
+    var cb = e.target.closest('[data-task]');
+    if (!cb) return;
+    var id = cb.getAttribute('data-task');
+    if (cb.checked) checked.add(id); else checked.delete(id);
+    save();
+    updateProgress();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(STEPS.length - 1); }
+  });
+
+  load();
+  applyTheme();
+  renderSlide();
+  updateProgress();
+  var first = STEPS[current];
+  document.getElementById('deckTitle').textContent = 'De la beta a AWS: ' + first.title;
+  document.getElementById('deckTitle').textContent = 'De la beta a AWS, sin sorpresas';
+})();
+</script>
+</body>
+</html>

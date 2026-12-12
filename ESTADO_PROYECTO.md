@@ -90,6 +90,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-12 (418): Presentación interactiva de migración completa a AWS
+
+**Qué:** nueva presentación HTML autocontenida en `docs/prototipos/migracion-aws.html`:
+- 10 fases (alcance, red, RDS, backend, secretos, datos, cutover, frontend, dominio/WebAuthn, cierre/DR).
+- Checklist por fase con progreso persistente en `localStorage`.
+- Navegación por stepper, puntos, teclado (← →, Home/End), tema claro/oscuro, pantalla completa y resumen.
+- Cada fase incluye objetivo, verificación, riesgo y comandos orientativos con botón “Copiar”.
+- Nota explícita de qué hace el panel (validar RDS, copiar datos, verificar conteos) y qué no (crear infraestructura, DNS/TLS, deploy, cutover).
+- Enlace desde `docs/MIGRACION_BD.md`.
+
+**Archivos:** `docs/prototipos/migracion-aws.html` (nuevo), `docs/MIGRACION_BD.md`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** Playwright: 10 pasos, navegación, check persistente tras recarga, tema, teclado, resumen, overflow móvil 0 y axe WCAG 2A/AA **0 violaciones** en oscuro y claro.
+
+**Pendiente:** los comandos son orientativos; faltan los valores reales de la cuenta AWS (región, VPC, ARN, dominio). La presentación no ejecuta nada.
+
 ### 2026-12-12 (417): Fase 3 — job de migración de datos desde el panel
 
 **Qué:** el paso 5 de **Administración → Despliegue** copia la base actual a una base destino vacía:
