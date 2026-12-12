@@ -15,6 +15,7 @@ const DRAFT = {
   codigo: 'CF-01', descripcion: 'Cuarto frío principal', ubicacion: 'Edificio A', tipo: 'Cuarto frío',
   temperaturaMin: '2', temperaturaMax: '8', fecha: '2026-09-30',
   duracionEstudio: '72 h', intervaloRegistro: '5 min', cantidadDataLoggers: '9',
+  organizacion: 'Laboratorio Nandu',
 };
 const ENT = { id: 'cf-01', nombre: 'Cuarto frío' };
 const pasa = (c, f) => f === 'ambas' || !c || c === 'ambas' || c === f;
@@ -42,6 +43,13 @@ describe.each(['IQ', 'OQ', 'PQ'])('%s con formato del modelo', (fase) => {
   it('una tabla de conclusión por ensayo + resumen', async () => {
     await prep();
     expect(r.conclusiones).toBeGreaterThanOrEqual(r.ensayos.length);
+  });
+
+  it('usa la organización del borrador y no una empresa fija', async () => {
+    await prep();
+    const doc = arch['word/document.xml'];
+    expect(doc).toContain('Laboratorio Nandu');
+    expect(doc).not.toContain('Laboratorios Sued');
   });
 
   it('encabezado y portada completos, sin marcadores ni HTML', async () => {

@@ -645,6 +645,7 @@ const PlantillaDocx = (() => {
       cond: COND_TXT[filtro] || COND_TXT.ambas,
       lista: (articulos || []).map((a) => a.id).join(', '),
       refnorma: refNormativa(entidad),
+      organizacion: String(d.organizacion || '').trim() || 'la organización',
       metodo: (function () {
         const c = String(d.metodoCodigo || '').trim();
         const v = String(d.metodoVersion || '').trim();
@@ -656,6 +657,7 @@ const PlantillaDocx = (() => {
   const reClase = (c) => new RegExp('<span[^>]*class="[^"]*\\b' + c + '\\b[^"]*"[^>]*>[\\s\\S]*?<\\/span>', 'g');
   function congelar(html, ctx) {
     let s = String(html || '');
+    s = s.replace(/Laboratorios Sued, S\.R\.L\./g, ctx.organizacion || 'la organización');
     const pon = (v) => (m, off, str) => {
       const prev = str.charAt(off - 1);
       return (/[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(prev) ? ' ' : '') + esc(v);
@@ -669,6 +671,18 @@ const PlantillaDocx = (() => {
     s = s.replace(reClase('metodo'), pon(ctx.metodo || '______'));
     s = s.replace(/<img[^>]*>/g, '');
     return s;
+  }
+
+  function reemplazarOrgEnArchivos(archivos, org) {
+    const target = String(org || '').trim();
+    if (!target) return;
+    const fixed = 'Laboratorios Sued, S.R.L.';
+    for (const f of archivos) {
+      if (!/^word\/(?:document|header\d*|footer\d*)\.xml$/i.test(f.nombre)) continue;
+      let xml = dec(f.datos);
+      if (xml.indexOf(fixed) === -1) continue;
+      f.datos = enc(xml.split(fixed).join(target));
+    }
   }
 
   function lineas(html) {
@@ -996,6 +1010,7 @@ const PlantillaDocx = (() => {
       }
     }
 
+    reemplazarOrgEnArchivos(archivos, d.organizacion);
     const bytes = await escribirZip(archivos);
     const aviso = Array.isArray(ensayosDQ) && ensayosDQ.length
       ? 'DQ generado desde la plantilla con los ensayos de diseño del banco; complete los datos de sitio antes de aprobar.'
@@ -1786,11 +1801,12 @@ const PlantillaDocx = (() => {
 
     const iAlc = inf.findIndex((x) => x.estilo === 'Heading1' && /^ALCANCE/.test(sinEsp(x.texto).toUpperCase()));
     if (iAlc >= 0 && inf[iAlc + 1] && inf[iAlc + 1].tag === 'w:p' && nombre) {
+      const org = String(d.organizacion || '').trim() || 'la organización';
       const alc = 'Esta calificación aplica a ' + nombre
         + (d.modelo ? ', modelo ' + d.modelo : '')
         + (codigo ? ', código ' + codigo : '')
         + (d.ubicacion ? ', ubicado en el área de ' + d.ubicacion : '')
-        + ' de Laboratorios Sued, S.R.L.';
+        + ' de ' + org;
       parts[iAlc + 1] = { tag: 'w:p', xml: textoParrafo(parts[iAlc + 1].xml, alc) };
     }
 
@@ -2012,6 +2028,7 @@ const PlantillaDocx = (() => {
       sett = sett.replace(ancla, '<w:updateFields w:val="true"/>' + ancla);
       setTxt('word/settings.xml', sett);
     }
+    reemplazarOrgEnArchivos(archivos, d.organizacion);
     const bytes = await escribirZip(archivos);
     return {
       bytes, fase, avisos,

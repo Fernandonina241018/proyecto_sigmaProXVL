@@ -30,6 +30,16 @@ function escapeHtml(unsafe) {
         .replace(/'/g, "&#039;");
 }
 
+// Muestra una clave de empresa (slug) como nombre legible.
+// Ej.: laboratorio-nandu -> Laboratorio Nandu. Editable en los formularios.
+function empresaDisplay(value) {
+    return String(value == null ? '' : value)
+        .replace(/[-_]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+}
+
 // ========================================
 // TOAST NOTIFICATION
 // ========================================

@@ -2276,6 +2276,8 @@ document.querySelectorAll('.sec-title').forEach(function(el){var sec=el.closest(
 
         // ── Preservar estado del formulario (persistente en localStorage) ──
         const _saved=JSON.parse(localStorage.getItem('__report_form_state')||'{}');
+        const _session=(typeof Auth!=='undefined'&&Auth.getSession)?Auth.getSession():null;
+        const _empresaActual=empresaDisplay(_session&&_session.empresa);
         ['rep-org','rep-dept','rep-ubicacion','rep-descripcion','rep-marca',
          'rep-modelo','rep-serie','rep-fase','rep-code','rep-ensayo',
           'rep-version','rep-conf','rep-proto','rep-dataset','rep-file','rep-collect','rep-observaciones',
@@ -2326,13 +2328,7 @@ document.querySelectorAll('.sec-title').forEach(function(el){var sec=el.closest(
 
                 <div class="rep-field">
                   <label for="rep-org">${t('ui_org')}</label>
-                  <select id="rep-org">
-                    <option value="">— ${currentLang==='es'?'Seleccionar':'Select'} —</option>
-                    <option>Laboratorio SUED S.R.L.</option>
-                    <option>Laboratorio X</option>
-                    <option>Laboratorio Y</option>
-                    <option>Laboratorio Z</option>
-                  </select>
+                  <input type="text" id="rep-org" value="${escapeHtml(_empresaActual)}" placeholder="${currentLang==='es'?'Nombre de la empresa':'Company name'}" autocomplete="organization">
                 </div>
 
                 <div class="rep-field">
@@ -2459,6 +2455,13 @@ document.querySelectorAll('.sec-title').forEach(function(el){var sec=el.closest(
             const el=document.getElementById(id);
             if(el && _saved[id]!==undefined) el.value=_saved[id];
         });
+        // La empresa se adapta al usuario; los valores fijos viejos se migran.
+        const _orgEl=document.getElementById('rep-org');
+        if(_orgEl){
+            const _orgVal=String(_orgEl.value||'').trim();
+            const _legacy=['LABORATORIO SUED S.R.L.','LABORATORIO X','LABORATORIO Y','LABORATORIO Z'];
+            if(!_orgVal || _legacy.indexOf(_orgVal.toUpperCase())>=0) _orgEl.value=_empresaActual;
+        }
 
         // ── Checkboxes ──
         ['html','pdf','txt','csv'].forEach(fmt=>{
