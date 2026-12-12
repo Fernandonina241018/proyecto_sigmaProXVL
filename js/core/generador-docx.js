@@ -147,6 +147,7 @@ const GeneradorDocx = (() => {
 
   function congelarMarcas(html, ctx) {
     let s = String(html || '');
+    s = s.replace(/Laboratorios Sued, S\.R\.L\./g, ctx.organizacion || 'la organización');
     s = s.replace(/<span class="equipo">[\s\S]*?<\/span>/g, ctx.entidad);
     s = s.replace(/<span class="rango">[\s\S]*?<\/span>/g, ctx.rango);
     s = s.replace(/<span class="cond">[\s\S]*?<\/span>/g, ctx.cond);
@@ -213,10 +214,11 @@ const GeneradorDocx = (() => {
     const desc = String(d.descripcion || '').trim() || (entidad && entidad.nombre) || 'almacén';
     const cod = String(d.codigo || '').trim();
     const ubi = String(d.ubicacion || '').trim();
+    const org = String(d.organizacion || '').trim() || 'la organización';
     return 'Esta calificación aplica a ' + desc
       + (cod ? ', código ' + cod : '')
       + (ubi ? ', ubicado en ' + ubi : '')
-      + ' de Laboratorios Sued, S.R.L.';
+      + ' de ' + org;
   }
 
   function portadaCampos(draft) {
@@ -249,6 +251,7 @@ const GeneradorDocx = (() => {
       entidad: entidadTexto(draft, entidad),
       rango: rangoTexto(draft),
       cond: COND_TXT[filtro] || COND_TXT.ambas,
+      organizacion: String((draft && draft.organizacion) || '').trim() || 'la organización',
       listaResumen: '',
     };
     const articulos = items.filter((i) => i.id && pasaCondicion(i.cond, filtro));
@@ -264,7 +267,8 @@ const GeneradorDocx = (() => {
     // 2. TABLA DE CONTENIDO
     H1('TABLA DE CONTENIDO:', [{ t: 'toc' }]);
     // 3. OBJETIVO
-    H1('OBJETIVO:', [{ t: 'h2', texto: T.objetivo }]);
+    const _orgObjetivo = String((draft && draft.organizacion) || '').trim() || 'la organización';
+    H1('OBJETIVO:', [{ t: 'h2', texto: T.objetivo.replace('Laboratorios Sued, S.R.L.', _orgObjetivo) }]);
     // 4. ALCANCE
     H1('ALCANCE:', [{ t: 'h2', texto: alcanceTexto(draft, entidad) }]);
     // 5. RESPONSABILIDADES (título del gerente dinámico según T2)

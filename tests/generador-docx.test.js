@@ -15,6 +15,7 @@ const DRAFT = {
   tipoCalificacion: 'Calificación inicial', estudio: 'Mapeo térmico',
   condicionEstudio: 'Sin carga', duracionEstudio: '72 h',
   intervaloRegistro: '5 min', cantidadDataLoggers: '12',
+  organizacion: 'Laboratorios Sued, S.R.L.',
 };
 const ENT = { id: 'cuarto-frio', nombre: 'Cuarto frío (2–8 °C)' };
 
@@ -61,6 +62,12 @@ describe('filtros y marcas', () => {
     expect(a).toContain('CF-01');
     expect(a).toContain('Edificio A');
     expect(a).toContain('Laboratorios Sued');
+  });
+
+  test('alcanceTexto usa la empresa del borrador', () => {
+    const a = GeneradorDocx.alcanceTexto({ ...DRAFT, organizacion: 'Laboratorio Nandu' }, ENT);
+    expect(a).toContain('Laboratorio Nandu');
+    expect(a).not.toContain('Sued');
   });
 
   test('congelarMarcas elimina spans dinámicos', () => {

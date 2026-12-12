@@ -449,7 +449,8 @@ const Auth = (() => {
                 lastLoginAt: p.last_login || new Date().toISOString(),
                 loginCount: Number(p.login_count || 0),
                 has2FA: !!data.has2FA,
-                lastIpMasked: p.last_ip_masked || ''
+                lastIpMasked: p.last_ip_masked || '',
+                empresa: p.empresa || data.empresa || ''
             });
         } catch (_e) {}
     }
@@ -514,12 +515,23 @@ const Auth = (() => {
             const el = document.getElementById(id);
             if (el) el.textContent = value;
         };
+        const empresaLabel = function (value) {
+            if (typeof empresaDisplay === 'function') return empresaDisplay(value);
+            return String(value == null ? '' : value).replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim()
+                .replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+        };
         const name = [p.nombre, p.apellido].filter(Boolean).join(' ') || _v2NiceName(p.username);
         set('av2-remembered-name', name);
         set('av2-remembered-user', p.email || p.username || '—');
         set('av2-remembered-role', _v2RoleLabel(p.role));
         const areaChip = document.getElementById('av2-remembered-area');
         if (areaChip) { areaChip.textContent = p.cargo || ''; areaChip.hidden = !p.cargo; }
+        const empresaChip = document.getElementById('av2-remembered-empresa');
+        if (empresaChip) {
+            const empresa = empresaLabel(p.empresa || '');
+            empresaChip.textContent = empresa || '';
+            empresaChip.hidden = !empresa;
+        }
         set('av2-remembered-last', _v2FormatLast(p.lastLoginAt));
         set('av2-remembered-device', _v2BrowserInfo());
         set('av2-remembered-logins', String(Number(p.loginCount || 0)));
@@ -818,6 +830,7 @@ const Auth = (() => {
                                         <span class="rem-tags">
                                             <span class="rem-tag role" id="av2-remembered-role">—</span>
                                             <span class="rem-tag" id="av2-remembered-area">—</span>
+                                            <span class="rem-tag" id="av2-remembered-empresa" hidden>—</span>
                                         </span>
                                     </div>
                                     <button type="button" class="rem-change" id="av2-change-user" title="Usar otra cuenta">

@@ -90,6 +90,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-12 (420): Empresa del usuario en reportes, protocolos y login
+
+**Qué:** la empresa deja de ser fija y se adapta al usuario:
+- Reportes: `rep-org` es un input (ya no un select fijo) precargado con la empresa de la sesión; los valores históricos “Laboratorio X/Y/Z/Sued” se migran al valor actual. Sigue siendo editable.
+- Protocolos: el schema agrega “Organización / Empresa” con `auto: 'empresa'`; se completa con la empresa de la sesión y puede editarse. El borrador conserva la organización.
+- .docx: objetivo, alcance y textos del banco usan `draft.organizacion`; se elimina “Laboratorios Sued, S.R.L.” fijo de las plantillas y del banco al generar.
+- Login: la tarjeta de sesión recordada muestra la empresa del perfil (`av2-remembered-empresa`), oculta si el perfil cacheado no la tiene.
+- `empresaDisplay()` convierte el slug (`laboratorio-nandu`) en texto legible (“Laboratorio Nandu”).
+
+**Archivos:** `js/core/utils.js`, `js/managers/ReporteManager.js`, `js/core/indexx-validaciones.js`, `js/core/generador-docx.js`, `js/core/plantilla-docx.js`, `js/core/auth.js`, tests de generador/plantilla/login, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1353**, backend **187**, E2E **21**. Prueba real: Reportes muestra “Laboratorio Nandu”; protocolo lo muestra en Organización; login recordado muestra la etiqueta. Tests de .docx: usa la organización del borrador y no “Laboratorios Sued”.
+
+**Pendiente:** una caché de login anterior sin `empresa` oculta la etiqueta hasta el siguiente login. Cambiar la empresa del usuario no reescribe reportes/borradores viejos (son editables). El banco fuente aún conserva el texto histórico; el .docx generado lo sustituye.
+
 ### 2026-12-12 (419): Base multiempresa — columna `empresa` en usuarios
 
 **Qué:** se deja la clave de empresa sin activar aislamiento:

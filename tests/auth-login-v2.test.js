@@ -146,7 +146,7 @@ describe('login V2 — tarjeta recordada e información de proyecto', () => {
     window.localStorage.setItem('__auth_profile_cache', JSON.stringify({
       username: 'ana', nombre: 'Ana', apellido: 'Nina', email: 'ana@empresa.com',
       cargo: 'Control de Calidad', role: 'analista', lastLoginAt: new Date().toISOString(),
-      loginCount: 24, has2FA: true, lastIpMasked: '190.12.•.•',
+      loginCount: 24, has2FA: true, lastIpMasked: '190.12.•.•', empresa: 'laboratorio-nandu',
     }));
     Auth.showLogin();
 
@@ -155,8 +155,18 @@ describe('login V2 — tarjeta recordada e información de proyecto', () => {
     expect(document.getElementById('av2-remembered-name').textContent).toBe('Ana Nina');
     expect(document.getElementById('av2-remembered-role').textContent).toBe('Analista');
     expect(document.getElementById('av2-remembered-area').textContent).toBe('Control de Calidad');
+    expect(document.getElementById('av2-remembered-empresa').textContent).toBe('Laboratorio Nandu');
+    expect(document.getElementById('av2-remembered-empresa').hidden).toBe(false);
     expect(document.getElementById('av2-remembered-logins').textContent).toBe('24');
     expect(document.getElementById('av2-remembered-ip').textContent).toBe('190.12.•.•');
+  });
+
+  test('sin empresa la etiqueta de empresa queda oculta', () => {
+    const { window, document, Auth } = loadAuth({ savedVariant: 'v2' });
+    window.localStorage.setItem('__auth_remembered', JSON.stringify({ username: 'ana' }));
+    window.localStorage.setItem('__auth_profile_cache', JSON.stringify({ username: 'ana', nombre: 'Ana', role: 'analista' }));
+    Auth.showLogin();
+    expect(document.getElementById('av2-remembered-empresa').hidden).toBe(true);
   });
 
   test('el último acceso se muestra en hora local desde un timestamp UTC sin Z', () => {

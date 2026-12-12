@@ -212,6 +212,12 @@ const Validaciones = (() => {
   // tipo: text | select | date. req: obligatorio.
   const SCHEMAS = {
     _comun: [
+      { k: 'organizacion',
+        label: 'Organización / Empresa',
+        tipo: 'text',
+        req: true,
+        auto: 'empresa' // se completa con la empresa del usuario
+      },
       { k: 'responsable', 
         label: 'Responsable', 
         tipo: 'text', 
@@ -372,6 +378,7 @@ const Validaciones = (() => {
   // anuncia con aria-describedby; los campos dinámicos `param_*` reciben una
   // ayuda genérica del banco.
   const AYUDAS = {
+    organizacion: 'Se completa con la empresa del usuario; puede editarla si el protocolo es para otra razón social.',
     responsable: 'Se llena con el usuario logueado. Cambialo solo si el responsable real es otra persona.',
     fecha: 'Fecha de emisión del protocolo; se imprime en la portada.',
     ursCodigo: 'Código de la URS aprobada. Obligatorio al generar el protocolo.',
@@ -942,7 +949,8 @@ const Validaciones = (() => {
   function fieldHtml(f, val) {
     const v = val == null ? '' : String(val);
     const req = f.req ? ' data-req="1"' : '';
-    const auto = f.auto === 'login' ? ' readonly placeholder="Cargando usuario…"' : '';
+    const auto = f.auto === 'login' ? ' readonly placeholder="Cargando usuario…"'
+      : (f.auto === 'empresa' ? ' placeholder="Se completa con tu empresa"' : '');
     const key = String(f.k || '').replace(/[^A-Za-z0-9_-]/g, '-');
     const ayuda = f.ayuda || AYUDAS[f.k] || (String(f.k || '').indexOf('param_') === 0
       ? 'Valor del banco: confirmá la unidad y la fuente antes de firmar.'
@@ -1647,6 +1655,11 @@ const Validaciones = (() => {
     const step3 = main.querySelector('.v7-step[data-step="3"]');
     const form = main.querySelector('.v7-dataform');
     if (!step2 || !form) return;
+    try {
+      const org0 = form.querySelector('[data-k="organizacion"]');
+      const s0 = session();
+      if (org0 && !String(org0.value || '').trim()) org0.value = empresaDisplay((s0 && s0.empresa) || 'general');
+    } catch (e) {}
     const conGen = GEN_CATS.indexOf(catId) >= 0;
     const esProc = catId === 'procesos';
     const grupoSel = main.querySelector('.v7-grupo');
@@ -1970,6 +1983,8 @@ const Validaciones = (() => {
       if (rea && !String(rea.value || '').trim()) rea.value = firmMe.nombre || firmMe.username || '';
       const resp0 = form.querySelector('[data-k="responsable"]');
       if (resp0 && !String(resp0.value || '').trim()) resp0.value = rea ? String(rea.value || '') : (firmMe.nombre || '');
+      const org0 = form.querySelector('[data-k="organizacion"]');
+      if (org0 && !String(org0.value || '').trim()) org0.value = empresaDisplay(s.empresa || 'general');
       // Cache local de revisores: si el API falla, el select sigue usable.
       if (!firmCache) {
         try {
