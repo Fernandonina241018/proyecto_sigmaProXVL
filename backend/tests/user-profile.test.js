@@ -10,6 +10,7 @@ const db = require('./_db-fixture');
 const FULL = {
   nombre: 'Ana', apellido: 'López', email: 'ana@lab.com', telefono: '555-1',
   cargo: 'Analista', signatureCode: 'ANA-1', signature: 'firma-dibujada',
+  empresa: 'lab-a',
 };
 
 before(async () => {
@@ -47,4 +48,20 @@ test("borrado explícito con '' sigue limpiando (semántica preservada)", async 
   const u = await get('perfil_a');
   assert.equal(u.cargo, null);
   assert.equal(u.nombre, 'Ana'); // el resto intacto
+});
+
+test('empresa se crea y se actualiza sin tocar el resto', async () => {
+  const before = await get('perfil_b');
+  assert.equal(before.empresa, 'lab-a');
+  await db.updateUserProfileById(String(before.id), { empresa: 'lab-b' });
+  const u = await get('perfil_b');
+  assert.equal(u.empresa, 'lab-b');
+  assert.equal(u.nombre, 'Ana');
+  assert.equal(u.cargo, 'Supervisora');
+});
+
+test('sin empresa explícita se usa general', async () => {
+  await db.createUser({ username: 'perfil_default', password: 'x', role: 'user' });
+  const u = await get('perfil_default');
+  assert.equal(u.empresa, 'general');
 });

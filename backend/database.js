@@ -7,6 +7,7 @@ const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const { normalizeEmpresa } = require('./empresa');
 
 function hashToken(token) {
     return crypto.createHash('sha256').update(token).digest('hex');
@@ -245,6 +246,10 @@ function buildPostgres() {
         await run(`ALTER TABLE users ADD COLUMN IF NOT EXISTS cargo TEXT`);
         await run(`ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_secret TEXT`);
         await run(`ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_enabled INTEGER DEFAULT 0`);
+        // Base para multiempresa: clave de empresa por usuario. Aún no aísla
+        // datos; se usará para filtros/RLS en una fase posterior.
+        await run(`ALTER TABLE users ADD COLUMN IF NOT EXISTS empresa TEXT NOT NULL DEFAULT 'general'`);
+        await run(`CREATE INDEX IF NOT EXISTS idx_users_empresa ON users (empresa)`);
         await run(`CREATE TABLE IF NOT EXISTS webauthn_credentials (
             id SERIAL PRIMARY KEY, username TEXT NOT NULL,
             credential_id TEXT UNIQUE NOT NULL, public_key TEXT NOT NULL,
@@ -384,8 +389,9 @@ function buildPostgres() {
         const existing = await get('SELECT id FROM users WHERE username = $1', [process.env.ADMIN_USERNAME]);
         if (existing) return;
         const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12);
-        await run(`INSERT INTO users (username, password, role, created_by) VALUES ($1,$2,'admin','system')`, [process.env.ADMIN_USERNAME, hash]);
-        console.log(`✅ Admin inicial creado: ${process.env.ADMIN_USERNAME}`);
+        const empresa = normalizeEmpresa(process.env.ADMIN_EMPRESA) || 'general';
+        await run(`INSERT INTO users (username, password, role, created_by, empresa) VALUES ($1,$2,'admin','system',$3)`, [process.env.ADMIN_USERNAME, hash, empresa]);
+        console.log(`✅ Admin inicial creado: ${process.env.ADMIN_USERNAME} (empresa: ${empresa})`);
     }
 
     async function getUserByUsername(username) { return get('SELECT * FROM users WHERE username = $1 AND active = 1', [username]); }
@@ -401,15 +407,16 @@ function buildPostgres() {
         return !!row;
     }
 
-    async function createUser({ username, password, role = 'user', nombre, apellido, email, telefono, signatureCode, signature, cargo, createdBy, passwordTemp }) {
+    async function createUser({ username, password, role = 'user', nombre, apellido, email, telefono, signatureCode, signature, cargo, empresa, createdBy, passwordTemp }) {
         const hash = await bcrypt.hash(password, 12);
         const ptemp = passwordTemp ? 1 : 0;
+        const empresaKey = normalizeEmpresa(empresa) || 'general';
         try {
             const result = await run(
-                `INSERT INTO users (username,password,role,nombre,apellido,email,telefono,signature_code,signature,cargo,created_by,password_temp) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id`,
-                [username, hash, role, nombre||null, apellido||null, email||username, telefono||null, signatureCode||null, signature||null, cargo||null, createdBy, ptemp]
+                `INSERT INTO users (username,password,role,nombre,apellido,email,telefono,signature_code,signature,cargo,created_by,password_temp,empresa) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING id`,
+                [username, hash, role, nombre||null, apellido||null, email||username, telefono||null, signatureCode||null, signature||null, cargo||null, createdBy, ptemp, empresaKey]
             );
-            return { ok: true, id: result.lastID };
+            return { ok: true, id: result.lastID, empresa: empresaKey };
         } catch (err) {
             if (err.code === '23505') return { ok: false, error: 'El usuario ya existe' };
             return { ok: false, error: err.message };
@@ -421,13 +428,13 @@ function buildPostgres() {
     }
 
     async function getAllUsers(limit = 50, offset = 0) {
-        return all('SELECT id,username,role,active,created_at,last_login,login_count,last_ip_masked,nombre,apellido,email,telefono,avatar,updated_at,totp_enabled,password_temp,signature_code,cargo,signature FROM users ORDER BY id ASC LIMIT $1 OFFSET $2', [limit, offset]);
+        return all('SELECT id,username,role,active,created_at,last_login,login_count,last_ip_masked,nombre,apellido,email,telefono,avatar,updated_at,totp_enabled,password_temp,signature_code,cargo,signature,empresa FROM users ORDER BY id ASC LIMIT $1 OFFSET $2', [limit, offset]);
     }
 
     // FASE 2 — lista pública para selects de asignación (sin secretos:
     // sin password, totp, signature_code). Cualquier autenticado.
     async function getUsersList() {
-        return all("SELECT username,nombre,apellido,cargo,role FROM users WHERE active = 1 ORDER BY username ASC");
+        return all("SELECT username,nombre,apellido,cargo,role,empresa FROM users WHERE active = 1 ORDER BY username ASC");
     }
 
     async function countUsers() {
@@ -454,10 +461,10 @@ function buildPostgres() {
             [nombre ?? null, apellido ?? null, email ?? null, telefono ?? null, cargo||null, signatureCode||null, signature||null, now, username]);
     }
 
-    async function updateUserProfileById(id, { nombre, apellido, email, telefono, cargo, signatureCode, signature }) {
+    async function updateUserProfileById(id, { nombre, apellido, email, telefono, cargo, signatureCode, signature, empresa }) {
         const now = new Date().toISOString().replace('T', ' ').slice(0, 19);
-        await run(`UPDATE users SET nombre=COALESCE($1,nombre),apellido=COALESCE($2,apellido),email=COALESCE($3,email),telefono=COALESCE($4,telefono),cargo=COALESCE($5,cargo),signature_code=COALESCE($6,signature_code),signature=COALESCE($7,signature),updated_at=$8 WHERE id=$9`,
-            [nombre ?? null, apellido ?? null, email ?? null, telefono ?? null, cargo||null, signatureCode||null, signature||null, now, id]);
+        await run(`UPDATE users SET nombre=COALESCE($1,nombre),apellido=COALESCE($2,apellido),email=COALESCE($3,email),telefono=COALESCE($4,telefono),cargo=COALESCE($5,cargo),signature_code=COALESCE($6,signature_code),signature=COALESCE($7,signature),empresa=COALESCE($8,empresa),updated_at=$9 WHERE id=$10`,
+            [nombre ?? null, apellido ?? null, email ?? null, telefono ?? null, cargo||null, signatureCode||null, signature||null, empresa ?? null, now, id]);
     }
 
     async function changeRole(id, role) { await run('UPDATE users SET role=$1 WHERE id=$2', [role, id]); }
@@ -1498,6 +1505,11 @@ function buildLocalStore() {
     load();
     if (!state.webauthn_credentials) state.webauthn_credentials = [];
     if (!state.webauthn_challenges) state.webauthn_challenges = [];
+    let _empresaBackfill = false;
+    state.users.forEach(function (u) {
+        if (!u.empresa) { u.empresa = 'general'; _empresaBackfill = true; }
+    });
+    if (_empresaBackfill) save();
 
     const run = async () => { throw new Error('raw SQL no soportado en modo local'); };
     const get = async () => { throw new Error('raw SQL no soportado en modo local'); };
@@ -1549,14 +1561,14 @@ function buildLocalStore() {
             last_login: null, login_count: 0, nombre: null, apellido: null,
             email: username, telefono: null, avatar: null, updated_at: null,
             password_temp: 0, signature_code: null, signature: null, cargo: null,
-            last_ip_masked: null,
+            last_ip_masked: null, empresa: normalizeEmpresa(process.env.ADMIN_EMPRESA) || 'general',
         });
         save();
         console.log(`✅ Admin local creado: ${username}`);
     }
 
     function findUser(username) { return state.users.find(u => u.username === username && u.active === 1) || null; }
-    function findById(id) { return state.users.find(u => u.id === id) || null; }
+    function findById(id) { return state.users.find(u => u.id === Number(id)) || null; }
 
     async function getUserByUsername(username) { return findUser(username); }
     async function getUserBySignatureCode(code) { return state.users.find(u => u.signature_code === code && u.active === 1) || null; }
@@ -1568,19 +1580,20 @@ function buildLocalStore() {
         return state.users.some(function(u) { return u.signature_code === code && u.username !== excludeUsername; });
     }
 
-    async function createUser({ username, password, role = 'user', nombre, apellido, email, telefono, signatureCode, signature, cargo, createdBy, passwordTemp }) {
+    async function createUser({ username, password, role = 'user', nombre, apellido, email, telefono, signatureCode, signature, cargo, empresa, createdBy, passwordTemp }) {
         if (state.users.find(u => u.username === username)) return { ok: false, error: 'El usuario ya existe' };
         const hash = await bcrypt.hash(password, 12);
+        const empresaKey = normalizeEmpresa(empresa) || 'general';
         const user = {
             id: state.nextUserId++, username, password: hash, role, active: 1,
             created_by: createdBy || 'system', created_at: new Date().toISOString(),
             last_login: null, login_count: 0, nombre: nombre||null, apellido: apellido||null,
             email: email||username, telefono: telefono||null, avatar: null, updated_at: null,
             password_temp: passwordTemp ? 1 : 0, signature_code: signatureCode||null, signature: signature||null, cargo: cargo||null,
-            last_ip_masked: null,
+            last_ip_masked: null, empresa: empresaKey,
         };
         state.users.push(user); save();
-        return { ok: true, id: user.id };
+        return { ok: true, id: user.id, empresa: empresaKey };
     }
 
     async function updateLastLogin(username, maskedIp) {
@@ -1598,7 +1611,7 @@ function buildLocalStore() {
     async function getUsersList() {
         return state.users
             .filter(function(u) { return u.active === 1; })
-            .map(function(u) { return { username: u.username, nombre: u.nombre, apellido: u.apellido, cargo: u.cargo, role: u.role }; })
+            .map(function(u) { return { username: u.username, nombre: u.nombre, apellido: u.apellido, cargo: u.cargo, role: u.role, empresa: u.empresa || 'general' }; })
             .sort(function(a, b) { return a.username < b.username ? -1 : 1; });
     }
     async function countUsers() { return state.users.length; }
@@ -1630,7 +1643,7 @@ function buildLocalStore() {
         save();
     }
 
-    async function updateUserProfileById(id, { nombre, apellido, email, telefono, cargo, signatureCode, signature }) {
+    async function updateUserProfileById(id, { nombre, apellido, email, telefono, cargo, signatureCode, signature, empresa }) {
         const u = findById(id);
         if (!u) return;
         const patch = { updated_at: new Date().toISOString() };
@@ -1641,6 +1654,7 @@ function buildLocalStore() {
         if (cargo !== undefined) patch.cargo = cargo || null;
         if (signatureCode !== undefined) patch.signature_code = signatureCode || null;
         if (signature !== undefined) patch.signature = signature || null;
+        if (empresa !== undefined) patch.empresa = normalizeEmpresa(empresa) || 'general';
         Object.assign(u, patch);
         save();
     }

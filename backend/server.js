@@ -37,6 +37,7 @@ const cookieParser = require('cookie-parser');
 const rateLimit = require('express-rate-limit');
 const { ipKeyGenerator } = rateLimit;
 const { perfilPublico } = require('./me-profile');
+const { normalizeEmpresa } = require('./empresa');
 const { cookieBase, cookieOptions } = require('./auth-cookie');
 const deploymentConfig = require('./deployment-config');
 const { checkDatabase } = require('./db-validate');
@@ -609,21 +610,21 @@ app.post('/api/login', loginLimiter, async (req, res) => {
             const webauthnCreds = await db.getWebAuthnCredentials(user.username);
             // Generar token temporal (5 min, solo para verificar 2FA)
             const tempToken = jwt.sign(
-                { id: user.id, username: user.username, role: user.role, tfaPending: true },
+                { id: user.id, username: user.username, role: user.role, empresa: user.empresa || 'general', tfaPending: true },
                 process.env.JWT_SECRET,
                 { expiresIn: '5m', issuer: 'sigmaproxvl', audience: 'sigmaproxvl-api' }
             );
             await db.logAccess({ username, action: 'LOGIN_2FA_REQUIRED', success: true, ip, userAgent });
             return res.json({
                 ok: true, requires2FA: true, hasWebAuthn: webauthnCreds.length > 0,
-                tempToken, username: user.username, role: user.role,
+                tempToken, username: user.username, role: user.role, empresa: user.empresa || 'general',
             });
         }
 
         await db.logAccess({ username, action: 'LOGIN', success: true, ip, userAgent });
 
         const token = jwt.sign(
-            { id: user.id, username: user.username, role: user.role },
+            { id: user.id, username: user.username, role: user.role, empresa: user.empresa || 'general' },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES_IN || '8h', issuer: 'sigmaproxvl', audience: 'sigmaproxvl-api' }
         );
@@ -632,7 +633,7 @@ app.post('/api/login', loginLimiter, async (req, res) => {
         res.cookie('token', token, cookieOptions(process.env, deploymentConfig.get().cookieSameSite));
 
         // FIX SEGURIDAD #1: Nunca retornar password en la respuesta
-        return res.json({ ok: true, token, username: user.username, role: user.role, mustChangePassword });
+        return res.json({ ok: true, token, username: user.username, role: user.role, empresa: user.empresa || 'general', mustChangePassword });
 
     } catch (err) {
         console.error('Error en login:', err);
@@ -1081,7 +1082,7 @@ app.get('/api/me', requireAuth, async (req, res) => {
     // terceros (GitHub Pages → Fly.io). Quitarlo exige sesión cookie-only con
     // CSP en enforce; mientras tanto el httpOnly de la cookie no alcanza.
     const token = jwt.sign(
-        { id: req.user.id, username: req.user.username, role: req.user.role },
+        { id: req.user.id, username: req.user.username, role: req.user.role, empresa: req.user.empresa || 'general' },
         process.env.JWT_SECRET,
         { expiresIn: process.env.JWT_EXPIRES_IN || '8h', issuer: 'sigmaproxvl', audience: 'sigmaproxvl-api' }
     );
@@ -1090,11 +1091,11 @@ app.get('/api/me', requireAuth, async (req, res) => {
         if (user) {
             const profile = perfilPublico(user);
             const has2FA = await db.has2FAEnabled(req.user.username);
-            return res.json({ ok: true, username: req.user.username, role: req.user.role, token, profile, has2FA });
+            return res.json({ ok: true, username: req.user.username, role: req.user.role, empresa: req.user.empresa || 'general', token, profile, has2FA });
         }
     } catch (_) { /* fallback: omitir perfil */ }
     const has2FA = await db.has2FAEnabled(req.user.username).catch(() => false);
-    res.json({ ok: true, username: req.user.username, role: req.user.role, token, has2FA });
+    res.json({ ok: true, username: req.user.username, role: req.user.role, empresa: req.user.empresa || 'general', token, has2FA });
 });
 
 // FIX SEGURIDAD #2: Solo admin puede ver la ML API Key
@@ -1305,13 +1306,13 @@ app.post('/api/2fa/verify-login', tfaLimiter, async (req, res) => {
         }
         // Generar token real
         const realToken = jwt.sign(
-            { id: payload.id, username: payload.username, role: payload.role },
+            { id: payload.id, username: payload.username, role: payload.role, empresa: payload.empresa || 'general' },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES_IN || '8h', issuer: 'sigmaproxvl', audience: 'sigmaproxvl-api' }
         );
         res.cookie('token', realToken, cookieOptions(process.env, deploymentConfig.get().cookieSameSite));
         await db.logAccess({ username: payload.username, action: 'LOGIN', success: true, ip: getClientIP(req), userAgent: req.headers['user-agent'] });
-        res.json({ ok: true, token: realToken, username: payload.username, role: payload.role });
+        res.json({ ok: true, token: realToken, username: payload.username, role: payload.role, empresa: payload.empresa || 'general' });
     } catch (err) {
         console.error('Error 2FA verify-login:', err);
         res.status(500).json({ error: 'Error al verificar 2FA' });
@@ -1504,7 +1505,7 @@ app.post('/api/webauthn/login/verify', tfaLimiter, async (req, res) => {
         if (!verification.verified) return res.status(401).json({ error: 'Passkey inválida' });
         await db.updateWebAuthnCounter(row.credential_id, verification.authenticationInfo.newCounter);
         const realToken = jwt.sign(
-            { id: payload.id, username: payload.username, role: payload.role },
+            { id: payload.id, username: payload.username, role: payload.role, empresa: payload.empresa || 'general' },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES_IN || '8h', issuer: 'sigmaproxvl', audience: 'sigmaproxvl-api' }
         );
@@ -1515,7 +1516,7 @@ app.post('/api/webauthn/login/verify', tfaLimiter, async (req, res) => {
             ip: getClientIP(req), userAgent: req.headers['user-agent'],
             module: 'AUTH', details: JSON.stringify({ credentialId: row.credential_id }),
         });
-        res.json({ ok: true, token: realToken, username: payload.username, role: payload.role });
+        res.json({ ok: true, token: realToken, username: payload.username, role: payload.role, empresa: payload.empresa || 'general' });
     } catch (err) {
         console.error('Error WebAuthn login verify:', err);
         try {
@@ -2256,7 +2257,7 @@ app.post('/api/verify-signature', verifyLimiter, async (req, res) => {
 
 // POST /api/users (solo admin)
 app.post('/api/users', requireAuth, requireAdmin, async (req, res) => {
-    const { username, password, role = 'user', nombre, apellido, email, telefono, signatureCode, signature, cargo } = req.body;
+    const { username, password, role = 'user', nombre, apellido, email, telefono, signatureCode, signature, cargo, empresa } = req.body;
 
     if (!username?.trim()) {
         return res.status(400).json({ error: 'Usuario es requerido' });
@@ -2266,6 +2267,10 @@ app.post('/api/users', requireAuth, requireAdmin, async (req, res) => {
     }
     if (!['admin', 'user', 'readonly', 'supervisor', 'analista', 'gerente', 'coordinador'].includes(role)) {
         return res.status(400).json({ error: 'Rol inválido' });
+    }
+    const empresaKey = normalizeEmpresa(empresa);
+    if (empresaKey === null) {
+        return res.status(400).json({ error: 'Empresa inválida: usa una clave corta (a-z, 0-9, guion o guion bajo)' });
     }
     var useDefault = !password?.trim();
     // FIX SEGURIDAD #1: Generar contraseña temporal aleatoria si no se proporciona
@@ -2303,6 +2308,7 @@ app.post('/api/users', requireAuth, requireAdmin, async (req, res) => {
         signatureCode: sigCode,
         signature: signature?.trim(),
         cargo: cargo?.trim(),
+        empresa: empresaKey,
         createdBy: req.user.username,
         passwordTemp: 1,
     });
@@ -2315,7 +2321,7 @@ app.post('/api/users', requireAuth, requireAdmin, async (req, res) => {
     });
 
     // FIX SEGURIDAD #1: No retornar password en la respuesta de creación
-    res.json({ ok: true, id: result.id, signatureCode: sigCode, signature: signature?.trim() || null });
+    res.json({ ok: true, id: result.id, signatureCode: sigCode, signature: signature?.trim() || null, empresa: empresaKey });
 });
 
 // PUT /api/users/:id/toggle (solo admin)
@@ -2392,9 +2398,14 @@ app.put('/api/users/profile', requireAuth, async (req, res) => {
 // PUT /api/users/:id/profile (admin puede editar cualquier usuario)
 app.put('/api/users/:id/profile', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const { nombre, apellido, email, telefono, cargo, signatureCode, signature, role } = req.body;
+        const { nombre, apellido, email, telefono, cargo, signatureCode, signature, role, empresa } = req.body;
         if (role && !['admin', 'user', 'readonly', 'supervisor', 'analista', 'gerente', 'coordinador'].includes(role)) {
             return res.status(400).json({ error: 'Rol inválido' });
+        }
+        let empresaKey;
+        if (empresa !== undefined) {
+            empresaKey = normalizeEmpresa(empresa);
+            if (!empresaKey) return res.status(400).json({ error: 'Empresa inválida: usa una clave corta (a-z, 0-9, guion o guion bajo)' });
         }
         // LOTE E: códigos únicos (excluyendo al propio usuario editado)
         if (signatureCode && signatureCode.trim()) {
@@ -2403,7 +2414,7 @@ app.put('/api/users/:id/profile', requireAuth, requireAdmin, async (req, res) =>
                 return res.status(409).json({ error: 'Ese código de firma ya está en uso' });
             }
         }
-        await db.updateUserProfileById(req.params.id, { nombre, apellido, email, telefono, cargo, signatureCode, signature });
+        await db.updateUserProfileById(req.params.id, { nombre, apellido, email, telefono, cargo, signatureCode, signature, empresa: empresaKey });
         if (role) {
             await db.changeRole(req.params.id, role);
         }

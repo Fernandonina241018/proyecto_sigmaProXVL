@@ -11,6 +11,7 @@ const fila = {
     cargo: 'Analista', signature_code: 'CODIGO-SECRETO', signature: 'firma',
     totp_secret: 'SECRETO2FA', totp_enabled: 0, last_login: '2026-11-18',
     login_count: 3, last_ip_masked: '148.0.•.•', updated_at: '2026-11-18',
+    empresa: 'lab-a',
 };
 
 test('el perfil público nunca incluye secretos', () => {
@@ -22,7 +23,7 @@ test('el perfil público nunca incluye secretos', () => {
 
 test('el perfil público conserva lo que usa la UI', () => {
     const p = perfilPublico(fila);
-    for (const campo of ['id', 'username', 'nombre', 'email', 'cargo', 'role', 'last_login', 'login_count', 'last_ip_masked', 'signature']) {
+    for (const campo of ['id', 'username', 'nombre', 'email', 'cargo', 'role', 'last_login', 'login_count', 'last_ip_masked', 'signature', 'empresa']) {
         assert.equal(p[campo], fila[campo], campo);
     }
 });

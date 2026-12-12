@@ -8,7 +8,7 @@
 const CAMPOS_PERFIL = [
     'id', 'username', 'nombre', 'apellido', 'email', 'telefono', 'avatar', 'cargo',
     'role', 'active', 'created_by', 'created_at', 'last_login', 'login_count',
-    'updated_at', 'signature', 'last_ip_masked',
+    'updated_at', 'signature', 'last_ip_masked', 'empresa',
 ];
 
 function perfilPublico(user) {

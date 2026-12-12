@@ -208,6 +208,7 @@ const WebAuthn = (() => {
                 ok: true,
                 username: result.username,
                 role: result.role,
+                empresa: result.empresa || '',
                 token: result.token,
             };
         } catch (err) {

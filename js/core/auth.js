@@ -81,11 +81,11 @@ const Auth = (() => {
             if (!res.ok) return { ok: false, error: data.error || 'Credenciales incorrectas' };
             if (data.requires2FA) {
                 _tempToken = data.tempToken;
-                return { ok: true, requires2FA: true, username: data.username, role: data.role, tempToken: data.tempToken, hasWebAuthn: !!data.hasWebAuthn };
+                return { ok: true, requires2FA: true, username: data.username, role: data.role, empresa: data.empresa || '', tempToken: data.tempToken, hasWebAuthn: !!data.hasWebAuthn };
             }
             _token = data.token;
             // FIX SEGURIDAD #1: defaultPassword ya no se retorna del backend (generada aleatoriamente)
-            return { ok: true, username: data.username, role: data.role, token: data.token, mustChangePassword: data.mustChangePassword || false };
+            return { ok: true, username: data.username, role: data.role, empresa: data.empresa || '', token: data.token, mustChangePassword: data.mustChangePassword || false };
         } catch {
             return { ok: false, error: 'No se pudo conectar con el servidor.' };
         }
@@ -102,7 +102,7 @@ const Auth = (() => {
             if (!res.ok) return { ok: false, error: data.error || 'Código 2FA inválido' };
             _token = data.token;
             _tempToken = null;
-            return { ok: true, username: data.username, role: data.role, token: data.token };
+            return { ok: true, username: data.username, role: data.role, empresa: data.empresa || '', token: data.token };
         } catch {
             return { ok: false, error: 'Error de conexión al verificar 2FA' };
         }
@@ -151,7 +151,7 @@ const Auth = (() => {
     // ── Sesión ────────────────────────────
     function _startSession(userData) {
         const session = {
-            username: userData.username, role: userData.role,
+            username: userData.username, role: userData.role, empresa: userData.empresa || '',
             loginTime: Date.now(), expiresAt: Date.now() + CFG.SESSION_TIMEOUT_MS,
             mustChangePassword: userData.mustChangePassword || false
         };
@@ -1417,7 +1417,7 @@ const Auth = (() => {
             _setAuthProgress('ok', 'Acceso concedido.', 'Cargando perfil y sesión…', false);
             if (rememberCb && rememberCb.checked) _cacheProfileFromServer(result.username);
             await new Promise(function (r) { setTimeout(r, 650); });
-            _onLoginSuccess({username:result.username,role:result.role,mustChangePassword:result.mustChangePassword});
+            _onLoginSuccess({username:result.username,role:result.role,empresa:result.empresa,mustChangePassword:result.mustChangePassword});
         } else {
             _setAuthProgress('');
             const blocked=_registerFailedAttempt();
@@ -1586,7 +1586,7 @@ const Auth = (() => {
             try {
                 if (localStorage.getItem('__auth_remembered')) _cacheProfileFromServer(result.username);
             } catch (_e) {}
-            _onLoginSuccess({username: result.username, role: result.role || 'user', mustChangePassword: false});
+            _onLoginSuccess({username: result.username, role: result.role || 'user', empresa: result.empresa || '', mustChangePassword: false});
         }, 800);
     }
 

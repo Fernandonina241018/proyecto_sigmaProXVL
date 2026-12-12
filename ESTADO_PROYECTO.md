@@ -90,6 +90,23 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-12 (419): Base multiempresa — columna `empresa` en usuarios
+
+**Qué:** se deja la clave de empresa sin activar aislamiento:
+- `users.empresa TEXT NOT NULL DEFAULT 'general'` + índice `idx_users_empresa` en PostgreSQL; backfill a `general` en el store local.
+- `createInitialAdmin` usa `ADMIN_EMPRESA` (default `general`).
+- Alta, listado y edición de usuarios incluyen `empresa`; el slug se normaliza (minúsculas, sin acentos, `a-z0-9_-`, máx. 64).
+- Login, 2FA, passkey, JWT, `/api/me` y sesión del frontend incluyen `empresa`.
+- UI de Usuarios: campo Empresa obligatorio al crear, editable al editar y etiqueta en la tarjeta.
+- `docs/MULTIEMPRESA.md`: inventario de todas las superficies que faltan aislar (tablas, storage, ML, backups) y fases para hacerlo.
+- **No hay filtros por empresa todavía**: el admin sigue viendo todo.
+
+**Archivos:** `backend/empresa.js` (nuevo), `backend/database.js`, `backend/server.js`, `backend/me-profile.js`, `backend/.env.example`, `js/core/auth.js`, `js/core/webauthn.js`, `js/managers/UsuariosManager.js`, `docs/MULTIEMPRESA.md` (nuevo), tests backend.
+
+**Verificación:** `npm run preflight` OK — vitest **1348**, backend **187**, E2E **21**. Prueba real: alta con `Laboratorio Ñandú` → `laboratorio-nandu`, valor inválido → 400, login y `/api/me` devuelven empresa, edición por admin actualiza, UI crea el usuario y muestra la etiqueta.
+
+**Pendiente:** el aislamiento real (filtros por empresa, RLS, admin por tenant, ML/storage namespaced y tests de fuga) no está implementado. Los usuarios existentes quedan en `general` hasta asignarlos. `empresa` es una clave técnica, no el nombre comercial.
+
 ### 2026-12-12 (418): Presentación interactiva de migración completa a AWS
 
 **Qué:** nueva presentación HTML autocontenida en `docs/prototipos/migracion-aws.html`:
