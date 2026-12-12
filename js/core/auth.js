@@ -16,6 +16,7 @@ const Auth = (() => {
         MAX_ATTEMPTS:       10,
         SESSION_STORAGE_KEY:'auth_session',
         TOKEN_STORAGE_KEY:  'auth_token',
+        EMPRESA_STORAGE_KEY:'auth_empresa',
         WARN_BEFORE_MS:     60 * 1000,
 
         // ▼ CAMBIA ESTA URL ▼
@@ -151,11 +152,13 @@ const Auth = (() => {
     // ── Sesión ────────────────────────────
     function _startSession(userData) {
         const session = {
-            username: userData.username, role: userData.role, empresa: userData.empresa || '',
+            username: userData.username, role: userData.role,
             loginTime: Date.now(), expiresAt: Date.now() + CFG.SESSION_TIMEOUT_MS,
             mustChangePassword: userData.mustChangePassword || false
         };
         sessionStorage.setItem(CFG.SESSION_STORAGE_KEY, JSON.stringify(session));
+        if (userData.empresa) sessionStorage.setItem(CFG.EMPRESA_STORAGE_KEY, String(userData.empresa));
+        else sessionStorage.removeItem(CFG.EMPRESA_STORAGE_KEY);
         if(_token) sessionStorage.setItem('auth_token', _token);
         _expiring=false;
         _scheduleTimers();
@@ -163,12 +166,19 @@ const Auth = (() => {
     function _clearSession() {
         sessionStorage.removeItem(CFG.SESSION_STORAGE_KEY);
         sessionStorage.removeItem('auth_token');
+        sessionStorage.removeItem(CFG.EMPRESA_STORAGE_KEY);
         _token = null;
         clearTimeout(_sessionTimer); clearTimeout(_warnTimer); clearInterval(_countdownTimer);
         _sessionTimer=null; _warnTimer=null; _countdownTimer=null;
     }
     function _getSession() {
-        try { const r=sessionStorage.getItem(CFG.SESSION_STORAGE_KEY); return r?JSON.parse(r):null; } catch { return null; }
+        try {
+            const r = sessionStorage.getItem(CFG.SESSION_STORAGE_KEY);
+            if (!r) return null;
+            const s = JSON.parse(r);
+            s.empresa = sessionStorage.getItem(CFG.EMPRESA_STORAGE_KEY) || '';
+            return s;
+        } catch { return null; }
     }
     function _isSessionValid() { const s=_getSession(); return s&&Date.now()<s.expiresAt; }
 
