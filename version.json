@@ -1,1 +1,1 @@
-{"v":"c9e5dd2","t":"2026-12-12T17:39:34Z","m":"feat(db): Fase 3 job de migración con verificación (#524)","b":["pg_dump → psql → comparación de tablas/filas, estado por job y endpoints admin. UI paso 5 con ayuda y polling; no cambia la conexión activa. Dockerfile instala postgresql-client."]}
+{"v":"2d1c022","t":"2026-12-12T18:10:15Z","m":"docs(aws): presentación interactiva de migración completa (#526)","b":["10 fases con checklist persistente, progreso, tema, teclado, resumen y comandos orientativos. Enlace desde el runbook de BD."]}
