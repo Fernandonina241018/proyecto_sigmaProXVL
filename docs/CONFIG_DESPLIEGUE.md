@@ -1,4 +1,8 @@
-# Configuración de despliegue (Fase 1)
+# Configuración de despliegue (Fase 1 + Fase 2)
+
+UI: **Administración → Despliegue** (solo admin). Tiene guía por paso, ayuda
+debajo de cada campo, validación previa y “Aplicar” deshabilitado hasta que la
+validación pase.
 
 Permite cambiar CORS, cookie de sesión, WebAuthn y URL del ML sin redeploy.
 Precedencia: **env (default) < `deployment_settings` (override persistido)**.

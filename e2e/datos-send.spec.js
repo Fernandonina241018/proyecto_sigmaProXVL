@@ -368,5 +368,19 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   expect(postClearSheet.gallery).toEqual(['keep-chart-2']);
   expect(postClearSheet.selected).toEqual(['keep-chart-2']);
 
+  // Fase 2: panel de despliegue (reutiliza este login, sin sumar otro).
+  await page.click('.snav-card[data-page="despliegue"]');
+  await expect(page.locator('#depCors')).toBeVisible({ timeout: 10000 });
+  expect(await page.locator('.dep-help').count()).toBeGreaterThanOrEqual(8);
+  await expect(page.locator('#depApply')).toBeDisabled();
+  await page.click('#depValidate');
+  await expect(page.locator('#depChecks .dep-check.ok').first()).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('#depApply')).toBeEnabled();
+  await page.fill('#depCors', 'http://localhost:5510\nhttp://localhost:9999');
+  await expect(page.locator('#depApply')).toBeDisabled();
+  await expect(page.locator('#depStatus')).toContainText('sin validar');
+  const a11yDespliegue = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(a11yDespliegue.violations).toEqual([]);
+
   expect(fatales).toEqual([]);
 });

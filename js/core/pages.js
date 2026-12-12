@@ -138,6 +138,16 @@ var SIGMA_PAGES = [
     group: 'admin',
     roles: ['admin'],
     paneWidth: 160
+  },
+  {
+    id: 'despliegue',
+    label: 'Despliegue',
+    title: 'Configuración de Despliegue',
+    icon: '⚙️',
+    desc: 'CORS, cookies, WebAuthn y ML',
+    group: 'admin',
+    roles: ['admin'],
+    paneWidth: 420
   }
 ];
 
