@@ -1,5 +1,9 @@
 # Migración de base de datos — StatAnalyzer Pro
 
+> Presentación interactiva del proceso completo a AWS:
+> [`prototipos/migracion-aws.html`](prototipos/migracion-aws.html) (checklist,
+> progreso y comandos orientativos).
+
 La app usa PostgreSQL vía `pg` y `DATABASE_URL` (`backend/database.js`), sin
 features específicas de Supabase. Migrar a RDS, Cloud SQL, Azure o un Postgres
 propio es cambiar la URL. Este runbook cubre el traslado con corte breve y
