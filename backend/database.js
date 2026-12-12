@@ -330,6 +330,12 @@ function buildPostgres() {
             id TEXT PRIMARY KEY, data JSONB NOT NULL DEFAULT '{}'::jsonb,
             updated_at TEXT DEFAULT to_char(now(),'YYYY-MM-DD"T"HH24:MI:SS')
         )`);
+        // FASE 1 — Configuración de despliegue (CORS, cookie, WebAuthn, ML).
+        // Env = default; esta fila = override aplicado desde el panel admin.
+        await run(`CREATE TABLE IF NOT EXISTS deployment_settings (
+            id TEXT PRIMARY KEY, data JSONB NOT NULL DEFAULT '{}'::jsonb,
+            updated_at TEXT DEFAULT to_char(now(),'YYYY-MM-DD"T"HH24:MI:SS')
+        )`);
         // FASE 1 — Bandeja de firmas secuenciales: el reporte en proceso vive
         // en servidor (no viaja como archivo). signatures = JSONB con los 3
         // roles {prepared,reviewed,approved}; version = concurrencia optimista.
@@ -911,6 +917,22 @@ function buildPostgres() {
         return _valReport(rows);
     }
 
+    // ── FASE 1 — Configuración de despliegue (PG) ────────────────
+    async function getDeploymentSettings() {
+        const row = await get('SELECT data FROM deployment_settings WHERE id = $1', ['global']);
+        return row && row.data ? row.data : {};
+    }
+    async function saveDeploymentSettings(data) {
+        const row = await get(
+            `INSERT INTO deployment_settings (id, data, updated_at)
+             VALUES ('global', $1::jsonb, to_char(now(),'YYYY-MM-DD"T"HH24:MI:SS'))
+             ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = EXCLUDED.updated_at
+             RETURNING data`,
+            [JSON.stringify(data || {})]
+        );
+        return row && row.data ? row.data : {};
+    }
+
     // ── FASE 1 — Bandeja de firmas (PG) ──────────────────────────
     function _parseSignRow(row) {
         if (!row) return null;
@@ -1456,7 +1478,7 @@ function buildPostgres() {
         await run('DELETE FROM webauthn_credentials WHERE username=$1 AND credential_id=$2', [username, credentialId]);
     }
 
-    return { run, get, all, initDatabase, createInitialAdmin, getUserByUsername, getUserBySignatureCode, isSignatureCodeTaken, getUserById, createUser, updateLastLogin, getAllUsers, getUsersList, countUsers, toggleUserActive, changePassword, setPasswordTemp, updateUserProfile, updateUserProfileById, changeRole, logAccess, logAuditEvent, getAuditLog, countAuditLog, getAuditStats, verifyAuditChain, blacklistToken, isTokenBlacklisted, cleanExpiredBlacklist, registerDevice, isDeviceTrusted, getUserDevices, getAllDevices, countDevices, countUserDevices, setDeviceTrust, removeDevice, save2FASecret, get2FASecret, enable2FA, disable2FA, has2FAEnabled, saveWebAuthnChallenge, consumeWebAuthnChallenge, getWebAuthnCredentials, getWebAuthnCredential, addWebAuthnCredential, updateWebAuthnCounter, removeWebAuthnCredential, createSnapshot, getSnapshots, getSnapshotById, saveValidationDraft, getValidationDraft, saveValidationProtocol, listValidationProtocols, countValidationProtocols, getValidationProtocol, getValidationSettings, saveValidationSettings, getValidationReport, createSignSession, getSignSession, getSignSessionMeta, listSignSessions, countSignSessions, signQuotaInfo, signSessionStep, importSignSession, rejectSignSession, reopenSignSession, sendbackSignSession, amendSignSession, deleteSignSession, unsignSessionStep, dismissSignSession, purgeSignSessions };}
+    return { run, get, all, initDatabase, createInitialAdmin, getUserByUsername, getUserBySignatureCode, isSignatureCodeTaken, getUserById, createUser, updateLastLogin, getAllUsers, getUsersList, countUsers, toggleUserActive, changePassword, setPasswordTemp, updateUserProfile, updateUserProfileById, changeRole, logAccess, logAuditEvent, getAuditLog, countAuditLog, getAuditStats, verifyAuditChain, blacklistToken, isTokenBlacklisted, cleanExpiredBlacklist, registerDevice, isDeviceTrusted, getUserDevices, getAllDevices, countDevices, countUserDevices, setDeviceTrust, removeDevice, save2FASecret, get2FASecret, enable2FA, disable2FA, has2FAEnabled, saveWebAuthnChallenge, consumeWebAuthnChallenge, getWebAuthnCredentials, getWebAuthnCredential, addWebAuthnCredential, updateWebAuthnCounter, removeWebAuthnCredential, createSnapshot, getSnapshots, getSnapshotById, saveValidationDraft, getValidationDraft, saveValidationProtocol, listValidationProtocols, countValidationProtocols, getValidationProtocol, getValidationSettings, saveValidationSettings, getValidationReport, getDeploymentSettings, saveDeploymentSettings, createSignSession, getSignSession, getSignSessionMeta, listSignSessions, countSignSessions, signQuotaInfo, signSessionStep, importSignSession, rejectSignSession, reopenSignSession, sendbackSignSession, amendSignSession, deleteSignSession, unsignSessionStep, dismissSignSession, purgeSignSessions };}
 
 // ───── Local JSON store ─────
 function buildLocalStore() {
@@ -2111,6 +2133,17 @@ function buildLocalStore() {
         return _valReport(state.validation_protocols);
     }
 
+    // ── FASE 1 — Configuración de despliegue (local, mirror PG) ──
+    if (!state.deployment_settings) state.deployment_settings = {};
+    async function getDeploymentSettings() {
+        return state.deployment_settings.global || {};
+    }
+    async function saveDeploymentSettings(data) {
+        state.deployment_settings.global = data || {};
+        save();
+        return state.deployment_settings.global;
+    }
+
     // Mirror local de unsignSessionStep (con cascada admin)
     async function unsignSessionStep({ id, role, username, userRole, expectedVersion }) {
         var s = state.report_signatures.find(function(x) { return x.id === id; });
@@ -2529,7 +2562,7 @@ function buildLocalStore() {
         return _localSignView(s);
     }
 
-    return { run, get, all, initDatabase, createInitialAdmin, getUserByUsername, getUserBySignatureCode, isSignatureCodeTaken, getUserById, createUser, updateLastLogin, getAllUsers, getUsersList, countUsers, toggleUserActive, changePassword, setPasswordTemp, updateUserProfile, updateUserProfileById, changeRole, logAccess, logAuditEvent, getAuditLog, countAuditLog, getAuditStats, verifyAuditChain, blacklistToken, isTokenBlacklisted, cleanExpiredBlacklist, registerDevice, isDeviceTrusted, getUserDevices, getAllDevices, countDevices, countUserDevices, setDeviceTrust, removeDevice, save2FASecret, get2FASecret, enable2FA, disable2FA, has2FAEnabled, saveWebAuthnChallenge, consumeWebAuthnChallenge, getWebAuthnCredentials, getWebAuthnCredential, addWebAuthnCredential, updateWebAuthnCounter, removeWebAuthnCredential, createSnapshot, getSnapshots, getSnapshotById, saveValidationDraft, getValidationDraft, saveValidationProtocol, listValidationProtocols, countValidationProtocols, getValidationProtocol, getValidationSettings, saveValidationSettings, getValidationReport, createSignSession, getSignSession, getSignSessionMeta, listSignSessions, countSignSessions, signQuotaInfo, signSessionStep, importSignSession, rejectSignSession, reopenSignSession, sendbackSignSession, amendSignSession, deleteSignSession, unsignSessionStep, dismissSignSession, purgeSignSessions };}
+    return { run, get, all, initDatabase, createInitialAdmin, getUserByUsername, getUserBySignatureCode, isSignatureCodeTaken, getUserById, createUser, updateLastLogin, getAllUsers, getUsersList, countUsers, toggleUserActive, changePassword, setPasswordTemp, updateUserProfile, updateUserProfileById, changeRole, logAccess, logAuditEvent, getAuditLog, countAuditLog, getAuditStats, verifyAuditChain, blacklistToken, isTokenBlacklisted, cleanExpiredBlacklist, registerDevice, isDeviceTrusted, getUserDevices, getAllDevices, countDevices, countUserDevices, setDeviceTrust, removeDevice, save2FASecret, get2FASecret, enable2FA, disable2FA, has2FAEnabled, saveWebAuthnChallenge, consumeWebAuthnChallenge, getWebAuthnCredentials, getWebAuthnCredential, addWebAuthnCredential, updateWebAuthnCounter, removeWebAuthnCredential, createSnapshot, getSnapshots, getSnapshotById, saveValidationDraft, getValidationDraft, saveValidationProtocol, listValidationProtocols, countValidationProtocols, getValidationProtocol, getValidationSettings, saveValidationSettings, getValidationReport, getDeploymentSettings, saveDeploymentSettings, createSignSession, getSignSession, getSignSessionMeta, listSignSessions, countSignSessions, signQuotaInfo, signSessionStep, importSignSession, rejectSignSession, reopenSignSession, sendbackSignSession, amendSignSession, deleteSignSession, unsignSessionStep, dismissSignSession, purgeSignSessions };}
 
 const impl = build();
 module.exports = {
@@ -2607,6 +2640,8 @@ module.exports = {
     getValidationSettings: (...a) => impl.getValidationSettings(...a),
     saveValidationSettings: (...a) => impl.saveValidationSettings(...a),
     getValidationReport:  (...a) => impl.getValidationReport(...a),
+    getDeploymentSettings: (...a) => impl.getDeploymentSettings(...a),
+    saveDeploymentSettings: (...a) => impl.saveDeploymentSettings(...a),
     run:                  (...a) => impl.run(...a),
     all:                 (...a) => impl.all(...a),
     get:                 (...a) => impl.get(...a),

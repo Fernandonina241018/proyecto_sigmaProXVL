@@ -99,3 +99,12 @@ test('503 si el ML está caído', async () => {
   assert.equal(res.statusCode, 503);
   assert.deepEqual(JSON.parse(res.body), { ok: false, error: 'ML Service no disponible' });
 });
+
+test('target función permite cambiar el ML sin reiniciar', async () => {
+  const port = mock.address().port;
+  let calls = 0;
+  const handler = createMlProxy({ target: () => { calls++; return `http://127.0.0.1:${port}`; }, apiKey: '' });
+  const res = await runProxy(handler, mockReq(port, 'GET', '/api/ml/health'));
+  assert.equal(res.statusCode, 200);
+  assert.equal(calls, 1);
+});

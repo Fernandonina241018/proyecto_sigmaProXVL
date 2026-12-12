@@ -90,6 +90,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-12 (415): Fase 1 — configuración de despliegue dinámica (backend)
+
+**Qué:** base para migrar CORS, cookie, WebAuthn y ML sin redeploy, con validación previa:
+- Tabla `deployment_settings` (PG y store local) + `get/saveDeploymentSettings`.
+- `backend/deployment-config.js`: precedencia env < tabla; normaliza y valida orígenes, `cookieSameSite`, RP ID/orígenes WebAuthn y URL del ML.
+- `backend/db-validate.js`: valida una `DATABASE_URL` candidata (`SELECT 1` + conteo de tablas) sin escribir ni cambiar la conexión.
+- Endpoints solo admin: `GET /api/admin/deployment`, `POST .../validate`, `POST .../apply` (audita `DEPLOYMENT_SETTINGS_UPDATED`).
+- Consumo dinámico: CORS por request, cookie `sameSite`, WebAuthn (`rpID`/`expectedOrigin`) y target del proxy ML. `apply` exige health del ML al cambiarlo.
+- `DATABASE_URL` solo se valida; no se aplica en caliente (Fase 1). La migración real sigue en `docs/MIGRACION_BD.md`.
+
+**Archivos:** `backend/database.js`, `backend/deployment-config.js` (nuevo), `backend/db-validate.js` (nuevo), `backend/server.js`, `backend/auth-cookie.js`, `backend/ml-proxy.js`, `backend/.env.example`, `docs/CONFIG_DESPLIEGUE.md` (nuevo), tests backend, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1348**, backend **172**, E2E **21**. Prueba real con backend temporal: GET, validate OK/400, apply, CORS viejo 403/nuevo 204, proxy ML dinámico, persistencia tras reinicio y auditoría. Validación de DB no-Postgres → 400.
+
+**Pendiente:** UI del panel (Fase 2) y job de migración de datos (Fase 3). No hay Postgres real en este entorno: `databaseUrl` solo se probó con URL inválida; falta un `SELECT 1` contra un destino de staging.
+
 ### 2026-12-10 (414): Runbook y verificación de migración de base de datos
 
 **Qué:** la base ya era portable (`pg` + `DATABASE_URL`, sin features de Supabase); faltaba el procedimiento verificable:

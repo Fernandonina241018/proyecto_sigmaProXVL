@@ -26,8 +26,9 @@ function buildProxyHeaders(req, apiKey) {
 }
 
 function createMlProxy({ target, apiKey, timeoutMs = 120000 }) {
-    const base = String(target || 'http://localhost:8000').replace(/\/$/, '');
     return function mlProxy(req, res) {
+        const rawTarget = typeof target === 'function' ? target() : target;
+        const base = String(rawTarget || 'http://localhost:8000').replace(/\/$/, '');
         let mlUrl;
         try {
             mlUrl = new URL(base + req.originalUrl);
