@@ -379,6 +379,12 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   await page.fill('#depCors', 'http://localhost:5510\nhttp://localhost:9999');
   await expect(page.locator('#depApply')).toBeDisabled();
   await expect(page.locator('#depStatus')).toContainText('sin validar');
+  await expect(page.locator('#depMigrate')).toBeVisible();
+  await expect(page.locator('#depMigrateHelp')).toContainText('nueva y vacía');
+  await page.fill('#depMigrateUrl', 'https://no-es-postgres');
+  page.once('dialog', (d) => d.accept());
+  await page.click('#depMigrate');
+  await expect(page.locator('#depMigrateStatus')).toContainText('Migración fallida', { timeout: 10000 });
   const a11yDespliegue = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(a11yDespliegue.violations).toEqual([]);
 

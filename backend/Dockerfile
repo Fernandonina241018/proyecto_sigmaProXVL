@@ -6,6 +6,7 @@ FROM node:26-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       chromium fonts-dejavu-core fonts-liberation fonts-noto-color-emoji ca-certificates \
+      postgresql-client \
  && rm -rf /var/lib/apt/lists/*
 
 ENV PUPPETEER_SKIP_DOWNLOAD=true \

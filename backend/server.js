@@ -40,6 +40,7 @@ const { perfilPublico } = require('./me-profile');
 const { cookieBase, cookieOptions } = require('./auth-cookie');
 const deploymentConfig = require('./deployment-config');
 const { checkDatabase } = require('./db-validate');
+const dbMigrate = require('./db-migrate');
 const helmet  = require('helmet');
 const compression = require('compression');
 // otplib v13 eliminó `authenticator`: API funcional + verificación explícita.
@@ -934,6 +935,132 @@ app.post('/api/admin/deployment/apply', requireAuth, requireAdmin, async (req, r
         console.error('Error aplicando deployment settings:', err);
         res.status(500).json({ error: 'Error al aplicar la configuración' });
     }
+});
+
+// ── FASE 3 — Migración de datos (solo admin) ──
+const _migrationJobs = new Map();
+
+function _publicMigrationJob(job) {
+    return {
+        id: job.id,
+        status: job.status,
+        phase: job.phase,
+        detail: job.detail,
+        targetHost: job.targetHost,
+        startedAt: job.startedAt,
+        finishedAt: job.finishedAt,
+        result: job.result,
+        error: job.error,
+        mismatches: job.mismatches || null,
+        log: job.log.slice(-10),
+    };
+}
+
+function _pruneMigrationJobs() {
+    const cutoff = Date.now() - 60 * 60 * 1000;
+    for (const [id, job] of _migrationJobs) {
+        const t = Date.parse(job.finishedAt || job.startedAt);
+        if (job.status !== 'running' && job.status !== 'queued' && (!t || t < cutoff)) _migrationJobs.delete(id);
+    }
+    while (_migrationJobs.size > 20) {
+        const oldest = Array.from(_migrationJobs.entries()).sort((a, b) => String(a[1].startedAt).localeCompare(String(b[1].startedAt)))[0];
+        if (!oldest) break;
+        _migrationJobs.delete(oldest[0]);
+    }
+}
+
+app.post('/api/admin/deployment/migrate', requireAuth, requireAdmin, async (req, res) => {
+    const target = String((req.body && req.body.targetDatabaseUrl) || '').trim();
+    const source = String(process.env.DATABASE_URL || '').trim();
+    if (!target) return res.status(400).json({ error: 'Falta targetDatabaseUrl' });
+    if (!dbMigrate.isPostgresUrl(target)) return res.status(400).json({ error: 'El destino debe ser postgres:// o postgresql://' });
+    if (!source) return res.status(400).json({ error: 'El backend no usa PostgreSQL (DATABASE_URL no definido); no hay origen que migrar' });
+    if (dbMigrate.sameDatabase(source, target)) return res.status(400).json({ error: 'El destino no puede ser la misma base que el origen' });
+
+    const tools = dbMigrate.checkTools();
+    if (!tools.ok) {
+        return res.status(400).json({
+            error: 'Faltan herramientas en el servidor: ' + tools.missing.join(', ') + '. Instala postgresql-client en la imagen.',
+            missing: tools.missing,
+        });
+    }
+    if (Array.from(_migrationJobs.values()).some((j) => j.status === 'running' || j.status === 'queued')) {
+        return res.status(409).json({ error: 'Ya hay una migración en curso' });
+    }
+
+    let targetHost = '';
+    try { targetHost = new URL(target).host; } catch (e) { /* ya validado */ }
+    _pruneMigrationJobs();
+    const job = {
+        id: crypto.randomBytes(8).toString('hex'),
+        status: 'queued',
+        phase: 'queued',
+        detail: 'En cola',
+        targetHost,
+        startedAt: new Date().toISOString(),
+        finishedAt: null,
+        result: null,
+        error: null,
+        mismatches: null,
+        log: [],
+    };
+    _migrationJobs.set(job.id, job);
+
+    await db.logAuditEvent({
+        username: req.user.username, action: 'DEPLOYMENT_MIGRATION_STARTED', success: 1,
+        ip: getClientIP(req), userAgent: req.headers['user-agent'], module: 'ADMIN',
+        details: { jobId: job.id, targetHost },
+    });
+
+    dbMigrate.migrate({
+        sourceUrl: source,
+        targetUrl: target,
+        onProgress: (phase, detail) => {
+            job.phase = phase;
+            job.detail = detail || '';
+            job.log.push({ at: new Date().toISOString(), phase, detail: detail || '' });
+            if (job.log.length > 20) job.log.shift();
+        },
+    }).then((result) => {
+        job.status = 'success';
+        job.phase = 'done';
+        job.detail = 'Migración completada y verificada';
+        job.result = result;
+        job.finishedAt = new Date().toISOString();
+        db.logAuditEvent({
+            username: req.user.username, action: 'DEPLOYMENT_MIGRATION_FINISHED', success: 1,
+            ip: getClientIP(req), userAgent: req.headers['user-agent'], module: 'ADMIN',
+            details: { jobId: job.id, targetHost, tables: Object.keys(result.tables || {}).length, rows: result.rows },
+        }).catch(() => {});
+    }).catch((err) => {
+        job.status = 'error';
+        job.phase = 'error';
+        job.detail = 'Migración fallida';
+        job.error = err && err.message ? err.message : 'Error desconocido';
+        job.mismatches = err && err.mismatches ? err.mismatches : null;
+        job.finishedAt = new Date().toISOString();
+        db.logAuditEvent({
+            username: req.user.username, action: 'DEPLOYMENT_MIGRATION_FINISHED', success: 0,
+            ip: getClientIP(req), userAgent: req.headers['user-agent'], module: 'ADMIN',
+            details: { jobId: job.id, targetHost, error: job.error },
+        }).catch(() => {});
+    });
+
+    res.status(202).json({ ok: true, job: _publicMigrationJob(job) });
+});
+
+app.get('/api/admin/deployment/migrate', requireAuth, requireAdmin, (req, res) => {
+    const jobs = Array.from(_migrationJobs.values())
+        .sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt)))
+        .slice(0, 10)
+        .map(_publicMigrationJob);
+    res.json({ ok: true, jobs });
+});
+
+app.get('/api/admin/deployment/migrate/:id', requireAuth, requireAdmin, (req, res) => {
+    const job = _migrationJobs.get(String(req.params.id || ''));
+    if (!job) return res.status(404).json({ error: 'Migración no encontrada' });
+    res.json({ ok: true, job: _publicMigrationJob(job) });
 });
 
 app.get('/api/val/v1/reports', requireAuth, requireAdmin, async (req, res) => {

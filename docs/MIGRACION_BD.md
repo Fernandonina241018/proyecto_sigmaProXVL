@@ -74,6 +74,14 @@ cambiar `DATABASE_URL` todavía.
    prueba y borrarlo).
 5. Reabrir el tráfico.
 
+### Alternativa desde el panel admin
+
+**Administración → Despliegue → paso 5** ejecuta `pg_dump` → `psql` →
+verificación de tablas/filas contra una base destino vacía. Requiere
+`postgresql-client` en la imagen y no cambia la conexión activa: el cutover
+(paso 5 de este runbook) sigue siendo actualizar `DATABASE_URL` y reiniciar.
+Si el job falla, el destino queda parcial: recrearlo antes de reintentar.
+
 ## 6. Rollback
 
 El origen queda intacto. Si algo falla, volver a apuntar `DATABASE_URL` al

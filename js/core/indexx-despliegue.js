@@ -12,6 +12,8 @@ var DespliegueUI = (function () {
   var _defaults = null;
   var _validated = false;
   var _busy = false;
+  var _migrationTimer = null;
+  var _migrationId = null;
 
   function _el(id) { return document.getElementById(id); }
   function _token() {
@@ -50,7 +52,7 @@ var DespliegueUI = (function () {
   }
   function _setBusy(v) {
     _busy = !!v;
-    ['depReload', 'depValidate', 'depApply'].forEach(function (id) {
+    ['depReload', 'depValidate', 'depApply', 'depMigrate'].forEach(function (id) {
       var b = _el(id);
       if (b) b.disabled = _busy || (id === 'depApply' && !_validated);
     });
@@ -222,6 +224,109 @@ var DespliegueUI = (function () {
     }
   }
 
+  function _stopMigrationPoll() {
+    if (_migrationTimer) { clearInterval(_migrationTimer); _migrationTimer = null; }
+  }
+
+  function _renderMigration(job) {
+    var statusEl = _el('depMigrateStatus');
+    var resultEl = _el('depMigrateResult');
+    if (!statusEl || !resultEl) return;
+    resultEl.textContent = '';
+    if (!job) {
+      statusEl.className = 'dep-status';
+      statusEl.textContent = 'Sin migración en curso.';
+      return;
+    }
+    var tone = job.status === 'success' ? 'ok' : (job.status === 'error' ? 'bad' : 'warn');
+    statusEl.className = 'dep-status dep-status-' + tone;
+    statusEl.textContent = job.status === 'success'
+      ? 'Migración completada y verificada.'
+      : (job.status === 'error' ? 'Migración fallida: ' + (job.error || 'error') : 'Migrando… ' + (job.phase || '') + (job.detail ? ' · ' + job.detail : ''));
+    if (job.status === 'success' && job.result) {
+      var box = document.createElement('div');
+      box.className = 'dep-checks';
+      Object.keys(job.result.tables || {}).sort().forEach(function (t) {
+        var row = document.createElement('div');
+        row.className = 'dep-check ok';
+        var icon = document.createElement('span');
+        icon.textContent = '✅';
+        var tx = document.createElement('div');
+        var b = document.createElement('b');
+        b.textContent = t;
+        var d = document.createElement('div');
+        d.className = 'dep-help';
+        d.textContent = (job.result.tables[t] || 0) + ' filas';
+        tx.appendChild(b); tx.appendChild(d); row.appendChild(icon); row.appendChild(tx); box.appendChild(row);
+      });
+      resultEl.appendChild(box);
+      var note = document.createElement('div');
+      note.className = 'dep-warning';
+      note.textContent = 'Datos copiados. Para activar el destino, actualiza DATABASE_URL y reinicia el backend.';
+      resultEl.appendChild(note);
+    }
+    if (job.status === 'error' && job.mismatches && job.mismatches.length) {
+      var mb = document.createElement('div');
+      mb.className = 'dep-warning';
+      mb.textContent = 'Conteos distintos: ' + job.mismatches.map(function (m) {
+        return m.table + ' (origen ' + m.source + ', destino ' + m.target + ')';
+      }).join(' · ');
+      resultEl.appendChild(mb);
+    }
+  }
+
+  async function _pollMigration(id) {
+    _stopMigrationPoll();
+    var attempts = 0;
+    _migrationTimer = setInterval(async function () {
+      attempts++;
+      try {
+        var data = await _api('GET', '/api/admin/deployment/migrate/' + encodeURIComponent(id));
+        _renderMigration(data.job);
+        if (data.job && (data.job.status === 'success' || data.job.status === 'error')) {
+          _stopMigrationPoll();
+          var btn = _el('depMigrate');
+          if (btn) btn.disabled = false;
+        }
+      } catch (e) {
+        _stopMigrationPoll();
+        var st = _el('depMigrateStatus');
+        if (st) { st.className = 'dep-status dep-status-bad'; st.textContent = 'No se pudo consultar la migración: ' + e.message; }
+        var b = _el('depMigrate'); if (b) b.disabled = false;
+      }
+      if (attempts > 600) {
+        _stopMigrationPoll();
+        var t = _el('depMigrateStatus');
+        if (t) { t.className = 'dep-status dep-status-bad'; t.textContent = 'La migración sigue en curso; recarga la página para ver el estado.'; }
+      }
+    }, 1500);
+  }
+
+  async function migrate() {
+    if (_busy) return;
+    var target = ((_el('depMigrateUrl') || {}).value || '').trim();
+    if (!target) {
+      _renderMigration({ status: 'error', error: 'Indica la URL de la base destino' });
+      return;
+    }
+    var ok = confirm('¿Iniciar la migración de datos?\n\nEl destino debe estar vacío. No cambia la configuración activa. Congela las escrituras durante la copia.');
+    if (!ok) return;
+    _setBusy(true);
+    _renderMigration({ status: 'queued', phase: 'queued', detail: 'Iniciando…' });
+    try {
+      var data = await _api('POST', '/api/admin/deployment/migrate', { targetDatabaseUrl: target });
+      _migrationId = data.job.id;
+      _renderMigration(data.job);
+      _setBusy(false);
+      var btn = _el('depMigrate');
+      if (btn) btn.disabled = true;
+      _pollMigration(_migrationId);
+    } catch (e) {
+      _renderMigration({ status: 'error', error: e.message });
+      _setBusy(false);
+    }
+  }
+
   function _markDirty() {
     _setApply(false);
     _status('Cambios sin validar. Pulsa “Validar” antes de aplicar.', 'warn');
@@ -237,6 +342,7 @@ var DespliegueUI = (function () {
             '<li><b>Edita</b> solo lo necesario (Paso 2).</li>' +
             '<li><b>Valida</b>: no se guarda nada (Paso 3).</li>' +
             '<li><b>Aplica</b> solo si todo está en verde (Paso 4).</li>' +
+            '<li><b>Migra</b> los datos si cambias de base (Paso 5).</li>' +
           '</ol>' +
         '</div>' +
       '</div>' +
@@ -337,6 +443,22 @@ var DespliegueUI = (function () {
             '</div>' +
             '<div id="depWarnings"></div>' +
           '</section>' +
+
+          '<section class="dep-step" aria-labelledby="depStep5">' +
+            '<div class="dep-step-head">' +
+              '<span class="dep-step-num" aria-hidden="true">5</span>' +
+              '<div><b id="depStep5">Migra los datos (opcional)</b>' +
+                '<div class="dep-help">Copia el contenido actual a una base nueva. No cambia la configuración activa. El destino debe estar vacío y conviene congelar escrituras durante la copia.</div></div>' +
+              '<button type="button" class="btn btn-secondary" id="depMigrate" title="Copiar los datos a la base destino">Iniciar migración</button>' +
+            '</div>' +
+            '<div class="dep-field">' +
+              '<label for="depMigrateUrl">Base de datos destino</label>' +
+              '<input type="password" id="depMigrateUrl" spellcheck="false" autocomplete="off" aria-describedby="depMigrateHelp" placeholder="postgresql://usuario:clave@host:5432/db_nueva">' +
+              '<div class="dep-help" id="depMigrateHelp">Debe ser una base <b>nueva y vacía</b>. Al terminar se comparan tablas y filas; para activarla, actualiza <code>DATABASE_URL</code> y reinicia el backend.</div>' +
+            '</div>' +
+            '<div class="dep-status" id="depMigrateStatus" role="status" aria-live="polite">Sin migración en curso.</div>' +
+            '<div id="depMigrateResult"></div>' +
+          '</section>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -344,9 +466,11 @@ var DespliegueUI = (function () {
 
   function init() {
     if (!_el('depReload')) return;
+    _stopMigrationPoll();
     _el('depReload').addEventListener('click', refresh);
     _el('depValidate').addEventListener('click', validate);
     _el('depApply').addEventListener('click', apply);
+    _el('depMigrate').addEventListener('click', migrate);
     ['depCors', 'depCookie', 'depRpId', 'depWaOrigins', 'depMl', 'depDbUrl'].forEach(function (id) {
       var el = _el(id);
       if (!el) return;

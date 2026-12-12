@@ -14,6 +14,8 @@ Precedencia: **env (default) < `deployment_settings` (override persistido)**.
 | GET | `/api/admin/deployment` | Config efectiva + defaults de env. |
 | POST | `/api/admin/deployment/validate` | Valida un candidato sin escribir. |
 | POST | `/api/admin/deployment/apply` | Valida, guarda, aplica en memoria y audita. |
+| POST | `/api/admin/deployment/migrate` | Inicia un job de copia a una base destino. |
+| GET | `/api/admin/deployment/migrate/:id` | Estado del job (fase, resultado, error). |
 
 Todos requieren `Authorization: Bearer <token>` de un usuario `admin`.
 
@@ -55,10 +57,28 @@ Todos requieren `Authorization: Bearer <token>` de un usuario `admin`.
 `apply` devuelve `{ ok, settings, warnings }`. Cambiar WebAuthn puede invalidar
 passkeys existentes; el warning lo recuerda.
 
-## Límites de Fase 1
+## Límites
 
 - La URL del backend del frontend (`js/core/config.js`) **no** se cambia desde
   aquí: es estática y requiere redeploy.
-- `databaseUrl` no se aplica en caliente; validar y usar el runbook.
+- `databaseUrl` no se aplica en caliente; validar y usar el runbook o el job de
+  migración (que tampoco cambia la conexión activa).
 - Secretos (`JWT_SECRET`, `ADMIN_PASSWORD`, `ML_API_KEY`) no son editables.
-- No hay UI todavía (Fase 2); estos endpoints son la base.
+
+## Migración de datos (Fase 3)
+
+El panel tiene un paso 5 para copiar la base actual a una **base nueva y vacía**:
+
+```json
+{ "targetDatabaseUrl": "postgresql://usuario:clave@host:5432/db_nueva" }
+```
+
+El backend ejecuta `pg_dump` → `psql` → comparación de tablas/filas. Requiere
+`pg_dump` y `psql` en la imagen (`postgresql-client`). El job no cambia la
+conexión activa: al terminar, para activar el destino hay que actualizar
+`DATABASE_URL` y reiniciar el backend. El origen no se escribe.
+
+Límites: el destino debe estar vacío, conviene congelar escrituras durante la
+copia y un fallo deja el destino parcial (recrearlo). El estado del job vive en
+memoria; si el backend se reinicia, se pierde el seguimiento (la copia pudo
+quedar a medias).
