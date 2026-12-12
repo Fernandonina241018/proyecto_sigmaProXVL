@@ -1,1 +1,1 @@
-{"v":"e0be478","t":"2026-12-12T20:02:14Z","m":"feat(ui): empresa del usuario en reportes, protocolos y login (#530)","b":["Reportes y schema de protocolos se precargan con la empresa de la sesión y son editables. Los .docx usan la organización del borrador. La tarjeta recordada del login muestra la empresa."]}
+{"v":"7aca028","t":"2026-12-12T20:16:18Z","m":"fix(login): empresa en tarjeta recordada y QR 20% más grande (#532)","b":["Persiste empresa en el objeto recordado y la usa si la caché vieja no la trae. QR de 60 a 72 px manteniendo la esquina inferior derecha."]}
