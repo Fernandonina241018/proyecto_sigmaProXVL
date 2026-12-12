@@ -19,8 +19,8 @@ function load() {
 describe('registro de páginas', () => {
   test('ids únicos y metadatos completos', () => {
     const { SIGMA_PAGES, SIGMA_PAGE_GROUPS, SIGMA_PAGE_BY_ID } = load();
-    expect(SIGMA_PAGES).toHaveLength(11);
-    expect(new Set(SIGMA_PAGES.map((p) => p.id)).size).toBe(11);
+    expect(SIGMA_PAGES).toHaveLength(12);
+    expect(new Set(SIGMA_PAGES.map((p) => p.id)).size).toBe(12);
     SIGMA_PAGES.forEach((p) => {
       expect(p.label).toBeTruthy();
       expect(p.title).toBeTruthy();
@@ -49,7 +49,7 @@ describe('registro de páginas', () => {
     expect(ALLOWED_PAGES.admin).toEqual([
       'datos', 'trabajo', 'analisis', 'visualizacion', 'reportes',
       'firmarReporte', 'ml', 'modelo-estadistico',
-      'auditoria', 'usuarios', 'dispositivos'
+      'auditoria', 'usuarios', 'dispositivos', 'despliegue'
     ]);
     expect(ALLOWED_PAGES.analista).toEqual([
       'datos', 'trabajo', 'analisis', 'visualizacion', 'reportes',
@@ -62,15 +62,15 @@ describe('registro de páginas', () => {
     expect(ALLOWED_PAGES.readonly).toEqual([]);
   });
 
-  test('ML y Modelo Stats viven en Administración y son solo para admin', () => {
+  test('ML, Modelo Stats y Despliegue viven en Administración y son solo para admin', () => {
     const { SIGMA_PAGES } = load();
-    ['ml', 'modelo-estadistico'].forEach((id) => {
+    ['ml', 'modelo-estadistico', 'despliegue'].forEach((id) => {
       const p = SIGMA_PAGES.find((x) => x.id === id);
       expect(p.group).toBe('admin');
       expect(p.roles).toEqual(['admin']);
     });
     expect(SIGMA_PAGES.filter((p) => p.group === 'admin').map((p) => p.id)).toEqual([
-      'ml', 'modelo-estadistico', 'auditoria', 'usuarios', 'dispositivos'
+      'ml', 'modelo-estadistico', 'auditoria', 'usuarios', 'dispositivos', 'despliegue'
     ]);
   });
 });

@@ -900,6 +900,7 @@ app.post('/api/admin/deployment/apply', requireAuth, requireAdmin, async (req, r
         if (!Object.keys(value).length) return res.status(400).json({ error: 'Nada que aplicar' });
 
         const stored = deploymentConfig.pick(await db.getDeploymentSettings());
+        const before = deploymentConfig.get();
         const saved = await deploymentConfig.save(db, Object.assign({}, stored, value));
         await db.logAuditEvent({
             username: req.user.username, action: 'DEPLOYMENT_SETTINGS_UPDATED', success: 1,
@@ -908,13 +909,15 @@ app.post('/api/admin/deployment/apply', requireAuth, requireAdmin, async (req, r
         });
 
         const warnings = [];
-        if (value.webauthnRpId || value.webauthnOrigins) {
+        const waChanged = (value.webauthnRpId && value.webauthnRpId !== before.webauthnRpId) ||
+            (value.webauthnOrigins && JSON.stringify(value.webauthnOrigins) !== JSON.stringify(before.webauthnOrigins));
+        if (waChanged) {
             warnings.push('Cambiar WebAuthn puede invalidar las passkeys existentes; hay que re-enrolarlas.');
         }
-        if (value.mlServiceUrl) {
+        if (value.mlServiceUrl && value.mlServiceUrl !== before.mlServiceUrl) {
             warnings.push('Verifica /api/ml/health después de aplicar; el apply no hace health-check del ML.');
         }
-        if (value.cookieSameSite && value.cookieSameSite !== 'none') {
+        if (value.cookieSameSite && value.cookieSameSite !== before.cookieSameSite && value.cookieSameSite !== 'none') {
             const origin = req.headers.origin;
             try {
                 if (origin && new URL(origin).hostname !== req.hostname) {
@@ -922,7 +925,8 @@ app.post('/api/admin/deployment/apply', requireAuth, requireAdmin, async (req, r
                 }
             } catch (e) { /* origen inválido: lo valida CORS */ }
         }
-        if (value.corsOrigins && req.headers.origin && !value.corsOrigins.includes(req.headers.origin)) {
+        const corsChanged = value.corsOrigins && JSON.stringify(value.corsOrigins) !== JSON.stringify(before.corsOrigins);
+        if (corsChanged && req.headers.origin && !value.corsOrigins.includes(req.headers.origin)) {
             warnings.push('El origen actual (' + req.headers.origin + ') ya no está permitido; la UI podría dejar de funcionar.');
         }
         res.json({ ok: true, settings: saved, warnings });

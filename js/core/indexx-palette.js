@@ -17,6 +17,7 @@ var COMMANDS = [
   { id:'page-ml',          label:'ML Analysis',       icon:'🧠', cat:'Páginas',     page:'ml',          action:function(){ loadPage('ml'); } },
   { id:'page-auditoria',   label:'Auditoría',         icon:'📋', cat:'Páginas',     page:'auditoria',   action:function(){ loadPage('auditoria'); } },
   { id:'page-usuarios',    label:'Usuarios',          icon:'👥', cat:'Páginas',     page:'usuarios',    action:function(){ loadPage('usuarios'); } },
+  { id:'page-despliegue',  label:'Despliegue',        icon:'⚙️', cat:'Páginas',     page:'despliegue',  action:function(){ loadPage('despliegue'); } },
   { id:'toggle-sidebar',   label:'Toggle Sidebar',    icon:'📌', cat:'Páginas',     action:function(){ toggleSidebar(); } },
   // Data
   { id:'import-csv',       label:'Cargar dataset',    icon:'📁', cat:'Datos',       action:function(){ document.getElementById('fileInput').click(); } },

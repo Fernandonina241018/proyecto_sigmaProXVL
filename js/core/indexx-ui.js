@@ -1020,6 +1020,7 @@ var leftPanels = {
   reportes: function() { return '<div class="left-panel" style="gap:10px"><div id="reportes-sidebar-container"></div></div>'; },
   auditoria: function() { return '<div class="left-panel" style="gap:10px"><button class="btn btn-secondary" style="width:100%;justify-content:center;font-size:11px;flex-shrink:0" title="Exporta los registros con el filtro aplicado" onclick="if(typeof AuditoriaManager!==\'undefined\')AuditoriaManager.exportarCSV()">📥 Exportar auditoría</button><div class="info-section"><div class="info-section-header">Filtros</div><div style="font-size:11px;color:var(--text-faint);padding:8px">Los filtros se aplican en el servidor y afectan también a la exportación</div></div></div>'; },
   usuarios: function() { return '<div class="left-panel" style="gap:10px"><div style="flex-shrink:0;display:flex;flex-direction:column;gap:6px"><button class="btn btn-primary" style="width:100%;justify-content:center" onclick="if(typeof UsuariosManager!==\'undefined\')UsuariosManager.abrirModalCrearUsuario()">+ Nuevo usuario</button></div><div class="info-section"><div class="info-section-header">Usuarios</div><div class="usr-toolbar" style="display:flex;flex-direction:column;gap:8px;padding:8px"><input class="usr-search" id="usr-search" type="text" placeholder="🔍 Buscar usuario..." style="padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:0.82rem;font-family:inherit;color:var(--text-primary);background:var(--bg-panel);outline:none;transition:border-color 0.2s"><div style="display:flex;align-items:center;justify-content:space-between"><div class="usr-count" id="usr-count" style="font-size:0.8rem;color:var(--text-faint)">—</div><button class="usr-btn-refresh" id="usr-btn-refresh" title="Recargar" style="padding:6px 10px;background:var(--item-bg);border:1.5px solid var(--border);border-radius:6px;cursor:pointer;font-size:0.9rem;transition:all 0.2s">🔄</button></div></div></div></div>'; },
+  despliegue: function() { return typeof DespliegueUI !== 'undefined' ? DespliegueUI.buildLeftPanel() : ''; },
   ml: function() { return typeof MLManager !== 'undefined' ? MLManager.buildLeftPanel() : ''; },
   firmarReporte: function() {
     return '<div class="left-panel" style="gap:0;padding:0;overflow:hidden">' +
@@ -1382,7 +1383,8 @@ var rightPanels = {
       '<div class="page-card-body" id="firmaPreview" style="flex:1;padding:0;overflow:auto;display:flex;align-items:center;justify-content:center;min-height:300px">' +
         '<div style="color:var(--text-primary);font-size:13px">Carga un reporte .html para previsualizarlo aquí</div></div></div></div>'; },
   'modelo-estadistico': function() { return typeof MLStatsManager !== 'undefined' ? MLStatsManager.renderModelPage() : '<div class="page-body"><div style="color:var(--text-faint)">Modelo no disponible</div></div>'; },
-  dispositivos: function() { return '<div class="page-body"><div id="dsp-container"></div></div>'; }
+  dispositivos: function() { return '<div class="page-body"><div id="dsp-container"></div></div>'; },
+  despliegue: function() { return typeof DespliegueUI !== 'undefined' ? DespliegueUI.buildRightPanel() : '<div class="page-body"><div style="color:var(--text-faint)">Panel no disponible</div></div>'; }
 };
 
 var _PAGES = (typeof SIGMA_PAGES !== 'undefined') ? SIGMA_PAGES : [];
@@ -1509,6 +1511,7 @@ function loadPage(name, _retry) {
   if (name === 'ml') { setTimeout(function() { try { if (typeof MLManager !== 'undefined') MLManager.init(); } catch(e) { showToast('Error en ML: ' + e.message, 1); } }, 60); }
   if (name === 'modelo-estadistico') { setTimeout(function() { try { if (typeof MLStatsManager !== 'undefined') MLStatsManager.init(); } catch(e) { showToast('Error en modelo: ' + e.message, 1); } }, 60); }
   if (name === 'dispositivos') { setTimeout(function() { try { if (typeof DispositivosManager !== 'undefined') { DispositivosManager.init(API_URL); DispositivosManager.buildView(); } } catch(e) { showToast('Error en dispositivos: ' + e.message, 1); } }, 60); }
+  if (name === 'despliegue') { setTimeout(function() { try { if (typeof DespliegueUI !== 'undefined') DespliegueUI.init(); } catch(e) { showToast('Error en despliegue: ' + e.message, 1); } }, 60); }
   updateBottomNav(name);
   updateToolsMenuState();
   updateRibbonNavPopup();
@@ -1546,7 +1549,8 @@ var PAGE_ICON_SYMBOL = {
   'modelo-estadistico': 'i-page-modelo',
   auditoria: 'i-page-auditoria',
   usuarios: 'i-page-usuarios',
-  dispositivos: 'i-page-dispositivos'
+  dispositivos: 'i-page-dispositivos',
+  despliegue: 'i-page-despliegue'
 };
 function pageIconSvg(pageId) {
   var symbol = PAGE_ICON_SYMBOL[pageId];

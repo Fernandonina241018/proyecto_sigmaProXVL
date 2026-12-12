@@ -90,6 +90,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-12 (416): Fase 2 — página admin “Despliegue” con ayuda por paso
+
+**Qué:** UI para la configuración de despliegue, solo admin, en **Administración → Despliegue**:
+- Guía lateral con el flujo (revisar → editar → validar → aplicar) y ayuda visible debajo de cada campo.
+- Muestra la configuración efectiva y su origen (`env` u `override`).
+- **Validar** no guarda nada; **Aplicar** queda deshabilitado hasta que la validación pase y se invalida al editar.
+- La URL de BD candidata solo se valida (`SELECT 1` + tablas); el runbook sigue siendo `docs/MIGRACION_BD.md`.
+- Advertencias del backend visibles (WebAuthn/passkeys, ML, cookie cross-origin, CORS).
+- Página, icono, entrada en el palette, estilos y test E2E con axe.
+
+**Archivos:** `js/core/pages.js`, `js/core/indexx-ui.js`, `js/core/indexx-despliegue.js` (nuevo), `js/core/indexx-palette.js`, `indexx.html`, `css/core/indexx.css`, `tests/pages-registry.test.js`, `e2e/datos-send.spec.js`, `docs/CONFIG_DESPLIEGUE.md`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** `npm run preflight` OK — vitest **1348**, backend **172**, E2E **21**. E2E del panel (dentro de `datos-send`, sin login extra): guía/ayuda, validar habilita aplicar, editar lo deshabilita; axe WCAG 2A/AA sin violaciones. Prueba manual: apply, origen `override`, sin warnings falsos y sin overflow a 390 px.
+
+**Pendiente:** Fase 3 (job de migración de datos). No hay Postgres real en el entorno; la validación de BD se probó con URL inválida.
+
 ### 2026-12-12 (415): Fase 1 — configuración de despliegue dinámica (backend)
 
 **Qué:** base para migrar CORS, cookie, WebAuthn y ML sin redeploy, con validación previa:
