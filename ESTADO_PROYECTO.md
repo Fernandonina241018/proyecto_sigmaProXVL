@@ -97,7 +97,7 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 - `backend/deployment-config.js`: precedencia env < tabla; normaliza y valida orígenes, `cookieSameSite`, RP ID/orígenes WebAuthn y URL del ML.
 - `backend/db-validate.js`: valida una `DATABASE_URL` candidata (`SELECT 1` + conteo de tablas) sin escribir ni cambiar la conexión.
 - Endpoints solo admin: `GET /api/admin/deployment`, `POST .../validate`, `POST .../apply` (audita `DEPLOYMENT_SETTINGS_UPDATED`).
-- Consumo dinámico: CORS por request, cookie `sameSite`, WebAuthn (`rpID`/`expectedOrigin`) y target del proxy ML. `apply` exige health del ML al cambiarlo.
+- Consumo dinámico: CORS por request, cookie `sameSite`, WebAuthn (`rpID`/`expectedOrigin`) y target del proxy ML. `apply` advierte verificar `/api/ml/health` tras cambiar el ML (sin fetch al candidato, para evitar SSRF).
 - `DATABASE_URL` solo se valida; no se aplica en caliente (Fase 1). La migración real sigue en `docs/MIGRACION_BD.md`.
 
 **Archivos:** `backend/database.js`, `backend/deployment-config.js` (nuevo), `backend/db-validate.js` (nuevo), `backend/server.js`, `backend/auth-cookie.js`, `backend/ml-proxy.js`, `backend/.env.example`, `docs/CONFIG_DESPLIEGUE.md` (nuevo), tests backend, `ESTADO_PROYECTO.md`.

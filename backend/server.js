@@ -863,23 +863,6 @@ app.put('/api/val/v1/settings', requireAuth, requireAdmin, async (req, res) => {
 });
 
 // ── FASE 1 — Configuración de despliegue (solo admin) ──
-async function _checkMlHealth(base) {
-    const started = Date.now();
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 3000);
-    try {
-        const url = String(base || '').replace(/\/$/, '') + '/api/ml/health';
-        if (typeof fetch !== 'function') return { ok: false, error: 'fetch no disponible' };
-        const res = await fetch(url, { signal: ctrl.signal });
-        const data = await res.json().catch(() => ({}));
-        return { ok: res.ok && data.ok === true, status: res.status, latencyMs: Date.now() - started, detail: data.service || '' };
-    } catch (e) {
-        return { ok: false, error: e && e.message ? e.message : 'ML no disponible', latencyMs: Date.now() - started };
-    } finally {
-        clearTimeout(timer);
-    }
-}
-
 app.get('/api/admin/deployment', requireAuth, requireAdmin, (req, res) => {
     res.json({ ok: true, settings: deploymentConfig.get(), defaults: deploymentConfig.envDefaults() });
 });
@@ -893,12 +876,6 @@ app.post('/api/admin/deployment/validate', requireAuth, requireAdmin, async (req
         if (input.databaseUrl) {
             const dbCheck = await checkDatabase(input.databaseUrl);
             checks.push(Object.assign({ name: 'databaseUrl' }, dbCheck));
-        }
-
-        const wantMl = input.checkMl === true || (input.checkMl !== false && Object.prototype.hasOwnProperty.call(input, 'mlServiceUrl'));
-        if (wantMl) {
-            const ml = await _checkMlHealth(value.mlServiceUrl || deploymentConfig.get().mlServiceUrl);
-            checks.push(Object.assign({ name: 'mlServiceUrl' }, ml));
         }
 
         const ok = checks.every((c) => c.ok);
@@ -922,13 +899,6 @@ app.post('/api/admin/deployment/apply', requireAuth, requireAdmin, async (req, r
         if (errors.length) return res.status(400).json({ error: 'Configuración inválida', errors });
         if (!Object.keys(value).length) return res.status(400).json({ error: 'Nada que aplicar' });
 
-        if (value.mlServiceUrl && input.checkMl !== false) {
-            const ml = await _checkMlHealth(value.mlServiceUrl);
-            if (!ml.ok) {
-                return res.status(400).json({ error: 'El ML Service no responde; no se aplicó nada', checks: [ml] });
-            }
-        }
-
         const stored = deploymentConfig.pick(await db.getDeploymentSettings());
         const saved = await deploymentConfig.save(db, Object.assign({}, stored, value));
         await db.logAuditEvent({
@@ -940,6 +910,9 @@ app.post('/api/admin/deployment/apply', requireAuth, requireAdmin, async (req, r
         const warnings = [];
         if (value.webauthnRpId || value.webauthnOrigins) {
             warnings.push('Cambiar WebAuthn puede invalidar las passkeys existentes; hay que re-enrolarlas.');
+        }
+        if (value.mlServiceUrl) {
+            warnings.push('Verifica /api/ml/health después de aplicar; el apply no hace health-check del ML.');
         }
         if (value.cookieSameSite && value.cookieSameSite !== 'none') {
             const origin = req.headers.origin;

@@ -50,13 +50,14 @@ function _origins(value, label, errors) {
     const list = _list(value);
     if (!list) { errors.push(label + ' debe ser una lista de orígenes'); return null; }
     const out = [];
+    const seen = new Set();
     let invalid = 0;
     for (const raw of list) {
         const s = String(raw || '').trim();
         if (!s) continue;
         const origin = _urlOrigin(s);
         if (!origin) { errors.push(label + ': origen inválido "' + s + '"'); invalid++; continue; }
-        if (!out.includes(origin)) out.push(origin);
+        if (!seen.has(origin)) { seen.add(origin); out.push(origin); }
     }
     if (!out.length && !invalid) { errors.push(label + ' requiere al menos un origen'); return null; }
     return out.length ? out : null;

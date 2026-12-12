@@ -22,20 +22,18 @@ Todos requieren `Authorization: Bearer <token>` de un usuario `admin`.
   "webauthnRpId": "example.com",
   "webauthnOrigins": ["https://app.example.com"],
   "mlServiceUrl": "https://ml.example.com",
-  "databaseUrl": "postgresql://...",
-  "checkMl": true
+  "databaseUrl": "postgresql://..."
 }
 ```
 
 - `corsOrigins` y `webauthnOrigins`: orígenes completos, sin ruta.
 - `cookieSameSite`: `none` | `lax` | `strict`.
 - `webauthnRpId`: dominio sin esquema ni puerto; cada origen debe pertenecerle.
-- `mlServiceUrl`: URL http(s) sin ruta.
+- `mlServiceUrl`: URL http(s) sin ruta. El apply no hace health-check;
+  verificar `/api/ml/health` después de aplicar.
 - `databaseUrl`: **solo se valida** (`SELECT 1` + conteo de tablas); no se
   persiste ni se aplica en Fase 1. La migración real es el runbook
   `docs/MIGRACION_BD.md`.
-- `checkMl`: si es `true`, valida `/api/ml/health`; en `apply` se exige para
-  cambiar `mlServiceUrl` salvo `checkMl:false`.
 
 ## Respuesta de `validate`
 
