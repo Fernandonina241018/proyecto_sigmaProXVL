@@ -160,7 +160,7 @@ describe('webauthn.js — flujos', () => {
     const { WebAuthn } = loadWebAuthn({ fetchImpl, credentials });
 
     const res = await WebAuthn.autenticar({ tempToken: 'tmp-1' });
-    expect(res).toEqual({ ok: true, username: 'ana', role: 'analista', token: 'real-token' });
+    expect(res).toEqual({ ok: true, username: 'ana', role: 'analista', empresa: '', token: 'real-token' });
     expect(bodies[0].body.tempToken).toBe('tmp-1');
     expect(bodies[1].body.tempToken).toBe('tmp-1');
     expect(bodies[1].body.response.response.signature).toBeTruthy();

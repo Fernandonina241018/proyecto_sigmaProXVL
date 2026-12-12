@@ -33,6 +33,9 @@ function loadAuthHarness(pwdResponder) {
         captured.bodies.push(JSON.parse((opts && opts.body) || '{}'));
         return { json: async () => pwdResponder() };
       }
+      if (u.includes('/api/me')) {
+        return { ok: true, json: async () => ({ ok: true, mustChangePassword: true }) };
+      }
       return { ok: true, json: async () => ({ ok: true }) };
     },
   };

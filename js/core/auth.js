@@ -16,6 +16,7 @@ const Auth = (() => {
         MAX_ATTEMPTS:       10,
         SESSION_STORAGE_KEY:'auth_session',
         TOKEN_STORAGE_KEY:  'auth_token',
+        EMPRESA_STORAGE_KEY:'auth_empresa',
         WARN_BEFORE_MS:     60 * 1000,
 
         // ▼ CAMBIA ESTA URL ▼
@@ -81,11 +82,11 @@ const Auth = (() => {
             if (!res.ok) return { ok: false, error: data.error || 'Credenciales incorrectas' };
             if (data.requires2FA) {
                 _tempToken = data.tempToken;
-                return { ok: true, requires2FA: true, username: data.username, role: data.role, tempToken: data.tempToken, hasWebAuthn: !!data.hasWebAuthn };
+                return { ok: true, requires2FA: true, username: data.username, role: data.role, empresa: data.empresa || '', tempToken: data.tempToken, hasWebAuthn: !!data.hasWebAuthn };
             }
             _token = data.token;
             // FIX SEGURIDAD #1: defaultPassword ya no se retorna del backend (generada aleatoriamente)
-            return { ok: true, username: data.username, role: data.role, token: data.token, mustChangePassword: data.mustChangePassword || false };
+            return { ok: true, username: data.username, role: data.role, empresa: data.empresa || '', token: data.token, mustChangePassword: data.mustChangePassword || false };
         } catch {
             return { ok: false, error: 'No se pudo conectar con el servidor.' };
         }
@@ -102,7 +103,7 @@ const Auth = (() => {
             if (!res.ok) return { ok: false, error: data.error || 'Código 2FA inválido' };
             _token = data.token;
             _tempToken = null;
-            return { ok: true, username: data.username, role: data.role, token: data.token };
+            return { ok: true, username: data.username, role: data.role, empresa: data.empresa || '', token: data.token };
         } catch {
             return { ok: false, error: 'Error de conexión al verificar 2FA' };
         }
@@ -152,10 +153,11 @@ const Auth = (() => {
     function _startSession(userData) {
         const session = {
             username: userData.username, role: userData.role,
-            loginTime: Date.now(), expiresAt: Date.now() + CFG.SESSION_TIMEOUT_MS,
-            mustChangePassword: userData.mustChangePassword || false
+            loginTime: Date.now(), expiresAt: Date.now() + CFG.SESSION_TIMEOUT_MS
         };
         sessionStorage.setItem(CFG.SESSION_STORAGE_KEY, JSON.stringify(session));
+        if (userData.empresa) sessionStorage.setItem(CFG.EMPRESA_STORAGE_KEY, String(userData.empresa));
+        else sessionStorage.removeItem(CFG.EMPRESA_STORAGE_KEY);
         if(_token) sessionStorage.setItem('auth_token', _token);
         _expiring=false;
         _scheduleTimers();
@@ -163,12 +165,19 @@ const Auth = (() => {
     function _clearSession() {
         sessionStorage.removeItem(CFG.SESSION_STORAGE_KEY);
         sessionStorage.removeItem('auth_token');
+        sessionStorage.removeItem(CFG.EMPRESA_STORAGE_KEY);
         _token = null;
         clearTimeout(_sessionTimer); clearTimeout(_warnTimer); clearInterval(_countdownTimer);
         _sessionTimer=null; _warnTimer=null; _countdownTimer=null;
     }
     function _getSession() {
-        try { const r=sessionStorage.getItem(CFG.SESSION_STORAGE_KEY); return r?JSON.parse(r):null; } catch { return null; }
+        try {
+            const r = sessionStorage.getItem(CFG.SESSION_STORAGE_KEY);
+            if (!r) return null;
+            const s = JSON.parse(r);
+            s.empresa = sessionStorage.getItem(CFG.EMPRESA_STORAGE_KEY) || '';
+            return s;
+        } catch { return null; }
     }
     function _isSessionValid() { const s=_getSession(); return s&&Date.now()<s.expiresAt; }
 
@@ -1417,7 +1426,7 @@ const Auth = (() => {
             _setAuthProgress('ok', 'Acceso concedido.', 'Cargando perfil y sesión…', false);
             if (rememberCb && rememberCb.checked) _cacheProfileFromServer(result.username);
             await new Promise(function (r) { setTimeout(r, 650); });
-            _onLoginSuccess({username:result.username,role:result.role,mustChangePassword:result.mustChangePassword});
+            _onLoginSuccess({username:result.username,role:result.role,empresa:result.empresa,mustChangePassword:result.mustChangePassword});
         } else {
             _setAuthProgress('');
             const blocked=_registerFailedAttempt();
@@ -1586,7 +1595,7 @@ const Auth = (() => {
             try {
                 if (localStorage.getItem('__auth_remembered')) _cacheProfileFromServer(result.username);
             } catch (_e) {}
-            _onLoginSuccess({username: result.username, role: result.role || 'user', mustChangePassword: false});
+            _onLoginSuccess({username: result.username, role: result.role || 'user', empresa: result.empresa || '', mustChangePassword: false});
         }, 800);
     }
 
@@ -1761,7 +1770,6 @@ const Auth = (() => {
                 modal.remove();
                 const session = _getSession();
                 if (session) {
-                    session.mustChangePassword = false;
                     sessionStorage.setItem(CFG.SESSION_STORAGE_KEY, JSON.stringify(session));
                 }
                 _registerActivityListeners();
@@ -1839,16 +1847,21 @@ const Auth = (() => {
     async function init({onLogin,onLogout}={}){
         _onLogin=onLogin||null; _onLogout=onLogout||null;
         if(!_isSessionValid()){ showLogin(); return; }
-        if(!_token){
-            var stored=sessionStorage.getItem('auth_token');
-            if(stored){ _token=stored; }
-            else{
-                try{
-                    const res=await fetchWithTimeout(`${CFG.API_URL}/api/me`,{credentials:'include'});
-                    if(res.ok){ const data=await res.json(); if(data.token){ _token=data.token; sessionStorage.setItem('auth_token',data.token); } }
-                }catch(e){ console.warn('Cookie session not available, will re-login on first 401:', e.message); }
+        let forcePwd = false;
+        try{
+            if(!_token){
+                var stored=sessionStorage.getItem('auth_token');
+                if(stored){ _token=stored; }
             }
-        }
+            const headers = _token ? { Authorization: 'Bearer ' + _token } : {};
+            const res=await fetchWithTimeout(`${CFG.API_URL}/api/me`,{credentials:'include',headers:headers});
+            if (res.status === 401) return;
+            if(res.ok){
+                const data=await res.json();
+                if(data && data.token){ _token=data.token; sessionStorage.setItem('auth_token',data.token); }
+                forcePwd = !!(data && data.mustChangePassword);
+            }
+        }catch(e){ console.warn('Cookie session not available, will re-login on first 401:', e.message); }
         const session = _getSession();
         _scheduleTimers();
         _registerActivityListeners();
@@ -1861,7 +1874,7 @@ const Auth = (() => {
         } catch (e) {}
         // Pestaña congelada: al volver, una sesión vencida se cierra ya.
         try { document.addEventListener('visibilitychange', function () { if (!document.hidden) _checkExpiry(); }); } catch (e) {}
-        if (session && session.mustChangePassword) {
+        if (forcePwd) {
             document.getElementById('auth-overlay')?.remove();
             _showForceChangePasswordModal(session);
             return;

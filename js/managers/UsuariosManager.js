@@ -93,6 +93,7 @@ function _generateSecurePassword(length) {
             const data = await apiPost('/api/users', { 
                 username, 
                 role,
+                empresa: perfil.empresa,
                 nombre: perfil.nombre,
                 apellido: perfil.apellido,
                 email: perfil.email,
@@ -366,6 +367,7 @@ function _generateSecurePassword(length) {
                             <span class="tag ${activo ? 'ts' : 'td'}">${activo ? '✅ Activo' : '🔴 Inactivo'}</span>
                             ${u.totp_enabled === 1 ? '<span class="tag tp">🔐 2FA</span>' : '<span class="tag">🔓 Sin 2FA</span>'}
                             ${u.password_temp === 1 ? '<span class="tag tw">🔄 Pendiente cambio</span>' : ''}
+                            <span class="tag">🏢 ${escapeHtml(u.empresa || 'general')}</span>
                         </div>
                     </div>
                 </div>
@@ -375,7 +377,7 @@ function _generateSecurePassword(length) {
                     <div><div class="sl">Inactividad</div><div class="sv ${inactivity.cls}">${inactivity.label}</div><div class="ssb">${inactivity.risk}</div></div>
                 </div>
                 <div class="ca">
-                    <button class="usr-btn-act usr-btn-edit" data-id="${u.id}" data-username="${escapeHtml(u.username)}" data-nombre="${escapeHtml(u.nombre || '')}" data-apellido="${escapeHtml(u.apellido || '')}" data-email="${escapeHtml(u.email || '')}" data-telefono="${escapeHtml(u.telefono || '')}" data-cargo="${escapeHtml(u.cargo || '')}" data-signaturecode="${escapeHtml(u.signature_code || '')}" data-signature="${escapeHtml(u.signature || '')}" data-rol="${escapeHtml(u.role)}" title="Editar usuario">✏️ Editar</button>
+                    <button class="usr-btn-act usr-btn-edit" data-id="${u.id}" data-username="${escapeHtml(u.username)}" data-nombre="${escapeHtml(u.nombre || '')}" data-apellido="${escapeHtml(u.apellido || '')}" data-email="${escapeHtml(u.email || '')}" data-telefono="${escapeHtml(u.telefono || '')}" data-cargo="${escapeHtml(u.cargo || '')}" data-signaturecode="${escapeHtml(u.signature_code || '')}" data-signature="${escapeHtml(u.signature || '')}" data-empresa="${escapeHtml(u.empresa || 'general')}" data-rol="${escapeHtml(u.role)}" title="Editar usuario">✏️ Editar</button>
                     <select class="usr-role-select" data-id="${u.id}" data-current="${escapeHtml(u.role)}" ${isMe ? 'disabled' : ''} title="Cambiar rol">
                         <option value="user"        ${u.role==='user'        ?'selected':''}>👤 Usuario</option>
                         <option value="admin"       ${u.role==='admin'       ?'selected':''}>🛡️ Admin</option>
@@ -472,6 +474,7 @@ function _generateSecurePassword(length) {
                     nombre: btn.dataset.nombre, apellido: btn.dataset.apellido,
                     email: btn.dataset.email, telefono: btn.dataset.telefono,
                     cargo: btn.dataset.cargo, signatureCode: btn.dataset.signaturecode, signature: btn.dataset.signature,
+                    empresa: btn.dataset.empresa,
                     role: btn.dataset.rol
                 });
             });
@@ -578,6 +581,7 @@ function _generateSecurePassword(length) {
                       <option value="coordinador" ${usuario.role==='coordinador' ?'selected':''}>Coordinador</option>
                       <option value="readonly"    ${usuario.role==='readonly'    ?'selected':''}>Solo lectura</option>
                     </select></div>
+                    <div class="modal-field"><label for="usr-edit-empresa">Empresa</label><input type="text" id="usr-edit-empresa" value="${escapeHtml(usuario.empresa || 'general')}" placeholder="laboratorio-x"><span class="modal-hint">Clave corta de la empresa (a-z, 0-9, guion).</span></div>
                     <p class="modal-section-title" style="margin-top:4px">Datos</p>
                     <div class="modal-field"><label for="usr-edit-nombre">Nombre</label><input type="text" id="usr-edit-nombre" value="${escapeHtml(usuario.nombre || '')}" readonly title="El nombre no puede ser modificado"></div>
                     <div class="modal-field"><label for="usr-edit-apellido">Apellido</label><input type="text" id="usr-edit-apellido" value="${escapeHtml(usuario.apellido || '')}" readonly title="El apellido no puede ser modificado"></div>
@@ -617,7 +621,8 @@ function _generateSecurePassword(length) {
                 telefono: document.getElementById('usr-edit-telefono').value.trim(),
                 cargo: document.getElementById('usr-edit-cargo').value.trim(),
                 signatureCode: document.getElementById('usr-edit-signaturecode').value.trim(),
-                signature: document.getElementById('usr-edit-signature').value.trim()
+                signature: document.getElementById('usr-edit-signature').value.trim(),
+                empresa: document.getElementById('usr-edit-empresa').value.trim()
             };
             const role = document.getElementById('usr-edit-role').value;
 
@@ -715,6 +720,7 @@ function _generateSecurePassword(length) {
                       <option value="coordinador">Coordinador</option>
                       <option value="readonly">Solo lectura</option>
                     </select></div>
+                    <div class="modal-field"><label for="usr-modal-empresa">Empresa *</label><input type="text" id="usr-modal-empresa" required placeholder="laboratorio-x"><span class="modal-hint">Clave corta (a-z, 0-9, guion). Será la base para separar datos por empresa.</span></div>
                     <p class="modal-section-title" style="margin-top:4px">Datos</p>
                     <div class="modal-field"><label for="usr-modal-nombre">Nombre</label><input type="text" id="usr-modal-nombre" placeholder="Juan"></div>
                     <div class="modal-field"><label for="usr-modal-apellido">Apellido</label><input type="text" id="usr-modal-apellido" placeholder="Pérez"></div>
@@ -750,6 +756,7 @@ function _generateSecurePassword(length) {
         
         const username = document.getElementById('usr-modal-username').value.trim();
         const role = document.getElementById('usr-modal-role').value;
+        const empresa = document.getElementById('usr-modal-empresa').value.trim();
         const nombre = document.getElementById('usr-modal-nombre').value.trim();
         const apellido = document.getElementById('usr-modal-apellido').value.trim();
         const email = document.getElementById('usr-modal-email').value.trim();
@@ -766,9 +773,16 @@ function _generateSecurePassword(length) {
             msg.style.color = '#c53030';
             return;
         }
+        if (!empresa) {
+            const msg = document.getElementById('usr-modal-msg');
+            msg.textContent = '❌ Empresa es requerida (clave corta, ej. laboratorio-x)';
+            msg.style.display = 'block';
+            msg.style.color = '#c53030';
+            return;
+        }
         
         try {
-            const result = await crearUsuario(username, role, { nombre, apellido, email, telefono, cargo, signature, signatureCode });
+            const result = await crearUsuario(username, role, { empresa, nombre, apellido, email, telefono, cargo, signature, signatureCode });
             
             const msg = document.getElementById('usr-modal-msg');
             if (result.ok) {
