@@ -421,13 +421,33 @@ const Auth = (() => {
     function _profileForRemembered() {
         if (_isRememberOptedOut()) return null;
         let saved = '';
+        let raw = null;
         try {
-            const raw = JSON.parse(localStorage.getItem('__auth_remembered') || 'null');
+            raw = JSON.parse(localStorage.getItem('__auth_remembered') || 'null');
             if (raw && raw.username) saved = raw.username;
         } catch (_e) {}
         if (!saved) return null;
         const p = _readProfileCache();
-        return p && p.username === saved ? p : null;
+        if (!p || p.username !== saved) return null;
+        // Cachés anteriores a la columna empresa: usar la empresa recordada
+        // en el último login si el perfil no la trae.
+        if (!p.empresa && raw && raw.empresa) p.empresa = raw.empresa;
+        return p;
+    }
+
+    function _rememberEmpresa(username, empresa) {
+        try {
+            const raw = JSON.parse(localStorage.getItem('__auth_remembered') || 'null');
+            if (raw && raw.username === username) {
+                raw.empresa = empresa || '';
+                localStorage.setItem('__auth_remembered', JSON.stringify(raw));
+            }
+            const cache = _readProfileCache();
+            if (cache && cache.username === username) {
+                cache.empresa = empresa || '';
+                _writeProfileCache(cache);
+            }
+        } catch (_e) {}
     }
     async function _cacheProfileFromServer(username) {
         try {
@@ -452,6 +472,7 @@ const Auth = (() => {
                 lastIpMasked: p.last_ip_masked || '',
                 empresa: p.empresa || data.empresa || ''
             });
+            _rememberEmpresa(data.username || username, p.empresa || data.empresa || '');
         } catch (_e) {}
     }
 
@@ -1615,6 +1636,7 @@ const Auth = (() => {
     async function _onLoginSuccess(userData){
         localStorage.setItem('ultimoLogin', new Date().toISOString());
         localStorage.setItem('sessionStart', Date.now().toString());
+        _rememberEmpresa(userData.username, userData.empresa);
         if (_token) {
             await _registerDevice();
         }
@@ -1873,6 +1895,7 @@ const Auth = (() => {
                 const data=await res.json();
                 if(data && data.token){ _token=data.token; sessionStorage.setItem('auth_token',data.token); }
                 forcePwd = !!(data && data.mustChangePassword);
+                if (data && data.username) _rememberEmpresa(data.username, data.empresa || '');
             }
         }catch(e){ console.warn('Cookie session not available, will re-login on first 401:', e.message); }
         const session = _getSession();

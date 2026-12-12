@@ -169,6 +169,15 @@ describe('login V2 — tarjeta recordada e información de proyecto', () => {
     expect(document.getElementById('av2-remembered-empresa').hidden).toBe(true);
   });
 
+  test('usa la empresa guardada en el recordado si la caché vieja no la tiene', () => {
+    const { window, document, Auth } = loadAuth({ savedVariant: 'v2' });
+    window.localStorage.setItem('__auth_remembered', JSON.stringify({ username: 'ana', empresa: 'laboratorio-nandu' }));
+    window.localStorage.setItem('__auth_profile_cache', JSON.stringify({ username: 'ana', nombre: 'Ana', role: 'analista' }));
+    Auth.showLogin();
+    expect(document.getElementById('av2-remembered-empresa').textContent).toBe('Laboratorio Nandu');
+    expect(document.getElementById('av2-remembered-empresa').hidden).toBe(false);
+  });
+
   test('el último acceso se muestra en hora local desde un timestamp UTC sin Z', () => {
     const { window, document, Auth } = loadAuth({ savedVariant: 'v2' });
     const now = new Date();
