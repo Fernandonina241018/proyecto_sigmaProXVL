@@ -19,6 +19,11 @@ test('un valor inválido cae a none sin romper la sesión', () => {
     assert.equal(cookieSameSite({ COOKIE_SAMESITE: 'cross-site' }), 'none');
 });
 
+test('el override del panel manda sobre el env', () => {
+    assert.equal(cookieSameSite({ COOKIE_SAMESITE: 'none' }, 'lax'), 'lax');
+    assert.equal(cookieOptions({ COOKIE_SAMESITE: 'none' }, 'strict').sameSite, 'strict');
+});
+
 test('la cookie conserva httpOnly/secure y la expiración de 8 h', () => {
     const base = cookieBase({ COOKIE_SAMESITE: 'lax' });
     assert.deepEqual(base, { httpOnly: true, secure: true, sameSite: 'lax' });

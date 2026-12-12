@@ -38,6 +38,8 @@ const rateLimit = require('express-rate-limit');
 const { ipKeyGenerator } = rateLimit;
 const { perfilPublico } = require('./me-profile');
 const { cookieBase, cookieOptions } = require('./auth-cookie');
+const deploymentConfig = require('./deployment-config');
+const { checkDatabase } = require('./db-validate');
 const helmet  = require('helmet');
 const compression = require('compression');
 // otplib v13 eliminó `authenticator`: API funcional + verificación explícita.
@@ -65,10 +67,10 @@ const pdfRenderer = createPdfRenderer();
 // ── WebAuthn / passkeys ──────────────────────────
 // En producción el frontend está en GitHub Pages y el backend en Fly:
 // el RP ID pertenece al dominio del frontend, no al backend.
-const WEBAUTHN_RP_ID = process.env.WEBAUTHN_RP_ID || 'localhost';
+// Valores efectivos: deployment_settings > env (deployment-config.js).
 const WEBAUTHN_RP_NAME = process.env.WEBAUTHN_RP_NAME || 'StatAnalyzer Pro';
-const WEBAUTHN_ORIGINS = (process.env.WEBAUTHN_ORIGIN || 'http://localhost:8000')
-    .split(',').map((o) => o.trim()).filter(Boolean);
+function webauthnRpId() { return deploymentConfig.get().webauthnRpId; }
+function webauthnOrigins() { return deploymentConfig.get().webauthnOrigins; }
 const b64url = {
     encode: (buf) => Buffer.from(buf).toString('base64url'),
     decode: (s) => new Uint8Array(Buffer.from(String(s || ''), 'base64url')),
@@ -95,23 +97,10 @@ app.use(compression({
 }));
 
 // ── CORS manual — primero que todo ────
-// CORS_ORIGINS configurable via env, con fallback a orígenes del proyecto
+// Orígenes efectivos: deployment_settings > env (deployment-config.js).
 app.use((req, res, next) => {
     const origin = req.headers.origin;
-    const allowed = process.env.CORS_ORIGINS
-        ? process.env.CORS_ORIGINS.split(',').map(s => s.trim()).filter(Boolean)
-        : [
-            'https://fernandonina241018.github.io',
-            'http://127.0.0.1:5500',
-            'http://localhost:5500',
-            'http://localhost:3000',
-        ];
-
-    // LOTE B: visibilidad en arranque (fallback incluye localhost de dev)
-    if (!process.env.CORS_ORIGINS && !global.__corsWarned) {
-        global.__corsWarned = true;
-        console.warn('⚠️ CORS_ORIGINS no definido — usando fallback dev:', allowed.join(', '));
-    }
+    const allowed = deploymentConfig.get().corsOrigins;
 
     // Verificar origen permitido
     if (origin && allowed.includes(origin)) {
@@ -374,13 +363,11 @@ function checkAndAlertIP(ip, username) {
 // ── Proxy /api/ml/* → Python ML Service (ver ml-proxy.js) ──
 const crypto = require('crypto');
 
-const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://localhost:8000';
-
 // LOTE B: proxy extraído a ml-proxy.js (https + X-API-Key del servidor)
 const { createMlProxy } = require('./ml-proxy');
 const { isLargeBodyRoute } = require('./body-limits');
 app.use('/api/ml', requireAuth, createMlProxy({
-    target: ML_SERVICE_URL,
+    target: () => deploymentConfig.get().mlServiceUrl,
     apiKey: process.env.ML_API_KEY || '',
 }));
 
@@ -390,6 +377,11 @@ let server;
 
 (async () => {
     await db.initDatabase();
+    try {
+        await deploymentConfig.load(db);
+    } catch (err) {
+        console.error('⚠️ No se pudo cargar deployment_settings — usando env:', err.message);
+    }
     await db.createInitialAdmin();
 
     // '0.0.0.0' es requerido por el entorno de despliegue para detectar el puerto
@@ -636,7 +628,7 @@ app.post('/api/login', loginLimiter, async (req, res) => {
         );
 
         // Enviar token como cookie httpOnly (cross-origen: GitHub Pages → Fly.io)
-        res.cookie('token', token, cookieOptions(process.env));
+        res.cookie('token', token, cookieOptions(process.env, deploymentConfig.get().cookieSameSite));
 
         // FIX SEGURIDAD #1: Nunca retornar password en la respuesta
         return res.json({ ok: true, token, username: user.username, role: user.role, mustChangePassword });
@@ -660,7 +652,7 @@ app.post('/api/logout', requireAuth, async (req, res) => {
     if (req.rawToken) {
         await db.blacklistToken(req.rawToken);
     }
-    res.clearCookie('token', cookieBase(process.env));
+    res.clearCookie('token', cookieBase(process.env, deploymentConfig.get().cookieSameSite));
     res.json({ ok: true });
 });
 
@@ -867,6 +859,76 @@ app.put('/api/val/v1/settings', requireAuth, requireAdmin, async (req, res) => {
     } catch (err) {
         console.error('Error saving validation settings:', err);
         res.status(500).json({ error: 'Error al guardar la configuración' });
+    }
+});
+
+// ── FASE 1 — Configuración de despliegue (solo admin) ──
+app.get('/api/admin/deployment', requireAuth, requireAdmin, (req, res) => {
+    res.json({ ok: true, settings: deploymentConfig.get(), defaults: deploymentConfig.envDefaults() });
+});
+
+app.post('/api/admin/deployment/validate', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const input = req.body || {};
+        const { value, errors } = deploymentConfig.normalizeConfig(input, deploymentConfig.get());
+        const checks = [{ name: 'config', ok: errors.length === 0, errors }];
+
+        if (input.databaseUrl) {
+            const dbCheck = await checkDatabase(input.databaseUrl);
+            checks.push(Object.assign({ name: 'databaseUrl' }, dbCheck));
+        }
+
+        const ok = checks.every((c) => c.ok);
+        res.status(ok ? 200 : 400).json({ ok, checks, settings: value });
+    } catch (err) {
+        console.error('Error validando deployment settings:', err);
+        res.status(500).json({ error: 'Error al validar la configuración' });
+    }
+});
+
+app.post('/api/admin/deployment/apply', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const input = req.body || {};
+        if (input.databaseUrl) {
+            return res.status(400).json({
+                error: 'databaseUrl no se aplica en Fase 1: se valida y se migra con los scripts; requiere reinicio/deploy',
+                restartRequired: true,
+            });
+        }
+        const { value, errors } = deploymentConfig.normalizeConfig(input, deploymentConfig.get());
+        if (errors.length) return res.status(400).json({ error: 'Configuración inválida', errors });
+        if (!Object.keys(value).length) return res.status(400).json({ error: 'Nada que aplicar' });
+
+        const stored = deploymentConfig.pick(await db.getDeploymentSettings());
+        const saved = await deploymentConfig.save(db, Object.assign({}, stored, value));
+        await db.logAuditEvent({
+            username: req.user.username, action: 'DEPLOYMENT_SETTINGS_UPDATED', success: 1,
+            ip: getClientIP(req), userAgent: req.headers['user-agent'], module: 'ADMIN',
+            details: { keys: Object.keys(value) },
+        });
+
+        const warnings = [];
+        if (value.webauthnRpId || value.webauthnOrigins) {
+            warnings.push('Cambiar WebAuthn puede invalidar las passkeys existentes; hay que re-enrolarlas.');
+        }
+        if (value.mlServiceUrl) {
+            warnings.push('Verifica /api/ml/health después de aplicar; el apply no hace health-check del ML.');
+        }
+        if (value.cookieSameSite && value.cookieSameSite !== 'none') {
+            const origin = req.headers.origin;
+            try {
+                if (origin && new URL(origin).hostname !== req.hostname) {
+                    warnings.push('sameSite=' + value.cookieSameSite + ' con frontend y backend en dominios distintos puede impedir el envío de la cookie.');
+                }
+            } catch (e) { /* origen inválido: lo valida CORS */ }
+        }
+        if (value.corsOrigins && req.headers.origin && !value.corsOrigins.includes(req.headers.origin)) {
+            warnings.push('El origen actual (' + req.headers.origin + ') ya no está permitido; la UI podría dejar de funcionar.');
+        }
+        res.json({ ok: true, settings: saved, warnings });
+    } catch (err) {
+        console.error('Error aplicando deployment settings:', err);
+        res.status(500).json({ error: 'Error al aplicar la configuración' });
     }
 });
 
@@ -1116,7 +1178,7 @@ app.post('/api/2fa/verify-login', tfaLimiter, async (req, res) => {
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES_IN || '8h', issuer: 'sigmaproxvl', audience: 'sigmaproxvl-api' }
         );
-        res.cookie('token', realToken, cookieOptions(process.env));
+        res.cookie('token', realToken, cookieOptions(process.env, deploymentConfig.get().cookieSameSite));
         await db.logAccess({ username: payload.username, action: 'LOGIN', success: true, ip: getClientIP(req), userAgent: req.headers['user-agent'] });
         res.json({ ok: true, token: realToken, username: payload.username, role: payload.role });
     } catch (err) {
@@ -1153,7 +1215,7 @@ app.post('/api/webauthn/register/options', requireAuth, webauthnLimiter, async (
         const creds = await db.getWebAuthnCredentials(account.username);
         const options = await generateRegistrationOptions({
             rpName: WEBAUTHN_RP_NAME,
-            rpID: WEBAUTHN_RP_ID,
+            rpID: webauthnRpId(),
             userName: account.username,
             userID: new TextEncoder().encode(String(account.id)),
             timeout: 60000,
@@ -1186,8 +1248,8 @@ app.post('/api/webauthn/register/verify', requireAuth, webauthnLimiter, async (r
         const verification = await verifyRegistrationResponse({
             response,
             expectedChallenge: challenge,
-            expectedOrigin: WEBAUTHN_ORIGINS,
-            expectedRPID: WEBAUTHN_RP_ID,
+            expectedOrigin: webauthnOrigins(),
+            expectedRPID: webauthnRpId(),
             requireUserVerification: true,
         });
         if (!verification.verified || !verification.registrationInfo) {
@@ -1265,7 +1327,7 @@ app.post('/api/webauthn/login/options', webauthnLimiter, async (req, res) => {
         const creds = await db.getWebAuthnCredentials(payload.username);
         if (!creds.length) return res.status(400).json({ error: 'No hay passkeys registradas' });
         const options = await generateAuthenticationOptions({
-            rpID: WEBAUTHN_RP_ID,
+            rpID: webauthnRpId(),
             timeout: 60000,
             userVerification: 'required',
             allowCredentials: creds.map((c) => ({ id: c.credential_id, transports: _transports(c.transports) })),
@@ -1298,8 +1360,8 @@ app.post('/api/webauthn/login/verify', tfaLimiter, async (req, res) => {
         const verification = await verifyAuthenticationResponse({
             response,
             expectedChallenge: challenge,
-            expectedOrigin: WEBAUTHN_ORIGINS,
-            expectedRPID: WEBAUTHN_RP_ID,
+            expectedOrigin: webauthnOrigins(),
+            expectedRPID: webauthnRpId(),
             credential: {
                 id: row.credential_id,
                 publicKey: b64url.decode(row.public_key),
@@ -1315,7 +1377,7 @@ app.post('/api/webauthn/login/verify', tfaLimiter, async (req, res) => {
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES_IN || '8h', issuer: 'sigmaproxvl', audience: 'sigmaproxvl-api' }
         );
-        res.cookie('token', realToken, cookieOptions(process.env));
+        res.cookie('token', realToken, cookieOptions(process.env, deploymentConfig.get().cookieSameSite));
         await db.logAccess({ username: payload.username, action: 'LOGIN_WEBAUTHN', success: true, ip: getClientIP(req), userAgent: req.headers['user-agent'] });
         await db.logAuditEvent({
             username: payload.username, action: 'WEBAUTHN_LOGIN_OK', success: 1,

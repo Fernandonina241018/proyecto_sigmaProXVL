@@ -125,8 +125,8 @@ test('database: el challenge se consume con UPDATE atómico (sin carrera)', () =
 test('server: la verificación usa challenge de un solo uso y RP/origin configurados', () => {
     assert.match(SERVER, /consumeWebAuthnChallenge\(account\.username, 'registration'\)/);
     assert.match(SERVER, /consumeWebAuthnChallenge\(payload\.username, 'authentication'\)/);
-    assert.match(SERVER, /expectedOrigin:\s*WEBAUTHN_ORIGINS/);
-    assert.match(SERVER, /expectedRPID:\s*WEBAUTHN_RP_ID/);
+    assert.match(SERVER, /expectedOrigin:\s*webauthnOrigins\(\)/);
+    assert.match(SERVER, /expectedRPID:\s*webauthnRpId\(\)/);
     assert.match(SERVER, /requireUserVerification:\s*true/);
 });
 
