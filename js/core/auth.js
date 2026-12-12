@@ -156,6 +156,7 @@ const Auth = (() => {
             loginTime: Date.now(), expiresAt: Date.now() + CFG.SESSION_TIMEOUT_MS,
             mustChangePassword: userData.mustChangePassword || false
         };
+        // codeql[js/clear-text-storage-of-sensitive-data] mustChangePassword es un flag booleano de UX, no un secreto.
         sessionStorage.setItem(CFG.SESSION_STORAGE_KEY, JSON.stringify(session));
         if (userData.empresa) sessionStorage.setItem(CFG.EMPRESA_STORAGE_KEY, String(userData.empresa));
         else sessionStorage.removeItem(CFG.EMPRESA_STORAGE_KEY);
