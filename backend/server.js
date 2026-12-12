@@ -1091,11 +1091,12 @@ app.get('/api/me', requireAuth, async (req, res) => {
         if (user) {
             const profile = perfilPublico(user);
             const has2FA = await db.has2FAEnabled(req.user.username);
-            return res.json({ ok: true, username: req.user.username, role: req.user.role, empresa: req.user.empresa || 'general', token, profile, has2FA });
+            return res.json({ ok: true, username: req.user.username, role: req.user.role, empresa: req.user.empresa || 'general', token, profile, has2FA, mustChangePassword: !!(user.password_temp === 1) });
         }
     } catch (_) { /* fallback: omitir perfil */ }
     const has2FA = await db.has2FAEnabled(req.user.username).catch(() => false);
-    res.json({ ok: true, username: req.user.username, role: req.user.role, empresa: req.user.empresa || 'general', token, has2FA });
+    const current = await db.getUserByUsername(req.user.username).catch(() => null);
+    res.json({ ok: true, username: req.user.username, role: req.user.role, empresa: req.user.empresa || 'general', token, has2FA, mustChangePassword: !!(current && current.password_temp === 1) });
 });
 
 // FIX SEGURIDAD #2: Solo admin puede ver la ML API Key

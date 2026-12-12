@@ -153,10 +153,8 @@ const Auth = (() => {
     function _startSession(userData) {
         const session = {
             username: userData.username, role: userData.role,
-            loginTime: Date.now(), expiresAt: Date.now() + CFG.SESSION_TIMEOUT_MS,
-            mustChangePassword: userData.mustChangePassword || false
+            loginTime: Date.now(), expiresAt: Date.now() + CFG.SESSION_TIMEOUT_MS
         };
-        // codeql[js/clear-text-storage-of-sensitive-data] mustChangePassword es un flag booleano de UX, no un secreto.
         sessionStorage.setItem(CFG.SESSION_STORAGE_KEY, JSON.stringify(session));
         if (userData.empresa) sessionStorage.setItem(CFG.EMPRESA_STORAGE_KEY, String(userData.empresa));
         else sessionStorage.removeItem(CFG.EMPRESA_STORAGE_KEY);
@@ -1772,7 +1770,6 @@ const Auth = (() => {
                 modal.remove();
                 const session = _getSession();
                 if (session) {
-                    session.mustChangePassword = false;
                     sessionStorage.setItem(CFG.SESSION_STORAGE_KEY, JSON.stringify(session));
                 }
                 _registerActivityListeners();
@@ -1850,16 +1847,21 @@ const Auth = (() => {
     async function init({onLogin,onLogout}={}){
         _onLogin=onLogin||null; _onLogout=onLogout||null;
         if(!_isSessionValid()){ showLogin(); return; }
-        if(!_token){
-            var stored=sessionStorage.getItem('auth_token');
-            if(stored){ _token=stored; }
-            else{
-                try{
-                    const res=await fetchWithTimeout(`${CFG.API_URL}/api/me`,{credentials:'include'});
-                    if(res.ok){ const data=await res.json(); if(data.token){ _token=data.token; sessionStorage.setItem('auth_token',data.token); } }
-                }catch(e){ console.warn('Cookie session not available, will re-login on first 401:', e.message); }
+        let forcePwd = false;
+        try{
+            if(!_token){
+                var stored=sessionStorage.getItem('auth_token');
+                if(stored){ _token=stored; }
             }
-        }
+            const headers = _token ? { Authorization: 'Bearer ' + _token } : {};
+            const res=await fetchWithTimeout(`${CFG.API_URL}/api/me`,{credentials:'include',headers:headers});
+            if (res.status === 401) return;
+            if(res.ok){
+                const data=await res.json();
+                if(data && data.token){ _token=data.token; sessionStorage.setItem('auth_token',data.token); }
+                forcePwd = !!(data && data.mustChangePassword);
+            }
+        }catch(e){ console.warn('Cookie session not available, will re-login on first 401:', e.message); }
         const session = _getSession();
         _scheduleTimers();
         _registerActivityListeners();
@@ -1872,7 +1874,7 @@ const Auth = (() => {
         } catch (e) {}
         // Pestaña congelada: al volver, una sesión vencida se cierra ya.
         try { document.addEventListener('visibilitychange', function () { if (!document.hidden) _checkExpiry(); }); } catch (e) {}
-        if (session && session.mustChangePassword) {
+        if (forcePwd) {
             document.getElementById('auth-overlay')?.remove();
             _showForceChangePasswordModal(session);
             return;
