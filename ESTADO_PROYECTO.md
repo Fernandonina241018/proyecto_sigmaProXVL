@@ -90,6 +90,29 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-12 (422): Empresa en la tarjeta recordada — caché y respaldo
+
+**Qué:** la empresa no aparecía si la tarjeta usaba una caché de perfil anterior a la columna `empresa`:
+- `_rememberEmpresa()` guarda `empresa` en `__auth_remembered` y en `__auth_profile_cache` al iniciar sesión, al restaurar sesión y al cachear `/api/me`.
+- `_profileForRemembered()` usa la empresa del objeto recordado si la caché vieja no la trae.
+- La tarjeta sigue ocultando la etiqueta si no hay empresa; no inventa un nombre.
+
+**Archivos:** `js/core/auth.js`, `tests/auth-login-v2.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** login real con `ADMIN_EMPRESA=laboratorio-nandu`: `__auth_remembered` y `__auth_profile_cache` guardan `laboratorio-nandu`; tras logout la tarjeta muestra **Laboratorio Nandu**. Test unitario: caché vieja sin empresa + recordado con empresa → etiqueta visible. `npm run preflight` OK — vitest **1354**, backend **187**, E2E **21**.
+
+**Pendiente:** una tarjeta cacheada antes de este cambio y sin empresa en el objeto recordado no puede completarse sin autenticarse; se corrige en el siguiente login. Si el usuario tiene `empresa: general`, la tarjeta muestra “General” hasta asignarle una empresa real.
+
+### 2026-12-12 (421): QR de la sesión recordada 20% más grande
+
+**Qué:** el QR de la tarjeta recordada del login pasó de 60×60 a **72×72** (+20 %). Se mantiene anclado a la esquina inferior derecha (`right`/`bottom`), por lo que crece hacia arriba y a la izquierda sin mover el borde de la tarjeta. El texto inferior ajusta su `padding-right` de 66 a 80 px para no quedar debajo del QR.
+
+**Archivos:** `css/core/auth-v2.css`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** en navegador: QR 72×72, borde derecho 12 px y fondo 10 px (escritorio); a 360 px sigue cabiendo sin overflow. Capturas en tema oscuro y claro revisadas. `npm run preflight` OK — vitest **1353**, backend **187**, E2E **21**.
+
+**Pendiente:** nada funcional.
+
 ### 2026-12-12 (420): Empresa del usuario en reportes, protocolos y login
 
 **Qué:** la empresa deja de ser fija y se adapta al usuario:

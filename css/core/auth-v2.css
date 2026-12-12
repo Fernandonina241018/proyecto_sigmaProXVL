@@ -457,13 +457,13 @@
 /* ── QR en la esquina de la tarjeta recordada ── */
 #auth-overlay.auth-v2 .session-qr{position:absolute;right:11px;bottom:9px;z-index:2;display:flex;flex-direction:column;align-items:center}
 #auth-overlay.auth-v2 .qr-box{
-  width:60px;height:60px;padding:3px;border-radius:8px;
+  width:72px;height:72px;padding:3px;border-radius:8px;
   background:#ffffff;
   box-shadow:0 0 0 1px rgba(47,129,247,0.35),0 3px 10px rgba(0,0,0,.18),0 0 16px rgba(47,129,247,.20),inset 0 0 0 1px #ffffff;
 }
 #auth-overlay.auth-v2 .qr-box svg{display:block;width:100%;height:100%}
 #auth-overlay.auth-v2 .qr-box svg rect{fill:transparent}
-#auth-overlay.auth-v2 .rem-access.rem-stats,#auth-overlay.auth-v2 .rem-foot{padding-right:66px}
+#auth-overlay.auth-v2 .rem-access.rem-stats,#auth-overlay.auth-v2 .rem-foot{padding-right:80px}
 @media(max-width:380px){
   #auth-overlay.auth-v2 .session-qr{right:9px;bottom:8px}
 }
