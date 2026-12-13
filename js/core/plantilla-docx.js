@@ -664,10 +664,10 @@ const PlantillaDocx = (() => {
     };
     s = ajustarArticulos(s, ctx.genero, ctx.numero);
     s = s.replace(reClase('equipo'), pon(ctx.entidad));
-    s = s.replace(reClase('rango'), (m, off, str) => (ctx.rango ? pon(ctx.rango)(m, off, str) : m.replace(/<[^>]+>/g, '')));
+    s = s.replace(reClase('rango'), (m, off, str) => (ctx.rango ? pon(ctx.rango)(m, off, str) : m.replace(/<[^>]+>/g, '').replace(/[<>]/g, '')));
     s = s.replace(reClase('cond'), pon(ctx.cond));
     s = s.replace(reClase('lista-resumen'), pon(ctx.lista));
-    s = s.replace(reClase('refnorma'), (m, off, str) => (ctx.refnorma ? pon(ctx.refnorma)(m, off, str) : m.replace(/<[^>]+>/g, '')));
+    s = s.replace(reClase('refnorma'), (m, off, str) => (ctx.refnorma ? pon(ctx.refnorma)(m, off, str) : m.replace(/<[^>]+>/g, '').replace(/[<>]/g, '')));
     s = s.replace(reClase('metodo'), pon(ctx.metodo || '______'));
     s = s.replace(/<img[^>]*>/g, '');
     return s;
@@ -689,7 +689,7 @@ const PlantillaDocx = (() => {
     return desc(String(html || '')
       // Lo que el banco marca como por confirmar se conserva para pintarlo en rojo.
       .replace(/<span[^>]*class="[^"]*por-confirmar[^"]*"[^>]*>([\s\S]*?)<\/span>/gi, ROJO_INI + '$1' + ROJO_FIN)
-      .replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|div|tr)>/gi, '\n').replace(/<[^>]+>/g, ''))
+      .replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|div|tr)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/[<>]/g, ''))
       .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
   }
 

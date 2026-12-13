@@ -10,6 +10,11 @@
 
 const GeneradorDocx = (() => {
   const FASE_NOMBRE = { DQ: 'DISEÑO', IQ: 'INSTALACIÓN', OQ: 'OPERACIÓN', PQ: 'DESEMPEÑO' };
+
+  // Decodifica entidades en una sola pasada: `&amp;lt;` queda como `&lt;`
+  // (no se vuelve a decodificar).
+  const ENTIDADES = { '&lt;': '<', '&gt;': '>', '&amp;': '&', '&nbsp;': ' ' };
+  const decodeEntities = (s) => String(s == null ? '' : s).replace(/&(?:lt|gt|amp|nbsp);/g, (m) => ENTIDADES[m]);
   const COND_TXT = { est: 'estática', dina: 'dinámica', ambas: 'estática y dinámica' };
   const FOOTER_TXT = 'PARA USO EXCLUSIVO DE LABORATORIOS SUED, S.R.L.';
 
@@ -170,7 +175,7 @@ const GeneradorDocx = (() => {
       const re = /(<strong>[\s\S]*?<\/strong>)|(<[^>]+>)|([^<]+)/g;
       let m;
       const push = (t, b) => {
-        const dec = t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+        const dec = decodeEntities(t).replace(/\s+/g, ' ');
         if (dec.trim()) runs.push({ t: dec, b: !!b });
       };
       while ((m = re.exec(chunk)) !== null) {
@@ -345,7 +350,7 @@ const GeneradorDocx = (() => {
     const textoRefDQ = (s) => String((s && s.html) || '')
       .replace(/^<strong>[^<]*:<\/strong>\s*(<br\s*\/?>)?\s*/i, '')
       .replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')
-      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
+      .replace(/&(?:lt|gt|amp|nbsp);/g, (m) => ENTIDADES[m])
       .replace(/\s+/g, ' ').trim();
     articulos.filter((a) => a.bloque === 2 || a.bloque === 3).forEach((a) => {
       ((a.secciones || []).filter((s) => /^referencia/i.test(s.et || ''))).forEach((s) => {

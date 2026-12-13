@@ -2556,13 +2556,8 @@ document.querySelectorAll('.sec-title').forEach(function(el){var sec=el.closest(
             // FASE 2 — publicar a bandeja (firma prepared + asignados).
             // Fallback local idéntico al flujo anterior si no hay servidor.
             const goLocal = function(){
-                try {
-                    sessionStorage.setItem('__firma_pending_html', html);
-                    sessionStorage.setItem('__firma_pending_name', base + '.html');
-                } catch(e) {
-                    showToast('Error al preparar reporte para firma: ' + e.message);
-                    return;
-                }
+                // Handoff en memoria (mismo documento): el HTML no se persiste.
+                window.__firmaPending = { html: html, name: base + '.html' };
                 showToast('Reporte enviado a firma (sesión local)');
                 if (typeof loadPage === 'function') loadPage('firmarReporte');
             };

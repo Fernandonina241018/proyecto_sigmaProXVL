@@ -951,7 +951,7 @@ const EDAManager = (function () {
 
         txt += '\n💡 RECOMENDACIONES\n───────────────────────────────────────────\n';
         _edaResults.recomendaciones.forEach(rec => {
-            txt += `  ${rec.icono} ${rec.texto.replace(/<[^>]*>/g, '')}\n`;
+            txt += `  ${rec.icono} ${rec.texto.replace(/<[^>]*>/g, '').replace(/[<>]/g, '')}\n`;
         });
 
         const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });

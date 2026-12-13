@@ -24,10 +24,21 @@ const Logger = (() => {
     let _dropped = 0;
     let _sessionId = '';
 
+    function _randSuffix() {
+        try {
+            if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+                const a = new Uint32Array(2);
+                crypto.getRandomValues(a);
+                return a[0].toString(36) + a[1].toString(36);
+            }
+        } catch (_) {}
+        return '';
+    }
+
     try {
         _sessionId = (typeof crypto !== 'undefined' && crypto.randomUUID)
             ? crypto.randomUUID()
-            : ('s' + Date.now() + Math.random().toString(36).slice(2, 8));
+            : ('s' + Date.now() + _randSuffix());
     } catch (_e) { _sessionId = 's' + Date.now(); }
 
     const MODULES = {

@@ -24,7 +24,20 @@ function _fieldValue(blockHtml, field) {
     );
     const m = blockHtml.match(re);
     if (!m) return '';
-    return m[1].replace(/<[^>]*>/g, '').trim();
+    return _textOf(m[1]);
+}
+
+// Quita etiquetas y cualquier '<'/'>' en una pasada (sin regex: ni ReDoS ni
+// restos por anidamiento).
+function _textOf(html) {
+    let out = '';
+    let depth = 0;
+    for (const ch of String(html || '')) {
+        if (ch === '<') depth++;
+        else if (ch === '>' && depth > 0) depth--;
+        else if (depth === 0) out += ch;
+    }
+    return out.trim();
 }
 
 function extractEmbeddedSignatures(html) {

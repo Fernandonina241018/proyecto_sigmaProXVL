@@ -7,6 +7,12 @@
 // ANALYSIS PAGE - DYNAMIC TESTS
 // ════════════════════════════════════════════════════════════════
 
+// Escapa un valor para un literal JS dentro de un atributo HTML con comillas
+// dobles: backslash y ' para el string JS, y el resto para el atributo.
+function _jsAttr(value) {
+    return escapeHtml(String(value == null ? '' : value).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+}
+
 function updateAnalisisLastResult(result) {
   analisisLastResult = result;
   var testEl = document.getElementById('analisisLastTest');
@@ -85,7 +91,7 @@ function buildStatCardsHTML(testNames) {
       var _hasCfg = (HYPOTHESIS_SET.has(nombre) && StateManager.getHypothesisConfig(nombre)) ||
                     (PARAM_CONFIG_SET.has(nombre) && StateManager.getParamConfig(nombre));
       var _cfgCls = _hasCfg ? 'sc-config-saved' : 'sc-config-pending';
-      configBtnHtml = '<span class="sc-config ' + _cfgCls + '" onclick="reopenStatConfig(\'' + nombre.replace(/'/g, "\\'") + '\')" title="Configurar ' + escapeHtml(nombre) + '">⚙</span>';
+      configBtnHtml = '<span class="sc-config ' + _cfgCls + '" onclick="reopenStatConfig(\'' + _jsAttr(nombre) + '\')" title="Configurar ' + escapeHtml(nombre) + '">⚙</span>';
     }
 
     return '<div class="stat-card">' +
@@ -95,9 +101,9 @@ function buildStatCardsHTML(testNames) {
           '<div class="sc-title">' + escapeHtml(nombre) + '</div>' +
           '<div class="sc-section">' + escapeHtml(sectionName) + '</div>' +
         '</div>' +
-        '<span class="sc-run" onclick="runSingleStat(\'' + nombre.replace(/'/g, "\\'") + '\')" title="Ejecutar ' + escapeHtml(nombre) + '">▶</span>' +
+        '<span class="sc-run" onclick="runSingleStat(\'' + _jsAttr(nombre) + '\')" title="Ejecutar ' + escapeHtml(nombre) + '">▶</span>' +
         configBtnHtml +
-        '<span class="sc-close" onclick="deselectStatCard(\'' + nombre.replace(/'/g, "\\'") + '\')" title="Deseleccionar ' + escapeHtml(nombre) + '">✕</span>' +
+        '<span class="sc-close" onclick="deselectStatCard(\'' + _jsAttr(nombre) + '\')" title="Deseleccionar ' + escapeHtml(nombre) + '">✕</span>' +
       '</div>' +
       '<div class="sc-formula">' + escapeHtml(formula) + '</div>' +
       '<div class="sc-desc">' + escapeHtml(desc) + '</div>' +
@@ -1157,7 +1163,7 @@ function buildStatAnalysisMenu() {
       var cfg = getEstadisticoConfig(nombre);
       var icono = cfg && cfg.icono ? cfg.icono : '📊';
       var id = 'chk-' + seccionKey + '-' + nombre.replace(/[^a-zA-Z0-9]/g, '_');
-      var nombreEsc = nombre.replace(/'/g, "\\'");
+      var nombreEsc = _jsAttr(nombre);
 
       html += '<div class="dd-item" data-stat-item="1" style="display:flex;align-items:center;gap:6px" '
             + 'onclick="onSubitemClick(event,\'' + nombreEsc + '\',\'' + seccionKey + '\')">'
@@ -1195,7 +1201,7 @@ function buildStatAnalysisMenu() {
       var cfg = getEstadisticoConfig(nombre);
       var icono = cfg && cfg.icono ? cfg.icono : '📊';
       var id = 'chk-' + seccionKey + '-' + nombre.replace(/[^a-zA-Z0-9]/g, '_');
-      var nombreEsc = nombre.replace(/'/g, "\\'");
+      var nombreEsc = _jsAttr(nombre);
 
       html += '<div class="dd-item" data-stat-item="1" style="display:flex;align-items:center;gap:6px" '
             + 'onclick="onSubitemClick(event,\'' + nombreEsc + '\',\'' + seccionKey + '\')">'
@@ -1501,7 +1507,7 @@ function showColumnExclusionModal() {
     el.innerHTML = excluded.map(function(col) {
       return '<span style="display:inline-flex;align-items:center;gap:3px;background:rgba(255,80,80,0.15);color:var(--danger,#e74c3c);padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500">' +
         escapeHtml(col) +
-        '<span style="cursor:pointer;font-size:13px;line-height:1;opacity:0.7;hover:opacity:1" onclick="var ex=columnAnalysisConfig.excludeColumns;var i=ex.indexOf(\'' + col.replace(/'/g,"\\'") + '\');if(i!==-1){ex.splice(i,1);_saveColumnAnalysisConfig();showColumnExclusionModal();}">&times;</span>' +
+        '<span style="cursor:pointer;font-size:13px;line-height:1;opacity:0.7;hover:opacity:1" onclick="var ex=columnAnalysisConfig.excludeColumns;var i=ex.indexOf(\'' + _jsAttr(col) + '\');if(i!==-1){ex.splice(i,1);_saveColumnAnalysisConfig();showColumnExclusionModal();}">&times;</span>' +
       '</span>';
     }).join('');
   }
@@ -1524,7 +1530,7 @@ function showColumnExclusionModal() {
     el.innerHTML = filtered.map(function(h) {
       var exc = isExcluded(h);
       return '<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;transition:background 0.15s;background:' + (exc ? 'rgba(255,80,80,0.08)' : 'transparent') + ';hover:background:var(--item-hover-bg,rgba(255,255,255,0.05))" onclick="var cb=document.getElementById(\'colExc_' + h.replace(/[^a-zA-Z0-9]/g,'_') + '\');if(cb){cb.checked=!cb.checked;cb.onchange();}">' +
-        '<input type="checkbox" id="colExc_' + h.replace(/[^a-zA-Z0-9]/g,'_') + '" ' + (exc ? 'checked' : '') + ' onchange="toggleCol(\'' + h.replace(/'/g,"\\'") + '\', this.checked)" style="accent-color:var(--danger,#e74c3c);width:14px;height:14px;cursor:pointer;flex-shrink:0">' +
+        '<input type="checkbox" id="colExc_' + h.replace(/[^a-zA-Z0-9]/g,'_') + '" ' + (exc ? 'checked' : '') + ' onchange="toggleCol(\'' + _jsAttr(h) + '\', this.checked)" style="accent-color:var(--danger,#e74c3c);width:14px;height:14px;cursor:pointer;flex-shrink:0">' +
         '<span style="flex:1;font-size:12px;color:' + (exc ? 'var(--danger,#e74c3c)' : 'var(--text-primary)') + ';font-weight:' + (exc ? '500' : '400') + ';text-decoration:' + (exc ? 'line-through' : 'none') + '">' + escapeHtml(h) + '</span>' +
         (exc ? '<span style="font-size:9px;color:var(--danger,#e74c3c);font-weight:600">EXCLUIDA</span>' : '<span style="font-size:9px;color:var(--accent);font-weight:500">INCLUIDA</span>') +
       '</div>';
@@ -1591,7 +1597,7 @@ function _updateSidebarExcludedTags() {
   el.innerHTML = excluded.map(function(col) {
     return '<span style="display:inline-flex;align-items:center;gap:2px;background:rgba(255,80,80,0.12);color:var(--danger,#e74c3c);padding:1px 6px;border-radius:3px;font-size:9px;font-weight:500">' +
       escapeHtml(col) +
-      '<span style="cursor:pointer;font-size:11px;line-height:1;opacity:0.6" onclick="var ex=columnAnalysisConfig.excludeColumns;var i=ex.indexOf(\'' + col.replace(/'/g,"\\'") + '\');if(i!==-1){ex.splice(i,1);_saveColumnAnalysisConfig();_updateSidebarExcludedTags();_updateColumnAnalysisSummary();}">&times;</span>' +
+      '<span style="cursor:pointer;font-size:11px;line-height:1;opacity:0.6" onclick="var ex=columnAnalysisConfig.excludeColumns;var i=ex.indexOf(\'' + _jsAttr(col) + '\');if(i!==-1){ex.splice(i,1);_saveColumnAnalysisConfig();_updateSidebarExcludedTags();_updateColumnAnalysisSummary();}">&times;</span>' +
     '</span>';
   }).join('');
 }

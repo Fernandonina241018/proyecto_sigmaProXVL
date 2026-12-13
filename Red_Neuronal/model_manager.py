@@ -98,19 +98,13 @@ class ModelManager:
                           dataset_name: str) -> str:
         """Genera el nombre del archivo del modelo.
 
-        Formato: model_key_v{N}_dataset_fecha.pkl
-        Trunca el nombre del dataset a 50 chars para respetar límites del
-        filesystem (255 bytes en ext4, 260 en NTFS).
+        Formato: model_key_v{N}_fecha.pkl
+        El dataset va al registro como metadato, no al filesystem: así la
+        ruta no depende de texto del usuario (anti path injection).
         """
         safe_id = model_id.replace("/", "_")
         fecha = datetime.now().strftime("%Y%m%d_%H%M%S")
-        safe_name = str(dataset_name) if dataset_name else "unknown"
-        dataset_clean = safe_name.replace(".csv", "").replace(" ", "_")
-        for ch in r'/\:*?"<>|':
-            dataset_clean = dataset_clean.replace(ch, "_")
-        dataset_clean = dataset_clean[:50]
-        filename = f"{safe_id}_{model_key}_{dataset_clean}_{fecha}.pkl"
-        return filename
+        return f"{safe_id}_{model_key}_{fecha}.pkl"
 
     def save_training(self, payload: Dict, dataset_name: str,
                      model_key: str, eval_results: Dict = None) -> str:
@@ -140,7 +134,7 @@ class ModelManager:
 
         model_id = self._generate_model_id(model_key)
         filename = self._generate_filename(model_id, model_key, dataset_name)
-        filepath = self.base_dir / filename
+        filepath = self.base_dir / os.path.basename(filename)
 
         joblib.dump(payload, filepath, compress=3)
         size_mb = os.path.getsize(filepath) / 1_048_576
