@@ -90,6 +90,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (425): Fase 0 — CSP en la SPA (meta, sin headers)
+
+**Qué:** `indexx.html` declara su primera CSP. GitHub Pages no permite headers propios, así que va en `<meta>` antes de cualquier `<script>`:
+- `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`.
+- `connect-src 'self' https://sigmaproxvl-backend.fly.dev` + `localhost:3000` (dev/E2E) → bloquea exfiltración a dominios del atacante.
+- `script-src` con `'unsafe-inline'` y `'wasm-unsafe-eval'` (los 251 handlers inline y el módulo WASM de estadística lo exigen) y solo los 3 CDN con SRI.
+- `frame-src 'self' blob: data:` mantiene la vista previa de firma (`srcdoc`) y `worker-src 'self'` el worker de XLSX.
+
+**Por qué:** la SPA no tenía ninguna CSP activa: el header de helmet solo cubre las respuestas del backend. Aunque los handlers inline sigan permitidos, ya se bloquean `<script src>` externos no listados, `<base>` inyectado y el envío de datos a otros orígenes.
+
+**Archivos:** `indexx.html`, `tests/csp-meta.test.js` (nuevo), `ESTADO_PROYECTO.md`.
+
+**Verificación:** E2E **21/21**; barrido en navegador de todas las páginas de Estadística y Validaciones con **0 violaciones CSP**; prueba negativa: un `<script src="https://example.com/evil.js">` y un `fetch` a `example.com` quedan bloqueados; vitest nuevo **2/2** (existe, va antes del primer script, `connect-src` contiene el origen real de `config.js`, sin `'unsafe-eval'`).
+
+**Pendiente:** Fase 1 — cerrar los 10 sinks DOM-XSS de CodeQL; Fase 2 — quitar los handlers inline y `'unsafe-inline'` para que la CSP bloquee también el script inyectado.
+
 ### 2026-12-13 (424): Login — tarjeta de acceso al 110% proporcional
 
 **Qué:** la tarjeta del login crece un 10% con todos sus elementos en proporción, según la maqueta aprobada (`~/Descargas/login-preview.html`).
