@@ -1,1 +1,1 @@
-{"v":"c67b39d","t":"2026-12-13T22:29:17Z","m":"fix(ml): nombre de archivo del modelo sin texto del usuario (#548)","b":["El filename se deriva del hash de model_id y la fecha; model_key y dataset quedan en el registro. Cierra los 2 avisos de path injection restantes."]}
+{"v":"626234f","t":"2026-12-13T22:39:41Z","m":"docs(estado): cierre de CodeQL en 0 (#550)","b":["Registra 34 a 0: 7 avisos de tests cerrados como used in tests y el residual del borrador de firma."]}
