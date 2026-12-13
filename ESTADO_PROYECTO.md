@@ -108,7 +108,7 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Verificación:** vitest **1356**, backend **187**, E2E **22/22**, `py_compile` OK. Regresión detectada y corregida en el mismo cambio: `_jsAttr` se define en `indexx-analysis.js` porque ese archivo carga antes que `utils.js` (con el helper en utils el login quedaba en blanco).
 
-**Pendiente:** el borrador de firma sigue persistiendo el HTML en `sessionStorage` para recuperarlo tras recargar; se cierra con justificación. Los avisos de los helpers de test se cierran como “used in tests”.
+**Cierre:** CodeQL **34 → 0** avisos abiertos. Los 7 que quedaban eran helpers de test y se cerraron como “used in tests” (`dismissed_reason`). El borrador de firma sigue guardando el HTML en `sessionStorage` para recuperarlo tras recargar (decisión consciente: la cookie es httpOnly y la CSP bloquea la exfiltración); ese aviso dejó de emitirse al desaparecer la ruta del pendiente.
 
 ### 2026-12-13 (427): Login — escala adaptable por ancho y alto
 
