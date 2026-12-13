@@ -32,6 +32,7 @@
 
 
 #auth-overlay.auth-v2{
+  --login-scale:1.1;
   --bg:var(--bg-primary);--panel:var(--surface-1);--panel2:var(--surface-2);--line:var(--border);
   --text:var(--text-primary);--muted:var(--text-muted);--soft:var(--text-faint);
   --violet:var(--accent);--violet2:var(--accent-hover);--red:var(--danger);--redbg:var(--danger-bg);
@@ -98,6 +99,7 @@
 #auth-overlay.auth-v2 .card-shell{position:relative;width:min(480px,100%)}
 #auth-overlay.auth-v2 .card{
   position:relative;width:100%;overflow:hidden;
+  transform:scale(var(--login-scale));transform-origin:center center;
   padding:28px 30px 18px;border:1px solid var(--border);border-radius:var(--radius);
   background:
     radial-gradient(ellipse at 100% 0%,var(--bg-accent),transparent 44%),
@@ -515,6 +517,9 @@
   #auth-overlay.auth-v2 .card-head{margin-bottom:15px}
   #auth-overlay.auth-v2 .remembered{margin-bottom:12px}
   #auth-overlay.auth-v2 .options{margin-bottom:13px}
+}
+@media(max-width:620px){
+  #auth-overlay.auth-v2{--login-scale:1}
 }
 @media(max-width:520px){
   #auth-overlay.auth-v2 .topbar{padding:14px 16px}

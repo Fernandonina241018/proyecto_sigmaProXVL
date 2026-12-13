@@ -90,6 +90,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (424): Login — tarjeta de acceso al 110% proporcional
+
+**Qué:** la tarjeta del login crece un 10% con todos sus elementos en proporción, según la maqueta aprobada (`~/Descargas/login-preview.html`).
+
+- `#auth-overlay.auth-v2` define `--login-scale:1.1`; `.card` usa `transform:scale(var(--login-scale))` con origen centrado.
+- A ≤620 px se fuerza `--login-scale:1` para no desbordar el ancho en móvil.
+- El panel de información del proyecto queda fuera del `card` y conserva su tamaño/posición fijos.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `css/core/auth-v2.css` | Variable de escala, transform de `.card` y fallback móvil |
+
+**Verificación:** 1440 px → tarjeta 528 px (480 × 1.1), panel de info 440 px sin escalar; 390 px → escala 1 y sin overflow. `npm test` **1354/1354**; `npm run preflight` OK con **21/21** E2E.
+
 ### 2026-12-13 (423): Credenciales fuera de la documentación
 
 **Qué:** se eliminaron del `.md` los valores de credenciales que quedaban en claro:
