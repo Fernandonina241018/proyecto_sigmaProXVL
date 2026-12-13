@@ -1563,7 +1563,7 @@ updFiltro();
 function cargaEnt() {
   try {
     var v = JSON.parse(localStorage.getItem('ent-datos') || '{}');
-    if (v.logo) document.querySelectorAll('.ent-logo').forEach(function(i) { i.src = v.logo; });
+    if (v.logo && /^data:image\//i.test(v.logo)) document.querySelectorAll('.ent-logo').forEach(function(i) { i.src = v.logo; });
     [['entDescripcion', '.ent-descripcion'], ['entMarca', '.ent-marca'],
      ['entModelo', '.ent-modelo'], ['entCodigo', '.ent-codigo']].forEach(function(p) {
       var inp = document.getElementById(p[0]);

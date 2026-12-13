@@ -90,6 +90,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (426): Fase 1 — cerrar los sinks DOM-XSS de CodeQL
+
+**Qué:** se atacan los 10 avisos `js/xss-through-dom`:
+- `js/pages/ml.js`: el asistente y el título de entrenamiento pasan por `escapeHtml` (el target es un nombre de columna de un archivo importado; antes se reinterpretaba como HTML).
+- `js/core/utils.js`: el iframe oculto que rasteriza el PDF local lleva `sandbox="allow-same-origin"`; si el saneador dejara pasar algo, no puede ejecutar scripts.
+- `docs/banco-ensayos/{software,sistemas}.html`: la navegación usa `data-href` estático por opción en vez de concatenar `this.value` en `location.href`.
+- `docs/banco-ensayos/{almacenes,estabilidad}.html`: el logo restaurado debe empezar por `data:image/` (es lo único que produce el selector de archivo).
+
+**Por qué:** un nombre de columna como `<img onerror=…>` se ejecutaba en el asistente de ML. Los prototipos de banco de ensayos no tienen entrada de usuario, pero se alinean para no dejar el patrón.
+
+**Archivos:** `js/pages/ml.js`, `js/core/utils.js`, `docs/banco-ensayos/{software,sistemas,almacenes,estabilidad}.html`, `e2e/ml-xss-target.spec.js` (nuevo), `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1356/1356**; E2E **22/22**; test nuevo: opción target con `<img onerror>` → `window.__xss` indefinido, **0** `<img>` en resultados y el texto se ve escapado; barrido CSP en Estadística (12 páginas) y Validaciones: **0 violaciones**; los `data-href` de software y sistemas apuntan a archivos existentes.
+
+**Pendiente:** `equipos.html` conserva el patrón antiguo: sus opciones son estáticas y sus destinos (`equipos/<valor>.html`) no existen desde antes; se deja fuera de este cambio. Los avisos que CodeQL mantenga tras el análisis se cierran con justificación (parser DOMParser sin ejecución).
+
 ### 2026-12-13 (425): Fase 0 — CSP en la SPA (meta, sin headers)
 
 **Qué:** `indexx.html` declara su primera CSP. GitHub Pages no permite headers propios, así que va en `<meta>` antes de cualquier `<script>`:

@@ -360,6 +360,10 @@ window.__generarPDF = async function (html, filename, hash) {
         var pageW = 210, pageH = 297;
 
         var iframe = document.createElement('iframe');
+        // Defensa en profundidad: aunque el saneador dejara pasar algo, el
+        // documento no puede ejecutar scripts. html2canvas solo necesita
+        // 'allow-same-origin' para leer el DOM.
+        iframe.setAttribute('sandbox', 'allow-same-origin');
         iframe.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;background:#ffffff;';
         // MF-1: el HTML puede venir de un reporte importado → sin scripts.
         var safeHtml = window.__htmlSinScripts(html);

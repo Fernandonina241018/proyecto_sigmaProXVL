@@ -14,12 +14,12 @@
 <h1>Software — Entidades</h1>
 
 <p><label for="softwareSelect"><strong>Seleccionar plantilla:</strong></label>
-<select id="softwareSelect" onchange="if(this.value)location.href='software/'+this.value+'.html';">
+<select id="softwareSelect" onchange="var o=this.selectedOptions&&this.selectedOptions[0];if(o&&o.dataset.href)location.href=o.dataset.href">
   <option value="">— elegir —</option>
-  <option value="cat3">GAMP 5 Cat 3 — Producto estándar / software de equipo</option>
-  <option value="cat4">GAMP 5 Cat 4 — Producto configurado / ERP (SAP S/4HANA)</option>
-  <option value="cat5">GAMP 5 Cat 5 — Aplicación a medida</option>
-  <option value="excel">Excel — Hoja de cálculo validada</option>
+  <option value="cat3" data-href="software/cat3.html">GAMP 5 Cat 3 — Producto estándar / software de equipo</option>
+  <option value="cat4" data-href="software/cat4.html">GAMP 5 Cat 4 — Producto configurado / ERP (SAP S/4HANA)</option>
+  <option value="cat5" data-href="software/cat5.html">GAMP 5 Cat 5 — Aplicación a medida</option>
+  <option value="excel" data-href="software/excel.html">Excel — Hoja de cálculo validada</option>
 </select></p>
 
 <h2>Plantillas generales</h2>

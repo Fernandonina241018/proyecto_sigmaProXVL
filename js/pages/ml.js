@@ -1463,7 +1463,7 @@ const MLManager = (() => {
         }
 
         var modelLabels = { rf: '🌳 Random Forest', xgb: '⚡ XGBoost', mlp: '🧠 MLP Neural Net', logistic: '📈 Logistic Regression', linear: '📉 Linear Regression' };
-        var modelLabel = modelLabels[modelKey] || modelKey;
+        var modelLabel = escapeHtml(modelLabels[modelKey] || modelKey);
         results.innerHTML =
             '<div class="page-card">' +
             '<div class="page-card-header"><span class="page-card-icon">⏳</span><span class="page-card-title">Entrenando ' + modelLabel + '</span></div>' +
@@ -1565,9 +1565,9 @@ const MLManager = (() => {
             var color = s.done ? 'var(--ok)' : (isCurrent ? 'var(--text-primary)' : 'var(--text-faint)');
             html += '<div style="display:flex;align-items:center;gap:6px;padding:3px 0;color:' + color + ';font-weight:' + (isCurrent ? '600' : '400') + '">' +
                 '<span style="min-width:18px;font-size:11px">' + icon + '</span>' +
-                '<span style="min-width:60px;font-weight:600;font-size:11px">' + s.label + '</span>' +
-                '<span style="flex:1;font-size:11px">' + (s.detail || '—') + '</span>' +
-                (s.hint ? '<span style="font-size:10px;color:var(--text-faint)">' + s.hint + '</span>' : '') +
+                '<span style="min-width:60px;font-weight:600;font-size:11px">' + escapeHtml(s.label) + '</span>' +
+                '<span style="flex:1;font-size:11px">' + escapeHtml(s.detail || '—') + '</span>' +
+                (s.hint ? '<span style="font-size:10px;color:var(--text-faint)">' + escapeHtml(s.hint) + '</span>' : '') +
                 '</div>';
         });
         html += '</div></div>';
