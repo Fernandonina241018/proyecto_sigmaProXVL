@@ -518,8 +518,11 @@
   #auth-overlay.auth-v2 .remembered{margin-bottom:12px}
   #auth-overlay.auth-v2 .options{margin-bottom:13px}
 }
-@media(max-width:620px){
+@media(max-width:620px), (max-height:700px){
   #auth-overlay.auth-v2{--login-scale:1}
+}
+@media(min-width:621px) and (max-width:760px) and (min-height:701px){
+  #auth-overlay.auth-v2{--login-scale:1.05}
 }
 @media(max-width:520px){
   #auth-overlay.auth-v2 .topbar{padding:14px 16px}
