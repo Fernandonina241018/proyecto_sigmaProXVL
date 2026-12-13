@@ -1,1 +1,1 @@
-{"v":"1033ee8","t":"2026-12-13T18:15:05Z","m":"feat(login): agrandar la tarjeta al 110% proporcional (#536)","b":["Tarjeta de login al 110% con escala proporcional; panel de info fuera de la escala y fallback móvil. Tests 1354/1354, preflight 21/21 E2E."]}
+{"v":"f78e6d9","t":"2026-12-13T18:37:23Z","m":"feat(security): CSP en la SPA (Fase 0) (#538)","b":["Meta CSP en indexx.html: bloquea exfiltracion (connect-src) y scripts remotos no listados sin tocar los handlers inline. Test guard en tests/csp-meta.test.js."]}
