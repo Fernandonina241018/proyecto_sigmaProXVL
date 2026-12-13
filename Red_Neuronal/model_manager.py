@@ -98,13 +98,13 @@ class ModelManager:
                           dataset_name: str) -> str:
         """Genera el nombre del archivo del modelo.
 
-        Formato: model_key_v{N}_fecha.pkl
-        El dataset va al registro como metadato, no al filesystem: así la
-        ruta no depende de texto del usuario (anti path injection).
+        Formato: {hash(model_id)}_{fecha}.pkl
+        El nombre no se deriva del texto del usuario (anti path injection);
+        model_key y dataset_name quedan como metadatos en el registro.
         """
-        safe_id = model_id.replace("/", "_")
+        key = hashlib.sha1(str(model_id).encode("utf-8")).hexdigest()[:10]
         fecha = datetime.now().strftime("%Y%m%d_%H%M%S")
-        return f"{safe_id}_{model_key}_{fecha}.pkl"
+        return f"{key}_{fecha}.pkl"
 
     def save_training(self, payload: Dict, dataset_name: str,
                      model_key: str, eval_results: Dict = None) -> str:
