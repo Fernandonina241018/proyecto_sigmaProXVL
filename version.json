@@ -1,1 +1,1 @@
-{"v":"7aca028","t":"2026-12-12T20:16:18Z","m":"fix(login): empresa en tarjeta recordada y QR 20% más grande (#532)","b":["Persiste empresa en el objeto recordado y la usa si la caché vieja no la trae. QR de 60 a 72 px manteniendo la esquina inferior derecha."]}
+{"v":"71667c7","t":"2026-12-13T17:42:41Z","m":"fix(security): retirar credenciales de ESTADO_PROYECTO.md (#534)","b":["Quita la URL de Supabase con usuario y contrasena, las contrasenas de admin y el default antiguo de creacion de usuarios. Solo documentacion."]}
