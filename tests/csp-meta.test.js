@@ -17,7 +17,9 @@ describe('CSP de indexx.html', () => {
     const p = meta[1];
     expect(p).toContain("default-src 'self'");
     expect(p).toContain("object-src 'none'");
-    expect(p).toContain("base-uri 'self'");
+    // `about:` permite el <base href="about:srcdoc"> de la vista previa de
+    // firma; sin él, el índice del reporte navegaba a indexx.html.
+    expect(p).toContain("base-uri 'self' about:");
     expect(p).not.toContain("'unsafe-eval'");
     // El origen real de la API debe estar permitido en connect-src.
     const api = (readFileSync('js/core/config.js', 'utf8').match(/https:\/\/[a-z0-9.-]+\.fly\.dev/) || [])[0];

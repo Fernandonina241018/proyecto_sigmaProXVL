@@ -4,7 +4,7 @@
   <!-- CSP (Fase 0): GitHub Pages no envía headers, así que la política va en
        <meta>. Sin nonces todavía: los handlers inline exigen 'unsafe-inline'.
        Aun así bloquea exfiltración (connect-src) y scripts remotos no listados. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://sigmaproxvl-backend.fly.dev http://localhost:3000 http://127.0.0.1:3000; worker-src 'self'; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://sigmaproxvl-backend.fly.dev http://localhost:3000 http://127.0.0.1:3000; worker-src 'self'; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self' about:; form-action 'self'">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">

@@ -286,7 +286,7 @@ function firmaLoadHtml(html, originalName) {
   // Render preview in iframe
   var preview = document.getElementById('firmaPreview');
   if (preview) {
-    preview.innerHTML = '<iframe sandbox="allow-same-origin" srcdoc="' + escapeHtml(_firmaPreviewSrcdoc(html)).replace(/"/g,'&quot;') + '" style="width:100%;height:100%;border:none;min-height:70vh"></iframe>';
+    preview.innerHTML = '<iframe sandbox="allow-same-origin" onload="_firmaBindPreviewToc(this)" srcdoc="' + escapeHtml(_firmaPreviewSrcdoc(html)).replace(/"/g,'&quot;') + '" style="width:100%;height:100%;border:none;min-height:70vh"></iframe>';
   }
 
   // Extract signature data
@@ -768,6 +768,7 @@ function _firmaPreviewSetHtml(iframe, html) {
     // documento nuevo y los listeners del contentWindow viejo se pierden.
     iframe.addEventListener('load', function () {
       try { iframe.contentWindow.scrollTo(0, y); } catch (e) { /* fail-open */ }
+      _firmaBindPreviewToc(iframe);
     }, { once: true });
   } catch (e) { /* sin same-origin: se pierde la posición, igual que antes */ }
   iframe.srcdoc = _firmaPreviewSrcdoc(html);
@@ -790,6 +791,16 @@ function _firmaBindPreviewToc(iframe) {
     e.preventDefault();
     var toc = doc.getElementById('sec01');
     if (toc) toc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  // Índice: el clic navega con la URL base del padre si el <base> está
+  // bloqueado; se intercepta y se hace scroll dentro del propio iframe.
+  doc.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var id = String(a.getAttribute('href') || '').slice(1);
+    var target = id && doc.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   var lastTap = 0, lastSec = null;
   doc.addEventListener('touchend', function (e) {
