@@ -1,1 +1,1 @@
-{"v":"71667c7","t":"2026-12-13T17:42:41Z","m":"fix(security): retirar credenciales de ESTADO_PROYECTO.md (#534)","b":["Quita la URL de Supabase con usuario y contrasena, las contrasenas de admin y el default antiguo de creacion de usuarios. Solo documentacion."]}
+{"v":"1033ee8","t":"2026-12-13T18:15:05Z","m":"feat(login): agrandar la tarjeta al 110% proporcional (#536)","b":["Tarjeta de login al 110% con escala proporcional; panel de info fuera de la escala y fallback móvil. Tests 1354/1354, preflight 21/21 E2E."]}
