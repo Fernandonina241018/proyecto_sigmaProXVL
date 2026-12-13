@@ -103,9 +103,9 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Archivos:** `js/pages/ml.js`, `js/core/utils.js`, `backend/server.js`, `playwright.config.js`, `docs/banco-ensayos/{software,sistemas,almacenes,estabilidad}.html`, `e2e/ml-xss-target.spec.js` (nuevo), `ESTADO_PROYECTO.md`.
 
-**Verificación:** vitest **1356/1356**; backend sin fallos; E2E **22/22** en 46 s (antes 21/22 con `sign-flow` agotando el rate limit); test nuevo: opción target con `<img onerror>` → `window.__xss` indefinido, **0** `<img>` en resultados y el texto se ve escapado; barrido CSP en Estadística (12 páginas) y Validaciones: **0 violaciones**; los `data-href` de software y sistemas apuntan a archivos existentes.
+**Verificación:** vitest **1356/1356**; backend sin fallos; E2E **22/22** en 46 s (antes 21/22 con `sign-flow` agotando el rate limit); test nuevo: opción target con `<img onerror>` → `window.__xss` indefinido, **0** `<img>` en resultados y el texto se ve escapado; barrido CSP en Estadística (12 páginas) y Validaciones: **0 violaciones**; PDF local probado con el iframe sandboxeado: genera el archivo y el `<script>` inyectado no se ejecuta; CodeQL: **0** avisos `js/xss-through-dom` abiertos (10 → 0; 3 cerrados con justificación: los dos `DOMParser` que solo leen y el select estático de `equipos.html`).
 
-**Pendiente:** `equipos.html` conserva el patrón antiguo: sus opciones son estáticas y sus destinos (`equipos/<valor>.html`) no existen desde antes; se deja fuera de este cambio. Los avisos que CodeQL mantenga tras el análisis se cierran con justificación (parser DOMParser sin ejecución).
+**Pendiente:** `equipos.html` conserva el patrón antiguo: sus opciones son estáticas y sus destinos (`equipos/<valor>.html`) no existen desde antes; se deja fuera de este cambio. Las demás reglas de CodeQL (sanitización incompleta, ReDoS, path injection del ML) no son de esta fase.
 
 ### 2026-12-13 (425): Fase 0 — CSP en la SPA (meta, sin headers)
 
