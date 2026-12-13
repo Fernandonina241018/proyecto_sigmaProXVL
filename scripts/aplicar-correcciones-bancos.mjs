@@ -33,7 +33,7 @@ const plano = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(
 
 // ---------- localizar artículos ----------
 function articulo(html, id) {
-  const re = new RegExp('data-id="' + id.replace(/[-]/g, '\\-') + '"', 'g');
+  const re = new RegExp('data-id="' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"', 'g');
   const hits = [...html.matchAll(re)];
   if (hits.length === 0) return null;
   if (hits.length > 1) throw new Error('ID repetido en el archivo: ' + id);

@@ -2386,7 +2386,11 @@ app.put('/api/users/profile', requireAuth, async (req, res) => {
         if (nombre && nombre.length > 100) return res.status(400).json({ error: 'El nombre no puede exceder 100 caracteres' });
         if (apellido && apellido.length > 100) return res.status(400).json({ error: 'El apellido no puede exceder 100 caracteres' });
         if (email && email.length > 200) return res.status(400).json({ error: 'El email no puede exceder 200 caracteres' });
-        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Email inválido' });
+        if (email) {
+            const parts = String(email).split('@');
+            const ok = parts.length === 2 && parts[0].length > 0 && parts[1].includes('.') && !/\s/.test(email);
+            if (!ok) return res.status(400).json({ error: 'Email inválido' });
+        }
         if (signatureCode && signatureCode.length > 50) return res.status(400).json({ error: 'El código de firma no puede exceder 50 caracteres' });
         // LOTE E: códigos únicos
         if (signatureCode && signatureCode.trim() && await db.isSignatureCodeTaken(signatureCode, req.user.username)) {

@@ -90,6 +90,26 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (428): CodeQL — path injection del ML, XSS inline y ReDoS
+
+**Qué:**
+- **ML** (`ml_service/main.py`, `Red_Neuronal/model_manager.py`): `_safe_resolve` devuelve el archivo desde el listado real del directorio (nunca construye la ruta con el texto recibido); nuevo `_dataset_csv`; el nombre del modelo ya no incluye el dataset y se une con `os.path.basename`. **6 avisos** de path injection.
+- **`indexx-analysis.js`**: `_jsAttr` escapa el valor para el literal JS y para el atributo (antes solo `'`); un nombre con `"` rompía el `onclick`. **8 avisos**.
+- **`ReporteManager` → Firma**: la entrega del reporte va en memoria, sin guardar el HTML en `sessionStorage`. **1 aviso**.
+- **ReDoS**: validación de email sin regex (`server.js`) y quita-etiquetas lineal en `sign-html.js`. **2 avisos**.
+- **`Logger.js`**: fallback con `crypto.getRandomValues` en vez de `Math.random`. **1 aviso**.
+- **`generador-docx.js`**: decodificación de entidades en una sola pasada. **2 avisos**.
+- **`plantilla-docx.js` / `EDAManager.js`**: quitan también los `<`/`>` sobrantes. **4 avisos**.
+- **`scripts/aplicar-correcciones-bancos.mjs`**: escape completo de metacaracteres. **1 aviso**.
+
+**Por qué:** 26 de los 34 avisos eran de severidad error o patrones reales; el de `indexx-analysis` era XSS con un nombre de columna que contuviera `"`.
+
+**Archivos:** los listados arriba + `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1356**, backend **187**, E2E **22/22**, `py_compile` OK. Regresión detectada y corregida en el mismo cambio: `_jsAttr` se define en `indexx-analysis.js` porque ese archivo carga antes que `utils.js` (con el helper en utils el login quedaba en blanco).
+
+**Pendiente:** el borrador de firma sigue persistiendo el HTML en `sessionStorage` para recuperarlo tras recargar; se cierra con justificación. Los avisos de los helpers de test se cierran como “used in tests”.
+
 ### 2026-12-13 (427): Login — escala adaptable por ancho y alto
 
 **Qué:** la tarjeta del login deja de ser 110% fijo y pasa a tres tramos para entrar en cualquier pantalla:

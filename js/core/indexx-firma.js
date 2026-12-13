@@ -179,17 +179,11 @@ function initFirmarReportePage() {
   var resetBtn = document.getElementById('firmaResetBtn');
   if (resetBtn) resetBtn.onclick = firmaResetSignatures;
 
-  // Check for pending report from ReporteManager (sessionStorage)
-  var pendingHtml = null;
-  var pendingName = null;
-  try {
-    pendingHtml = sessionStorage.getItem('__firma_pending_html');
-    pendingName = sessionStorage.getItem('__firma_pending_name');
-    if (pendingHtml) {
-      sessionStorage.removeItem('__firma_pending_html');
-      sessionStorage.removeItem('__firma_pending_name');
-    }
-  } catch(e) { /* ignore */ }
+  // Check for pending report from ReporteManager (memoria del mismo documento)
+  var pending = window.__firmaPending || null;
+  window.__firmaPending = null;
+  var pendingHtml = pending ? pending.html : null;
+  var pendingName = pending ? pending.name : null;
 
   if (pendingHtml && pendingName) {
     // Clear any old persisted state first

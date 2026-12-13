@@ -125,8 +125,6 @@ def _safe_load_model(model_id: str, entry: dict) -> dict:
     Raises HTTPException if checksum fails or file is missing.
     """
     p = _safe_resolve(MODELS_DIR, entry.get("filename", ""), allowed_ext=(".joblib", ".pkl"))
-    if not p.exists():
-        raise HTTPException(404, f"Model file not found")
     stored_checksum = entry.get("checksum")
     if stored_checksum:
         actual = _compute_file_checksum(str(p))
@@ -149,15 +147,28 @@ MODEL_KEY_RE = re.compile(r"^[a-z]+$")
 
 
 def _safe_resolve(base_dir: Path, name: str, allowed_ext: tuple) -> Path:
-    """Resuelve un nombre de archivo dentro de base_dir, garantizando
-    que el path absoluto final esté contenido (anti path-traversal)."""
-    candidate = (base_dir / name).resolve()
-    base_resolved = base_dir.resolve()
-    if not str(candidate).startswith(str(base_resolved)):
+    """Devuelve un archivo existente de base_dir cuyo nombre coincida exacto.
+
+    La ruta sale del listado real del directorio, nunca del texto recibido:
+    un nombre con separadores o '..' no puede escapar de base_dir.
+    """
+    if not name or "/" in name or "\\" in name or ".." in name or name.startswith("."):
         raise HTTPException(400, f"Nombre inválido: '{name}'")
-    if not candidate.suffix or candidate.suffix not in allowed_ext:
+    if Path(name).suffix not in allowed_ext:
         raise HTTPException(400, f"Extensión no permitida: '{name}'")
-    return candidate
+    base = base_dir.resolve()
+    if base.is_dir():
+        for entry in base.iterdir():
+            if entry.name == name and entry.is_file():
+                return entry
+    raise HTTPException(404, f"Archivo no encontrado: '{name}'")
+
+
+def _dataset_csv(name: str) -> Path:
+    """Resuelve un dataset a su .csv existente (404 si no está)."""
+    safe = _safe_dataset_name(name)
+    csv_name = safe if safe.endswith(".csv") else f"{safe}.csv"
+    return _safe_resolve(DATOS_DIR, csv_name, allowed_ext=(".csv",))
 
 
 def _safe_dataset_name(name: str) -> str:
@@ -287,12 +298,7 @@ def _execute_training(req: TrainRequest, progress_callback=None):
             progress_callback(pct, text)
     prog(5, "Cargando datos...")
     if req.dataset_name and (not req.data or len(req.data) == 0):
-        safe_name = _safe_dataset_name(req.dataset_name)
-        csv_path = _safe_resolve(DATOS_DIR, f"{safe_name}.csv", allowed_ext=(".csv",))
-        if not csv_path.exists():
-            csv_path = _safe_resolve(DATOS_DIR, safe_name, allowed_ext=(".csv",))
-        if not csv_path.exists():
-            raise HTTPException(404, f"Dataset '{req.dataset_name}' not found in {DATOS_DIR}")
+        csv_path = _dataset_csv(req.dataset_name)
         df = load_data("csv", path=str(csv_path))
     else:
         df = _df_from_payload(req.data, req.columns)
@@ -702,14 +708,11 @@ def check_drift(model_id: str, req: DriftRequest):
 
         # Obtener datos de referencia (entrenamiento)
         if source == "csv" and entry.get("dataset_name"):
-            safe_name = _safe_dataset_name(entry["dataset_name"])
-            csv_path = _safe_resolve(DATOS_DIR, f"{safe_name}.csv", allowed_ext=(".csv",))
-            if not csv_path.exists():
-                csv_path = _safe_resolve(DATOS_DIR, safe_name, allowed_ext=(".csv",))
-            if csv_path.exists():
+            try:
+                csv_path = _dataset_csv(entry["dataset_name"])
                 from data_loader import load_data
                 reference_df = load_data("csv", path=str(csv_path))
-            else:
+            except HTTPException:
                 reference_df = None
         else:
             reference_df = None
@@ -823,10 +826,7 @@ def list_datasets():
 @app.post("/api/ml/dataset/preview")
 def preview_dataset(req: CSVLoadRequest):
     try:
-        safe_name = _safe_dataset_name(req.filename)
-        path = _safe_resolve(DATOS_DIR, f"{safe_name}.csv", allowed_ext=(".csv",))
-        if not path.exists():
-            raise HTTPException(404, f"Dataset '{req.filename}' not found")
+        path = _dataset_csv(req.filename)
         df = load_data("csv", path=str(path))
         return {
             "ok": True,

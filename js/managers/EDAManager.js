@@ -950,8 +950,9 @@ const EDAManager = (function () {
         }
 
         txt += '\n💡 RECOMENDACIONES\n───────────────────────────────────────────\n';
+        const plano = (h) => { let o = '', d = 0; for (const ch of String(h == null ? '' : h)) { if (ch === '<') d++; else if (ch === '>' && d > 0) d--; else if (d === 0) o += ch; } return o; };
         _edaResults.recomendaciones.forEach(rec => {
-            txt += `  ${rec.icono} ${rec.texto.replace(/<[^>]*>/g, '')}\n`;
+            txt += `  ${rec.icono} ${plano(rec.texto)}\n`;
         });
 
         const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
