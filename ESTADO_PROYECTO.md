@@ -90,6 +90,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (427): Login — escala adaptable por ancho y alto
+
+**Qué:** la tarjeta del login deja de ser 110% fijo y pasa a tres tramos para entrar en cualquier pantalla:
+
+- **1.10** por defecto en pantallas anchas y altas (≥761 px de ancho y ≥701 px de alto).
+- **1.05** entre 621–760 px de ancho, siempre que el alto sea ≥701 px.
+- **1.00** en ≤620 px de ancho o ≤700 px de alto (móvil y notebooks bajas).
+- Se mantiene el scroll interno de `.card` en alturas ≤700 px; en ese tramo no se escala.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `css/core/auth-v2.css:520-529` | Media queries de `--login-scale` por ancho y alto |
+
+**Verificación:** 1440×900, 1024×768, 800×900 y 2560×1440 → 1.10; 700×900 y 621×900 → 1.05; 620×900, 1366×600 y 390×844 → 1.00, sin overflow horizontal. `npm test` **1356/1356**; `npm run preflight` OK con **22/22** E2E.
+
 ### 2026-12-13 (426): Fase 1 — cerrar los sinks DOM-XSS de CodeQL
 
 **Qué:** se atacan los 10 avisos `js/xss-through-dom`:
