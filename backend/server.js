@@ -241,7 +241,9 @@ app.use((req, res, next) => {
 // ── Rate Limiting y Tracking de fallos ──
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,  // 15 minutos
-    max: 20,                     // máximo 20 intentos por IP
+    // 20 en producción. El E2E sube el tope por env: todos los tests salen
+    // de la misma IP y agotaban el cupo antes del último archivo.
+    max: Number(process.env.LOGIN_RATE_LIMIT_MAX || 20),  // máximo 20 intentos por IP
     message: { error: 'Demasiados intentos de login. Intente de nuevo en 15 minutos.' },
     standardHeaders: true,
     legacyHeaders: false,

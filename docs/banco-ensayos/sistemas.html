@@ -14,12 +14,12 @@
 <h1>Sistemas — Entidades</h1>
 
 <p><label for="sistemaSelect"><strong>Seleccionar sistema:</strong></label>
-<select id="sistemaSelect" onchange="if(this.value)location.href='sistemas/'+this.value+'.html';">
+<select id="sistemaSelect" onchange="var o=this.selectedOptions&&this.selectedOptions[0];if(o&&o.dataset.href)location.href=o.dataset.href">
   <option value="">— elegir —</option>
-  <option value="hvac">HVAC / Climatización</option>
-  <option value="agua-purificada">Agua purificada / WFI</option>
-  <option value="vapor-limpio">Vapor limpio</option>
-  <option value="aire-comprimido">Aire comprimido grado proceso</option>
+  <option value="hvac" data-href="sistemas/hvac.html">HVAC / Climatización</option>
+  <option value="agua-purificada" data-href="sistemas/agua-purificada.html">Agua purificada / WFI</option>
+  <option value="vapor-limpio" data-href="sistemas/vapor-limpio.html">Vapor limpio</option>
+  <option value="aire-comprimido" data-href="sistemas/aire-comprimido.html">Aire comprimido grado proceso</option>
 </select></p>
 
 <h2>Ensayos por entidad</h2>
