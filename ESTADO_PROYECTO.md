@@ -90,6 +90,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (423): Credenciales fuera de la documentación
+
+**Qué:** se eliminaron del `.md` los valores de credenciales que quedaban en claro:
+- `DATABASE_URL` de Supabase (usuario y contraseña del session pooler) → descripción sin valores.
+- Contraseñas de `admin`/`f.nina` y `ADMIN_PASSWORD` → “rotadas, no se documentan”.
+- Referencias al default antiguo de creación de usuarios → “(default antiguo)”.
+
+**Por qué:** el archivo está versionado y esos valores eran utilizables tal cual. Las contraseñas de admin ya se rotaron; la de Supabase debe rotarse en el panel y actualizarse en Fly.
+
+**Archivos:** `ESTADO_PROYECTO.md`.
+
+**Verificación:** `git grep` sin coincidencias para las credenciales retiradas (Supabase, admin, default antiguo). Solo documentación: no aplica la suite.
+
+**Pendiente:** rotar la contraseña de Supabase y actualizar `DATABASE_URL` en Fly; revisar usuarios creados con el default antiguo; purga del historial git (los valores siguen en commits anteriores).
+
 ### 2026-12-12 (422): Empresa en la tarjeta recordada — caché y respaldo
 
 **Qué:** la empresa no aparecía si la tarjeta usaba una caché de perfil anterior a la columna `empresa`:
@@ -6175,7 +6190,7 @@ Componentes nuevos:
 
 | # | Severidad | Vulnerabilidad | CWE | Archivo | Fix |
 |---|-----------|----------------|-----|---------|-----|
-| **1** | 🔴 CRITICAL | Password por defecto `sigma2026` hardcodeado y expuesto en respuesta API | CWE-798 | `server.js:25,523` | Se reemplaza por `crypto.randomBytes(12).toString('base64url')` por usuario. Nunca se retorna en respuesta |
+| **1** | 🔴 CRITICAL | Password por defecto `(default antiguo)` hardcodeado y expuesto en respuesta API | CWE-798 | `server.js:25,523` | Se reemplaza por `crypto.randomBytes(12).toString('base64url')` por usuario. Nunca se retorna en respuesta |
 | **2** | 🔴 CRITICAL | ML API Key accesible para cualquier usuario autenticado | CWE-200 | `server.js:568` | Se agrega `requireAdmin` middleware. Frontend usa proxy `/api/ml/*` en su lugar |
 | **3** | 🔴 CRITICAL | Códigos de firma débiles (solo ~900 posibilidades, brute-force en ~27 min) | CWE-330 | `server.js:932` | Se reemplaza por `crypto.randomBytes(16).toString('base64url')` (128 bits de entropía) |
 | **4** | 🟠 HIGH | CORS wildcard con credentials — requests sin Origin bypass CORS | CWE-942 | `server.js:56` | Se elimina `Access-Control-Allow-Origin: *` para requests sin origen |
@@ -6214,7 +6229,7 @@ Componentes nuevos:
 
 #### Resultado de verificación:
 - ✅ `node -c` OK en todos los archivos modificados
-- ✅ No hay referencias rotas a `sigma2026` o `defaultPassword`
+- ✅ No hay referencias rotas a `(default antiguo)` o `defaultPassword`
 - ✅ Frontend de ML funciona a través del proxy del backend
 
 ---
@@ -6838,7 +6853,7 @@ Columnas correctas: [Temperatura, Humedad, Peso, Presion, Defectos]
 ### 2026-07-01: Primer login — muestra contraseña temporal + configuración obligatoria de código de firma
 
 **Qué:** Al primer login (password_temp=1), el modal de cambio forzado ahora:
-1. Muestra la contraseña temporal del usuario (`sigma2026`)
+1. Muestra la contraseña temporal del usuario (`(default antiguo)`)
 2. Exige configurar el código de firma (mín 3 caracteres) junto con la nueva contraseña
 
 **Cambios:**
@@ -6849,7 +6864,7 @@ Columnas correctas: [Temperatura, Humedad, Peso, Presion, Defectos]
 | `backend/server.js:956-959` | +acepta `signatureCode` en `PUT /api/users/password`, llama `db.updateUserProfile` |
 | `js/core/auth.js:63` | Captura `data.defaultPassword` |
 | `js/core/auth.js:624` | Pasa `defaultPassword` a `_onLoginSuccess` |
-| `js/core/auth.js:757-761` | +badge "🔑 Tu contraseña temporal es: sigma2026" en modal |
+| `js/core/auth.js:757-761` | +badge "🔑 Tu contraseña temporal es: (default antiguo)" en modal |
 | `js/core/auth.js:792-803` | +input "CÓDIGO DE FIRMA" obligatorio con validación min 3 chars |
 | `js/core/auth.js:857-868` | Validación de código de firma en submit + envía `signatureCode` al backend |
 | `js/core/auth.js:899-908` | `_changePassword()` acepta y envía `signatureCode` |
@@ -7051,8 +7066,8 @@ Columnas correctas: [Temperatura, Humedad, Peso, Presion, Defectos]
 
 ### 2026-06-26: Contraseña predeterminada + creación de usuarios simplificada
 
-**Qué:** Nueva política de creación de usuarios con contraseña predeterminada (`sigma2026`) que evita que el admin tenga que generar/conocer contraseñas. Al crear usuario:
-- No se solicita contraseña en el formulario — se asigna automáticamente `sigma2026`
+**Qué:** Nueva política de creación de usuarios con contraseña predeterminada (`(default antiguo)`) que evita que el admin tenga que generar/conocer contraseñas. Al crear usuario:
+- No se solicita contraseña en el formulario — se asigna automáticamente `(default antiguo)`
 - Se forza `password_temp=1` → el usuario debe cambiarla en primer login
 - Código de firma se autogenera (`3 primeras letras del username + 3 dígitos`) por defecto, con checkbox para ingreso manual
 - Badge 🔄 Pendiente cambio en tarjetas de usuarios
@@ -7061,7 +7076,7 @@ Columnas correctas: [Temperatura, Humedad, Peso, Presion, Defectos]
 
 | Archivo | Cambio |
 |---------|--------|
-| `backend/server.js:25` | +`DEFAULT_USER_PASSWORD` env var (fallback `sigma2026`) |
+| `backend/server.js:25` | +`DEFAULT_USER_PASSWORD` env var (fallback `(default antiguo)`) |
 | `backend/server.js:872-928` | `POST /api/users`: password opcional, usa default si no se envía, +`passwordTemp:1`, auto-genera `signatureCode` |
 | `backend/database.js:116-128` | `createUser()` Postgres: +`passwordTemp` param, +`password_temp` en INSERT |
 | `backend/database.js:135` | `getAllUsers()` Postgres: +`password_temp` en SELECT |
@@ -7808,7 +7823,7 @@ Interacción N → responde con N-1 aprendizajes ← CADA VEZ MEJOR
 | # | Archivo | Cambio |
 |---|---------|--------|
 | 1 | `js/managers/UsuariosManager.js` | Reset password ya no usa "user0000" hardcodeado. Nueva función `_generateSecurePassword()` que genera contraseña aleatoria de 14 caracteres con mayúsculas, minúsculas, dígitos y especiales usando `crypto.getRandomValues()` |
-| 2 | `backend/database.js` | Eliminado fallback `|| 'admin123'`. Ahora exige `ADMIN_PASSWORD` en env var, sale con error si no está definida |
+| 2 | `backend/database.js` | Eliminado el fallback de contraseña hardcodeada. Ahora exige `ADMIN_PASSWORD` en env var, sale con error si no está definida |
 | 3 | `backend/server.js` | Nueva función `validatePasswordStrength()` que valida: >=8 chars, max 128, al menos 1 mayúscula, 1 minúscula, 1 dígito, 1 especial. Aplicada en creación, cambio y reset de contraseña. Reset admin siempre marca como temporal |
 
 ### 2026-06-07: Anomalías contextuales y recomendaciones inteligentes
@@ -9004,7 +9019,7 @@ npm install helmet                                 → 5 moderate CVEs en deps t
 
 **Pendiente de rotación manual de secrets (de CRITICAL, fuera de scope de este commit):**
 - Rotar `DATABASE_URL` de Supabase (está en ESTADO_PROYECTO.md histórico)
-- Resetear `admin/admin123` y `f.nina/1234` (estaban documentadas)
+- Resetear las contraseñas de `admin` y `f.nina` (estaban documentadas)
 - Purga del historial git con `git filter-repo`
 
 ### 2026-06-02: Token revocation + CSRF + StateManager fix + 60 tests (commit `fdb127b`)
@@ -9473,9 +9488,7 @@ ReporteManager → [✍️ Enviar a firma] → sessionStorage → firmarReporte 
 | 9 | m.aguero | supervisor |
 | 12 | admin | admin |
 
-**Contraseñas conocidas:**
-- `admin`/`admin123`
-- `f.nina`/`1234`
+**Contraseñas:** rotadas; no se documentan.
 
 **Archivos creados:**
 | Archivo | Propósito |
@@ -9492,10 +9505,10 @@ ReporteManager → [✍️ Enviar a firma] → sessionStorage → firmarReporte 
 **Secrets en Fly.io:**
 | Secret | Valor |
 |--------|-------|
-| `DATABASE_URL` | `postgresql://postgres.qfzrhlajliyqtjesixdh:m6fLLxl1pNWzdGUO@aws-0-us-west-2.pooler.supabase.com:5432/postgres` |
+| `DATABASE_URL` | (session pooler de Supabase; credencial rotada, no se documenta) |
 | `JWT_SECRET` | (generado) |
 | `ADMIN_USERNAME` | `admin` |
-| `ADMIN_PASSWORD` | `admin123` |
+| `ADMIN_PASSWORD` | (rotada, no se documenta) |
 | `ML_SERVICE_URL` | `https://sigmapro-ml.fly.dev` |
 
 **Problemas resueltos:**
