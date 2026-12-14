@@ -90,6 +90,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (433): Limpieza — lista de hojas muerta en Trabajo
+
+**Qué:** se retiró el remanente de la lista de hojas que quedó tras migrar Trabajo a la barra inferior.
+
+- Eliminada `getTrabajoSheetsListHTML()` de `js/core/indexx-trabajo.js`; no tenía llamadores.
+- Eliminados los estilos sin markup `.sheet-list-item`, `.sheet-list-add`, `.active-sheet`, `.tabbar-end` y `.tab-icon` de `css/core/indexx.css`.
+- Se conserva `.sheet-del-btn`, que sí usa el selector de hojas actual.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `js/core/indexx-trabajo.js` | -12 líneas: función sin uso |
+| `css/core/indexx.css` | -13 líneas: clases muertas |
+
+**Verificación:** `npm test` **1357/1357**; `npm run preflight` OK con **26/26** E2E.
+
 ### 2026-12-13 (432): Entrada unificada — `index.html` canónico y `indexx.html` alias
 
 **Qué:** se unifica la entrada de la SPA: `index.html` pasa a ser el shell real (antes era un redirect) y `indexx.html` queda como alias de compatibilidad.

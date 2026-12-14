@@ -375,18 +375,6 @@ function updateAnalisisDatasetBadge() {
     colsEl.textContent = '0';
   }
 }
-function getTrabajoSheetsListHTML() {
-  var html = '';
-  trabajoSheets.forEach(function(sheet, i) {
-    var isActive = i === trabajoActiveSheetIndex;
-    html += '<div class="sheet-list-item ' + (isActive ? 'active-sheet-item' : '') + '" onclick="switchToSheet(' + i + ')">' +
-      '<span>📋 ' + escapeHtml(sheet.name) + '</span>' +
-      (trabajoSheets.length > 1 ? '<span class="sheet-del-btn" onclick="deleteSheet(' + i + ',event)" title="Eliminar hoja">×</span>' : '') +
-    '</div>';
-  });
-  html += '<div class="sheet-list-add" onclick="createNewSheet()"><span aria-hidden="true">＋</span> Nueva hoja</div>';
-  return html;
-}
 function getSheetsOptionsHTML() {
   return trabajoSheets.map(function(sheet, i) {
     return '<option value="' + i + '"' + (i === trabajoActiveSheetIndex ? ' selected' : '') + '>' + escapeHtml(sheet.name) + '</option>';
