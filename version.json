@@ -1,1 +1,1 @@
-{"v":"350415e","t":"2026-12-14T01:45:58Z","m":"fix(docx): escapar la organizacion al reemplazarla en el XML (#556)","b":["Un & en el nombre dejaba el document.xml invalido: Office 365 rechazaba el archivo y Word/OnlyOffice perdian el encabezado. Test de regresion."]}
+{"v":"0349ed8","t":"2026-12-14T02:23:27Z","m":"refactor(app): index.html canónico e indexx.html alias (#558)","b":["Shell canónico en index.html, alias indexx con query/hash, manifest y sello actualizados, tests/E2E. Tests 1357/1357, preflight 26/26."]}
