@@ -4,10 +4,10 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 
-const html = readFileSync('indexx.html', 'utf8');
+const html = readFileSync('index.html', 'utf8');
 const meta = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/);
 
-describe('CSP de indexx.html', () => {
+describe('CSP de index.html', () => {
   it('existe y va antes del primer <script>', () => {
     expect(meta).not.toBeNull();
     expect(html.indexOf('http-equiv="Content-Security-Policy"')).toBeLessThan(html.indexOf('<script'));
@@ -18,7 +18,7 @@ describe('CSP de indexx.html', () => {
     expect(p).toContain("default-src 'self'");
     expect(p).toContain("object-src 'none'");
     // `about:` permite el <base href="about:srcdoc"> de la vista previa de
-    // firma; sin él, el índice del reporte navegaba a indexx.html.
+    // firma; sin él, el índice del reporte navegaba a index.html.
     expect(p).toContain("base-uri 'self' about:");
     expect(p).not.toContain("'unsafe-eval'");
     // El origen real de la API debe estar permitido en connect-src.

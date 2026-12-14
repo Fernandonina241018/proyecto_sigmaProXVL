@@ -9,7 +9,7 @@ test('el target del ML no se reinterpreta como HTML', async ({ page }) => {
   // Sin ML Service local el warm-up tarda ~30 s; aquí no es lo que se prueba.
   await page.route('**/api/ml/health', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
 
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   await page.fill('#auth-user', ADMIN.user);
   await page.fill('#auth-pass', ADMIN.pass);
   await page.click('#auth-btn-login');

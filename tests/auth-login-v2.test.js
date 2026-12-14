@@ -11,7 +11,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const core = join(__dirname, '..', 'js', 'core');
 const SRC = readFileSync(join(core, 'auth.js'), 'utf-8');
 
-function loadAuth({ url = 'http://localhost/indexx.html', savedVariant = null, fetchImpl = null } = {}) {
+function loadAuth({ url = 'http://localhost/index.html', savedVariant = null, fetchImpl = null } = {}) {
   const window = new Window({ url });
   if (savedVariant) window.localStorage.setItem('__auth_login_variant', savedVariant);
   const sandbox = {
@@ -46,7 +46,7 @@ describe('login V2 — selección de variante', () => {
   });
 
   test('v1 retirado: siempre se usa v2', () => {
-    const { Auth } = loadAuth({ savedVariant: 'v1', url: 'http://localhost/indexx.html?login=v1' });
+    const { Auth } = loadAuth({ savedVariant: 'v1', url: 'http://localhost/index.html?login=v1' });
     expect(Auth.getLoginVariant()).toBe('v2');
     expect(Auth.setLoginVariant('v1')).toBe('v2');
   });

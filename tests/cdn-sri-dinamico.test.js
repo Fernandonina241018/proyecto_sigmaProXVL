@@ -1,6 +1,6 @@
 // Auditoría ZAP 2026-11-18: los scripts de CDN cargados en tiempo de ejecución
 // (jszip, jspdf, html2canvas) no llevaban SRI. Este chequeo impide agregar uno
-// nuevo sin integrity. El SRI de indexx.html lo cubre tests/cdn-sri.test.js.
+// nuevo sin integrity. El SRI de index.html lo cubre tests/cdn-sri.test.js.
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';

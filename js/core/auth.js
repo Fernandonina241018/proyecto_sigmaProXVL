@@ -51,7 +51,7 @@ const Auth = (() => {
                 return;
             }
         } catch (e) {}
-        // Respaldo: si AreaSelect no cargó (indexx.html viejo en caché),
+        // Respaldo: si AreaSelect no cargó (index.html viejo en caché),
         // se inyecta bajo demanda y se reintenta una vez.
         if (!retried) {
             try {

@@ -3418,7 +3418,7 @@ function generarHTML(analisisResultado) {
 // Exportar si se usan módulos
 // export default EstadisticaDescriptiva;
 
-// Exponer al ámbito global para uso en indexx.html
+// Exponer al ámbito global para uso en index.html
 if (typeof window !== 'undefined') {
     window.EstadisticaDescriptiva = EstadisticaDescriptiva;
 }

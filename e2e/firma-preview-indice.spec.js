@@ -1,6 +1,6 @@
 // Regresión: la CSP (base-uri) bloqueaba el <base href="about:srcdoc"> de la
 // vista previa de firma; al pulsar el índice, el iframe navegaba a
-// indexx.html#secNN en vez de desplazarse al acápite.
+// index.html#secNN en vez de desplazarse al acápite.
 const { test, expect } = require('@playwright/test');
 
 test('el índice de la vista previa hace scroll sin navegar a la app', async ({ page }) => {
@@ -11,7 +11,7 @@ test('el índice de la vista previa hace scroll sin navegar a la app', async ({ 
     if (/content security policy|violates the following/i.test(t)) violaciones.push(t);
   });
 
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   await expect(page.locator('#auth-user')).toBeVisible({ timeout: 15000 });
 
   const res = await page.evaluate(async () => {

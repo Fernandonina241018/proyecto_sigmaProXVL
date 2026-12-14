@@ -5,10 +5,10 @@
 // Responde: { ok, headers, rows, cells } | { ok:false, error }
 // La transformación replica _xlsxSheetToRows() de indexx-datos.js —
 // mantener paridad si cualquiera de las dos cambia.
-// SheetJS pinnned a la misma versión que indexx.html (0.18.5).
+// SheetJS pinnned a la misma versión que index.html (0.18.5).
 // ════════════════════════════════════════════════════════════════
 // shortcut: importScripts no admite SRI; para cerrarlo hay que vendorizar xlsx
-// o cargarlo en el hilo principal (que sí usa integrity en indexx.html).
+// o cargarlo en el hilo principal (que sí usa integrity en index.html).
 var XLSX_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 try {
   importScripts(XLSX_CDN);

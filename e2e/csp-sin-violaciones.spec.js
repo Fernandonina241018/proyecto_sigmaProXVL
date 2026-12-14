@@ -20,7 +20,7 @@ for (const area of ['estadistica', 'validaciones']) {
       if (/CSP|ERR_BLOCKED_BY_CSP/i.test(f)) viol.push('requestfailed: ' + req.url() + ' — ' + f);
     });
 
-    await page.goto('/indexx.html');
+    await page.goto('/index.html');
     await page.fill('#auth-user', ADMIN.user);
     await page.fill('#auth-pass', ADMIN.pass);
     await page.click('#auth-btn-login');

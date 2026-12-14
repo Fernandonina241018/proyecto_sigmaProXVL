@@ -8,7 +8,7 @@
 const VersionCheck = (() => {
   const URL = 'version.json';
   const EVERY_MS = 2 * 60 * 1000;
-  // Clave donde el cargador (indexx.html) guarda la versión con la que se
+  // Clave donde el cargador (index.html) guarda la versión con la que se
   // descargaron los assets. Al cambiar version.json, se actualiza para que
   // el "Recargar" pida la versión nueva sin esperar 10 min de caché.
   const STORAGE_KEY = 'sigmaPro_asset_v';

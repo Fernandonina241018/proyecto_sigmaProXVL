@@ -746,7 +746,7 @@ function _firmaUpdateReportBadge() {
 // Índice (TOC) del reporte dentro de la vista previa.
 // Por qué se rompía: un documento `srcdoc` hereda la URL BASE de la página
 // padre, así que <a href="#sec02"> se resolvía como
-// https://<app>/indexx.html#sec02 → el iframe navegaba fuera del reporte y la
+// https://<app>/index.html#sec02 → el iframe navegaba fuera del reporte y la
 // vista previa quedaba rota/vacía. Con <base href="about:srcdoc"> el enlace
 // apunta al propio documento y el clic solo hace scroll a la sección.
 // Solo se aplica a la COPIA que se muestra en el iframe: _firmaCurrentHtml,

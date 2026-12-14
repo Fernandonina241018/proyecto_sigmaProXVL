@@ -17,7 +17,7 @@ const ADMIN = { user: 'e2e_admin', pass: 'E2ePass123!' };
 
 // Login como admin + selección de área (sessionStorage fresco por contexto).
 async function loginAdmin(page, area) {
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   await page.fill('#auth-user', ADMIN.user);
   await page.fill('#auth-pass', ADMIN.pass);
   await page.click('#auth-btn-login');

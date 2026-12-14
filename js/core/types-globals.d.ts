@@ -21,7 +21,7 @@ declare var showToast: any;
 
 interface Window {
   docx: any;
-  // Cargador bajo demanda de indexx.html (Opción D2).
+  // Cargador bajo demanda de index.html (Opción D2).
   __sigmaLoadGroup?: (name: string) => Promise<void>;
   __sigmaGroupReady?: (name: string) => boolean;
 }

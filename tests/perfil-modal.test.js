@@ -15,7 +15,7 @@ const auth = readFileSync(join(core, 'auth.js'), 'utf-8');
 const val = readFileSync(join(core, 'indexx-validaciones.js'), 'utf-8');
 const css = readFileSync(join(root, 'css', 'core', 'perfil-modal.css'), 'utf-8');
 const appCss = readFileSync(join(root, 'css', 'core', 'indexx.css'), 'utf-8');
-const html = readFileSync(join(root, 'indexx.html'), 'utf-8');
+const html = readFileSync(join(root, 'index.html'), 'utf-8');
 
 describe('Perfil compartido', () => {
   test('modal de una vista: grilla de dos columnas sin scroll interno', () => {

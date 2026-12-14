@@ -6,7 +6,7 @@ const { test, expect } = require('@playwright/test');
 const ADMIN = { user: 'e2e_admin', pass: 'E2ePass123!' };
 
 test('procesos: el combobox solo lista formas del grupo elegido', async ({ page }) => {
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   const rem = page.locator('#av2-remembered');
   if (await rem.isVisible().catch(() => false)) await rem.click();
   await page.fill('#auth-user', ADMIN.user);
@@ -18,7 +18,7 @@ test('procesos: el combobox solo lista formas del grupo elegido', async ({ page 
   await area.locator('[data-area="validaciones"]').click();
   await expect(page.locator('#validaciones-app')).toBeVisible({ timeout: 30000 });
 
-  await page.goto('/indexx.html#/entidad/procesos');
+  await page.goto('/index.html#/entidad/procesos');
   await expect(page.locator('.v7-grupo')).toBeVisible({ timeout: 15000 });
 
   const visibles = () => page.locator('.v7-ent-opt').evaluateAll((els) =>

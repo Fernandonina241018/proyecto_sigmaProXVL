@@ -1,6 +1,6 @@
 // Opción D2 — carga bajo demanda de los módulos pesados.
 //
-// Verifica el cargador real de indexx.html (extraído y ejecutado en un VM
+// Verifica el cargador real de index.html (extraído y ejecutado en un VM
 // con un DOM mínimo):
 //  · el núcleo no incluye los bancos de ensayos ni ML/Reportes/EDA;
 //  · los grupos se descargan una sola vez y con la versión estable (?v=);
@@ -14,11 +14,11 @@ import { describe, test, expect } from 'vitest';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const raiz = join(__dirname, '..');
-const html = readFileSync(join(raiz, 'indexx.html'), 'utf-8');
+const html = readFileSync(join(raiz, 'index.html'), 'utf-8');
 
 function loaderSource() {
   const i = html.indexOf('window.__sigmaLoadGroup');
-  if (i < 0) throw new Error('No se encontró el cargador en indexx.html');
+  if (i < 0) throw new Error('No se encontró el cargador en index.html');
   const start = html.lastIndexOf('<script>', i) + '<script>'.length;
   const end = html.indexOf('</script>', i);
   return html.slice(start, end);
