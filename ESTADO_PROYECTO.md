@@ -90,6 +90,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (429): Fix — el índice del reporte abría la app dentro de la vista previa
+
+**Qué:** al pulsar un enlace del índice en “Firmar Reporte”, el iframe cargaba `indexx.html#secNN` en vez de desplazarse al acápite.
+- `indexx.html`: `base-uri 'self' about:`. La CSP bloqueaba el `<base href="about:srcdoc">` que ancla los enlaces del reporte, así que `#sec02` se resolvía contra la URL de la app.
+- `js/core/indexx-firma.js`: `_firmaBindPreviewToc` intercepta el clic en `a[href^="#"]` y hace `scrollIntoView` dentro del iframe (funciona aunque el `<base>` falte). Se enlaza también en los dos caminos que pintan la vista previa (uno no llevaba `onload`) y en `_firmaPreviewSetHtml`.
+- `tests/csp-meta.test.js`: guard para que `about:` no se pierda.
+
+**Por qué:** era una regresión de la Fase 0 (CSP); el clic rompía la vista previa y mostraba el menú de la app dentro del panel.
+
+**Archivos:** `indexx.html`, `js/core/indexx-firma.js`, `tests/csp-meta.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** en navegador con un iframe `srcdoc` real: antes, `#sec02 → http://localhost:5510/indexx.html#sec02` y consola “base-uri 'self'”; después se queda en `about:srcdoc`, hace scroll (1652 px) y no hay violaciones. vitest **1356**, E2E **22/22**, `node --check` OK.
+
+**Pendiente:** nada funcional. El doble clic en un acápite sigue volviendo al índice.
+
 ### 2026-12-13 (428): CodeQL — path injection del ML, XSS inline y ReDoS
 
 **Qué:**

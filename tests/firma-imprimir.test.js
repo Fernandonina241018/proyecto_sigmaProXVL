@@ -25,7 +25,7 @@ describe('impresión del reporte en la página de firma', () => {
   });
 
   test('la vista previa sigue en sandbox sin allow-scripts (MF-1)', () => {
-    expect((firma.match(/<iframe sandbox="allow-same-origin" srcdoc=/g) || []).length).toBeGreaterThan(0);
+    expect((firma.match(/<iframe sandbox="allow-same-origin"[^>]*srcdoc=/g) || []).length).toBeGreaterThan(0);
     expect(firma).not.toMatch(/<iframe[^>]*sandbox="[^"]*allow-scripts/);
   });
 
