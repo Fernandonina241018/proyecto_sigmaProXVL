@@ -90,6 +90,18 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (430): Guardas contra regresiones — índice de firma y CSP
+
+**Qué:** dos E2E nuevos que cubren los dos últimos fallos:
+- `e2e/firma-preview-indice.spec.js`: crea un `srcdoc` real, enlaza el TOC, pulsa el índice y exige quedarse en `about:srcdoc`, scroll > 100 px y **0** violaciones CSP. Si alguien quita `about:` de `base-uri` o el manejador del clic, falla.
+- `e2e/csp-sin-violaciones.spec.js`: login real y recorrido de las 12 páginas de Estadística + el panel de Validaciones con **0** violaciones. Cualquier CSP, CDN o URL nueva que bloquee recursos falla aquí.
+
+**Por qué:** el bug del índice llegó a producción porque ninguna prueba ejercitaba el clic dentro del iframe; la CSP solo tenía un guard de texto. Ambos tests se habían usado como temporales al arreglar los bugs y ahora quedan versionados.
+
+**Verificación:** E2E **25/25** en 50 s; los 3 nuevos pasan solos y dentro de la suite.
+
+**Pendiente (proceso):** el hook local de react-doctor bloquea commits por avisos advisory (contradice AGENTS.md) y empuja a `SKIP_PREFLIGHT=1`, que también salta los tests; conviene bajarlo a `--blocking error`. No hay smoke post-deploy de Pages (el build fallido del 13/12 pasó inadvertido).
+
 ### 2026-12-13 (429): Fix — el índice del reporte abría la app dentro de la vista previa
 
 **Qué:** al pulsar un enlace del índice en “Firmar Reporte”, el iframe cargaba `indexx.html#secNN` en vez de desplazarse al acápite.
