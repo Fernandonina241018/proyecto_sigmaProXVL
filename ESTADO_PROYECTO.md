@@ -90,6 +90,18 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (431): Fix — un `&` en la organización invalidaba el .docx
+
+**Qué:** `plantilla-docx.js` reemplazaba "Laboratorios Sued, S.R.L." por la organización **sin escapar**. Un nombre como `FNDN SYSTEMS & SOFTWARE` dejaba un `&` crudo en `word/document.xml`, `header` y `footer`: el XML quedaba mal formado.
+- `reemplazarOrgEnArchivos`: usa `esc(target)` al sustituir (aplica también al scaffold DQ).
+- Exportado en `_interno` y test de regresión con `&` y `<`.
+
+**Por qué:** los 4 GAMP descargados: **DQ, OQ y PQ malformados; IQ válido**. Word/OnlyOffice de escritorio lo toleraban (sin encabezado/pie); Office 365 web/móvil rechaza el archivo. Solo ocurre cuando la organización lleva `&` o `<`.
+
+**Verificación:** regeneradas las 4 fases con `FNDN SYSTEMS & SOFTWARE`: las 4 parsean como XML válido; OnlyOffice 10 vuelve a mostrar el cajetín en la PQ corregida (antes no). vitest **1357/1357**.
+
+**Pendiente:** los .docx ya descargados no se reparan; hay que volver a generarlos tras el deploy. El encabezado mantiene "LABORATORIOS SUED, S.R.L." en mayúsculas (el reemplazo es sensible a mayúsculas); es cosmético y aparte.
+
 ### 2026-12-13 (430): Guardas contra regresiones — índice de firma y CSP
 
 **Qué:** dos E2E nuevos que cubren los dos últimos fallos:
