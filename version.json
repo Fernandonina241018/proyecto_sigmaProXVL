@@ -1,1 +1,1 @@
-{"v":"cce73f6","t":"2026-12-14T00:21:12Z","m":"test(e2e): guardas de regresion para indice de firma y CSP (#554)","b":["El barrido CSP y el clic del indice quedan versionados: cubren los dos bugs recientes."]}
+{"v":"350415e","t":"2026-12-14T01:45:58Z","m":"fix(docx): escapar la organizacion al reemplazarla en el XML (#556)","b":["Un & en el nombre dejaba el document.xml invalido: Office 365 rechazaba el archivo y Word/OnlyOffice perdian el encabezado. Test de regresion."]}
