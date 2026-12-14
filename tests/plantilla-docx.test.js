@@ -774,3 +774,14 @@ describe('nombreArchivo', () => {
     expect(P.nombreArchivo('PQ', {}, { nombre: 'Mezclador (V / bins)' })).toBe('PQ-SIN-CODIGO MEZCLADOR V BINS.docx');
   });
 });
+
+describe('organización con caracteres XML', () => {
+  it('escapa & y < al reemplazarla en document/header/footer', () => {
+    const xml = '<w:t>Laboratorios Sued, S.R.L.</w:t>';
+    const archivos = [{ nombre: 'word/document.xml', datos: new TextEncoder().encode(xml) }];
+    P._interno.reemplazarOrgEnArchivos(archivos, 'FNDN SYSTEMS & SOFTWARE <Lab>');
+    const out = dec(archivos[0].datos);
+    expect(out).toContain('FNDN SYSTEMS &amp; SOFTWARE &lt;Lab&gt;');
+    expect(out).not.toMatch(/& SOFTWARE</);
+  });
+});
