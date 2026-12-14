@@ -11,7 +11,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const core = join(__dirname, '..', 'js', 'core');
 const SRC = readFileSync(join(core, 'auth.js'), 'utf-8');
 
-function loadAuth({ variant = 'v2', fetchImpl = null, url = 'http://localhost/indexx.html', WebAuthn = null } = {}) {
+function loadAuth({ variant = 'v2', fetchImpl = null, url = 'http://localhost/index.html', WebAuthn = null } = {}) {
   const window = new Window({ url });
   window.localStorage.setItem('__auth_login_variant', variant);
   const sandbox = {

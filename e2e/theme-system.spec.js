@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 
 test('tema: sigue prefers-color-scheme si no hay preferencia guardada', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(null);
 
@@ -19,7 +19,7 @@ test('tema: sigue prefers-color-scheme si no hay preferencia guardada', async ({
 
 test('reduced motion: el shell no anima transiciones', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   const duration = await page.locator('#sidebar').evaluate((el) => getComputedStyle(el).transitionDuration);
   expect(parseFloat(duration)).toBeLessThan(0.01);
 });

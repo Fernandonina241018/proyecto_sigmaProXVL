@@ -90,6 +90,27 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-13 (432): Entrada unificada — `index.html` canónico y `indexx.html` alias
+
+**Qué:** se unifica la entrada de la SPA: `index.html` pasa a ser el shell real (antes era un redirect) y `indexx.html` queda como alias de compatibilidad.
+
+- La URL raíz carga la app directamente, sin `meta refresh`.
+- `indexx.html` redirige a `index.html` conservando `location.search` y `location.hash` (`?login=v2`, `#/banco`, etc.), para bookmarks y PWA ya instaladas.
+- El shell, CSP, assets, rutas y arranque no cambian: se movió el mismo `indexx.html` a `index.html`.
+- Se actualizaron `manifest.webmanifest` (`start_url: "./"`), `scripts/stamp-version.mjs`, `.github/workflows/version.yml`, tests/E2E y referencias vigentes.
+
+**Archivos afectados:**
+| Archivo | Cambio |
+|---------|--------|
+| `index.html` | Shell canónico de la SPA |
+| `indexx.html` | Alias redirect con query/hash |
+| `manifest.webmanifest` | `start_url` a la raíz |
+| `scripts/stamp-version.mjs` / `.github/workflows/version.yml` | Sello sobre `index.html` |
+| `tests/*`, `e2e/*` | Referencias al shell canónico + test del alias |
+| `GUIA_ESTRUCTURA_FUERTE.md`, `docs/prototipos/migracion-aws.html` | Referencias actualizadas |
+
+**Verificación:** `/` carga la app directo; `/indexx.html?login=v2#/banco` termina en `/index.html?login=v2#/banco`; `index.html` carga login; `npm test` **1357/1357**; `npm run preflight` OK con **26/26** E2E. El origen no cambia: passkeys, `localStorage`, CORS y WebAuthn quedan intactos.
+
 ### 2026-12-13 (431): Fix — un `&` en la organización invalidaba el .docx
 
 **Qué:** `plantilla-docx.js` reemplazaba "Laboratorios Sued, S.R.L." por la organización **sin escapar**. Un nombre como `FNDN SYSTEMS & SOFTWARE` dejaba un `&` crudo en `word/document.xml`, `header` y `footer`: el XML quedaba mal formado.

@@ -1,6 +1,6 @@
 // Opción D3 — integridad de los CDN (SRI).
 //
-// Todo <script src> / <link href> externo de indexx.html debe llevar
+// Todo <script src> / <link href> externo de index.html debe llevar
 // `integrity` + `crossorigin="anonymous"`: si el CDN sirve otro contenido
 // (o se compromete), el navegador lo rechaza en vez de ejecutarlo.
 import { readFileSync } from 'fs';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'url';
 import { describe, test, expect } from 'vitest';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const html = readFileSync(join(__dirname, '..', 'indexx.html'), 'utf-8');
+const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf-8');
 
 function etiquetasExternas() {
   const re = /<(script|link)\b[^>]*?(?:src|href)="(https:\/\/[^"]+)"[^>]*>/g;

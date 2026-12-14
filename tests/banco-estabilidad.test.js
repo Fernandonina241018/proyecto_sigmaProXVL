@@ -74,7 +74,7 @@ describe('OQ cámaras de estabilidad con formato del modelo', () => {
 describe('IQ cámaras: núcleo compartido con equipos (opción C)', () => {
   const bancoEq = cargarBanco(resolve(raiz, 'js/core/banco-equipos-data.js'));
   const nucleoIQ = (bancoEq.fases.IQ || []).filter((i) => i.id && (i.bloque === 2 || i.bloque === 3) && !i.familia);
-  // mezclarComun lee el núcleo del global (en navegador lo carga indexx.html)
+  // mezclarComun lee el núcleo del global (en navegador lo carga index.html)
   const conNucleo = async (fn) => {
     globalThis.BancoEquipos = bancoEq;
     try { return await fn(); } finally { delete globalThis.BancoEquipos; }

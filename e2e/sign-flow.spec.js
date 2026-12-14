@@ -93,7 +93,7 @@ test('detalle lite: metadatos sin HTML y misma autorización', async ({ request 
 
 async function loginAs(page, username, password) {
   const pw = password || PASS;
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   await page.fill('#auth-user', username);
   await page.fill('#auth-pass', pw);
   await page.click('#auth-btn-login');

@@ -5,7 +5,7 @@
 **Stack:** Vanilla JS + HTML5/CSS3 + Chart.js (frontend) · Node.js + Express + PostgreSQL/Supabase (backend) · Python + FastAPI + scikit-learn + XGBoost + SHAP (ML)  
 **Estado:** Estructura propuesta para evitar regresiones y rupturas al modificar código  
 
-> **Nota (2026-12-07):** esta guía es una **propuesta histórica** de estructura. La app actual vive en la raíz (`indexx.html`, `css/`, `js/`, `backend/`, `ml_service/`) y los prototipos HTML en `docs/prototipos/`. Esta guía no mueve archivos por sí sola.
+> **Nota (2026-12-07):** esta guía es una **propuesta histórica** de estructura. La app actual vive en la raíz (`index.html`, `css/`, `js/`, `backend/`, `ml_service/`) y los prototipos HTML en `docs/prototipos/`. Esta guía no mueve archivos por sí sola.
 
 ---
 

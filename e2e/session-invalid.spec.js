@@ -6,7 +6,7 @@ const { test, expect } = require('@playwright/test');
 const ADMIN = { user: 'e2e_admin', pass: 'E2ePass123!' };
 
 test('token inválido: vuelve al login y retira el módulo', async ({ page }) => {
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   const rem = page.locator('#av2-remembered');
   if (await rem.isVisible().catch(() => false)) await rem.click();
   await page.fill('#auth-user', ADMIN.user);

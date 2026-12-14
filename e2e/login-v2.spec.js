@@ -6,7 +6,7 @@ const { test, expect } = require('@playwright/test');
 const ADMIN = { user: 'e2e_admin', pass: 'E2ePass123!' };
 
 test('login V2: credenciales incorrectas muestran error sin salir del rediseño', async ({ page }) => {
-  await page.goto('/indexx.html?login=v2');
+  await page.goto('/index.html?login=v2');
 
   const overlay = page.locator('#auth-overlay.auth-v2');
   await expect(overlay).toBeVisible();
@@ -23,7 +23,7 @@ test('login V2: credenciales incorrectas muestran error sin salir del rediseño'
 });
 
 test('login V2: muestra las fases de conexión y verificación en la base de datos', async ({ page }) => {
-  await page.goto('/indexx.html?login=v2');
+  await page.goto('/index.html?login=v2');
   await expect(page.locator('#auth-overlay.auth-v2')).toBeVisible();
 
   // Retrasa la respuesta del backend para que las fases sean observables.
@@ -47,7 +47,7 @@ test('login V2: muestra las fases de conexión y verificación en la base de dat
 });
 
 test('login V2: entra a la app y conserva el flujo de área', async ({ page }) => {
-  await page.goto('/indexx.html?login=v2');
+  await page.goto('/index.html?login=v2');
   await expect(page.locator('#auth-overlay.auth-v2')).toBeVisible();
 
   await page.fill('#auth-user', ADMIN.user);
@@ -65,7 +65,7 @@ test('login V2: entra a la app y conserva el flujo de área', async ({ page }) =
 });
 
 test('login V2: Recordar usuario marcado por defecto y opt-out persistente', async ({ page }) => {
-  await page.goto('/indexx.html?login=v2');
+  await page.goto('/index.html?login=v2');
   await expect(page.locator('#auth-overlay.auth-v2')).toBeVisible();
   await expect(page.locator('#auth-remember')).toBeChecked();
 
@@ -81,7 +81,7 @@ test('login V2: Recordar usuario marcado por defecto y opt-out persistente', asy
 });
 
 test('login V2: al cerrar sesión reaparece la tarjeta recordada', async ({ page }) => {
-  await page.goto('/indexx.html?login=v2');
+  await page.goto('/index.html?login=v2');
   await expect(page.locator('#auth-overlay.auth-v2')).toBeVisible();
 
   await page.fill('#auth-user', ADMIN.user);
@@ -101,7 +101,7 @@ test('login V2: al cerrar sesión reaparece la tarjeta recordada', async ({ page
 });
 
 test('login V2: el sol/luna cambia el tema global y lo persiste', async ({ page }) => {
-  await page.goto('/indexx.html?login=v2');
+  await page.goto('/index.html?login=v2');
   const btn = page.locator('#av2-theme-toggle');
   await expect(btn).toBeVisible();
 

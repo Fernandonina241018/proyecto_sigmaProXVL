@@ -10,7 +10,7 @@ test('WASM aislado: carga diferida y bootstrap en navegador', async ({ page }) =
     if (req.url().includes('stats_core.wasm')) pedidosWasm.push(req.url());
   });
 
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   await page.waitForFunction(() => typeof window.StatsWasm !== 'undefined', null, { timeout: 15000 });
 
   // Está disponible, pero dormido: nadie lo invocó todavía.

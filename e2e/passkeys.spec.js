@@ -71,7 +71,7 @@ async function rellenarCredenciales(page) {
 }
 
 async function login(page) {
-  await page.goto('/indexx.html?login=v2');
+  await page.goto('/index.html?login=v2');
   await expect(page.locator('#auth-overlay.auth-v2')).toBeVisible();
   await rellenarCredenciales(page);
 }

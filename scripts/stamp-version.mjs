@@ -6,7 +6,7 @@
 //   npm run version:stamp            # usa el SHA corto de HEAD
 //   npm run version:stamp -- <sha>   # usa el SHA indicado (CI)
 //
-// Por qué: el cargador de indexx.html pide los JS/CSS con `?v=<versión>`.
+// Por qué: el cargador de index.html pide los JS/CSS con `?v=<versión>`.
 // Con una versión estable dentro del mismo despliegue, el navegador cachea
 // los ~4 MB y la segunda carga es casi instantánea; al desplegar cambia la
 // versión y se descarga lo nuevo sin esperar al caché de 10 min de Pages.
@@ -18,7 +18,7 @@ import { fileURLToPath } from 'url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VERSION_FILE = join(ROOT, 'version.json');
-const HTML_FILE = join(ROOT, 'indexx.html');
+const HTML_FILE = join(ROOT, 'index.html');
 
 function gitSha() {
   try {
@@ -74,7 +74,7 @@ try {
   );
   if (next !== html) {
     writeFileSync(HTML_FILE, next, 'utf-8');
-    console.log('✅ indexx.html → build-revision ' + version.v);
+    console.log('✅ index.html → build-revision ' + version.v);
   }
 } catch (e) {
   console.warn('⚠️  No se pudo actualizar build-revision: ' + e.message);

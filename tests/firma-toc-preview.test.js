@@ -1,6 +1,6 @@
 // REGRESIÓN: clic en el índice (TOC) del reporte dentro de la vista previa
 // de firma rompía el visor. Un srcdoc hereda la URL base del padre, así que
-// href="#sec02" navegaba a indexx.html#sec02. La copia mostrada lleva
+// href="#sec02" navegaba a index.html#sec02. La copia mostrada lleva
 // <base href="about:srcdoc"> para que el enlace solo haga scroll.
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';

@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('login: regresión visual', async ({ page }) => {
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   await expect(page.locator('#auth-user')).toBeVisible({ timeout: 15000 });
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({

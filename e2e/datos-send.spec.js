@@ -18,7 +18,7 @@ function csvTreintaFilas() {
 }
 
 async function loginAdmin(page) {
-  await page.goto('/indexx.html');
+  await page.goto('/index.html');
   await page.fill('#auth-user', ADMIN.user);
   await page.fill('#auth-pass', ADMIN.pass);
   await page.click('#auth-btn-login');

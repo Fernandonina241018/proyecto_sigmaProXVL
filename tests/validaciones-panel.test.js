@@ -102,7 +102,7 @@ describe('Validaciones V7', () => {
       expect(Validaciones.getEntidades(c.id).length).toBeGreaterThan(0);
       expect(Validaciones.getSchema(c.id).length).toBeGreaterThanOrEqual(6);
     }
-    // <base target="_blank"> en indexx.html: los enlaces in-app deben forzar _self
+    // <base target="_blank"> en index.html: los enlaces in-app deben forzar _self
     const src = readFileSync(join(core, 'indexx-validaciones.js'), 'utf-8');
     const catLine = src.split('\n').find((l) => l.indexOf('class="category') >= 0) || '';
     expect(catLine).toContain('target="_self"');
@@ -276,7 +276,7 @@ describe('Validaciones V7', () => {
     expect(globalThis.location.hash).toBe('#/banco');
   });
 
-  test('fecha con calendario flotante dd/Mmm/aaaa (flatpickr, con fallback nativo)', () => {    const html = readFileSync(join(__dirname, '..', 'indexx.html'), 'utf-8');
+  test('fecha con calendario flotante dd/Mmm/aaaa (flatpickr, con fallback nativo)', () => {    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf-8');
     expect(html).toContain('flatpickr.min.css');
     expect(html).toContain('flatpickr.min.js');
     expect(html).toContain('l10n/es.js');
