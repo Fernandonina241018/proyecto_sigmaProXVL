@@ -1,1 +1,1 @@
-{"v":"a1a82c9","t":"2026-12-14T00:06:24Z","m":"fix(firma): el indice del reporte no debe navegar a indexx.html (#552)","b":["base-uri 'self' bloqueaba el <base about:srcdoc>; se permite about: y se intercepta el clic del indice con scroll interno. Guard en el test de CSP."]}
+{"v":"cce73f6","t":"2026-12-14T00:21:12Z","m":"test(e2e): guardas de regresion para indice de firma y CSP (#554)","b":["El barrido CSP y el clic del indice quedan versionados: cubren los dos bugs recientes."]}
