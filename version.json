@@ -1,1 +1,1 @@
-{"v":"626234f","t":"2026-12-13T22:39:41Z","m":"docs(estado): cierre de CodeQL en 0 (#550)","b":["Registra 34 a 0: 7 avisos de tests cerrados como used in tests y el residual del borrador de firma."]}
+{"v":"a1a82c9","t":"2026-12-14T00:06:24Z","m":"fix(firma): el indice del reporte no debe navegar a indexx.html (#552)","b":["base-uri 'self' bloqueaba el <base about:srcdoc>; se permite about: y se intercepta el clic del indice con scroll interno. Guard en el test de CSP."]}
