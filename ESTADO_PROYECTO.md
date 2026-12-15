@@ -100,7 +100,7 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Archivos:** `js/core/plantilla-docx.js`, `js/core/indexx-analysis.js`, `tests/plantilla-docx.test.js`, `tests/analysis-jsattr.test.js` (nuevo), `.github/workflows/deploy.yml`, `docs/banco-ensayos/equipos.html`, `ESTADO_PROYECTO.md`.
 
-**Verificación:** vitest **1359/1359**; E2E **26/26** (`procesos-formas` falló una vez por el flaky conocido y pasó solo y en la segunda corrida); `node --check`; YAML válido; todos los `data-href` de equipos existen; el job `smoke-pages` se comprueba en el Deploy de este merge.
+**Verificación:** vitest **1359/1359**; E2E **26/26** (`procesos-formas` falló una vez por el flaky conocido y pasó solo y en la segunda corrida); `node --check`; YAML válido; todos los `data-href` de equipos existen. PR **#572**; `smoke-pages` se ejecuta en cada Deploy de `main`.
 
 **Pendiente:** Fase 2 de CSP (251 handlers inline y `'unsafe-inline'`), fuera de este lote.
 
