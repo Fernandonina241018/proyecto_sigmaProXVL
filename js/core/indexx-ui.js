@@ -1255,7 +1255,7 @@ var rightPanels = {
       var testLabel = analisisLastResult && analisisLastResult.testName ? analisisLastResult.testName : analisisSelectedTest;
       var _originName = analisisResultOrigin && analisisResultOrigin.name ? analisisResultOrigin.name : (getCurrentSheet() ? getCurrentSheet().name : '');
       return '<div class="page-body anl-results-scope">' +
-        '<div class="anl-result-head">' +
+        '<div class="anl-result-head anl-sticky-bar">' +
           '<span class="anl-result-title">' + escapeHtml(testLabel) + '</span>' +
           '<span class="anl-result-origin" title="Hoja que originó este análisis">' + escapeHtml(_originName || 'Sin hoja') + '</span>' +
           '<div class="anl-result-actions">' +
@@ -1314,7 +1314,7 @@ var rightPanels = {
         // MAIN 3: Estado de resultados (cuando hay resultado disponible)
         '<div class="analisis-main analisis-main-results" style="position:absolute;top:0;left:0;right:0;bottom:0;padding:20px;overflow-y:auto' + (analisisResultContent ? '' : ';display:none') + '">' +
           '<div class="anl-result-inline anl-results-scope" style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:20px">' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)">' +
+            '<div class="anl-sticky-bar" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)">' +
               '<span style="font-size:14px;font-weight:600;color:var(--text-primary)">' + (analisisLastResult ? analisisLastResult.testName : 'Resultado') + '</span>' +
               '<span class="anl-result-origin" title="Hoja que originó este análisis">' + escapeHtml((analisisResultOrigin && analisisResultOrigin.name) || (getCurrentSheet() ? getCurrentSheet().name : 'Sin hoja')) + '</span>' +
               '<div style="display:flex;gap:6px">' +
