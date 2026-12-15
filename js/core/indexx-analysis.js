@@ -222,6 +222,79 @@ function _detectColTypes(headers, data) {
   return { catCols: catCols, numCols: numCols };
 }
 
+// ¿Cumple el dataset activo los requisitos del estadístico? (mín./máx. de
+// observaciones y tipo de columnas). Si no, el test no se carga ni se ejecuta.
+function _requisitosEstadistico(nombre, data) {
+  var cfg = getEstadisticoConfig(nombre);
+  if (!cfg) return { ok: false, motivo: 'estadístico desconocido', maxN: 0 };
+  data = data || getDataForEjecutarAnalisis();
+  if (!data) return { ok: true, maxN: 0 };
+  var rows = data.data || [];
+  var nRows = data.rowCount || rows.length;
+  var tipos = _detectColTypes(data.headers || [], rows);
+  var numCols = tipos.numCols, catCols = tipos.catCols;
+  var maxN = 0;
+  numCols.forEach(function(col) {
+    var n = 0;
+    rows.forEach(function(row) { if (_numeroAnalisis(row[col]) !== null) n++; });
+    if (n > maxN) maxN = n;
+  });
+  var t = cfg.inputs && cfg.inputs.tipo;
+  var needCat = 0, needNum = 0;
+  if (t === 'tabla-contingencia') { needCat = 2; }
+  else if (t === 'una-columna-dos-factores') { needCat = 2; needNum = 1; }
+  else if (t === 'una-columna-grupo' || t === 'dos-grupos' || t === 'bloques-k-condiciones') { needCat = 1; needNum = 1; }
+  else if (t === 'dos-columnas') {
+    if (cfg.seccion === 'calidad') needCat = 1;
+    else if (cfg.seccion === 'hipotesis') { needCat = 1; needNum = 1; }
+    else needNum = 2;
+  }
+  else if (t === 'dos-columnas-mas-grado' || t === 'dos-columnas-mas-umbral' || t === 'dos-columnas-pareadas') { needNum = 2; }
+  else if (t === 'multiples-columnas-mas-grupo') { needCat = 1; needNum = 2; }
+  else if (t === 'multiples-columnas-mas-grupo-anidado') { needCat = 1; needNum = 1; }
+  else if (t === 'multiples-columnas') { needNum = cfg.multiCol ? 1 : 2; }
+  else if (t === 'tiempo-evento-grupo') { needNum = 1; }
+  else if (t === 'una-columna' || t === 'una-columna-mas-valor' || t === 'una-columna-mas-estimador' || t === 'una-columna-temporal' || t === 'una-o-multiples-columnas-mas-prior') { needNum = 1; }
+  if (t !== 'parametros') {
+    var nValidos = needNum > 0 ? maxN : nRows;
+    if (cfg.minMuestra != null && nValidos < cfg.minMuestra) {
+      return { ok: false, maxN: maxN, motivo: 'requiere al menos ' + cfg.minMuestra + ' observaciones (hay ' + nValidos + ')' };
+    }
+    if (cfg.maxMuestra != null && nValidos > cfg.maxMuestra) {
+      return { ok: false, maxN: maxN, motivo: 'requiere como máximo ' + cfg.maxMuestra + ' observaciones (el dataset tiene ' + nValidos + ')' };
+    }
+  }
+  if (needNum && numCols.length < needNum) {
+    return { ok: false, maxN: maxN, motivo: 'requiere al menos ' + needNum + ' columna' + (needNum > 1 ? 's' : '') + ' numérica' + (needNum > 1 ? 's' : '') + ' (hay ' + numCols.length + ')' };
+  }
+  if (needCat && catCols.length < needCat) {
+    return { ok: false, maxN: maxN, motivo: 'requiere al menos ' + needCat + ' columna' + (needCat > 1 ? 's' : '') + ' categórica' + (needCat > 1 ? 's' : '') + ' (hay ' + catCols.length + ')' };
+  }
+  return { ok: true, maxN: maxN };
+}
+
+// Desmarca los tests seleccionados que no aplican al dataset actual.
+function _validarSeleccionActual(showMsg) {
+  var data = getDataForEjecutarAnalisis();
+  var omitidos = [];
+  if (!data) return omitidos;
+  var secciones = {};
+  document.querySelectorAll('.child-check:checked').forEach(function(chk) {
+    var nombre = chk.dataset.nombre;
+    var req = _requisitosEstadistico(nombre, data);
+    if (req.ok) return;
+    chk.checked = false;
+    if (chk.dataset.seccion) secciones[chk.dataset.seccion] = true;
+    omitidos.push(nombre + ' (' + req.motivo + ')');
+  });
+  Object.keys(secciones).forEach(function(sec) { updateParentCheck(sec); updateBadge(sec); });
+  if (omitidos.length) syncActiveStatsFromDOM();
+  if (omitidos.length && showMsg) {
+    showToast('⚠️ No se cargó: ' + omitidos.join('; '), true);
+  }
+  return omitidos;
+}
+
 function _missingValues(data) {
   var n = 0;
   data.data.forEach(function(row) {
@@ -237,13 +310,15 @@ function _cfgDataCheckHTML(data, tipos, cfg) {
   var n = data.rowCount || data.data.length;
   var missing = _missingValues(data);
   var min = cfg && cfg.minMuestra != null ? cfg.minMuestra : null;
-  var bad = min != null && n < min;
+  var max = cfg && cfg.maxMuestra != null ? cfg.maxMuestra : null;
+  var bad = (min != null && n < min) || (max != null && n > max);
   return '<div class="cfg-data-check' + (bad ? ' is-bad' : '') + '">' +
     '<span><b>' + n + '</b> filas</span>' +
     '<span><b>' + tipos.numCols.length + '</b> numéricas</span>' +
     '<span><b>' + tipos.catCols.length + '</b> categóricas</span>' +
     '<span><b>' + missing + '</b> faltantes</span>' +
     (min != null ? '<span>mín. <b>' + min + '</b></span>' : '') +
+    (max != null ? '<span>máx. <b>' + max + '</b></span>' : '') +
     '</div>';
 }
 
@@ -774,26 +849,12 @@ function runSingleStat(nombre) {
   var cfg = getEstadisticoConfig(nombre);
   if (!cfg) { showToast('⚠️ Estadístico no encontrado: ' + nombre); return; }
 
-  var numericCols = _numericColsForAnalysis(data);
-
-  // El mínimo se valida contra la columna numérica más completa. La columna
-  // configurada la valida el motor al ejecutar.
-  var maxN = 0;
-  numericCols.forEach(function(col) {
-    var n = 0;
-    data.data.forEach(function(row) {
-      if (_numeroAnalisis(row[col]) !== null) n++;
-    });
-    if (n > maxN) maxN = n;
-  });
-  if (maxN < cfg.minMuestra) {
-    showToast('⚠️ ' + nombre + ' requiere al menos ' + cfg.minMuestra + ' observaciones');
+  var req = _requisitosEstadistico(nombre, data);
+  if (!req.ok) {
+    showToast('⚠️ ' + nombre + ': ' + req.motivo, true);
     return;
   }
-  if (cfg.requiereDosColumnas && numericCols.length < 2) {
-    showToast('⚠️ ' + nombre + ' requiere al menos 2 columnas numéricas');
-    return;
-  }
+  var maxN = req.maxN || 0;
 
   if (HYPOTHESIS_SET.has(nombre)) {
     var saved = StateManager.getHypothesisConfig(nombre);
@@ -933,8 +994,12 @@ function runBatchAnalysis() {
   var data = getDataForEjecutarAnalisis();
   if (!data) { showToast('⚠️ No hay datos en la hoja de trabajo'); return; }
 
+  var omitidos = _validarSeleccionActual(true);
   var selected = getSidebarSelectedTests();
-  if (selected.length === 0) { showToast('⚠️ Selecciona al menos un test'); return; }
+  if (selected.length === 0) {
+    if (!omitidos.length) showToast('⚠️ Selecciona al menos un test');
+    return;
+  }
 
   var numericCols = _numericColsForAnalysis(data);
   if (numericCols.length === 0) {
@@ -1286,6 +1351,19 @@ function onChildCheck(event, seccionKey) {
   var chk = event.target;
   var justChecked = chk.checked;
   var nombre = chk.dataset.nombre;
+  if (justChecked) {
+    var req = _requisitosEstadistico(nombre);
+    if (!req.ok) {
+      chk.checked = false;
+      analisisResultContent = null;
+      updateParentCheck(seccionKey);
+      updateBadge(seccionKey);
+      if (currentPage === 'analisis') rightPaneBody.innerHTML = rightPanels.analisis();
+      syncActiveStatsFromDOM();
+      showToast('⚠️ ' + nombre + ': ' + req.motivo, true);
+      return;
+    }
+  }
   analisisResultContent = null;
   updateParentCheck(seccionKey);
   updateBadge(seccionKey);
@@ -1305,9 +1383,21 @@ function onParentCheck(event, seccionKey) {
   event.stopPropagation();
   var parentChk = document.getElementById('chk-parent-' + seccionKey);
   var checked = parentChk.checked;
+  var data = getDataForEjecutarAnalisis();
+  var omitidos = [];
   document.querySelectorAll('.child-check[data-seccion="' + seccionKey + '"]')
-    .forEach(function(chk) { chk.checked = checked; });
-  parentChk.classList.remove('partial');
+    .forEach(function(chk) {
+      if (checked && data) {
+        var req = _requisitosEstadistico(chk.dataset.nombre, data);
+        if (!req.ok) {
+          chk.checked = false;
+          omitidos.push(chk.dataset.nombre + ' (' + req.motivo + ')');
+          return;
+        }
+      }
+      chk.checked = checked;
+    });
+  updateParentCheck(seccionKey);
   updateBadge(seccionKey);
 
   analisisSelectedCategory = seccionKey;
@@ -1322,6 +1412,7 @@ function onParentCheck(event, seccionKey) {
   if (checked) {
     var needConfig = [];
     document.querySelectorAll('.child-check[data-seccion="' + seccionKey + '"]').forEach(function(chk) {
+      if (!chk.checked) return;
       var n = chk.dataset.nombre;
       if (HYPOTHESIS_SET.has(n) && !StateManager.getHypothesisConfig(n)) {
         needConfig.push(n);
@@ -1331,6 +1422,7 @@ function onParentCheck(event, seccionKey) {
       _showModalSequence(needConfig, 0);
     }
   }
+  if (omitidos.length) showToast('⚠️ No se cargó: ' + omitidos.join('; '), true);
   syncActiveStatsFromDOM();
 }
 
@@ -1380,6 +1472,13 @@ function onSubitemClick(event, nombre, seccionKey) {
   // 1. Marcar checkbox
   var id = 'chk-' + seccionKey + '-' + nombre.replace(/[^a-zA-Z0-9]/g, '_');
   var chk = document.getElementById(id);
+  if (chk && !chk.checked) {
+    var req = _requisitosEstadistico(nombre);
+    if (!req.ok) {
+      showToast('⚠️ ' + nombre + ': ' + req.motivo, true);
+      return;
+    }
+  }
   var justChecked = false;
   if (chk) {
     chk.checked = !chk.checked;

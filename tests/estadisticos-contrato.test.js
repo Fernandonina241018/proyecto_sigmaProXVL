@@ -85,9 +85,19 @@ function configPara(nombre, cfg) {
   return {};
 }
 
+const datosPorMax = new Map();
+function dataPara(cfg) {
+  if (!cfg || cfg.maxMuestra == null || cfg.maxMuestra >= N) return data;
+  if (!datosPorMax.has(cfg.maxMuestra)) {
+    const n = cfg.maxMuestra;
+    datosPorMax.set(cfg.maxMuestra, { headers: data.headers, data: rows.slice(0, n), rowCount: n });
+  }
+  return datosPorMax.get(cfg.maxMuestra);
+}
+
 function ejecutar(nombre) {
   const cfg = CONFIG[nombre];
-  return ED.ejecutarAnalisis(data, [nombre], { [nombre]: configPara(nombre, cfg) }).resultados[nombre];
+  return ED.ejecutarAnalisis(dataPara(cfg), [nombre], { [nombre]: configPara(nombre, cfg) }).resultados[nombre];
 }
 
 function desanidar(nombre, res) {

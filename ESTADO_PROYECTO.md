@@ -90,6 +90,14 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-15 (438): Análisis — no cargar estadísticos cuyos requisitos no cumple el dataset
+
+**Qué:** al seleccionar un estadístico (individual o grupo completo), al pulsar “Ejecutar seleccionados” o al ejecutarlo individualmente, si el dataset activo no cumple sus requisitos (mín./máx. de observaciones o columnas necesarias), el estadístico **no se carga ni se ejecuta** y se avisa con un toast. Ejemplo: Dixon exige 3–10 observaciones; con 30 filas queda desmarcado y no aparece en las tarjetas ni en el resultado. Al seleccionar un grupo se cargan solo los tests válidos (el padre queda en estado parcial); al volver a Análisis se limpian selecciones obsoletas guardadas.
+
+**Archivos:** `js/core/indexx-analysis.js` (`_requisitosEstadistico`, `_validarSeleccionActual`, validaciones en `onChildCheck`/`onSubitemClick`/`onParentCheck`/`runSingleStat`/`runBatchAnalysis`, `_cfgDataCheckHTML` muestra máx.), `js/core/estadisticosConfig.js` (`maxMuestra: 10` en Dixon), `js/core/indexx-ui.js` (valida selección al cargar Análisis), `tests/estadisticos-contrato.test.js` (Dixon se ejecuta con 10 filas), `tests/analisis-requisitos.test.js` (nuevo, 6 tests de requisitos), `e2e/analisis-requisitos.spec.js` (nuevo), `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1435/1435** (84 archivos); E2E **28/28** (incluye Dixon bloqueado con 30 filas, resultado batch sin Dixon, grupo Descriptiva parcial y Dixon permitido con 8 filas); `node --check` en los JS modificados.
+
 ### 2026-12-15 (437): Análisis — barra de acciones fija al hacer scroll
 
 **Qué:** “▶ Ejecutar seleccionados” (vista de tests seleccionados) y “Cerrar resultado” (vista de resultados) dejan de perderse al bajar en el panel derecho:

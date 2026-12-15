@@ -1459,6 +1459,9 @@ function loadPage(name, _retry) {
     pageTab.addEventListener('click', function(e){ if (!e.target.classList.contains('tab-close')) { makeTabActive(pageTab); try{loadPage(name)}catch(ex){showToast('Error: '+ex.message,1)} } });
   }
   makeTabActive(pageTab);
+  if (name === 'analisis' && typeof _validarSeleccionActual === 'function') {
+    try { _validarSeleccionActual(true); } catch (_e) {}
+  }
   leftPaneTitle.textContent = pageTitles[name];
   rightPaneTitle.textContent = pageTitles[name];
   var leftFn = leftPanels[name];
