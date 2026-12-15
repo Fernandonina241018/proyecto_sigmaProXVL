@@ -1,1 +1,1 @@
-{"v":"d2fb42f","t":"2026-12-14T02:38:45Z","m":"chore(trabajo): limpiar lista de hojas muerta (#560)","b":["Retira la lista de hojas sin uso y CSS muerto; conserva .sheet-del-btn. Tests 1357/1357, preflight 26/26 E2E."]}
+{"v":"0d20996","t":"2026-12-15T00:33:41Z","m":"docs(estado): referencia al PR 572 en la entrada 434 (#573)","b":[]}
