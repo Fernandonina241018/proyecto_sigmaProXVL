@@ -90,6 +90,15 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-15 (435): Smoke de Pages sobre `index.html` (canónico tras #558)
+
+**Qué:** el job `smoke-pages` de `deploy.yml` comprobaba la CSP en `indexx.html`, que tras #558 es un alias que redirige a `index.html`. Ahora valida `index.html` (CSP + `base-uri`) y que `indexx.html` siga devolviendo 200.
+
+**Por qué:** el smoke falló en el Deploy de `0d20996`: la página servida en `indexx.html` ya no lleva la meta CSP.
+
+**Archivos:** `.github/workflows/deploy.yml`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** YAML válido; mismo chequeo ejecutado a mano contra el sitio publicado (CSP en `index.html`, alias 200, JS/CSS/version.json 200); se confirma en el Deploy de este merge.
 ### 2026-12-14 (434): Pendientes — encabezado con la organización, `_jsAttr`, smoke de Pages y enlaces de equipos
 
 **Qué:**

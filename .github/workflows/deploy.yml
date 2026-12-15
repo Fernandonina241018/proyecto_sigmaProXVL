@@ -123,8 +123,11 @@ jobs:
           echo "Pages: status=$status updated=$updated (desde=$DESDE)"
           test "$status" = "built"
           test "${updated:-0}" -ge "$DESDE"
-          html=$(curl -fsS "$BASE/indexx.html")
+          # #558: la app canónica es index.html; indexx.html es un alias que redirige.
+          html=$(curl -fsS "$BASE/index.html")
           echo "$html" | grep -q 'Content-Security-Policy'
+          echo "$html" | grep -q "base-uri 'self'"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/indexx.html")" = "200"
           for f in js/core/indexx-firma.js js/core/plantilla-docx.js js/core/indexx-analysis.js css/core/auth-v2.css version.json; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/$f")
             echo "$code $f"
