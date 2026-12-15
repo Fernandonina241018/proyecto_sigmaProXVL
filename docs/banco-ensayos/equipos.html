@@ -17,59 +17,59 @@
 <h2>Listado de equipos más comunes en industria farmacéutica</h2>
 
 <p><label for="equipoSelect"><strong>Seleccionar equipo / instrumento:</strong></label>
-<select id="equipoSelect" onchange="if(this.value)location.href='equipos/'+this.value+'.html';">
+<select id="equipoSelect" onchange="var o=this.selectedOptions&&this.selectedOptions[0];if(o&&o.dataset.href)location.href=o.dataset.href">
   <option value="">— elegir —</option>
   <optgroup label="Producción">
-    <option value="tableteadora">Tableteadora rotativa</option>
-    <option value="encapsuladora">Encapsuladora</option>
-    <option value="encapsuladora">Capsuladora</option>
-    <option value="mezclador">Mezclador en V / Bin Blender</option>
-    <option value="mezclador">Mezclador de bines / dobles / simples</option>
-    <option value="granulador">Granulador de alto corte</option>
-    <option value="granulador">Granulador</option>
-    <option value="lecho-fluido">Lecho fluido (secado/granulación)</option>
-    <option value="llenadora">Bombeadora / Llenadora de líquidos</option>
-    <option value="llenadora-tubos">Llenadora y selladora de tubos</option>
-    <option value="liofilizador">Liofilizador</option>
-    <option value="autoclave">Autoclave</option>
-    <option value="tunel-despirogenizacion">Túnel de despirogenización</option>
-    <option value="etiquetadora">Etiquetadora</option>
-    <option value="blistera">Blístera / Encartonadora</option>
-    <option value="cabina-flujo">Cabina de flujo laminar</option>
-    <option value="cabina-bioseguridad">Cabina de bioseguridad</option>
+    <option value="tableteadora" data-href="equipos/iq-tableteadora.html">Tableteadora rotativa</option>
+    <option value="encapsuladora" data-href="equipos/iq-encapsuladora.html">Encapsuladora</option>
+    <option value="encapsuladora" data-href="equipos/iq-encapsuladora.html">Capsuladora</option>
+    <option value="mezclador" data-href="equipos/iq-mezclador.html">Mezclador en V / Bin Blender</option>
+    <option value="mezclador" data-href="equipos/iq-mezclador.html">Mezclador de bines / dobles / simples</option>
+    <option value="granulador" data-href="equipos/iq-granulador.html">Granulador de alto corte</option>
+    <option value="granulador" data-href="equipos/iq-granulador.html">Granulador</option>
+    <option value="lecho-fluido" data-href="equipos/iq-lecho-fluido.html">Lecho fluido (secado/granulación)</option>
+    <option value="llenadora" data-href="equipos/iq-llenadora.html">Bombeadora / Llenadora de líquidos</option>
+    <option value="llenadora-tubos" data-href="equipos/iq-llenadora-tubos.html">Llenadora y selladora de tubos</option>
+    <option value="liofilizador" data-href="equipos/iq-liofilizador.html">Liofilizador</option>
+    <option value="autoclave" data-href="equipos/iq-autoclave.html">Autoclave</option>
+    <option value="tunel-despirogenizacion" data-href="equipos/iq-tunel-despirogenizacion.html">Túnel de despirogenización</option>
+    <option value="etiquetadora" data-href="equipos/iq-etiquetadora.html">Etiquetadora</option>
+    <option value="blistera" data-href="equipos/iq-blistera.html">Blístera / Encartonadora</option>
+    <option value="cabina-flujo" data-href="equipos/iq-cabina-flujo.html">Cabina de flujo laminar</option>
+    <option value="cabina-bioseguridad" data-href="equipos/iq-cabina-bioseguridad.html">Cabina de bioseguridad</option>
     <option value="cabina-vacio">Cabina de vacío</option>
     <option value="cabina-filtracion">Cabina de filtración</option>
-    <option value="recubridora">Recubridora</option>
-    <option value="secador-bandejas">Secador de bandejas</option>
-    <option value="secador-tambor">Secador de tambor rotativo</option>
-    <option value="reactor">Reactor</option>
-    <option value="detector-metales">Detector de metales</option>
+    <option value="recubridora" data-href="equipos/iq-recubridora.html">Recubridora</option>
+    <option value="secador-bandejas" data-href="equipos/iq-secador-bandejas.html">Secador de bandejas</option>
+    <option value="secador-tambor" data-href="equipos/iq-secador-tambor.html">Secador de tambor rotativo</option>
+    <option value="reactor" data-href="equipos/iq-reactor.html">Reactor</option>
+    <option value="detector-metales" data-href="equipos/iq-detector-metales.html">Detector de metales</option>
   </optgroup>
   <optgroup label="Laboratorio / Control de calidad">
-    <option value="balanza">Balanza analítica</option>
-    <option value="balanza">Balanza de precisión</option>
-    <option value="phmetro">pH-metro</option>
-    <option value="espectrofotometro">Espectrofotómetro UV-Vis</option>
-    <option value="espectrofotometro-ir">Espectrofotómetro IR</option>
-    <option value="espectrometro">Espectrómetro</option>
-    <option value="hplc">HPLC</option>
-    <option value="gc">Cromatógrafo de gases (GC)</option>
-    <option value="disolutor">Disolutor</option>
-    <option value="desintegrador">Desintegrador</option>
-    <option value="friabilometro">Friabilómetro</option>
-    <option value="durometro">Durómetro</option>
-    <option value="karl-fischer">Karl Fischer (humedad)</option>
-    <option value="toc">TOC (carbono orgánico total)</option>
-    <option value="viscosimetro">Viscosímetro</option>
-    <option value="incubadora">Incubadora</option>
-    <option value="cabina-flujo">Cabina de flujo laminar</option>
-    <option value="refrigerador-lab">Refrigerador (2–8°C)</option>
-    <option value="congelador">Congelador (−10°C / −25°C)</option>
-    <option value="centrifuga">Centrífuga</option>
-    <option value="autoclave">Autoclave</option>
-    <option value="horno-vacio">Horno de vacío</option>
-    <option value="horno-secado">Horno de secado</option>
-    <option value="termometro">Termómetros / data loggers</option>
+    <option value="balanza" data-href="equipos/oq-balanza.html">Balanza analítica</option>
+    <option value="balanza" data-href="equipos/oq-balanza.html">Balanza de precisión</option>
+    <option value="phmetro" data-href="equipos/oq-phmetro.html">pH-metro</option>
+    <option value="espectrofotometro" data-href="equipos/oq-espectrofotometro.html">Espectrofotómetro UV-Vis</option>
+    <option value="espectrofotometro-ir" data-href="equipos/oq-espectrofotometro-ir.html">Espectrofotómetro IR</option>
+    <option value="espectrometro" data-href="equipos/oq-espectrometro.html">Espectrómetro</option>
+    <option value="hplc" data-href="equipos/oq-hplc.html">HPLC</option>
+    <option value="gc" data-href="equipos/oq-gc.html">Cromatógrafo de gases (GC)</option>
+    <option value="disolutor" data-href="equipos/oq-disolutor.html">Disolutor</option>
+    <option value="desintegrador" data-href="equipos/oq-desintegrador.html">Desintegrador</option>
+    <option value="friabilometro" data-href="equipos/oq-friabilometro.html">Friabilómetro</option>
+    <option value="durometro" data-href="equipos/oq-durometro.html">Durómetro</option>
+    <option value="karl-fischer" data-href="equipos/oq-karl-fischer.html">Karl Fischer (humedad)</option>
+    <option value="toc" data-href="equipos/oq-toc.html">TOC (carbono orgánico total)</option>
+    <option value="viscosimetro" data-href="equipos/oq-viscosimetro.html">Viscosímetro</option>
+    <option value="incubadora" data-href="equipos/oq-incubadora.html">Incubadora</option>
+    <option value="cabina-flujo" data-href="equipos/iq-cabina-flujo.html">Cabina de flujo laminar</option>
+    <option value="refrigerador-lab" data-href="equipos/iq-refrigerador-lab.html">Refrigerador (2–8°C)</option>
+    <option value="congelador" data-href="equipos/iq-congelador-lab.html">Congelador (−10°C / −25°C)</option>
+    <option value="centrifuga" data-href="equipos/oq-centrifuga.html">Centrífuga</option>
+    <option value="autoclave" data-href="equipos/iq-autoclave.html">Autoclave</option>
+    <option value="horno-vacio" data-href="equipos/iq-horno-vacio.html">Horno de vacío</option>
+    <option value="horno-secado" data-href="equipos/iq-horno-secado.html">Horno de secado</option>
+    <option value="termometro" data-href="equipos/oq-termometro.html">Termómetros / data loggers</option>
   </optgroup>
 </select></p>
 

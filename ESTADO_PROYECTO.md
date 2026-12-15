@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-14 (434): Pendientes — encabezado con la organización, `_jsAttr`, smoke de Pages y enlaces de equipos
+
+**Qué:**
+- `plantilla-docx.js`: `reemplazarOrgEnArchivos` sustituye también la variante en MAYÚSCULAS del encabezado/pie (`LABORATORIOS SUED, S.R.L.` → organización en mayúsculas, escapada).
+- `indexx-analysis.js`: `_jsAttr` deja de usar el `escapeHtml` basado en DOM (no escapa comillas): escapa `\` y `'` para el string JS, y `& " < >` para el atributo. Nuevo `_attr` para los `title="..."` de las tarjetas.
+- `.github/workflows/deploy.yml`: job `smoke-pages` — espera al build de Pages posterior al push, exige `built`, CSP en `indexx.html`, 200 en JS/CSS/version.json y marcadores de `indexx-firma.js` y `plantilla-docx.js`.
+- `docs/banco-ensayos/equipos.html`: el selector navega por `data-href` a la página existente de cada equipo (IQ → OQ → PQ); 40 destinos, todos existen. `cabina-vacio` y `cabina-filtracion` no tienen página y quedan sin destino.
+
+**Archivos:** `js/core/plantilla-docx.js`, `js/core/indexx-analysis.js`, `tests/plantilla-docx.test.js`, `tests/analysis-jsattr.test.js` (nuevo), `.github/workflows/deploy.yml`, `docs/banco-ensayos/equipos.html`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1359/1359**; E2E **26/26** (`procesos-formas` falló una vez por el flaky conocido y pasó solo y en la segunda corrida); `node --check`; YAML válido; todos los `data-href` de equipos existen; el job `smoke-pages` se comprueba en el Deploy de este merge.
+
+**Pendiente:** Fase 2 de CSP (251 handlers inline y `'unsafe-inline'`), fuera de este lote.
+
 ### 2026-12-13 (433): Limpieza — lista de hojas muerta en Trabajo
 
 **Qué:** se retiró el remanente de la lista de hojas que quedó tras migrar Trabajo a la barra inferior.
