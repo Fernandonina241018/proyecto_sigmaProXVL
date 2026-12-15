@@ -2929,6 +2929,7 @@ const ESTADISTICOS_CONFIG = {
         desc:      'Prueba Q de Dixon para un valor atípico en muestras pequeñas (3–10 observaciones).',
         icono:     '🎯',
         minMuestra: 3,
+        maxMuestra: 10,
         inputs: { tipo: 'una-columna', grupos: 1, descripcion: 'Vector numérico (3–10 observaciones)' },
         salidas: ['prueba', 'Q', 'valorCritico', 'valorCritico90', 'valorCritico99', 'esOutlier', 'extremo', 'valor', 'n', 'interpretacion'],
         nivelAlfa: 0.05,
