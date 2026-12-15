@@ -134,7 +134,7 @@ function buildStatCardsHTML(testNames) {
   }).join('');
 
   return '<div class="page-body">' +
-    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
+    '<div class="anl-sticky-bar" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
       '<span style="font-size:14px;font-weight:600;color:var(--text-primary)">📋 Tests seleccionados</span>' +
       '<div style="display:flex;align-items:center;gap:8px">' +
         '<span style="font-size:11px;color:var(--text-faint)">' + testNames.length + ' tests</span>' +

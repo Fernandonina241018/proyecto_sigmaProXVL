@@ -90,6 +90,16 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-15 (437): Análisis — barra de acciones fija al hacer scroll
+
+**Qué:** “▶ Ejecutar seleccionados” (vista de tests seleccionados) y “Cerrar resultado” (vista de resultados) dejan de perderse al bajar en el panel derecho:
+- Nueva clase `.anl-sticky-bar` en `css/core/indexx.css`: `position:sticky; top:0; z-index:6; background:var(--bg-primary); padding:8px 0` (se adapta al tema claro/oscuro).
+- Aplicada a la cabecera de tarjetas (`buildStatCardsHTML` en `indexx-analysis.js`), a `.anl-result-head` y a la cabecera del bloque legado de resultados (`indexx-ui.js`), con fondo `--surface-1` dentro de `.anl-result-inline`.
+
+**Archivos:** `css/core/indexx.css`, `js/core/indexx-analysis.js`, `js/core/indexx-ui.js`, `e2e/analisis-sticky-acciones.spec.js` (nuevo), `ESTADO_PROYECTO.md`.
+
+**Verificación:** E2E **27/27**; el test nuevo carga un CSV, selecciona 12 estadísticos, baja el scroll 500 px y comprueba que ambas cabeceras quedan en `top=0` (`position:sticky`), y que “Ejecutar seleccionados” y “Cerrar resultado” se pueden pulsar con el scroll abajo. vitest **1429/1429**.
+
 ### 2026-12-15 (436): Estadísticos de validaciones — lote rápido (16 nuevos, catálogo 62 → 78)
 
 **Qué:** 16 estadísticos nuevos en el catálogo y el menú de Análisis:

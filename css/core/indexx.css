@@ -1721,6 +1721,10 @@ details.gl > .gl-body{padding:0 14px 14px}
 .anl-results-scope .page-card:hover{transform:none;box-shadow:none}
 .anl-result-body{padding:0}
 .anl-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+/* Acciones del Análisis (Ejecutar seleccionados / Cerrar resultado) siempre
+   visibles al hacer scroll en el panel derecho (#rightPaneBody). */
+.anl-sticky-bar{position:sticky;top:0;z-index:6;background:var(--bg-primary);padding:8px 0}
+.anl-result-inline .anl-sticky-bar{background:var(--surface-1)}
 .anl-result-title{font-size:14px;font-weight:750;letter-spacing:-.02em;color:var(--text-primary)}
 .anl-result-origin{display:inline-flex;align-items:center;gap:4px;margin-right:auto;margin-left:8px;padding:2px 9px;border-radius:99px;border:1px solid rgba(47,129,247,.35);background:rgba(47,129,247,.12);color:var(--text-muted);font-size:10px;font-weight:650;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
 .anl-focus-note{font-size:10px;line-height:1.4;color:var(--text-faint);margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)}
