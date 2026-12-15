@@ -1,1 +1,1 @@
-{"v":"0d20996","t":"2026-12-15T00:33:41Z","m":"docs(estado): referencia al PR 572 en la entrada 434 (#573)","b":[]}
+{"v":"2b6f038","t":"2026-12-15T00:45:03Z","m":"fix(ci): smoke de Pages sobre index.html (#576)","b":["Tras #558 la app canonica es index.html e indexx.html un alias; el smoke comprueba la CSP en index.html y que el alias responda 200."]}
