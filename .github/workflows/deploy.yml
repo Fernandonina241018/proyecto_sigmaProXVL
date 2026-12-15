@@ -70,7 +70,7 @@ jobs:
         working-directory: backend
       - run: npm test
         working-directory: backend
-      - uses: superfly/flyctl-actions/setup-flyctl@98172f70657cb3e15db199af139be99bd3e61200 # master
+      - uses: superfly/flyctl-actions/setup-flyctl@bbcd1a56a152a17ba6a0f72011ea586b7364cbaa # master
       - name: Deploy backend
         run: flyctl deploy --app sigmaproxvl-backend --strategy immediate --yes
         env:
@@ -88,7 +88,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m py_compile ml_service/main.py ml_service/drift_worker.py ml_service/nlp_models.py
-      - uses: superfly/flyctl-actions/setup-flyctl@98172f70657cb3e15db199af139be99bd3e61200 # master
+      - uses: superfly/flyctl-actions/setup-flyctl@bbcd1a56a152a17ba6a0f72011ea586b7364cbaa # master
       - name: Deploy ML Service
         run: flyctl deploy --app sigmapro-ml --config ml_service/fly.toml --strategy rolling --yes
         env:
