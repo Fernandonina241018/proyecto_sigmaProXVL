@@ -93,3 +93,43 @@ jobs:
         run: flyctl deploy --app sigmapro-ml --config ml_service/fly.toml --strategy rolling --yes
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+  # Post-deploy: espera a que Pages construya y comprueba lo que se sirve.
+  # Falla si el build de Pages queda en error, si falta la CSP o si algún JS
+  # critico devuelve != 200.
+  smoke-pages:
+    if: "!contains(github.event.head_commit.message, '[skip-version]')"
+    needs: [quality-gate]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Pages construido y sitio sirviendo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BASE=https://fernandonina241018.github.io/proyecto_sigmaProXVL
+          DESDE=$(( $(date -u +%s) - 300 ))
+          status=""; updated=0
+          for i in $(seq 1 20); do
+            info=$(gh api "repos/${{ github.repository }}/pages/builds/latest" --jq '"\(.status) \(.updated_at|fromdateiso8601)"' 2>/dev/null || true)
+            status=$(echo "$info" | awk '{print $1}')
+            updated=$(echo "$info" | awk '{print $2}')
+            if [ "$status" = "built" ] && [ "${updated:-0}" -ge "$DESDE" ]; then break; fi
+            sleep 15
+          done
+          echo "Pages: status=$status updated=$updated (desde=$DESDE)"
+          test "$status" = "built"
+          test "${updated:-0}" -ge "$DESDE"
+          html=$(curl -fsS "$BASE/indexx.html")
+          echo "$html" | grep -q 'Content-Security-Policy'
+          for f in js/core/indexx-firma.js js/core/plantilla-docx.js js/core/indexx-analysis.js css/core/auth-v2.css version.json; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/$f")
+            echo "$code $f"
+            test "$code" = "200"
+          done
+          curl -fsS "$BASE/js/core/indexx-firma.js" | grep -q '_firmaBindPreviewToc'
+          curl -fsS "$BASE/js/core/plantilla-docx.js" | grep -q 'reemplazarOrgEnArchivos'
+          echo "Smoke de Pages OK"

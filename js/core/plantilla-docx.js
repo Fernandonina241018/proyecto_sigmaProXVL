@@ -677,13 +677,20 @@ const PlantillaDocx = (() => {
     const target = String(org || '').trim();
     if (!target) return;
     const fixed = 'Laboratorios Sued, S.R.L.';
+    const fixedUp = 'LABORATORIOS SUED, S.R.L.';
     for (const f of archivos) {
       if (!/^word\/(?:document|header\d*|footer\d*)\.xml$/i.test(f.nombre)) continue;
       let xml = dec(f.datos);
-      if (xml.indexOf(fixed) === -1) continue;
+      const hasLower = xml.indexOf(fixed) !== -1;
+      const hasUp = xml.indexOf(fixedUp) !== -1;
+      if (!hasLower && !hasUp) continue;
+      let out = xml;
       // Escapa el nombre: un '&' o '<' en la organización rompía el XML y
       // OnlyOffice dejaba de pintar el encabezado/pie.
-      f.datos = enc(xml.split(fixed).join(esc(target)));
+      if (hasLower) out = out.split(fixed).join(esc(target));
+      // El encabezado/pie usa el nombre fijo en MAYÚSCULAS.
+      if (hasUp) out = out.split(fixedUp).join(esc(target.toUpperCase()));
+      f.datos = enc(out);
     }
   }
 

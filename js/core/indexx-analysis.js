@@ -8,9 +8,25 @@
 // ════════════════════════════════════════════════════════════════
 
 // Escapa un valor para un literal JS dentro de un atributo HTML con comillas
-// dobles: backslash y ' para el string JS, y el resto para el atributo.
+// dobles: primero la cadena JS (\\ y ') y luego el atributo (& " < >).
+// No usa escapeHtml (basado en DOM) porque no escapa comillas en atributos.
 function _jsAttr(value) {
-    return escapeHtml(String(value == null ? '' : value).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+    return String(value == null ? '' : value)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+// Valor seguro para un atributo HTML con comillas dobles (title, etc.).
+function _attr(value) {
+    return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
 }
 
 function updateAnalisisLastResult(result) {
@@ -91,7 +107,7 @@ function buildStatCardsHTML(testNames) {
       var _hasCfg = (HYPOTHESIS_SET.has(nombre) && StateManager.getHypothesisConfig(nombre)) ||
                     (PARAM_CONFIG_SET.has(nombre) && StateManager.getParamConfig(nombre));
       var _cfgCls = _hasCfg ? 'sc-config-saved' : 'sc-config-pending';
-      configBtnHtml = '<span class="sc-config ' + _cfgCls + '" onclick="reopenStatConfig(\'' + _jsAttr(nombre) + '\')" title="Configurar ' + escapeHtml(nombre) + '">⚙</span>';
+      configBtnHtml = '<span class="sc-config ' + _cfgCls + '" onclick="reopenStatConfig(\'' + _jsAttr(nombre) + '\')" title="Configurar ' + _attr(nombre) + '">⚙</span>';
     }
 
     return '<div class="stat-card">' +
@@ -101,9 +117,9 @@ function buildStatCardsHTML(testNames) {
           '<div class="sc-title">' + escapeHtml(nombre) + '</div>' +
           '<div class="sc-section">' + escapeHtml(sectionName) + '</div>' +
         '</div>' +
-        '<span class="sc-run" onclick="runSingleStat(\'' + _jsAttr(nombre) + '\')" title="Ejecutar ' + escapeHtml(nombre) + '">▶</span>' +
+        '<span class="sc-run" onclick="runSingleStat(\'' + _jsAttr(nombre) + '\')" title="Ejecutar ' + _attr(nombre) + '">▶</span>' +
         configBtnHtml +
-        '<span class="sc-close" onclick="deselectStatCard(\'' + _jsAttr(nombre) + '\')" title="Deseleccionar ' + escapeHtml(nombre) + '">✕</span>' +
+        '<span class="sc-close" onclick="deselectStatCard(\'' + _jsAttr(nombre) + '\')" title="Deseleccionar ' + _attr(nombre) + '">✕</span>' +
       '</div>' +
       '<div class="sc-formula">' + escapeHtml(formula) + '</div>' +
       '<div class="sc-desc">' + escapeHtml(desc) + '</div>' +
