@@ -4222,7 +4222,655 @@ Estadísticos calculados:     ${analisisResultado.estadisticos.length}
         };
     }
 
+    // ════════════════════════════════════════════════════════════════
+    // VALIDACIONES — utilidades de distribución y tests adicionales
+    // ════════════════════════════════════════════════════════════════
+
+    /** Cuantil t de Student (p en (0.5,1)) por bisección sobre la CDF. */
+    function _tCrit(p, df) {
+        let lo = 0, hi = 200;
+        for (let i = 0; i < 90; i++) {
+            const mid = (lo + hi) / 2;
+            if (calcularCDF_T(mid, df) < p) lo = mid; else hi = mid;
+        }
+        return (lo + hi) / 2;
+    }
+
+    function _chi2CDF(x, df) {
+        if (x <= 0) return 0;
+        return gammaIncomplete(df / 2, x / 2);
+    }
+
+    /** Cuantil inferior de chi-cuadrado: P(X ≤ x) = alpha. */
+    function _chi2CritLower(alpha, df) {
+        let lo = 0, hi = 1;
+        while (_chi2CDF(hi, df) < alpha && hi < 1e12) hi *= 2;
+        for (let i = 0; i < 100; i++) {
+            const mid = (lo + hi) / 2;
+            if (_chi2CDF(mid, df) < alpha) lo = mid; else hi = mid;
+        }
+        return (lo + hi) / 2;
+    }
+
+    /** P(rango de k N(0,1) ≤ w) por integración numérica (Simpson). */
+    function _rangeCDFNormal(w, k) {
+        if (w <= 0 || k < 2) return 0;
+        const N = 240, a = -9, b = 9, h = (b - a) / N;
+        const invRoot2Pi = 1 / Math.sqrt(2 * Math.PI);
+        let sum = 0;
+        for (let i = 0; i <= N; i++) {
+            const x = a + i * h;
+            const phi = Math.exp(-0.5 * x * x) * invRoot2Pi;
+            const diff = Math.max(0, normalCDF(x + w) - normalCDF(x));
+            const y = k * phi * Math.pow(diff, k - 1);
+            sum += (i === 0 || i === N) ? y : (i % 2 ? 4 * y : 2 * y);
+        }
+        return Math.max(0, Math.min(1, sum * h / 3));
+    }
+
+    /** CDF de la distribución del rango studentizado Q(k, df). */
+    function _qCDF(q, k, df) {
+        if (q <= 0 || k < 2) return 0;
+        if (!isFinite(df) || df > 2000) return _rangeCDFNormal(q, k);
+        const lo = _chi2CritLower(0.0005, df) / df;
+        const hi = _chi2CritLower(0.9995, df) / df;
+        const M = 64, h = (hi - lo) / M;
+        const logG = lgamma(df / 2);
+        const denom = Math.pow(2, df / 2) * Math.exp(logG);
+        let sum = 0;
+        for (let i = 0; i <= M; i++) {
+            const s = lo + i * h;
+            const x = s * df;
+            // f_s(s) = df · f_χ²(s·df) (cambio de variable s = χ²/df)
+            const pdf = df * Math.pow(x, df / 2 - 1) * Math.exp(-x / 2) / denom;
+            const y = pdf * _rangeCDFNormal(q * Math.sqrt(s), k);
+            sum += (i === 0 || i === M) ? y : (i % 2 ? 4 * y : 2 * y);
+        }
+        return Math.max(0, Math.min(1, sum * h / 3));
+    }
+
+    function calcularValorP_Q(q, k, df) {
+        return Math.max(0, Math.min(1, 1 - _qCDF(q, k, df)));
+    }
+
+    function _pTCalcular(t, df) {
+        return Math.max(0, Math.min(1, 2 * (1 - calcularCDF_T(Math.abs(t), df))));
+    }
+
+    function calcularLevene(grupos) {
+        const gs = (grupos || []).filter(g => Array.isArray(g) && g.length > 1);
+        if (gs.length < 2) return { error: 'Se necesitan al menos 2 grupos con 2+ observaciones' };
+        const zMedia = gs.map(g => { const m = calcularMedia(g); return g.map(v => Math.abs(v - m)); });
+        const zMediana = gs.map(g => { const m = calcularMediana(g); return g.map(v => Math.abs(v - m)); });
+        const an = calcularANOVA(zMedia);
+        const bf = calcularANOVA(zMediana);
+        if (an.error) return { error: an.error };
+        if (bf.error) return { error: bf.error };
+        const W = parseFloat(an.estadisticoF.toFixed(4));
+        const valorP = parseFloat(an.valorP.toFixed(6));
+        const BF_W = parseFloat(bf.estadisticoF.toFixed(4));
+        const BF_p = parseFloat(bf.valorP.toFixed(6));
+        const significativo = valorP < 0.05;
+        return {
+            prueba: 'Levene / Brown-Forsythe',
+            W, valorP, BF_W, BF_p,
+            gl1: an.dfEntre, gl2: an.dfDentro,
+            grupos: gs.length, n: gs.reduce((s, g) => s + g.length, 0),
+            significativo,
+            interpretacion: significativo
+                ? `Varianzas no homogéneas (Levene W=${W}, p=${valorP}; Brown-Forsythe W=${BF_W}, p=${BF_p}). Considere pruebas robustas (Welch, Games-Howell, Kruskal-Wallis).`
+                : `No se rechaza homocedasticidad (Levene W=${W}, p=${valorP}; Brown-Forsythe W=${BF_W}, p=${BF_p}).`
+        };
+    }
+
+    function calcularBartlett(grupos) {
+        const gs = (grupos || []).filter(g => Array.isArray(g) && g.length > 1);
+        if (gs.length < 2) return { error: 'Se necesitan al menos 2 grupos con 2+ observaciones' };
+        const k = gs.length;
+        const ns = gs.map(g => g.length);
+        const N = ns.reduce((a, b) => a + b, 0);
+        const vars = gs.map(g => calcularVarianza(g, true));
+        const dfi = ns.map(n => n - 1);
+        if (vars.some(v => !(v > 0))) {
+            return { prueba: 'Bartlett', chi2: null, gl: null, valorP: null, significativo: null, grupos: k, n: N,
+                interpretacion: 'Algún grupo tiene varianza cero; Bartlett no es aplicable.' };
+        }
+        const sp2 = vars.reduce((s, v, i) => s + dfi[i] * v, 0) / (N - k);
+        const M = (N - k) * Math.log(sp2) - vars.reduce((s, v, i) => s + dfi[i] * Math.log(v), 0);
+        const C = 1 + (1 / (3 * (k - 1))) * (dfi.reduce((s, d) => s + 1 / d, 0) - 1 / (N - k));
+        const chi2 = M / C;
+        const gl = k - 1;
+        const valorP = Math.max(0, Math.min(1, calcularValorP_ChiCuadrado(chi2, gl)));
+        return {
+            prueba: 'Bartlett',
+            chi2: parseFloat(chi2.toFixed(4)),
+            gl,
+            valorP: parseFloat(valorP.toFixed(6)),
+            significativo: valorP < 0.05,
+            grupos: k, n: N,
+            interpretacion: valorP < 0.05
+                ? `Varianzas no homogéneas (Bartlett χ²=${chi2.toFixed(4)}, gl=${gl}, p=${valorP.toFixed(4)}).`
+                : `No se rechaza homocedasticidad (Bartlett χ²=${chi2.toFixed(4)}, gl=${gl}, p=${valorP.toFixed(4)}).`
+        };
+    }
+
+    function calcularFVarianzas(g1, g2) {
+        if (!Array.isArray(g1) || !Array.isArray(g2) || g1.length < 2 || g2.length < 2) {
+            return { error: 'Se necesitan 2 grupos con al menos 2 observaciones cada uno' };
+        }
+        const v1 = calcularVarianza(g1, true), v2 = calcularVarianza(g2, true);
+        const gl1 = g1.length - 1, gl2 = g2.length - 1;
+        const n1 = g1.length, n2 = g2.length;
+        if (!(v1 > 0) || !(v2 > 0)) {
+            return { prueba: 'F de varianzas', F: null, gl1, gl2, valorP: null, significativo: null,
+                varianza1: parseFloat(v1.toFixed(4)), varianza2: parseFloat(v2.toFixed(4)), n1, n2,
+                interpretacion: 'Una varianza es cero; el cociente F no está definido.' };
+        }
+        const F = v1 / v2;
+        const pSup = calcularValorP_F(F, gl1, gl2);
+        const valorP = Math.max(0, Math.min(1, 2 * Math.min(pSup, 1 - pSup)));
+        return {
+            prueba: 'F de varianzas (2 grupos)',
+            F: parseFloat(F.toFixed(4)), gl1, gl2,
+            valorP: parseFloat(valorP.toFixed(6)),
+            significativo: valorP < 0.05,
+            varianza1: parseFloat(v1.toFixed(4)), varianza2: parseFloat(v2.toFixed(4)),
+            n1, n2,
+            interpretacion: valorP < 0.05
+                ? `Varianzas distintas (F=${F.toFixed(4)}, p=${valorP.toFixed(4)}).`
+                : `Sin evidencia de varianzas distintas (F=${F.toFixed(4)}, p=${valorP.toFixed(4)}).`
+        };
+    }
+
+    function _rankGroups(grupos) {
+        const combined = [];
+        grupos.forEach((g, gi) => g.forEach(v => combined.push({ valor: v, grupo: gi })));
+        combined.sort((a, b) => a.valor - b.valor);
+        const n = combined.length;
+        const rangos = new Array(n);
+        let tieSum = 0, i = 0;
+        while (i < n) {
+            let j = i;
+            while (j < n && combined[j].valor === combined[i].valor) j++;
+            const r = (i + 1 + j) / 2;
+            const t = j - i;
+            if (t > 1) tieSum += t * t * t - t;
+            for (let x = i; x < j; x++) rangos[x] = r;
+            i = j;
+        }
+        const sumas = new Array(grupos.length).fill(0);
+        combined.forEach((it, idx) => { sumas[it.grupo] += rangos[idx]; });
+        return { sumas, tieSum, n };
+    }
+
+    function calcularDunn(grupos, etiquetas) {
+        const gs = (grupos || []).filter(g => Array.isArray(g) && g.length > 0);
+        if (gs.length < 2) return { error: 'Se necesitan al menos 2 grupos' };
+        const labels = (etiquetas || gs.map((_, i) => 'G' + (i + 1))).slice(0, gs.length);
+        const k = gs.length;
+        const ns = gs.map(g => g.length);
+        const { sumas, tieSum, n: N } = _rankGroups(gs);
+        const kw = calcularKruskalWallis(gs);
+        const H = kw && typeof kw.H === 'number' ? kw.H : null;
+        const pKW = kw && typeof kw.valorP === 'number' ? kw.valorP : null;
+        const meanRanks = sumas.map((s, i) => s / ns[i]);
+        const sigma2 = (N * (N + 1) / 12) - (tieSum / (12 * (N - 1)));
+        const comparaciones = [];
+        for (let i = 0; i < k; i++) {
+            for (let j = i + 1; j < k; j++) {
+                const se = Math.sqrt(sigma2 * (1 / ns[i] + 1 / ns[j]));
+                const z = se > 0 ? (meanRanks[i] - meanRanks[j]) / se : 0;
+                const p = Math.max(0, Math.min(1, 2 * (1 - normalCDF(Math.abs(z)))));
+                comparaciones.push({
+                    grupo1: labels[i], grupo2: labels[j],
+                    diferencia: parseFloat((meanRanks[i] - meanRanks[j]).toFixed(4)),
+                    z: parseFloat(z.toFixed(4)), valorP: parseFloat(p.toFixed(6)), pAjustada: null, significativo: false
+                });
+            }
+        }
+        // Holm-Bonferroni
+        const m = comparaciones.length;
+        const orden = comparaciones.map((c, idx) => ({ idx, p: c.valorP })).sort((a, b) => a.p - b.p);
+        let maxPrev = 0;
+        orden.forEach((o, r) => {
+            const adj = Math.min(1, Math.max(maxPrev, o.p * (m - r)));
+            maxPrev = adj;
+            comparaciones[o.idx].pAjustada = parseFloat(adj.toFixed(6));
+            comparaciones[o.idx].significativo = adj < 0.05;
+        });
+        return {
+            prueba: 'Dunn (post-hoc Kruskal-Wallis)',
+            H, valorP_KW: pKW,
+            comparaciones, metodoAjuste: 'Holm',
+            grupos: k, n: N,
+            interpretacion: comparaciones.some(c => c.significativo)
+                ? 'Existen diferencias significativas entre al menos un par de grupos (p ajustada de Holm < 0.05).'
+                : 'Ningún par de grupos difiere significativamente tras ajustar por comparaciones múltiples (Holm).'
+        };
+    }
+
+    function _pairwiseQ(grupos, etiquetas, opciones) {
+        const gs = (grupos || []).filter(g => Array.isArray(g) && g.length > 1);
+        if (gs.length < 2) return { error: 'Se necesitan al menos 2 grupos con 2+ observaciones' };
+        const labels = (etiquetas || gs.map((_, i) => 'G' + (i + 1))).slice(0, gs.length);
+        const k = gs.length;
+        const ns = gs.map(g => g.length);
+        const medias = gs.map(g => calcularMedia(g));
+        const vars = gs.map(g => calcularVarianza(g, true));
+        const N = ns.reduce((a, b) => a + b, 0);
+        const an = calcularANOVA(gs);
+        if (an.error) return { error: an.error };
+        const comparaciones = [];
+        for (let i = 0; i < k; i++) {
+            for (let j = i + 1; j < k; j++) {
+                const diff = medias[i] - medias[j];
+                let q, glPair, p;
+                if (opciones && opciones.welch) {
+                    let se2;
+                    if (ns[i] > 1 && ns[j] > 1) {
+                        const a = vars[i] / ns[i], b = vars[j] / ns[j];
+                        se2 = a + b;
+                        glPair = (se2 * se2) / ((a * a) / (ns[i] - 1) + (b * b) / (ns[j] - 1));
+                    } else { se2 = 0; glPair = 1; }
+                    q = se2 > 0 ? Math.abs(diff) / Math.sqrt(se2 / 2) : 0;
+                } else {
+                    glPair = an.dfDentro;
+                    const denom = Math.sqrt((an.MSW / 2) * (1 / ns[i] + 1 / ns[j]));
+                    q = denom > 0 ? Math.abs(diff) / denom : 0;
+                }
+                p = calcularValorP_Q(q, k, glPair);
+                comparaciones.push({
+                    grupo1: labels[i], grupo2: labels[j],
+                    diferencia: parseFloat(diff.toFixed(4)),
+                    errorEstandar: opciones && opciones.welch
+                        ? parseFloat(Math.sqrt((vars[i] / ns[i]) + (vars[j] / ns[j])).toFixed(4))
+                        : parseFloat(Math.sqrt((an.MSW / 2) * (1 / ns[i] + 1 / ns[j])).toFixed(4)),
+                    gl: parseFloat(glPair.toFixed(2)),
+                    q: parseFloat(q.toFixed(4)),
+                    valorP: parseFloat(p.toFixed(6)),
+                    significativo: p < 0.05
+                });
+            }
+        }
+        const prueba = opciones && opciones.welch ? 'Games-Howell' : 'Tukey HSD';
+        const out = {
+            prueba,
+            comparaciones,
+            grupos: k, n: N,
+            interpretacion: comparaciones.some(c => c.significativo)
+                ? `${prueba}: al menos un par de medias difiere significativamente (p < 0.05).`
+                : `${prueba}: ningún par de medias difiere significativamente (p ≥ 0.05).`
+        };
+        if (!(opciones && opciones.welch)) {
+            out.F = parseFloat(an.estadisticoF.toFixed(4));
+            out.MSW = parseFloat(an.MSW.toFixed(4));
+            out.glError = an.dfDentro;
+            out.valorP_ANOVA = parseFloat(an.valorP.toFixed(6));
+        }
+        return out;
+    }
+
+    function calcularTukeyHSD(grupos, etiquetas) { return _pairwiseQ(grupos, etiquetas, { welch: false }); }
+    function calcularGamesHowell(grupos, etiquetas) { return _pairwiseQ(grupos, etiquetas, { welch: true }); }
+
+    function calcularKappaCohen(pares) {
+        const rows = (pares || []).filter(p => Array.isArray(p) && p[0] != null && p[0] !== '' && p[1] != null && p[1] !== '');
+        const n = rows.length;
+        if (n < 2) return { error: 'Se necesitan al menos 2 pares evaluados por ambos observadores' };
+        const cats = [];
+        rows.forEach(p => { [p[0], p[1]].forEach(v => { const s = String(v); if (!cats.includes(s)) cats.push(s); }); });
+        const idx = {}; cats.forEach((c, i) => { idx[c] = i; });
+        const k = cats.length;
+        const mat = Array.from({ length: k }, () => new Array(k).fill(0));
+        rows.forEach(p => { mat[idx[String(p[0])]][idx[String(p[1])]] += 1; });
+        let po = 0;
+        for (let i = 0; i < k; i++) po += mat[i][i];
+        po /= n;
+        const rowS = mat.map(r => r.reduce((a, b) => a + b, 0));
+        const colS = cats.map((_, j) => mat.reduce((s, r) => s + r[j], 0));
+        let pe = 0;
+        for (let i = 0; i < k; i++) pe += (rowS[i] / n) * (colS[i] / n);
+        if (pe >= 1) {
+            return { prueba: 'Kappa de Cohen', kappa: null, acuerdoObservado: parseFloat(po.toFixed(4)), acuerdoEsperado: 1,
+                errorEstandar: null, ic95Inferior: null, ic95Superior: null, n, categorias: k, fuerza: '—',
+                significativo: null,
+                interpretacion: 'Todos los pares coinciden en la misma categoría; kappa no está definido.' };
+        }
+        const kappa = (po - pe) / (1 - pe);
+        const se = Math.sqrt((po * (1 - po)) / (n * Math.pow(1 - pe, 2)));
+        const inf = kappa - 1.96 * se, sup = kappa + 1.96 * se;
+        const fuerza = kappa < 0 ? 'pobre' : kappa <= 0.20 ? 'leve' : kappa <= 0.40 ? 'justa'
+            : kappa <= 0.60 ? 'moderada' : kappa <= 0.80 ? 'sustancial' : 'casi perfecta';
+        return {
+            prueba: 'Kappa de Cohen',
+            kappa: parseFloat(kappa.toFixed(4)),
+            acuerdoObservado: parseFloat(po.toFixed(4)),
+            acuerdoEsperado: parseFloat(pe.toFixed(4)),
+            errorEstandar: parseFloat(se.toFixed(4)),
+            ic95Inferior: parseFloat(inf.toFixed(4)),
+            ic95Superior: parseFloat(sup.toFixed(4)),
+            n, categorias: k, fuerza, significativo: kappa > 0 && (kappa / se) > 1.96,
+            interpretacion: `Kappa=${kappa.toFixed(4)} (acuerdo ${fuerza}; IC 95% ${inf.toFixed(3)} a ${sup.toFixed(3)}). Acuerdo observado ${(po * 100).toFixed(1)}% vs esperado ${(pe * 100).toFixed(1)}%.`
+        };
+    }
+
+    function _ols(x, y) {
+        const n = Math.min(x.length, y.length);
+        if (n < 3) return { error: 'Se necesitan al menos 3 pares (x, y)' };
+        let sx = 0, sy = 0, sxx = 0, sxy = 0;
+        for (let i = 0; i < n; i++) { sx += x[i]; sy += y[i]; sxx += x[i] * x[i]; sxy += x[i] * y[i]; }
+        const den = n * sxx - sx * sx;
+        if (Math.abs(den) < 1e-12) return { error: 'X sin variabilidad' };
+        const b = (n * sxy - sx * sy) / den;
+        const a = (sy - b * sx) / n;
+        const pred = [], resid = [];
+        let sse = 0;
+        for (let i = 0; i < n; i++) { const p = a + b * x[i]; pred.push(p); const e = y[i] - p; resid.push(e); sse += e * e; }
+        return { a, b, n, pred, resid, sse };
+    }
+
+    function calcularFaltaDeAjuste(x, y) {
+        const n = Math.min(x.length, y.length);
+        const reg = _ols(x, y);
+        if (reg.error) return { error: reg.error };
+        const groups = new Map();
+        for (let i = 0; i < n; i++) {
+            const k = String(x[i]);
+            if (!groups.has(k)) groups.set(k, []);
+            groups.get(k).push(y[i]);
+        }
+        const g = groups.size;
+        const glued = Array.from(groups.values());
+        const rep = glued.filter(a => a.length > 1);
+        const replicas = rep.reduce((s, a) => s + a.length, 0);
+        if (g <= 2 || rep.length === 0) {
+            return {
+                prueba: 'Falta de ajuste (regresión)', F: null, glFalta: null, glPureza: null,
+                SSFalta: null, SSPureza: 0, valorP: null, significativo: null,
+                replicas: 0, n,
+                interpretacion: 'Sin réplicas en X (o menos de 3 niveles): no se puede separar error puro de falta de ajuste.'
+            };
+        }
+        let ssp = 0;
+        rep.forEach(arr => { const m = calcularMedia(arr); arr.forEach(v => ssp += (v - m) * (v - m)); });
+        const ssf = Math.max(0, reg.sse - ssp);
+        const glF = g - 2, glP = n - g;
+        if (glP <= 0 || glF <= 0 || ssp <= 0) {
+            return {
+                prueba: 'Falta de ajuste (regresión)', F: null, glFalta: glF, glPureza: glP,
+                SSFalta: parseFloat(ssf.toFixed(4)), SSPureza: parseFloat(ssp.toFixed(4)), valorP: null, significativo: null,
+                replicas, n,
+                interpretacion: 'No se pudo calcular F de falta de ajuste (gl o error puro nulos).'
+            };
+        }
+        const F = (ssf / glF) / (ssp / glP);
+        const p = calcularValorP_F(F, glF, glP);
+        return {
+            prueba: 'Falta de ajuste (regresión)',
+            F: parseFloat(F.toFixed(4)), glFalta: glF, glPureza: glP,
+            SSFalta: parseFloat(ssf.toFixed(4)), SSPureza: parseFloat(ssp.toFixed(4)),
+            valorP: parseFloat(p.toFixed(6)), significativo: p < 0.05,
+            replicas, n,
+            interpretacion: p < 0.05
+                ? `Falta de ajuste significativa (F=${F.toFixed(4)}, gl=${glF},${glP}, p=${p.toFixed(4)}): el modelo lineal no describe bien los datos.`
+                : `Sin evidencia de falta de ajuste (F=${F.toFixed(4)}, p=${p.toFixed(4)}): el modelo lineal es adecuado.`
+        };
+    }
+
+    function calcularDurbinWatson(x, y) {
+        const reg = _ols(x, y);
+        if (reg.error) return { error: reg.error };
+        const e = reg.resid;
+        let num = 0, den = 0;
+        for (let i = 0; i < e.length; i++) {
+            den += e[i] * e[i];
+            if (i > 0) num += (e[i] - e[i - 1]) * (e[i] - e[i - 1]);
+        }
+        const DW = den > 0 ? num / den : null;
+        const ac = DW != null ? 1 - DW / 2 : null;
+        let texto = 'Residuos aleatorios (sin autocorrelación evidente).';
+        if (DW != null && DW < 1.5) texto = 'Posible autocorrelación positiva (DW < 1.5).';
+        else if (DW != null && DW > 2.5) texto = 'Posible autocorrelación negativa (DW > 2.5).';
+        return {
+            prueba: 'Durbin-Watson (residuos)',
+            DW: DW != null ? parseFloat(DW.toFixed(4)) : null,
+            n: reg.n,
+            autocorrelacion: ac != null ? parseFloat(ac.toFixed(4)) : null,
+            interpretacion: (DW != null ? `Durbin-Watson=${DW.toFixed(4)}. ` : '') + texto
+        };
+    }
+
+    function calcularF1F2(ref, test) {
+        const n = Math.min(ref.length, test.length);
+        if (n < 3) return { error: 'Se necesitan al menos 3 puntos de perfil' };
+        let sumR = 0, sumAbs = 0, sumSq = 0;
+        for (let i = 0; i < n; i++) {
+            sumR += ref[i];
+            sumAbs += Math.abs(ref[i] - test[i]);
+            sumSq += (ref[i] - test[i]) * (ref[i] - test[i]);
+        }
+        const f1 = sumR > 0 ? (100 * sumAbs) / sumR : null;
+        const msd = sumSq / n;
+        const f2 = 50 * Math.log10(100 / Math.sqrt(1 + msd));
+        return {
+            prueba: 'f1 / f2 (similitud de perfiles)',
+            f1: f1 != null ? parseFloat(f1.toFixed(2)) : null,
+            f2: parseFloat(f2.toFixed(2)),
+            nPuntos: n,
+            cumpleF1: f1 != null ? f1 <= 15 : null,
+            cumpleF2: f2 >= 50,
+            interpretacion: `f1=${f1 != null ? f1.toFixed(2) : '—'} (≤15), f2=${f2.toFixed(2)} (≥50). ${f2 >= 50 ? 'Perfiles similares' : 'Perfiles no similares'} según f2.`
+        };
+    }
+
+    function calcularGrubbs(values) {
+        const v = (values || []).filter(x => typeof x === 'number' && isFinite(x));
+        const n = v.length;
+        if (n < 3) return { error: 'Se necesitan al menos 3 observaciones' };
+        const media = calcularMedia(v);
+        const s = calcularDesviacionEstandar(v, true);
+        if (!(s > 0)) {
+            return { prueba: 'Grubbs', G: 0, valorCritico: null, valorP: null, esOutlier: false,
+                indice: null, valor: null, media: parseFloat(media.toFixed(4)), desviacion: 0, n,
+                interpretacion: 'Desviación estándar cero: no hay valores atípicos.' };
+        }
+        let idx = 0, maxDev = 0;
+        for (let i = 0; i < n; i++) { const d = Math.abs(v[i] - media); if (d > maxDev) { maxDev = d; idx = i; } }
+        const G = maxDev / s;
+        const alpha = 0.05;
+        const tCrit = _tCrit(1 - alpha / (2 * n), n - 2);
+        const valorCritico = ((n - 1) / Math.sqrt(n)) * Math.sqrt((tCrit * tCrit) / (n - 2 + tCrit * tCrit));
+        const denom = (n - 1) * (n - 1) - n * G * G;
+        const tFromG = denom > 0 ? Math.sqrt((n - 2) * n * G * G / denom) : Infinity;
+        const valorP = Math.max(0, Math.min(1, n * _pTCalcular(tFromG, n - 2)));
+        const esOutlier = G > valorCritico;
+        return {
+            prueba: 'Grubbs',
+            G: parseFloat(G.toFixed(4)),
+            valorCritico: parseFloat(valorCritico.toFixed(4)),
+            valorP: parseFloat(valorP.toFixed(6)),
+            esOutlier,
+            indice: idx + 1,
+            valor: parseFloat(v[idx].toFixed(4)),
+            media: parseFloat(media.toFixed(4)),
+            desviacion: parseFloat(s.toFixed(4)),
+            n,
+            interpretacion: esOutlier
+                ? `Outlier detectado: valor ${v[idx].toFixed(4)} (posición ${idx + 1}), G=${G.toFixed(4)} > crítico ${valorCritico.toFixed(4)}.`
+                : `Sin outliers por Grubbs (G=${G.toFixed(4)} ≤ crítico ${valorCritico.toFixed(4)}).`
+        };
+    }
+
+    const DIXON_CRIT = {
+        3: { 90: 0.941, 95: 0.970, 99: 0.994 }, 4: { 90: 0.765, 95: 0.829, 99: 0.926 },
+        5: { 90: 0.642, 95: 0.710, 99: 0.821 }, 6: { 90: 0.560, 95: 0.625, 99: 0.740 },
+        7: { 90: 0.507, 95: 0.568, 99: 0.680 }, 8: { 90: 0.468, 95: 0.526, 99: 0.634 },
+        9: { 90: 0.437, 95: 0.493, 99: 0.598 }, 10: { 90: 0.412, 95: 0.466, 99: 0.568 }
+    };
+
+    function calcularDixon(values) {
+        const v = (values || []).filter(x => typeof x === 'number' && isFinite(x)).slice().sort((a, b) => a - b);
+        const n = v.length;
+        if (n < 3) return { error: 'Se necesitan al menos 3 observaciones' };
+        if (n > 10) {
+            return { prueba: 'Test de Dixon (Q)', Q: null, valorCritico: null, valorCritico90: null,
+                valorCritico99: null, esOutlier: null, extremo: null, valor: null, n,
+                interpretacion: 'Dixon Q clásico aplica a 3–10 observaciones; use Grubbs para n > 10.' };
+        }
+        const range = v[n - 1] - v[0];
+        if (!(range > 0)) {
+            return { prueba: 'Test de Dixon (Q)', Q: 0, valorCritico: null, valorCritico90: null,
+                valorCritico99: null, esOutlier: false, extremo: null, valor: null, n,
+                interpretacion: 'Todos los valores son iguales; no hay atípicos.' };
+        }
+        const qLow = (v[1] - v[0]) / range;
+        const qHigh = (v[n - 1] - v[n - 2]) / range;
+        const extremo = qLow >= qHigh ? 'min' : 'max';
+        const Q = Math.max(qLow, qHigh);
+        const crit = DIXON_CRIT[n];
+        const valor = extremo === 'min' ? v[0] : v[n - 1];
+        return {
+            prueba: 'Test de Dixon (Q)',
+            Q: parseFloat(Q.toFixed(4)),
+            valorCritico: crit[95],
+            valorCritico90: crit[90],
+            valorCritico99: crit[99],
+            esOutlier: Q > crit[95],
+            extremo, valor: parseFloat(valor.toFixed(4)), n,
+            interpretacion: Q > crit[95]
+                ? `Outlier en el extremo ${extremo === 'min' ? 'inferior' : 'superior'} (${valor.toFixed(4)}): Q=${Q.toFixed(4)} > crítico ${crit[95]} (95%).`
+                : `Sin outliers por Dixon (Q=${Q.toFixed(4)} ≤ crítico ${crit[95]} al 95%).`
+        };
+    }
+
+    function calcularIntervaloTolerancia(values) {
+        const v = (values || []).filter(x => typeof x === 'number' && isFinite(x));
+        const n = v.length;
+        if (n < 3) return { error: 'Se necesitan al menos 3 observaciones' };
+        const media = calcularMedia(v);
+        const s = calcularDesviacionEstandar(v, true);
+        const z95 = normalInverseCDF(0.975);
+        const z99 = normalInverseCDF(0.995);
+        const chi95 = _chi2CritLower(0.05, n - 1);
+        const factor = (n - 1) * (1 + 1 / n);
+        const k95 = Math.sqrt(factor * z95 * z95 / chi95);
+        const k99 = Math.sqrt(factor * z99 * z99 / chi95);
+        return {
+            prueba: 'Intervalo de tolerancia (normal, cobertura/confianza)',
+            n, media: parseFloat(media.toFixed(4)), desviacion: parseFloat(s.toFixed(4)),
+            k95: parseFloat(k95.toFixed(4)),
+            limiteInferior95: parseFloat((media - k95 * s).toFixed(4)),
+            limiteSuperior95: parseFloat((media + k95 * s).toFixed(4)),
+            k99: parseFloat(k99.toFixed(4)),
+            limiteInferior99: parseFloat((media - k99 * s).toFixed(4)),
+            limiteSuperior99: parseFloat((media + k99 * s).toFixed(4)),
+            cobertura: 0.95, confianza: 0.95,
+            interpretacion: `Cobertura 95%/confianza 95%: [${(media - k95 * s).toFixed(4)}, ${(media + k95 * s).toFixed(4)}]. Cobertura 99%/confianza 95%: [${(media - k99 * s).toFixed(4)}, ${(media + k99 * s).toFixed(4)}].`
+        };
+    }
+
+    function calcularValorAceptacionUSP(values, target) {
+        const v = (values || []).filter(x => typeof x === 'number' && isFinite(x));
+        const n = v.length;
+        if (n < 10) return { error: 'USP <905> requiere al menos 10 unidades' };
+        const T = typeof target === 'number' && isFinite(target) ? target : 100;
+        const media = calcularMedia(v);
+        const s = calcularDesviacionEstandar(v, true);
+        const k = n >= 30 ? 2.0 : 2.4;
+        let M;
+        if (T <= 101.5) {
+            if (media < 98.5) M = 98.5;
+            else if (media > 101.5) M = 101.5;
+            else M = media;
+        } else {
+            if (media < 98.5) M = 98.5;
+            else if (media > T) M = T;
+            else M = media;
+        }
+        const av = Math.abs(M - media) + k * s;
+        const limite = 15.0;
+        const cumple = av <= limite;
+        const l2Inf = 0.75 * M, l2Sup = 1.25 * M;
+        const fueraL2 = v.filter(x => x < l2Inf || x > l2Sup).length;
+        return {
+            prueba: 'Valor de aceptación USP <905>',
+            n, media: parseFloat(media.toFixed(4)), desviacion: parseFloat(s.toFixed(4)),
+            k, M: parseFloat(M.toFixed(4)), T, valorAceptacion: parseFloat(av.toFixed(4)),
+            limite, cumple, fueraL2,
+            interpretacion: `AV=${av.toFixed(2)} (M=${M.toFixed(2)}, k=${k}, s=${s.toFixed(4)}). ${cumple ? 'Cumple L1 (AV ≤ 15.0).' : 'No cumple L1 (AV > 15.0).'} ${n >= 30 && fueraL2 ? `Además ${fueraL2} unidad(es) fuera del rango L2 (0.75–1.25 M).` : ''}`
+        };
+    }
+
+    function calcularCapacidadProceso(values, opciones) {
+        const v = (values || []).filter(x => typeof x === 'number' && isFinite(x));
+        const opts = opciones || {};
+        const n = v.length;
+        if (n < 5) return { error: 'Se necesitan al menos 5 observaciones' };
+        const LSL = typeof opts.LSL === 'number' && isFinite(opts.LSL) ? opts.LSL : null;
+        const USL = typeof opts.USL === 'number' && isFinite(opts.USL) ? opts.USL : null;
+        if (LSL == null && USL == null) return { error: 'Defina al menos un límite de especificación (LSL o USL)' };
+        const media = calcularMedia(v);
+        const s = calcularDesviacionEstandar(v, true);
+        if (!(s > 0)) {
+            return { error: 'Desviación estándar cero: no se puede calcular capacidad' };
+        }
+        const cp = (LSL != null && USL != null) ? (USL - LSL) / (6 * s) : null;
+        const cpkLower = LSL != null ? (media - LSL) / (3 * s) : null;
+        const cpkUpper = USL != null ? (USL - media) / (3 * s) : null;
+        const cpk = (cpkLower != null && cpkUpper != null) ? Math.min(cpkLower, cpkUpper)
+            : (cpkLower != null ? cpkLower : cpkUpper);
+        // Pp/Ppk usan s global (misma fórmula); con n total y sin subgrupos Cp≈Pp.
+        const pp = cp, ppk = cpk;
+        const etiqueta = (val) => val == null ? '—' : val >= 1.33 ? 'capaz' : val >= 1.0 ? 'marginal' : 'no capaz';
+        return {
+            prueba: 'Capacidad del proceso',
+            Cp: cp != null ? parseFloat(cp.toFixed(4)) : null,
+            Cpk: cpk != null ? parseFloat(cpk.toFixed(4)) : null,
+            Pp: pp != null ? parseFloat(pp.toFixed(4)) : null,
+            Ppk: ppk != null ? parseFloat(ppk.toFixed(4)) : null,
+            media: parseFloat(media.toFixed(4)),
+            desviacion: parseFloat(s.toFixed(4)),
+            LSL, USL, n,
+            interpretacion: `Cpk=${cpk != null ? cpk.toFixed(2) : '—'} (${etiqueta(cpk)}); Cp=${cp != null ? cp.toFixed(2) : '—'}. Límites: LSL=${LSL ?? '—'}, USL=${USL ?? '—'}. Referencia ≥ 1.33.`
+        };
+    }
+
+    function calcularTamanoMuestra(alpha, power, d) {
+        const a = typeof alpha === 'number' && alpha > 0 && alpha < 0.5 ? alpha : 0.05;
+        const pw = typeof power === 'number' && power > 0.5 && power < 1 ? power : 0.8;
+        const dd = typeof d === 'number' && d > 0 ? d : 0.5;
+        const zA = normalInverseCDF(1 - a / 2);
+        const zB = normalInverseCDF(pw);
+        const nPorGrupo = Math.ceil(2 * Math.pow((zA + zB) / dd, 2));
+        return {
+            prueba: 'Tamaño de muestra (dos medias)',
+            nPorGrupo,
+            nTotal: 2 * nPorGrupo,
+            alpha: a, power: pw, d: dd,
+            zAlpha: parseFloat(zA.toFixed(4)),
+            zBeta: parseFloat(zB.toFixed(4)),
+            interpretacion: `Para detectar d=${dd} con α=${a} y potencia ${(pw * 100).toFixed(0)}% se requieren ${nPorGrupo} por grupo (${2 * nPorGrupo} en total). Aproximación normal.`
+        };
+    }
+
     window.__StatsCore = {
+        calcularLevene,
+        calcularBartlett,
+        calcularFVarianzas,
+        calcularDunn,
+        calcularTukeyHSD,
+        calcularGamesHowell,
+        calcularValorP_Q,
+        calcularKappaCohen,
+        calcularFaltaDeAjuste,
+        calcularDurbinWatson,
+        calcularF1F2,
+        calcularGrubbs,
+        calcularDixon,
+        calcularIntervaloTolerancia,
+        calcularValorAceptacionUSP,
+        calcularCapacidadProceso,
+        calcularTamanoMuestra,
         calcularIntervalosConfianza,
         sortNumbers,
         getNumericValues,

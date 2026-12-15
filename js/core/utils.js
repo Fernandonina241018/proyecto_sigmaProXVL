@@ -169,7 +169,18 @@ const HYPOTHESIS_TESTS = [
     'LOD (Curva de Calibración)',
     'LOQ (Curva de Calibración)',
     'LQC (Curva de Calibración)',
-    'MDL (Curva de Calibración)'
+    'MDL (Curva de Calibración)',
+    // Validaciones (lote rápido)
+    'Test de Levene (homocedasticidad)',
+    'Test de Bartlett (homocedasticidad)',
+    'Test F de varianzas (2 grupos)',
+    'Post-hoc de Dunn (Kruskal-Wallis)',
+    'Tukey HSD (comparaciones)',
+    'Games-Howell (comparaciones)',
+    'Kappa de Cohen (acuerdo)',
+    'Falta de ajuste (regresión)',
+    'Durbin-Watson (residuos)',
+    'f1 / f2 (similitud de perfiles)'
 ];
 
 // Set para búsquedas O(1) — usado internamente por includes()
@@ -179,7 +190,9 @@ const HYPOTHESIS_SET = new Set(HYPOTHESIS_TESTS);
 const PARAM_CONFIG_SET = new Set([
     'Factor de Letalidad (F0)',
     'MKT (Mean Kinetic Temperature)',
-    'Tendencia'
+    'Tendencia',
+    'Capacidad del proceso (Cp/Cpk/Pp/Ppk)',
+    'Tamaño de muestra (dos medias)'
 ]);
 
 // ========================================

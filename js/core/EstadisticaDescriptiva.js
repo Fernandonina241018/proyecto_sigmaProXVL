@@ -64,7 +64,12 @@ const EstadisticaDescriptiva = (() => {
         calcularPCA, calcularAnalisisFactorial,
         numericAdd, numericDeterminant,
         analizarColumna, analizarTodasLasColumnas,
-        formatReferencia, generarReporte, getStatMeta
+        formatReferencia, generarReporte, getStatMeta,
+        calcularLevene, calcularBartlett, calcularFVarianzas,
+        calcularDunn, calcularTukeyHSD, calcularGamesHowell,
+        calcularKappaCohen, calcularFaltaDeAjuste, calcularDurbinWatson,
+        calcularF1F2, calcularGrubbs, calcularDixon, calcularIntervaloTolerancia,
+        calcularValorAceptacionUSP, calcularCapacidadProceso, calcularTamanoMuestra
     } = __core;
 
     // FIX-AUDIT (pairing por filas): extrae columnas ALINEADAS por fila — conserva solo
@@ -106,6 +111,31 @@ const EstadisticaDescriptiva = (() => {
         
         const numericCols = getNumericColumns(data);
         const soloPareto = estadisticos.length > 0 && estadisticos.every(s => s === 'Diagrama de Pareto');
+
+        // Arma grupos (etiquetas + vectores) desde la config de un test con
+        // columna categórica + columna numérica.
+        const _gruposDesdeCfg = (cfg) => {
+            const catCol = cfg && Array.isArray(cfg.categoricalCols) ? cfg.categoricalCols[0] : null;
+            const numCol = cfg && cfg.numericCol;
+            if (!catCol || !numCol || data.headers.indexOf(catCol) === -1 || data.headers.indexOf(numCol) === -1) return null;
+            const iCat = data.headers.indexOf(catCol), iNum = data.headers.indexOf(numCol);
+            const map = new Map();
+            data.data.forEach(row => {
+                const k = Array.isArray(row) ? row[iCat] : row[catCol];
+                const raw = Array.isArray(row) ? row[iNum] : row[numCol];
+                const v = parseFloat(raw);
+                if (k == null || k === '' || isNaN(v) || !isFinite(v)) return;
+                const key = String(k);
+                if (!map.has(key)) map.set(key, []);
+                map.get(key).push(v);
+            });
+            const labels = Array.from(map.keys());
+            return { labels, grupos: labels.map(k => map.get(k)) };
+        };
+        const _alfa = (cfg) => {
+            const a = cfg && parseFloat(cfg.nivelAlfa);
+            return isFinite(a) && a > 0 && a < 1 ? a : 0.05;
+        };
 
         if (numericCols.length === 0 && !soloPareto) {
             throw new Error('No se encontraron columnas numéricas para analizar');
@@ -811,6 +841,147 @@ const EstadisticaDescriptiva = (() => {
                         resultados['Tendencia'][col] = calcularTendencia(values, tenTipo, tenPasos, tenVentana);
                     });
                     break;
+
+                // ── Validaciones: homocedasticidad, post-hoc, acuerdo, regresión ──
+                case 'Test de Levene (homocedasticidad)':
+                case 'Test de Bartlett (homocedasticidad)': {
+                    const cfg = hypothesisConfig[stat] || {};
+                    const gr = _gruposDesdeCfg(cfg);
+                    if (!gr) {
+                        resultados[stat] = { error: 'Configure la columna de agrupación y la columna numérica' };
+                    } else {
+                        const res = stat.indexOf('Levene') !== -1 ? calcularLevene(gr.grupos) : calcularBartlett(gr.grupos);
+                        if (res && !res.error) {
+                            res.columnaAgrupacion = cfg.categoricalCols[0];
+                            res.columnaValores = cfg.numericCol;
+                            res.etiquetasGrupos = gr.labels;
+                        }
+                        resultados[stat] = res;
+                    }
+                    break;
+                }
+                case 'Test F de varianzas (2 grupos)': {
+                    const cfg = hypothesisConfig[stat] || {};
+                    const gr = _gruposDesdeCfg(cfg);
+                    if (!gr) {
+                        resultados[stat] = { error: 'Configure la columna de agrupación (2 niveles) y la numérica' };
+                    } else if (gr.grupos.length !== 2) {
+                        resultados[stat] = { error: 'La columna de grupo debe tener exactamente 2 niveles' };
+                    } else {
+                        const res = calcularFVarianzas(gr.grupos[0], gr.grupos[1]);
+                        if (res && !res.error) {
+                            res.columnaAgrupacion = cfg.categoricalCols[0];
+                            res.columnaValores = cfg.numericCol;
+                            res.etiquetasGrupos = gr.labels;
+                        }
+                        resultados[stat] = res;
+                    }
+                    break;
+                }
+                case 'Post-hoc de Dunn (Kruskal-Wallis)':
+                case 'Tukey HSD (comparaciones)':
+                case 'Games-Howell (comparaciones)': {
+                    const cfg = hypothesisConfig[stat] || {};
+                    const gr = _gruposDesdeCfg(cfg);
+                    if (!gr) {
+                        resultados[stat] = { error: 'Configure la columna de agrupación y la columna numérica' };
+                    } else {
+                        let res;
+                        if (stat.indexOf('Dunn') !== -1) res = calcularDunn(gr.grupos, gr.labels);
+                        else if (stat.indexOf('Tukey') !== -1) res = calcularTukeyHSD(gr.grupos, gr.labels);
+                        else res = calcularGamesHowell(gr.grupos, gr.labels);
+                        if (res && !res.error) {
+                            res.columnaAgrupacion = cfg.categoricalCols[0];
+                            res.columnaValores = cfg.numericCol;
+                            res.etiquetasGrupos = gr.labels;
+                        }
+                        resultados[stat] = res;
+                    }
+                    break;
+                }
+                case 'Kappa de Cohen (acuerdo)': {
+                    const cfg = hypothesisConfig[stat] || {};
+                    const cats = Array.isArray(cfg.categoricalCols) ? cfg.categoricalCols : [];
+                    if (cats.length < 2 || data.headers.indexOf(cats[0]) === -1 || data.headers.indexOf(cats[1]) === -1) {
+                        resultados[stat] = { error: 'Seleccione dos columnas categóricas (observador 1 y 2)' };
+                    } else {
+                        const i1 = data.headers.indexOf(cats[0]), i2 = data.headers.indexOf(cats[1]);
+                        const pares = data.data.map(row => [
+                            Array.isArray(row) ? row[i1] : row[cats[0]],
+                            Array.isArray(row) ? row[i2] : row[cats[1]]
+                        ]);
+                        const res = calcularKappaCohen(pares);
+                        if (res && !res.error) res.columnas = cats;
+                        resultados[stat] = res;
+                    }
+                    break;
+                }
+                case 'Falta de ajuste (regresión)':
+                case 'Durbin-Watson (residuos)': {
+                    const cfg = hypothesisConfig[stat] || {};
+                    if (!cfg.columnaX || !cfg.columnaY || data.headers.indexOf(cfg.columnaX) === -1 || data.headers.indexOf(cfg.columnaY) === -1) {
+                        resultados[stat] = { error: 'Seleccione columna X (concentración/tiempo) y columna Y (respuesta)' };
+                    } else {
+                        const [xVals, yVals] = getPairedValues(data, [cfg.columnaX, cfg.columnaY]);
+                        const res = stat.indexOf('Falta') !== -1 ? calcularFaltaDeAjuste(xVals, yVals) : calcularDurbinWatson(xVals, yVals);
+                        if (res && !res.error) {
+                            res.columnaX = cfg.columnaX;
+                            res.columnaY = cfg.columnaY;
+                        }
+                        resultados[stat] = res;
+                    }
+                    break;
+                }
+                case 'f1 / f2 (similitud de perfiles)': {
+                    const cfg = hypothesisConfig[stat] || {};
+                    if (!cfg.columnaX || !cfg.columnaY || data.headers.indexOf(cfg.columnaX) === -1 || data.headers.indexOf(cfg.columnaY) === -1) {
+                        resultados[stat] = { error: 'Seleccione columna de referencia (X) y columna de prueba (Y)' };
+                    } else {
+                        const [refVals, testVals] = getPairedValues(data, [cfg.columnaX, cfg.columnaY]);
+                        const res = calcularF1F2(refVals, testVals);
+                        if (res && !res.error) {
+                            res.columnaReferencia = cfg.columnaX;
+                            res.columnaPrueba = cfg.columnaY;
+                        }
+                        resultados[stat] = res;
+                    }
+                    break;
+                }
+                case 'Test de Grubbs (outliers)':
+                case 'Test de Dixon (outliers)':
+                case 'Intervalo de tolerancia (95/99 %)':
+                case 'Valor de aceptación USP <905>':
+                    resultados[stat] = {};
+                    numericCols.forEach(col => {
+                        const values = getNumericValues(data, col);
+                        if (stat === 'Test de Grubbs (outliers)') {
+                            if (values.length >= 3) resultados[stat][col] = calcularGrubbs(values);
+                        } else if (stat === 'Test de Dixon (outliers)') {
+                            if (values.length >= 3) resultados[stat][col] = calcularDixon(values);
+                        } else if (stat === 'Intervalo de tolerancia (95/99 %)') {
+                            if (values.length >= 3) resultados[stat][col] = calcularIntervaloTolerancia(values);
+                        } else {
+                            if (values.length >= 10) resultados[stat][col] = calcularValorAceptacionUSP(values, 100);
+                        }
+                    });
+                    break;
+                case 'Capacidad del proceso (Cp/Cpk/Pp/Ppk)': {
+                    resultados[stat] = {};
+                    const cfg = hypothesisConfig[stat] || {};
+                    const cols = cfg.columna && data.headers.indexOf(cfg.columna) !== -1 ? [cfg.columna] : numericCols;
+                    const LSL = parseFloat(cfg.LSL), USL = parseFloat(cfg.USL);
+                    const opts = { LSL: isFinite(LSL) ? LSL : null, USL: isFinite(USL) ? USL : null };
+                    cols.forEach(col => {
+                        const values = getNumericValues(data, col);
+                        if (values.length >= 5) resultados[stat][col] = calcularCapacidadProceso(values, opts);
+                    });
+                    break;
+                }
+                case 'Tamaño de muestra (dos medias)': {
+                    const cfg = hypothesisConfig[stat] || {};
+                    resultados[stat] = calcularTamanoMuestra(parseFloat(cfg.alpha), parseFloat(cfg.power), parseFloat(cfg.d));
+                    break;
+                }
 
                 case 'Test de Normalidad':
                     resultados['Test de Normalidad'] = {};
@@ -2203,6 +2374,20 @@ function generarHTML(analisisResultado) {
             }).join('');
         }
 
+        // Tamaño de muestra (diseño, sin columnas de datos)
+        if (statKey === 'Tamaño de muestra (dos medias)') {
+            const sd = data || {};
+            return `<div class="ar-kpi-card ar-kpi-multi"><div class="ar-kpi-col-label">🧮 Tamaño de muestra (dos medias)</div>
+                <div class="ar-kpi-sub-grid">
+                    <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">n por grupo</span><span class="ar-kpi-sub-v">${sd.nPorGrupo ?? '—'}</span></div>
+                    <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">n total</span><span class="ar-kpi-sub-v">${sd.nTotal ?? '—'}</span></div>
+                    <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">α</span><span class="ar-kpi-sub-v">${sd.alpha ?? '—'}</span></div>
+                    <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">Potencia</span><span class="ar-kpi-sub-v">${sd.power ?? '—'}</span></div>
+                    <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">d</span><span class="ar-kpi-sub-v">${sd.d ?? '—'}</span></div>
+                </div>
+                <div class="ar-formula" style="margin-top:8px"><span class="ar-formula-icon">💬</span><div><div class="ar-formula-desc">${escapeHtml(sd.interpretacion || '')}</div></div></div></div>`;
+        }
+
         // Caso genérico: iterar sobre columnas
         return cols.map(col => {
             const val = data[col];
@@ -3151,6 +3336,39 @@ function generarHTML(analisisResultado) {
                     </div>
                     <div class="ar-kpi-badge ${data.factorBayes > 3 ? 'ar-badge-ok' : 'ar-badge-info'}">${data.factorBayes > 3 ? '★ Evidencia sustancial' : '○ Evidencia débil'}</div>
                     <div class="ar-formula" style="margin-top:12px;"><span class="ar-formula-icon">💬</span><div><div class="ar-formula-desc">${escapeHtml(data.interpretacion || '')}</div></div></div></div>`;
+        }
+        // Fallback genérico para tests de validaciones sin renderer propio.
+        if (data && typeof data === 'object' && !Array.isArray(data)) {
+            if (data.error) return `<p class="ar-error">${escapeHtml(data.error)}</p>`;
+            const fmtG = (v) => {
+                if (v === null || v === undefined) return '—';
+                if (typeof v === 'number') return Number.isInteger(v) ? String(v) : v.toFixed(4);
+                if (typeof v === 'boolean') return v ? 'Sí' : 'No';
+                return String(v);
+            };
+            const kv = [];
+            const tablas = [];
+            Object.entries(data).forEach(([k, v]) => {
+                if (k === 'interpretacion' || k === 'prueba' || k === 'etiquetasGrupos' || k === 'columnas') return;
+                if (v === null || v === undefined || typeof v !== 'object') {
+                    kv.push([k, fmtG(v)]);
+                } else if (Array.isArray(v)) {
+                    if (v.length && typeof v[0] === 'object' && v[0] !== null) tablas.push([k, v]);
+                    else if (v.length) kv.push([k, v.map(fmtG).join(', ')]);
+                } else if (typeof v === 'object') {
+                    kv.push([k, fmtG(v.valor !== undefined ? v.valor : '')]);
+                }
+            });
+            const grid = kv.length ? `<div class="ar-kpi-sub-grid">${kv.map(([k, v]) => `<div class="ar-kpi-sub"><span class="ar-kpi-sub-k">${escapeHtml(k)}</span><span class="ar-kpi-sub-v">${escapeHtml(v)}</span></div>`).join('')}</div>` : '';
+            const tblHtml = tablas.map(([k, rows]) => {
+                const cols = Array.from(new Set(rows.flatMap(r => Object.keys(r))));
+                const head = cols.map(c => `<th style="padding:4px 8px;border:1px solid var(--border);text-align:left">${escapeHtml(c)}</th>`).join('');
+                const body = rows.map(r => `<tr>${cols.map(c => `<td style="padding:4px 8px;border:1px solid var(--border);text-align:right">${escapeHtml(fmtG(r[c]))}</td>`).join('')}</tr>`).join('');
+                return `<details style="margin-top:8px"><summary style="cursor:pointer;font-size:0.85rem;color:var(--text-muted)">📋 ${escapeHtml(k)} (${rows.length})</summary><div style="overflow-x:auto"><table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:0.8rem"><thead><tr style="background:var(--item-bg)">${head}</tr></thead><tbody>${body}</tbody></table></div></details>`;
+            }).join('');
+            const badge = data.significativo === true ? '<div class="ar-kpi-badge ar-badge-danger">✗ Significativo</div>'
+                : data.significativo === false ? '<div class="ar-kpi-badge ar-badge-ok">✓ No significativo</div>' : '';
+            return `<div class="ar-kpi-card ar-kpi-multi"><div class="ar-kpi-col-label">📋 ${escapeHtml(data.prueba || statKey)}</div>${grid}${badge}${tblHtml}${data.interpretacion ? `<div class="ar-formula" style="margin-top:8px"><span class="ar-formula-icon">💬</span><div><div class="ar-formula-desc">${escapeHtml(data.interpretacion)}</div></div></div>` : ''}</div>`;
         }
         return '<p>Tipo de prueba no reconocido</p>';
     }

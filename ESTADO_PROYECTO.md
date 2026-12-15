@@ -90,6 +90,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-15 (436): Estadísticos de validaciones — lote rápido (16 nuevos, catálogo 62 → 78)
+
+**Qué:** 16 estadísticos nuevos en el catálogo y el menú de Análisis:
+- **Hipótesis**: Test de Levene / Brown-Forsythe, Test de Bartlett, Test F de varianzas (2 grupos), Post-hoc de Dunn (Kruskal-Wallis, Holm), Tukey HSD, Games-Howell, Kappa de Cohen.
+- **Regresión**: Falta de ajuste (lack-of-fit con réplicas en X), Durbin-Watson (residuos).
+- **Especificación**: f1 / f2 (similitud de perfiles de disolución), Capacidad del proceso (Cp/Cpk/Pp/Ppk, con LSL/USL en ⚙).
+- **Descriptiva**: Grubbs, Dixon (Q clásico 3–10), Intervalo de tolerancia normal 95 %/99 % (aprox. Howe).
+- **Calidad**: Valor de aceptación USP <905> (T=100, k=2.4/2.0, M por zona de indiferencia).
+- **Extras**: Tamaño de muestra (dos medias; α, potencia y d en ⚙).
+
+**Implementación:** `indexx-stats-core.js` (funciones puras + CDF del rango studentizado Q por integración numérica, verificada contra valores críticos), `EstadisticaDescriptiva.js` (dispatch + renderer genérico para tests sin tarjeta propia + rama para tamaño de muestra), `estadisticosConfig.js` (definiciones, salidas, inputs), `utils.js` (HYPOTHESIS_TESTS/PARAM_CONFIG_SET), `indexx-analysis.js` (label de columna configurable en el modal paramétrico).
+
+**Verificación:** vitest **1429/1429** (22 tests nuevos con valores de referencia: kappa 0.4, f2=64.62, k95≈3.382, AV con M=98.5/101.5, n=63/grupo, Q p≈0.05 en (3,10) y (4,20)); contrato del catálogo actualizado a 78 entradas (263 tests); E2E **26/26**; menú verificado en navegador: los 16 aparecen en su sección y tienen config.
+
+**Pendiente:** Dunnett (vs control) y potencia con t no central (aproximación normal por ahora); Dixon limitado a 3–10; Cp y Pp coinciden sin subgrupos; T fijo en 100 en USP <905>. Sin cambios en Fase 2 de CSP.
+
 ### 2026-12-15 (435): Smoke de Pages sobre `index.html` (canónico tras #558)
 
 **Qué:** el job `smoke-pages` de `deploy.yml` comprobaba la CSP en `indexx.html`, que tras #558 es un alias que redirige a `index.html`. Ahora valida `index.html` (CSP + `base-uri`) y que `indexx.html` siga devolviendo 200.
