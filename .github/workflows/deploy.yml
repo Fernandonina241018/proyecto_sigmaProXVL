@@ -124,15 +124,18 @@ jobs:
           test "$status" = "built"
           test "${updated:-0}" -ge "$DESDE"
           # #558: la app canónica es index.html; indexx.html es un alias que redirige.
-          html=$(curl -fsS "$BASE/index.html")
-          echo "$html" | grep -q 'Content-Security-Policy'
-          echo "$html" | grep -q "base-uri 'self'"
+          TMP=$(mktemp -d)
+          curl -fsS "$BASE/index.html" -o "$TMP/index.html"
+          grep -q 'Content-Security-Policy' "$TMP/index.html"
+          grep -q "base-uri 'self'" "$TMP/index.html"
           test "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/indexx.html")" = "200"
           for f in js/core/indexx-firma.js js/core/plantilla-docx.js js/core/indexx-analysis.js css/core/auth-v2.css version.json; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/$f")
             echo "$code $f"
             test "$code" = "200"
           done
-          curl -fsS "$BASE/js/core/indexx-firma.js" | grep -q '_firmaBindPreviewToc'
-          curl -fsS "$BASE/js/core/plantilla-docx.js" | grep -q 'reemplazarOrgEnArchivos'
+          curl -fsS "$BASE/js/core/indexx-firma.js" -o "$TMP/firma.js"
+          grep -q '_firmaBindPreviewToc' "$TMP/firma.js"
+          curl -fsS "$BASE/js/core/plantilla-docx.js" -o "$TMP/docx.js"
+          grep -q 'reemplazarOrgEnArchivos' "$TMP/docx.js"
           echo "Smoke de Pages OK"
