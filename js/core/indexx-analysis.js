@@ -687,7 +687,7 @@ function _mostrarModalParamConfig(nombre, callback, existingConfig) {
       }).join('') + '</div>';
   } else {
     colHTML = '<div style="margin-bottom:10px">' +
-      '<label style="display:block;font-size:11px;color:var(--text-primary);margin-bottom:2px">Columna de temperatura (\u00B0C)</label>' +
+      '<label style="display:block;font-size:11px;color:var(--text-primary);margin-bottom:2px">' + escapeHtml(cfg.colLabel || 'Columna de valores') + '</label>' +
       '<select id="cfg-columna" class="btn" style="width:100%;text-align:left">' + optsN + '</select></div>';
   }
 

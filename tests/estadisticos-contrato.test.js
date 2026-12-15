@@ -1,4 +1,4 @@
-// Contrato + integración de los 62 estadísticos del catálogo.
+// Contrato + integración de los 78 estadísticos del catálogo.
 // Lote 3 de la auditoría: un caso por estadístico, `salidas` alineado y
 // render sin caídas al genérico ("Tipo de prueba no reconocido").
 import { readFileSync } from 'fs';
@@ -72,6 +72,15 @@ function configPara(nombre, cfg) {
   if (nombre === 'Análisis de Cluster' || /PCA|Factorial/.test(nombre)) return { columnas: ['Num1', 'Num2', 'Num3'] };
   if (nombre === 'Wilcoxon' || nombre === 'Test de Signos') return { numericCols: ['Num1', 'Num2'] };
   if (/F0|MKT/.test(nombre)) return { columnas: ['Num1', 'Num2'] };
+  if (nombre === 'Test de Levene (homocedasticidad)' || nombre === 'Test de Bartlett (homocedasticidad)'
+      || nombre === 'Post-hoc de Dunn (Kruskal-Wallis)' || nombre === 'Tukey HSD (comparaciones)'
+      || nombre === 'Games-Howell (comparaciones)') return { categoricalCols: ['Grupo'], numericCol: 'Num1' };
+  if (nombre === 'Test F de varianzas (2 grupos)') return { categoricalCols: ['Cat2'], numericCol: 'Num1' };
+  if (nombre === 'Kappa de Cohen (acuerdo)') return { categoricalCols: ['Cat1', 'Cat2'] };
+  if (nombre === 'Falta de ajuste (regresión)' || nombre === 'Durbin-Watson (residuos)'
+      || nombre === 'f1 / f2 (similitud de perfiles)') return { columnaX: 'X', columnaY: 'Y' };
+  if (nombre === 'Capacidad del proceso (Cp/Cpk/Pp/Ppk)') return { columna: 'Num1', LSL: 0, USL: 100 };
+  if (nombre === 'Tamaño de muestra (dos medias)') return { alpha: 0.05, power: 0.8, d: 0.5 };
   if (t === 'una-columna') return { numericCol: 'Num1' };
   return {};
 }
@@ -104,8 +113,8 @@ function desanidar(nombre, res) {
 const nombres = Object.keys(CONFIG);
 
 describe('Catálogo de estadísticos — ejecución', () => {
-  test('el catálogo tiene 62 entradas', () => {
-    expect(nombres).toHaveLength(62);
+  test('el catálogo tiene 78 entradas', () => {
+    expect(nombres).toHaveLength(78);
   });
 
   test.each(nombres)('%s se ejecuta sin lanzar y sin error', (nombre) => {
