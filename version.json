@@ -1,1 +1,1 @@
-{"v":"d2fb42f","t":"2026-12-14T02:38:45Z","m":"chore(trabajo): limpiar lista de hojas muerta (#560)","b":["Retira la lista de hojas sin uso y CSS muerto; conserva .sheet-del-btn. Tests 1357/1357, preflight 26/26 E2E."]}
+{"v":"8d3d6e4","t":"2026-12-15T00:33:54Z","m":"fix: pendientes de codigo (cabecera, _jsAttr, smoke Pages, enlaces equipos) (#572)","b":["Escapa comillas/& en _jsAttr y title, reemplaza la organizacion en mayusculas del encabezado, anade smoke post-deploy de Pages y arregla los destinos del selector de equipos."]}
