@@ -1385,18 +1385,27 @@ function onParentCheck(event, seccionKey) {
   var checked = parentChk.checked;
   var data = getDataForEjecutarAnalisis();
   var omitidos = [];
-  document.querySelectorAll('.child-check[data-seccion="' + seccionKey + '"]')
-    .forEach(function(chk) {
-      if (checked && data) {
-        var req = _requisitosEstadistico(chk.dataset.nombre, data);
-        if (!req.ok) {
-          chk.checked = false;
-          omitidos.push(chk.dataset.nombre + ' (' + req.motivo + ')');
-          return;
-        }
+  var children = document.querySelectorAll('.child-check[data-seccion="' + seccionKey + '"]');
+  var todosValidosYaMarcados = checked && !!data;
+  children.forEach(function(chk) {
+    if (checked && data) {
+      var req = _requisitosEstadistico(chk.dataset.nombre, data);
+      if (!req.ok) {
+        chk.checked = false;
+        omitidos.push(chk.dataset.nombre + ' (' + req.motivo + ')');
+        return;
       }
-      chk.checked = checked;
-    });
+      if (!chk.checked) todosValidosYaMarcados = false;
+    }
+    chk.checked = checked;
+  });
+  if (todosValidosYaMarcados) {
+    // Segundo clic sobre un grupo ya cargado (quedó partial por tests omitidos):
+    // deselecciona todo en vez de intentar marcar de nuevo.
+    children.forEach(function(chk) { chk.checked = false; });
+    checked = false;
+    omitidos = [];
+  }
   updateParentCheck(seccionKey);
   updateBadge(seccionKey);
 

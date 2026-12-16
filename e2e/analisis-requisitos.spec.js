@@ -67,6 +67,17 @@ test('Análisis: un estadístico que no cumple los requisitos del dataset no se 
   }), DIXON);
   expect(estados).toEqual({ dixon: false, media: true, moda: true });
 
+  // Segundo clic sobre el grupo ya cargado: quita la selección en vez de
+  // volver a marcarla (el padre quedó partial por Dixon omitido).
+  await page.evaluate(() => { document.getElementById('chk-parent-descriptiva').click(); });
+  const trasDeseleccionar = await page.evaluate(() => ({
+    parent: document.getElementById('chk-parent-descriptiva').checked,
+    partial: document.getElementById('chk-parent-descriptiva').classList.contains('partial'),
+    checked: document.querySelectorAll('.child-check[data-seccion="descriptiva"]:checked').length,
+    cards: document.querySelectorAll('.stat-card').length,
+  }));
+  expect(trasDeseleccionar).toEqual({ parent: false, partial: false, checked: 0, cards: 0 });
+
   // Dataset de 8 filas: Dixon ahora sí aplica y se carga.
   await cargarCsv(page, 8);
   await page.evaluate((sel) => { document.querySelector(sel).click(); }, DIXON);

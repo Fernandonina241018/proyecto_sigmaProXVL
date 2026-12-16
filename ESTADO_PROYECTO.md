@@ -90,6 +90,14 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-15 (439): Análisis — segundo clic en grupo con tests omitidos deselecciona
+
+**Qué:** al marcar un grupo donde algunos tests no cumplen requisitos (p. ej. Descriptiva con Dixon omitido), el padre quedaba en estado `partial` (`checked=false`), así que el siguiente clic volvía a entrar como `checked=true` y no quitaba la selección. Ahora `onParentCheck` detecta que todos los hijos válidos ya estaban marcados y, en ese caso, desmarca todo el grupo (sin repetir el toast de omitidos).
+
+**Archivos:** `js/core/indexx-analysis.js` (`onParentCheck`), `e2e/analisis-requisitos.spec.js` (verifica doble clic en Descriptiva → padre e hijos desmarcados y sin tarjetas), `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1435/1435** (84 archivos); E2E **28/28**; `node --check` en JS modificados.
+
 ### 2026-12-15 (438): Análisis — no cargar estadísticos cuyos requisitos no cumple el dataset
 
 **Qué:** al seleccionar un estadístico (individual o grupo completo), al pulsar “Ejecutar seleccionados” o al ejecutarlo individualmente, si el dataset activo no cumple sus requisitos (mín./máx. de observaciones o columnas necesarias), el estadístico **no se carga ni se ejecuta** y se avisa con un toast. Ejemplo: Dixon exige 3–10 observaciones; con 30 filas queda desmarcado y no aparece en las tarjetas ni en el resultado. Al seleccionar un grupo se cargan solo los tests válidos (el padre queda en estado parcial); al volver a Análisis se limpian selecciones obsoletas guardadas.
