@@ -1224,99 +1224,307 @@ function escapeHtml(text) {
   var d = document.createElement('div'); d.textContent = String(text == null ? '' : text); return d.innerHTML;
 }
 
+// Catálogo de análisis en dos paneles (categorías + pruebas), con búsqueda
+// global, estado de selección y requisitos del dataset.
+var _statMenuActiveCat = 'descriptiva';
+var _statMenuSecciones = {};
+var STAT_MENU_ICONS = {
+  eda: '<path d="M4 18 9 8l4 6 3-5 4 9Z"/><circle cx="15" cy="5" r="1.4"/>',
+  descriptiva: '<path d="M4 19V11h4v8M10 19V5h4v14M16 19V9h4v10M3 21h18"/>',
+  hipotesis: '<path d="M9 3h6M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3M7.5 15h9"/>',
+  correlacion: '<path d="m4 18 16-12"/><circle cx="7" cy="15" r="1.4"/><circle cx="12" cy="11" r="1.4"/><circle cx="17" cy="8" r="1.4"/>',
+  regresion: '<path d="M4 4v16h16M7 16l4-4 3 2 5-7"/>',
+  tendencia: '<path d="m4 16 5-5 4 3 7-8M15 6h5v5"/>',
+  noParametricos: '<path d="M4 19h16M6 15v4m4-8v8m4-11v11m4-6v6"/>',
+  multivariado: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  extras: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 17v4m-2-2h4"/>',
+  especificacion: '<path d="M4 8V4h16v4M4 16v4h16v-4M8 12h8"/>',
+  calidad: '<path d="M12 3 5 6v6c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>'
+};
+
+function _statMenuIcon(key, fallback) {
+  var paths = STAT_MENU_ICONS[key];
+  if (!paths) return '<span class="stat-cat-nav-emoji" aria-hidden="true">' + escapeHtml(fallback || '📊') + '</span>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+}
+
+function _statMenuNorm(text) {
+  var str = String(text == null ? '' : text);
+  return typeof str.normalize === 'function'
+    ? str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    : str.toLowerCase();
+}
+
+function _statMenuLabelHtml(nombre, qNorm) {
+  if (!qNorm) return escapeHtml(nombre);
+  var key = _statMenuNorm(nombre);
+  if (key.length !== nombre.length) return escapeHtml(nombre);
+  var i = key.indexOf(qNorm);
+  if (i === -1) return escapeHtml(nombre);
+  return escapeHtml(nombre.slice(0, i)) + '<mark>' + escapeHtml(nombre.slice(i, i + qNorm.length)) + '</mark>' + escapeHtml(nombre.slice(i + qNorm.length));
+}
+
+function _statMenuMeta(cfg) {
+  if (!cfg) return '';
+  var min = cfg.minMuestra, max = cfg.maxMuestra;
+  if (min != null && max != null) return min + '–' + max + ' obs.';
+  if (min != null) return 'mín. ' + min;
+  return '';
+}
+
+function _statMenuClose() {
+  var dropdown = document.getElementById('statAnalysisDropdown');
+  var item = dropdown && dropdown.closest('.menu-item');
+  if (item) item.classList.remove('open');
+  if (typeof anyOpen !== 'undefined') anyOpen = false;
+}
+
+function _actualizarMenuFooter() {
+  var count = document.querySelectorAll('.child-check:checked').length;
+  var status = document.getElementById('statMenuStatus');
+  if (status) {
+    status.innerHTML = count
+      ? '<b>' + count + '</b> seleccionada' + (count === 1 ? '' : 's')
+      : 'Ninguna seleccionada';
+  }
+  var clear = document.getElementById('statMenuClear');
+  if (clear) clear.hidden = count === 0;
+}
+
+function _actualizarMenuAnalisis(query) {
+  var raw = String(query == null ? '' : query).trim();
+  var q = _statMenuNorm(raw);
+  var searching = !!q;
+  var panel = document.getElementById('statCatPanel');
+  if (panel) panel.classList.toggle('is-searching', searching);
+  var secciones = _statMenuSecciones;
+  var keys = Object.keys(secciones);
+  var totalMatches = 0;
+  keys.forEach(function(key) {
+    var group = document.querySelector('.stat-cat-group[data-seccion="' + key + '"]');
+    var rows = group ? group.querySelectorAll('.stat-cat-row') : [];
+    var matches = 0;
+    rows.forEach(function(row) {
+      var name = row.dataset.nombre || '';
+      var match = !searching || _statMenuNorm(name).indexOf(q) !== -1;
+      row.hidden = !match;
+      if (match) matches++;
+      var label = row.querySelector('.stat-cat-row-label');
+      if (label) label.innerHTML = searching && match ? _statMenuLabelHtml(name, q) : escapeHtml(name);
+    });
+    if (group) group.hidden = searching ? matches === 0 : key !== _statMenuActiveCat;
+    if (searching) totalMatches += matches;
+    var navBtn = document.querySelector('.stat-cat-nav-btn[data-seccion="' + key + '"]');
+    if (navBtn) {
+      if (!searching && key === _statMenuActiveCat) navBtn.setAttribute('aria-current', 'true');
+      else navBtn.removeAttribute('aria-current');
+    }
+  });
+  var edaBtn = document.querySelector('.stat-cat-eda');
+  var edaMatch = !searching || _statMenuNorm('análisis exploratorio eda').indexOf(q) !== -1;
+  if (edaBtn) edaBtn.hidden = !edaMatch;
+  var titleEl = document.getElementById('statPanelTitle');
+  var descEl = document.getElementById('statPanelDesc');
+  var countEl = document.getElementById('statPanelCount');
+  var quickEl = document.getElementById('statCatQuick');
+  var emptyEl = document.getElementById('statCatEmpty');
+  if (searching) {
+    if (titleEl) titleEl.textContent = 'Resultados';
+    if (descEl) descEl.textContent = raw ? 'Coincidencias en todas las categorías para “' + raw + '”.' : '';
+    if (countEl) countEl.textContent = totalMatches + (totalMatches === 1 ? ' prueba' : ' pruebas');
+    if (quickEl) quickEl.hidden = true;
+    if (emptyEl) emptyEl.hidden = totalMatches > 0 || edaMatch;
+  } else {
+    var sec = secciones[_statMenuActiveCat];
+    if (titleEl) titleEl.textContent = sec ? sec.label : 'Catálogo de análisis';
+    if (descEl) descEl.textContent = sec ? sec.description : '';
+    if (countEl) countEl.textContent = sec ? sec.options.length + ' pruebas' : '';
+    if (quickEl) quickEl.hidden = false;
+    if (emptyEl) emptyEl.hidden = true;
+  }
+}
+
+function selectStatCategory(seccionKey) {
+  if (!_statMenuSecciones[seccionKey]) return;
+  _statMenuActiveCat = seccionKey;
+  var search = document.getElementById('statMenuSearch');
+  if (search && search.value) search.value = '';
+  _actualizarMenuAnalisis('');
+  var panel = document.getElementById('statCatPanel');
+  if (panel) panel.scrollTop = 0;
+}
+
+function statMenuQuickSelect(modo) {
+  var key = _statMenuActiveCat;
+  if (!key || !_statMenuSecciones[key]) return;
+  var marcar = modo === 'all';
+  var data = getDataForEjecutarAnalisis();
+  var omitidos = [];
+  document.querySelectorAll('.child-check[data-seccion="' + key + '"]').forEach(function(chk) {
+    if (marcar && data) {
+      var req = _requisitosEstadistico(chk.dataset.nombre, data);
+      if (!req.ok) {
+        chk.checked = false;
+        omitidos.push(chk.dataset.nombre + ' (' + req.motivo + ')');
+        return;
+      }
+    }
+    chk.checked = marcar;
+  });
+  updateParentCheck(key);
+  updateBadge(key);
+  analisisSelectedCategory = key;
+  analisisResultContent = null;
+  if (currentPage === 'analisis') {
+    leftPaneBody.innerHTML = leftPanels.analisis();
+    rightPaneBody.innerHTML = rightPanels.analisis();
+    updateColumnAnalysisSummary();
+  }
+  if (marcar) {
+    var needConfig = [];
+    document.querySelectorAll('.child-check[data-seccion="' + key + '"]:checked').forEach(function(chk) {
+      var n = chk.dataset.nombre;
+      if (HYPOTHESIS_SET.has(n) && !StateManager.getHypothesisConfig(n)) needConfig.push(n);
+    });
+    if (needConfig.length > 0) _showModalSequence(needConfig, 0);
+  }
+  if (omitidos.length) showToast('⚠️ No se cargó: ' + omitidos.join('; '), true);
+  syncActiveStatsFromDOM();
+}
+
+function clearStatMenuSelection() {
+  var secciones = {};
+  document.querySelectorAll('.child-check:checked').forEach(function(chk) {
+    chk.checked = false;
+    if (chk.dataset.seccion) secciones[chk.dataset.seccion] = true;
+  });
+  Object.keys(secciones).forEach(function(sec) {
+    updateParentCheck(sec);
+    updateBadge(sec);
+  });
+  analisisResultContent = null;
+  analisisSelectedTest = null;
+  if (currentPage === 'analisis') {
+    leftPaneBody.innerHTML = leftPanels.analisis();
+    rightPaneBody.innerHTML = rightPanels.analisis();
+    updateColumnAnalysisSummary();
+  }
+  syncActiveStatsFromDOM();
+  _actualizarMenuFooter();
+}
+
 function buildStatAnalysisMenu() {
   if (typeof getSeccionesSidebar === 'undefined') return;
   var dropdown = document.getElementById('statAnalysisDropdown');
   if (!dropdown) return;
 
   var secciones = getSeccionesSidebar();
-  var html = '<div class="stat-menu-search-wrap"><input id="statMenuSearch" class="stat-menu-search" type="search" placeholder="Buscar test…" aria-label="Buscar test"></div>';
-  html += '<div class="dd-item" role="menuitem" data-stat-item="1" onclick="runEDA()" style="font-weight:600">🔍 Análisis Exploratorio (EDA)</div><div class="dd-separator"></div>';
-  var isFirst = true;
+  _statMenuSecciones = secciones;
+  var keys = Object.keys(secciones);
+  if (keys.indexOf(_statMenuActiveCat) === -1) {
+    _statMenuActiveCat = (analisisSelectedCategory && secciones[analisisSelectedCategory])
+      ? analisisSelectedCategory : (keys[0] || '');
+  }
 
-  Object.entries(secciones).forEach(function([seccionKey, seccion]) {
-    if (!isFirst) html += '<div class="dd-separator"></div>';
-    isFirst = false;
+  var html = '<div class="stat-cat-menu">';
+  html += '<div class="stat-cat-search"><label class="stat-cat-search-label">'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+    + '<input id="statMenuSearch" class="stat-cat-search-input" type="search" placeholder="Buscar en todo el catálogo…" autocomplete="off" aria-label="Buscar prueba">'
+    + '<kbd id="statMenuHint" class="stat-cat-kbd">/</kbd>'
+    + '</label></div>';
 
-    // ── Sección con un solo test: render plano sin submenú ──
-    if (seccion.options.length === 1) {
-      var nombre = seccion.options[0];
-      var cfg = getEstadisticoConfig(nombre);
-      var icono = cfg && cfg.icono ? cfg.icono : '📊';
-      var id = 'chk-' + seccionKey + '-' + nombre.replace(/[^a-zA-Z0-9]/g, '_');
-      var nombreEsc = _jsAttr(nombre);
-
-      html += '<div class="dd-item" data-stat-item="1" style="display:flex;align-items:center;gap:6px" '
-            + 'onclick="onSubitemClick(event,\'' + nombreEsc + '\',\'' + seccionKey + '\')">'
-            + '<span style="flex:1;display:flex;align-items:center;gap:6px">'
-            + icono + ' ' + nombre
-            + '<span class="stat-selected-badge" id="badge-' + seccionKey + '">0</span>'
-            + '</span>'
-            + '<input type="checkbox" class="stat-check child-check" '
-            + 'id="' + id + '" '
-            + 'data-nombre="' + nombre.replace(/"/g, '&quot;') + '" '
-            + 'data-seccion="' + seccionKey + '" '
-            + 'onclick="onChildCheck(event,\'' + seccionKey + '\')">'
-            + '</div>';
-      return;
-    }
-
-    // ── Sección con 2+ tests: submenú jerárquico con flyout ──
-    html += '<div class="submenu-wrapper" data-seccion="' + seccionKey + '">';
-
-    html += '<div class="dd-item has-submenu" '
-          + 'style="display:flex;align-items:center;gap:6px">'
-          + '<span style="flex:1;display:flex;align-items:center;gap:6px">'
-          + seccion.icon + ' ' + seccion.label
-          + '<span class="stat-selected-badge" id="badge-' + seccionKey + '">0</span>'
-          + '</span>'
-          + '<input type="checkbox" class="stat-check parent-check" '
-          + 'id="chk-parent-' + seccionKey + '" '
-          + 'data-seccion="' + seccionKey + '" '
-          + 'onclick="onParentCheck(event,\'' + seccionKey + '\')">'
-          + '<span class="dd-arrow">▶</span>'
-          + '</div>';
-
-    html += '<div class="submenu">';
-    seccion.options.forEach(function(nombre) {
-      var cfg = getEstadisticoConfig(nombre);
-      var icono = cfg && cfg.icono ? cfg.icono : '📊';
-      var id = 'chk-' + seccionKey + '-' + nombre.replace(/[^a-zA-Z0-9]/g, '_');
-      var nombreEsc = _jsAttr(nombre);
-
-      html += '<div class="dd-item" data-stat-item="1" style="display:flex;align-items:center;gap:6px" '
-            + 'onclick="onSubitemClick(event,\'' + nombreEsc + '\',\'' + seccionKey + '\')">'
-            + '<span style="flex:1">' + icono + ' ' + nombre + '</span>'
-            + '<input type="checkbox" class="stat-check child-check" '
-            + 'id="' + id + '" '
-            + 'data-nombre="' + nombre.replace(/"/g, '&quot;') + '" '
-            + 'data-seccion="' + seccionKey + '" '
-            + 'onclick="onChildCheck(event,\'' + seccionKey + '\')">'
-            + '</div>';
-    });
-    html += '</div>'; // .submenu
-    html += '</div>'; // .submenu-wrapper
+  html += '<div class="stat-cat-body">';
+  html += '<nav class="stat-cat-nav" aria-label="Categorías de análisis">';
+  html += '<button type="button" class="stat-cat-eda" data-stat-item="1" onclick="runEDA()">'
+    + _statMenuIcon('eda') + '<span>Análisis Exploratorio (EDA)</span></button>';
+  keys.forEach(function(key) {
+    var sec = secciones[key];
+    var total = sec.options.length;
+    html += '<div class="stat-cat-nav-item" data-seccion="' + key + '">';
+    html += '<button type="button" class="stat-cat-nav-btn" data-seccion="' + key + '" onclick="selectStatCategory(\'' + _jsAttr(key) + '\')">'
+      + _statMenuIcon(key, sec.icon)
+      + '<span class="stat-cat-nav-name">' + escapeHtml(sec.label) + '</span>'
+      + '<span class="stat-cat-count" id="badge-' + key + '">0/' + total + '</span>'
+      + '</button>';
+    html += '<input type="checkbox" class="stat-check parent-check stat-cat-parent" id="chk-parent-' + key + '" data-seccion="' + key + '" aria-label="Seleccionar todos los tests de ' + _attr(sec.label) + '" onclick="onParentCheck(event,\'' + _jsAttr(key) + '\')">';
+    html += '</div>';
   });
+  html += '</nav>';
+
+  html += '<section class="stat-cat-panel" id="statCatPanel" aria-live="polite">';
+  html += '<div class="stat-cat-panel-head"><div class="stat-cat-panel-heading">'
+    + '<h2 class="stat-cat-panel-title" id="statPanelTitle"></h2>'
+    + '<p class="stat-cat-panel-desc"><span id="statPanelDesc"></span> <span class="stat-cat-panel-count" id="statPanelCount"></span></p>'
+    + '</div><div class="stat-cat-quick" id="statCatQuick">'
+    + '<button type="button" class="stat-cat-link" onclick="statMenuQuickSelect(\'all\')">Seleccionar todo</button>'
+    + '<button type="button" class="stat-cat-link" onclick="statMenuQuickSelect(\'none\')">Ninguno</button>'
+    + '</div></div>';
+  html += '<div class="stat-cat-groups">';
+  keys.forEach(function(key) {
+    var sec = secciones[key];
+    var active = key === _statMenuActiveCat;
+    html += '<div class="stat-cat-group" data-seccion="' + key + '"' + (active ? '' : ' hidden') + '>';
+    html += '<div class="stat-cat-group-title">' + escapeHtml(sec.label) + '</div>';
+    sec.options.forEach(function(nombre) {
+      var cfg = getEstadisticoConfig(nombre);
+      var id = 'chk-' + key + '-' + nombre.replace(/[^a-zA-Z0-9]/g, '_');
+      var nombreEsc = _jsAttr(nombre);
+      var meta = _statMenuMeta(cfg);
+      html += '<div class="stat-cat-row" role="menuitem" data-stat-item="1" data-seccion="' + key + '" data-nombre="' + _attr(nombre) + '" onclick="onSubitemClick(event,\'' + nombreEsc + '\',\'' + _jsAttr(key) + '\')">'
+        + '<span class="stat-cat-row-label">' + escapeHtml(nombre) + '</span>'
+        + (meta ? '<span class="stat-cat-row-meta">' + escapeHtml(meta) + '</span>' : '')
+        + '<input type="checkbox" class="stat-check child-check" id="' + id + '" data-nombre="' + _attr(nombre) + '" data-seccion="' + key + '" onclick="onChildCheck(event,\'' + _jsAttr(key) + '\')">'
+        + '</div>';
+    });
+    html += '</div>';
+  });
+  html += '</div>';
+  html += '<div class="stat-cat-empty" id="statCatEmpty" hidden>Sin coincidencias</div>';
+  html += '</section></div>';
+
+  html += '<div class="stat-cat-foot">'
+    + '<span class="stat-cat-status" id="statMenuStatus">Ninguna seleccionada</span>'
+    + '<button type="button" class="stat-cat-link" id="statMenuClear" onclick="clearStatMenuSelection()" hidden>Limpiar</button>'
+    + '</div>';
+  html += '</div>';
 
   dropdown.innerHTML = html;
 
   var search = document.getElementById('statMenuSearch');
   if (search) {
     search.addEventListener('input', function() {
-      var q = this.value.trim().toLowerCase();
-      dropdown.querySelectorAll('[data-stat-item]').forEach(function(item) {
-        var match = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
-        item.style.display = match ? '' : 'none';
-      });
-      dropdown.querySelectorAll('.submenu-wrapper').forEach(function(wrapper) {
-        var any = Array.prototype.some.call(wrapper.querySelectorAll('[data-stat-item]'), function(item) {
-          return item.style.display !== 'none';
-        });
-        wrapper.style.display = any ? '' : 'none';
-        wrapper.querySelectorAll('.submenu').forEach(function(sub) {
-          sub.style.display = q ? (any ? 'block' : 'none') : '';
-        });
-      });
+      _actualizarMenuAnalisis(this.value);
+      var panel = document.getElementById('statCatPanel');
+      if (panel) panel.scrollTop = 0;
+    });
+    search.addEventListener('focus', function() {
+      var hint = document.getElementById('statMenuHint');
+      if (hint) hint.textContent = 'Esc';
+    });
+    search.addEventListener('blur', function() {
+      var hint = document.getElementById('statMenuHint');
+      if (hint) hint.textContent = '/';
+    });
+  }
+
+  if (!window.__statMenuKeysBound) {
+    window.__statMenuKeysBound = true;
+    document.addEventListener('keydown', function(e) {
+      var dropdownEl = document.getElementById('statAnalysisDropdown');
+      var item = dropdownEl && dropdownEl.closest('.menu-item');
+      if (!item || !item.classList.contains('open')) return;
+      var input = document.getElementById('statMenuSearch');
+      if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement && document.activeElement.tagName) || '') && !(document.activeElement && document.activeElement.isContentEditable)) {
+        if (input) { e.preventDefault(); input.focus(); }
+      } else if (e.key === 'Escape') {
+        if (input && input.value) {
+          input.value = '';
+          _actualizarMenuAnalisis('');
+        } else {
+          _statMenuClose();
+          if (input) input.blur();
+        }
+      }
     });
   }
 
@@ -1332,16 +1540,17 @@ function buildStatAnalysisMenu() {
     } catch(e) {}
   }
   if (saved && saved.length) {
-    var savedSet = {}, secSet = {};
+    var savedSet = {};
     saved.forEach(function(n) { savedSet[n] = true; });
     dropdown.querySelectorAll('.child-check').forEach(function(chk) {
-      if (savedSet[chk.dataset.nombre]) {
-        chk.checked = true;
-        if (chk.dataset.seccion) secSet[chk.dataset.seccion] = true;
-      }
+      if (savedSet[chk.dataset.nombre]) chk.checked = true;
     });
-    Object.keys(secSet).forEach(function(sec) { updateParentCheck(sec); updateBadge(sec); });
   }
+  keys.forEach(function(key) {
+    updateParentCheck(key);
+    updateBadge(key);
+  });
+  _actualizarMenuAnalisis('');
   dropdown.addEventListener('mousedown', function(e) { e.stopPropagation(); });
 }
 
@@ -1463,15 +1672,16 @@ function updateParentCheck(seccionKey) {
   }
 }
 
-// ── Badge con contador de seleccionados ──
+// ── Badge con contador de seleccionados en la categoría ──
 function updateBadge(seccionKey) {
   var badge = document.getElementById('badge-' + seccionKey);
-  if (!badge) return;
-  var checked = document.querySelectorAll(
-    '.child-check[data-seccion="' + seccionKey + '"]:checked'
-  ).length;
-  badge.textContent = checked;
-  badge.classList.toggle('visible', checked > 0);
+  var all = document.querySelectorAll('.child-check[data-seccion="' + seccionKey + '"]');
+  if (badge) {
+    var checked = Array.from(all).filter(function(c){ return c.checked; }).length;
+    badge.textContent = checked + '/' + all.length;
+    badge.classList.toggle('has', checked > 0);
+  }
+  _actualizarMenuFooter();
 }
 
 // ── Click en el texto del subitem — ejecuta Y marca el checkbox ──
