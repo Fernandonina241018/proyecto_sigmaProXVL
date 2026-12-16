@@ -1,1 +1,1 @@
-{"v":"c4b215b","t":"2026-12-15T23:59:57Z","m":"fix(analisis): no cargar estadisticos cuyos requisitos no cumple el dataset (#582)","b":[]}
+{"v":"7610796","t":"2026-12-16T00:26:24Z","m":"fix(analisis): deseleccionar grupo al segundo clic con tests omitidos (#584)","b":[]}
