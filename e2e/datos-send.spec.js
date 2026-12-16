@@ -61,7 +61,7 @@ test('cargar CSV y enviarlo a Hoja de Trabajo con el botón Trabajo', async ({ p
   await expect(page.locator('[data-stat-item]').filter({ hasText: 'Media Aritmética' })).toBeHidden();
   await page.fill('#statMenuSearch', 'bootstrap');
   await expect(page.locator('[data-stat-item]').filter({ hasText: 'Bootstrap' })).toBeVisible();
-  await page.mouse.click(900, 200);
+  await page.mouse.click(40, 200);
   await expect(page.locator('#statAnalysisDropdown')).toBeHidden();
 
   await page.setInputFiles('#fileInput', {

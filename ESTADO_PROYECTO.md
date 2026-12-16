@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-15 (440): Análisis — menú convertido en catálogo funcional en dos paneles
+
+**Qué:** se reemplaza el dropdown de flyouts por el catálogo en dos paneles propuesto, conectado a los 78 estadísticos reales y a toda la lógica existente de Análisis:
+- **Buscador global** (`#statMenuSearch`) con normalización sin acentos, resaltado de coincidencias, resultados agrupados por sección y atajos `/` y `Esc` (limpia o cierra).
+- **Panel izquierdo** con las 10 categorías reales (`getSeccionesSidebar`), iconos SVG, contador `seleccionadas/total`, checkbox padre `#chk-parent-*` y acceso a EDA.
+- **Panel derecho** con título, descripción, cantidad de pruebas, meta de mínimo/máximo (`mín. N` / `N–M obs.`), “Seleccionar todo” / “Ninguno” y filas con checkbox `data-nombre`/`data-seccion`.
+- **Pie** con estado de selección y “Limpiar”. Se mantiene la selección inmediata (sin Aplicar/Cancelar) para no agregar un paso al flujo actual.
+- Se conservan handlers, IDs y clases existentes (`.child-check`, `#chk-parent-*`, `onChildCheck`, `onParentCheck`, `onSubitemClick`, `deselectStatCard`), validación `_requisitosEstadistico`, modales de configuración, sincronización con tarjetas/localStorage y ejecución batch.
+- Tokens de la app y soporte de tema claro/oscuro; layout adaptado con posicionamiento fijo bajo 1100 px.
+
+**Archivos:** `js/core/indexx-analysis.js` (`buildStatAnalysisMenu`, helpers de filtro/selección, `updateBadge`), `css/core/indexx.css` (estilos del catálogo y checkboxes; se retiran reglas viejas de flyout/buscador), `e2e/analisis-menu-catalogo.spec.js` (nuevo), `e2e/datos-send.spec.js` (clic fuera actualizado al nuevo ancho), `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1435/1435** (84 archivos); E2E **29/29** (nuevo test: 78 pruebas, 10 categorías, búsqueda global con resaltado, selección rápida con Dixon omitido, limpieza y teclado); `node --check`; `npm run tokens:check` OK.
+
 ### 2026-12-15 (439): Análisis — segundo clic en grupo con tests omitidos deselecciona
 
 **Qué:** al marcar un grupo donde algunos tests no cumplen requisitos (p. ej. Descriptiva con Dixon omitido), el padre quedaba en estado `partial` (`checked=false`), así que el siguiente clic volvía a entrar como `checked=true` y no quitaba la selección. Ahora `onParentCheck` detecta que todos los hijos válidos ya estaban marcados y, en ese caso, desmarca todo el grupo (sin repetir el toast de omitidos).
