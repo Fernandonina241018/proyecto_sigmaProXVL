@@ -10,6 +10,6 @@ matplotlib>=3.11.2
 seaborn>=0.13.2
 requests>=2.34.2
 python-multipart>=0.0.34
-fastembed>=0.9.1
+fastembed>=0.10.0
 shap>=0.54.1
 scipy>=1.18.1
