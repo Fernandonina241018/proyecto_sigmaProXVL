@@ -90,6 +90,19 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-21 (442): Validaciones — criticidad asignada por el analista al completar
+
+**Qué:**
+- La **criticidad** deja de ser un faltante del banco: `cabeceraResultado()` imprime `Criticidad: ____________` para que la asigne el analista al completar el protocolo, sin rojo ni texto de “por definir por el responsable”.
+- `pendientesProtocolo()` ya no lista “Criticidad sin declarar” en la nota al analista.
+- `banco:check` quita criticidad de la completitud del banco (informa que la asigna el analista) y actualiza la documentación (`PROTOCOLO_MAESTRO.md` §2, §5.1, §5.4 y §5.5).
+
+**Archivos:** `js/core/plantilla-docx.js`, `scripts/validar-banco-contenido.mjs`, `docs/banco-ensayos/PROTOCOLO_MAESTRO.md`, `tests/plantilla-docx.test.js`, `tests/plantilla-equipos.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1438/1438** (84 archivos); `banco:check` **1682 ensayos · 794 completos (47 %)**; falta criterio **0**; falta instrumentos **888 (53 %)**; criterio clonado **130 en 63 grupos**; `--por-confirmar` **766 ensayos**; `protocolo:check` OK (30 warnings); `urs:check` OK (8 warnings).
+
+**Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
+
 ### 2026-12-21 (441): Validaciones — schema software, validación por grupo y falsos positivos de criterios
 
 **Qué:**

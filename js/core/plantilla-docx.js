@@ -774,8 +774,9 @@ const PlantillaDocx = (() => {
   function cabeceraResultado(art) {
     const a = art || {};
     const rojo = (t) => ROJO_INI + t + ROJO_FIN;
-    const criticidad = String(a.criticidad || '').trim()
-      || rojo('Por definir por el responsable (análisis de riesgo)');
+    // La criticidad la asigna el analista al completar el protocolo: si el
+    // banco no la trae, queda una línea en blanco (no un pendiente en rojo).
+    const criticidad = String(a.criticidad || '').trim() || '____________';
     const prerrequisitos = String(a.prerrequisitos || '').trim()
       || rojo('Bloque 2 — requisitos previos del protocolo');
     const instrumentos = String(a.instrumentos || '').trim()
@@ -1248,8 +1249,6 @@ const PlantillaDocx = (() => {
       return String((s && s.html) || '');
     };
     const out = [];
-    const sinCrit = lista.filter((e) => !String(e.criticidad || '').trim());
-    if (sinCrit.length) out.push('Criticidad sin declarar: ' + ids(sinCrit));
     const sinPlan = lista.filter((e) => e.analisis === 'si' && !texto(e, 'Plan estadístico'));
     if (sinPlan.length) out.push('Análisis sin plan estadístico: ' + ids(sinPlan));
     const pend = lista.filter((e) => /\bpor\s+(?:definir|evaluar|confirmar)\b|\bpendiente\s+(?:de\s+(?:confirmar|confirmación|definir|definición|aprobar|aprobación|validar|validación)|del\s+responsable|por\s+(?:definir|confirmar|evaluar))\b|\bpendiente\s*[.;]?$/i.test(texto(e, 'Criterio')));

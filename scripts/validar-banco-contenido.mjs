@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Reporta, por banco y familia, cuántos ensayos traen el contenido mínimo del
 // protocolo: objetivo, procedimiento, criterio, referencia, plan estadístico
-// (si analiza), criticidad e instrumentos/prerrequisitos.
+// (si analiza) e instrumentos/prerrequisitos. La criticidad la asigna el analista
+// al completar el protocolo: no se evalúa como faltante del banco.
 // Solo reporta: no bloquea la emisión. Uso: npm run banco:check [-- --strict]
 import { createRequire } from 'node:module';
 
@@ -42,7 +43,6 @@ const checks = {
   referencia: (e) => cuerpo(e, 'Referencia').length > 8 && !PENDIENTE.test(cuerpo(e, 'Referencia')),
   entregables: (e) => cuerpo(e, 'Documentos entregables').length > 10,
   plan: (e) => e.analisis !== 'si' || cuerpo(e, 'Plan estadístico').length > 30,
-  criticidad: (e) => Boolean(String(e.criticidad || '').trim()),
   instrumentos: (e) => Boolean(String(e.instrumentos || '').trim()),
 };
 
@@ -104,7 +104,7 @@ for (const [banco, B] of BANCOS) {
 }
 
 console.log('banco:check — contenido mínimo por ensayo (reporte, no bloquea)\n');
-console.log('familia'.padEnd(30), 'ensayos', 'completos', 'objet', 'proc', 'crit', 'ref', 'entr', 'plan', 'critic', 'instr');
+console.log('familia'.padEnd(30), 'ensayos', 'completos', 'objet', 'proc', 'crit', 'ref', 'entr', 'plan', 'instr');
 for (const f of filas.sort((a, b) => a.completos / a.total - b.completos / b.total)) {
   console.log(
     f.fam.padEnd(30),
@@ -112,11 +112,12 @@ for (const f of filas.sort((a, b) => a.completos / a.total - b.completos / b.tot
     String(f.faltan.objetivo).padStart(5), String(f.faltan.procedimiento).padStart(4),
     String(f.faltan.criterio).padStart(4), String(f.faltan.referencia).padStart(3),
     String(f.faltan.entregables).padStart(4),
-    String(f.faltan.plan).padStart(4), String(f.faltan.criticidad).padStart(6),
+    String(f.faltan.plan).padStart(4),
     String(f.faltan.instrumentos).padStart(5),
   );
 }
 console.log(`\ntotal: ${total} ensayos · ${completos} completos (${pct(completos, total)} %) · ${filas.length} grupos`);
+console.log('  criticidad: la asigna el analista al completar el protocolo (no es faltante del banco)');
 for (const [k, n] of Object.entries(fallas)) if (n) console.log(`  falta ${k}: ${n} (${pct(n, total)} %)`);
 console.log(`  criterio con valor numérico: ${conNumero}/${total} (${pct(conNumero, total)} %)`);
 
