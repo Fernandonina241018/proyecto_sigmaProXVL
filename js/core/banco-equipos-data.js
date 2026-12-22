@@ -2647,6 +2647,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Calibre calibrado",
     "analisis": "si",
     "familia": "llenadora"
    },
@@ -2722,6 +2723,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Manómetro diferencial calibrado",
     "familia": "llenadora"
    },
    {
@@ -5080,6 +5082,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Calibre calibrado",
     "familia": "llenadora-tubos"
    },
    {
@@ -5360,6 +5363,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Calibre calibrado",
     "familia": "secador-tambor"
    },
    {
@@ -6439,6 +6443,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "familia": "llenadora"
    },
    {
@@ -7079,6 +7084,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Pesas patrón calibradas; Torquímetro calibrado",
     "analisis": "si",
     "familia": "llenadora"
    },
@@ -7526,6 +7532,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "familia": "llenadora-tubos"
    },
    {
@@ -8322,6 +8329,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "llenadora-tubos"
    },
@@ -9435,6 +9443,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Caudalímetro calibrado; Manómetro calibrado",
     "familia": "reactor"
    },
    {
@@ -9505,6 +9514,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Material volumétrico calibrado",
     "familia": "reactor"
    },
    {
@@ -9645,6 +9655,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Multímetro calibrado",
     "familia": "reactor"
    },
    {
@@ -10910,6 +10921,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Anemómetro calibrado",
     "analisis": "si",
     "familia": "sistema-cremas-vacio"
    },
@@ -12040,6 +12052,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Contador calibrado",
     "analisis": "si",
     "familia": "tableteadora"
    },
@@ -12881,6 +12894,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "encapsuladora"
    },
@@ -14185,6 +14199,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Manómetro calibrado",
     "analisis": "si",
     "familia": "granulador"
    },
@@ -14959,6 +14974,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "familia": "recubridora"
    },
    {
@@ -15080,6 +15096,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cinta métrica calibrada",
     "analisis": "si",
     "familia": "recubridora"
    },
@@ -15157,6 +15174,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Caudalímetro calibrado",
     "familia": "recubridora"
    },
    {
@@ -16282,6 +16300,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Dinamómetro calibrado",
     "familia": "blistera"
    },
    {
@@ -16757,6 +16776,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "familia": "detector-metales"
    },
    {
@@ -16907,6 +16927,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "analisis": "si",
     "familia": "detector-metales"
    },
@@ -16947,6 +16968,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "analisis": "si",
     "familia": "detector-metales"
    },
@@ -16987,6 +17009,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "analisis": "si",
     "familia": "detector-metales"
    },
@@ -17027,6 +17050,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "analisis": "si",
     "familia": "detector-metales"
    },
@@ -17067,6 +17091,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "analisis": "si",
     "familia": "detector-metales"
    },
@@ -17177,6 +17202,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "familia": "detector-metales"
    },
    {
@@ -17216,6 +17242,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "familia": "detector-metales"
    },
    {
@@ -17361,6 +17388,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "familia": "detector-metales"
    },
    {
@@ -17400,6 +17428,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "familia": "detector-metales"
    },
    {
@@ -17648,6 +17677,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Contador calibrado",
     "analisis": "si",
     "familia": "etiquetadora"
    },
@@ -18101,6 +18131,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Calibre calibrado",
     "familia": "etiquetadora"
    },
    {
@@ -18179,6 +18210,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Verificador de código de barras/Datamatrix calibrado",
     "familia": "etiquetadora"
    },
    {
@@ -18292,6 +18324,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Verificador de código de barras/Datamatrix calibrado",
     "familia": "etiquetadora"
    },
    {
@@ -19900,6 +19933,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "familia": "autoclave"
    },
    {
@@ -20503,6 +20537,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Galgas calibradas",
     "familia": "mezclador"
    },
    {
@@ -20538,6 +20573,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "familia": "mezclador"
    },
    {
@@ -24356,6 +24392,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Pesa patrón calibrada",
     "analisis": "si",
     "familia": "balanza"
    },
@@ -24396,6 +24433,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "balanza"
    },
@@ -24756,6 +24794,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Viscosímetro calibrado",
     "familia": "viscosimetro"
    },
    {
@@ -24871,6 +24910,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Viscosímetro calibrado",
     "analisis": "si",
     "familia": "viscosimetro"
    },
@@ -26886,6 +26926,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Fotómetro de integridad HEPA calibrado",
     "analisis": "si",
     "familia": "cabina-flujo"
    },
@@ -27043,6 +27084,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "familia": "cabina-flujo"
    },
    {
@@ -27227,6 +27269,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Fotómetro de integridad HEPA calibrado",
     "analisis": "si",
     "familia": "cabina-bioseguridad"
    },
@@ -27384,6 +27427,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "familia": "cabina-bioseguridad"
    },
    {
@@ -27595,6 +27639,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Manómetro calibrado",
     "analisis": "si",
     "familia": "compactadora-rodillos"
    },
@@ -27631,6 +27676,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Calibre calibrado",
     "analisis": "si",
     "familia": "compactadora-rodillos"
    },
@@ -27667,6 +27713,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Tacómetro calibrado",
     "analisis": "si",
     "familia": "compactadora-rodillos"
    },
@@ -27703,6 +27750,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Termómetro/termopar calibrado",
     "analisis": "si",
     "familia": "compactadora-rodillos"
    },
@@ -27916,6 +27964,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Tacómetro calibrado",
     "analisis": "si",
     "familia": "molino"
    },
@@ -27983,6 +28032,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Vibrómetro calibrado; Sonómetro calibrado; Calibre calibrado",
     "analisis": "si",
     "familia": "molino"
    },
@@ -28019,6 +28069,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Termómetro/termopar calibrado",
     "analisis": "si",
     "familia": "molino"
    },
@@ -28254,6 +28305,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "pHmetro calibrado",
     "analisis": "si",
     "familia": "phmetro"
    },
@@ -29329,6 +29381,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Patrón certificado con calibración trazable",
     "analisis": "si",
     "familia": "espectrometro"
    },
@@ -29369,6 +29422,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Espectrofotómetro calibrado",
     "analisis": "si",
     "familia": "espectrometro"
    },
@@ -29409,6 +29463,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Espectrofotómetro calibrado",
     "analisis": "si",
     "familia": "espectrometro"
    },
@@ -29449,6 +29504,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Espectrofotómetro calibrado",
     "analisis": "si",
     "familia": "espectrometro"
    },
@@ -29765,6 +29821,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "HPLC con detector UV calibrado",
     "analisis": "si",
     "familia": "hplc"
    },
@@ -29805,6 +29862,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "HPLC con detector UV calibrado",
     "analisis": "si",
     "familia": "hplc"
    },
@@ -30121,6 +30179,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cromatógrafo de gases calibrado",
     "analisis": "si",
     "familia": "gc"
    },
@@ -30161,6 +30220,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cromatógrafo de gases calibrado",
     "analisis": "si",
     "familia": "gc"
    },
@@ -31221,6 +31281,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "friabilometro"
    },
@@ -31575,6 +31636,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Calibre calibrado",
     "familia": "durometro"
    },
    {
@@ -31851,6 +31913,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Karl Fischer calibrado",
     "analisis": "si",
     "familia": "karl-fischer"
    },
@@ -31932,6 +31995,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Karl Fischer calibrado",
     "analisis": "si",
     "familia": "karl-fischer"
    },
@@ -32166,6 +32230,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Analizador de TOC calibrado",
     "analisis": "si",
     "familia": "toc"
    },
@@ -32994,6 +33059,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "familia": "centrifuga"
    },
    {
@@ -35459,6 +35525,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "llenadora-tubos"
    },
@@ -37441,6 +37508,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "familia": "sistema-cremas-vacio"
    },
    {
@@ -37515,6 +37583,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "analisis": "si",
     "familia": "sistema-cremas-vacio"
    },
@@ -37596,6 +37665,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "sistema-cremas-vacio"
    },
@@ -38293,6 +38363,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "tableteadora"
    },
@@ -38333,6 +38404,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "tableteadora"
    },
@@ -39076,6 +39148,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "encapsuladora"
    },
@@ -39116,6 +39189,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "encapsuladora"
    },
@@ -39660,6 +39734,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza de humedad calibrada",
     "analisis": "si",
     "familia": "granulador"
    },
@@ -39861,6 +39936,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "granulador"
    },
@@ -39942,6 +40018,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Analizador de fluidez calibrado",
     "analisis": "si",
     "familia": "granulador"
    },
@@ -40160,6 +40237,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "recubridora"
    },
@@ -40362,6 +40440,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza de humedad calibrada",
     "analisis": "si",
     "familia": "recubridora"
    },
@@ -40482,6 +40561,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "recubridora"
    },
@@ -40604,6 +40684,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "recubridora"
    },
@@ -40726,6 +40807,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "recubridora"
    },
@@ -41222,6 +41304,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "blistera"
    },
@@ -41666,6 +41749,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "familia": "detector-metales"
    },
    {
@@ -41705,6 +41789,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "familia": "detector-metales"
    },
    {
@@ -41744,6 +41829,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "analisis": "si",
     "familia": "detector-metales"
    },
@@ -41784,6 +41870,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "analisis": "si",
     "familia": "detector-metales"
    },
@@ -41824,6 +41911,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "familia": "detector-metales"
    },
    {
@@ -41863,6 +41951,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "familia": "detector-metales"
    },
    {
@@ -42077,6 +42166,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Detector de metales calibrado",
     "familia": "detector-metales"
    },
    {
@@ -43494,6 +43584,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "lecho-fluido"
    },
@@ -44491,6 +44582,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "familia": "autoclave"
    },
    {
@@ -45197,6 +45289,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza calibrada",
     "analisis": "si",
     "familia": "mezclador"
    },
@@ -48341,6 +48434,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Balanza de humedad calibrada",
     "analisis": "si",
     "familia": "liofilizador"
    },
@@ -48605,6 +48699,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Lector de endotoxinas (LAL) calibrado",
     "analisis": "si",
     "familia": "tunel-despirogenizacion"
    },
@@ -49716,6 +49811,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Anemómetro calibrado",
     "analisis": "si",
     "familia": "cabina-flujo"
    },
@@ -50103,6 +50199,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Anemómetro calibrado",
     "analisis": "si",
     "familia": "cabina-bioseguridad"
    },
@@ -50793,6 +50890,7 @@ var BancoEquipos = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Termómetro/termopar calibrado",
     "analisis": "si",
     "familia": "molino"
    },

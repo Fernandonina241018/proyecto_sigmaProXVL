@@ -1592,6 +1592,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado; Manómetro calibrado",
     "familia": "agua-purificada"
    },
    {
@@ -2324,6 +2325,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Radiómetro UV calibrado",
     "analisis": "si",
     "familia": "agua-purificada"
    },
@@ -2486,6 +2488,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cinta métrica calibrada; Calibre calibrado",
     "analisis": "si",
     "familia": "agua-purificada"
    },
@@ -2730,6 +2733,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Conductivímetro calibrado; Analizador de TOC calibrado",
     "analisis": "si",
     "familia": "agua-purificada"
    },
@@ -3609,6 +3613,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Caudalímetro calibrado",
     "analisis": "si",
     "familia": "hvac"
    },
@@ -5136,6 +5141,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cinta métrica calibrada; Calibre calibrado",
     "analisis": "si",
     "familia": "vapor-limpio"
    },
@@ -6208,6 +6214,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Caudalímetro calibrado; Cronómetro calibrado",
     "analisis": "si",
     "familia": "aire-comprimido"
    },
@@ -6653,6 +6660,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cinta métrica calibrada; Calibre calibrado",
     "analisis": "si",
     "familia": "aire-comprimido"
    },
@@ -7555,6 +7563,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Incubadora calibrada",
     "analisis": "si",
     "familia": "agua-purificada"
    },
@@ -7792,6 +7801,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Conductivímetro calibrado; Analizador de TOC calibrado",
     "analisis": "si",
     "familia": "agua-purificada"
    },
@@ -9588,6 +9598,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Conductivímetro calibrado; pH-metro calibrado; Analizador de TOC calibrado",
     "analisis": "si",
     "familia": "vapor-limpio"
    },
@@ -10030,6 +10041,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "analisis": "si",
     "familia": "vapor-limpio"
    },
@@ -10070,6 +10082,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "analisis": "si",
     "familia": "vapor-limpio"
    },
@@ -10859,6 +10872,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Contador de partículas calibrado",
     "analisis": "si",
     "familia": "aire-comprimido"
    },
@@ -11181,6 +11195,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado; Higrómetro de punto de rocío calibrado; Manómetro calibrado",
     "analisis": "si",
     "familia": "aire-comprimido"
    },
@@ -11341,6 +11356,7 @@ var BancoSistemas = {
      }
     ],
     "tabla": null,
+    "instrumentos": "Cronómetro calibrado",
     "analisis": "si",
     "familia": "aire-comprimido"
    },

@@ -7,6 +7,7 @@
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
+const P = require('../js/core/plantilla-docx.js');
 const BANCOS = [
   ['equipos', require('../js/core/banco-equipos-data.js')],
   ['sistemas', require('../js/core/banco-sistemas-data.js')],
@@ -16,6 +17,7 @@ const BANCOS = [
   ['software', require('../js/core/banco-software-data.js')],
 ];
 const strict = process.argv.includes('--strict');
+const revisarInstr = process.argv.includes('--revisar-instrumentos');
 
 // Sin regex de etiquetas: CodeQL marca el strip con `[^>]+` como sanitización
 // incompleta, y aquí no se sanitiza nada (el HTML es del repo, no del usuario).
@@ -43,10 +45,32 @@ const checks = {
   referencia: (e) => cuerpo(e, 'Referencia').length > 8 && !PENDIENTE.test(cuerpo(e, 'Referencia')),
   entregables: (e) => cuerpo(e, 'Documentos entregables').length > 10,
   plan: (e) => e.analisis !== 'si' || cuerpo(e, 'Plan estadístico').length > 30,
-  instrumentos: (e) => Boolean(String(e.instrumentos || '').trim()),
+  instrumentos: (e) => {
+    if (!P.requiereInstrumento(e)) return true;
+    const s = String(e.instrumentos || '').trim();
+    return Boolean(s) && /calibrad|calibraci[oó]n|patr[oó]n certificado|patrones certificados|est[aá]ndar certificado/i.test(s);
+  },
 };
 
 const pct = (n, d) => (d ? Math.round((100 * n) / d) : 0);
+
+if (revisarInstr) {
+  const faltan = [];
+  for (const [banco, B] of BANCOS) {
+    for (const e of Object.entries(B.fases || {})
+      .flatMap(([fase, xs]) => xs.map((x) => ({ ...x, fase })))
+      .filter((x) => x.kind === 'ensayo' && (x.bloque === 2 || x.bloque === 3))) {
+      if (P.requiereInstrumento(e) && !String(e.instrumentos || '').trim()) {
+        faltan.push({ banco, e });
+      }
+    }
+  }
+  console.log(`banco:check --revisar-instrumentos — ${faltan.length} ensayos de medición sin instrumento declarado\n`);
+  for (const { banco, e } of faltan) {
+    console.log(`${banco}/${e.familia || e.fase} · ${e.id} · ${e.titulo || ''}`);
+  }
+  process.exit(0);
+}
 
 // Lista de confirmación del SME: qué valores están propuestos (rojo) y dónde.
 if (process.argv.includes('--por-confirmar')) {

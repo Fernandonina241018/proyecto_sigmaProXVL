@@ -771,6 +771,22 @@ const PlantillaDocx = (() => {
   // F2: cabecera del resultado. Criticidad, prerrequisitos e instrumentos son
   // datos del ensayo; si el banco no los declara, se deja una referencia
   // explícita al bloque correspondiente. NUNCA se inventa su contenido.
+  // Un ensayo requiere instrumento si su plan es de variable continua/analítica
+  // o si el procedimiento/criterio declara una medición (medir, pesar, etc.).
+  // Los ensayos documentales/visuales pueden no llevar instrumento.
+  const RE_MEDICION_TEXTO = /\b(?:medir|mide|midi[oó]|midan|pesar|pesa|pesan|cronometrar)\b|\bcon\s+(?:un\s+)?instrumento\s+calibrado\b|\binstrumento\s+calibrado\b|\bpatr[oó]n\s+(?:certificado|calibrado)\b|\bpesas?\s+patr[oó]n\b/i;
+  function requiereInstrumento(art) {
+    const a = art || {};
+    if (String(a.instrumentos || '').trim()) return true;
+    // Los ensayos de software no llevan instrumento de medición aunque midan
+    // tiempos de respuesta: la evidencia es el registro del sistema.
+    if (/^SW-/i.test(String(a.id || ''))) return false;
+    const secs = Array.isArray(a.secciones) ? a.secciones : [];
+    const txt = (pref) => _textoPlano(String((secs.find((s) => String(s.et || '').startsWith(pref)) || {}).html || ''));
+    if (/Tipo de dato\s*=\s*(?:continua|anal[ií]tico)/i.test(txt('Plan estadístico'))) return true;
+    return RE_MEDICION_TEXTO.test([txt('Objetivo'), txt('Procedimiento'), txt('Criterio')].join(' '));
+  }
+
   function cabeceraResultado(art) {
     const a = art || {};
     const rojo = (t) => ROJO_INI + t + ROJO_FIN;
@@ -780,7 +796,7 @@ const PlantillaDocx = (() => {
     const prerrequisitos = String(a.prerrequisitos || '').trim()
       || rojo('Bloque 2 — requisitos previos del protocolo');
     const instrumentos = String(a.instrumentos || '').trim()
-      || rojo('Tabla de instrumentos del protocolo (bloque 2)');
+      || (requiereInstrumento(a) ? rojo('Tabla de instrumentos del protocolo (bloque 2)') : 'No aplica (ensayo sin medición)');
     return 'Criticidad: ' + criticidad + ' · Prerrequisitos: ' + prerrequisitos
       + ' · Instrumentos: ' + instrumentos;
   }
@@ -1253,7 +1269,7 @@ const PlantillaDocx = (() => {
     if (sinPlan.length) out.push('Análisis sin plan estadístico: ' + ids(sinPlan));
     const pend = lista.filter((e) => /\bpor\s+(?:definir|evaluar|confirmar)\b|\bpendiente\s+(?:de\s+(?:confirmar|confirmación|definir|definición|aprobar|aprobación|validar|validación)|del\s+responsable|por\s+(?:definir|confirmar|evaluar))\b|\bpendiente\s*[.;]?$/i.test(texto(e, 'Criterio')));
     if (pend.length) out.push('Criterio con valor por definir: ' + ids(pend));
-    const sinInst = lista.filter((e) => !String(e.instrumentos || '').trim());
+    const sinInst = lista.filter((e) => requiereInstrumento(e) && !String(e.instrumentos || '').trim());
     if (sinInst.length) out.push('Instrumentos y prerrequisitos sin declarar: ' + ids(sinInst));
     // Ensayos que solo aplican a una parte del alcance (p. ej. endotoxinas en WFI):
     // el responsable confirma el alcance antes de ejecutar; no se borra el ensayo.
@@ -2219,7 +2235,7 @@ const PlantillaDocx = (() => {
 
   return {
     FASES, PLANTILLAS, PLANTILLAS_CAT, OPC, SALTO_PAGINA, SALTO_H1, SALTO_H2, SALTO_TABLA, REFS_NORMATIVAS, refNormativa, soporta, configurar, generar, descargar, banco, mezclarComun, generarDQScaffold, descargarDQ, nombreArchivo, aplicaEnsayo, adaptarProceso,
-    LIMITES, limitesDe, aplicarLimites, limitesPendientes, limitesResumen, paramsFaltantes, parametrosFamilia, bloquesFijos, rtmLineas,
+    requiereInstrumento, LIMITES, limitesDe, aplicarLimites, limitesPendientes, limitesResumen, paramsFaltantes, parametrosFamilia, bloquesFijos, rtmLineas,
     _interno: { leerZip, escribirZip, hijos, reemplazarOrgEnArchivos, texto, reemplazarEnParrafo, congelar, lineas, parrafo, estructura, puntosVerificacion, puntosTabla, cabeceraResultado, fechaTexto, crc32, llenarFirmas, fijarTahoma11, fijarTexto11, quitarHumedad, debeSaltar, debeSaltarH1, debeSaltarH2, debeSaltarTabla, saltoPrevio, generoDe, ajustarArticulos },
   };
 })();

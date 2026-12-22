@@ -152,10 +152,11 @@ Todo ensayo de bloques 2-3 usa las mismas seis secciones, en este orden:
 
 ### 5.6 Instrumentos por ensayo — nombre en el banco, ID en el protocolo
 
-- El banco declara en `data-instrumentos` el **nombre genérico** del instrumento que el ensayo ya exige: se toma de una mención explícita del procedimiento o de la unidad del plan estadístico (ej. °C → termómetro/termopar; mg → balanza; rpm → tacómetro).
+- El banco declara en `data-instrumentos` el **nombre genérico** del instrumento que el ensayo ya exige, siempre con su condición de **calibrado/calibración trazable**: se toma de una mención explícita del procedimiento o de la unidad del plan estadístico (ej. °C → termómetro/termopar; mg → balanza; rpm → tacómetro).
 - El **ID, número de serie y certificado** los completa el analista en la tabla de instrumentos del protocolo (bloque 2). El banco no inventa identificadores.
-- Los ensayos **documentales o visuales** (diagrama de flujo, guardas, certificados, revisión de registros) quedan sin instrumento: no se rellena con un nombre genérico.
-- Si el ensayo mide y el instrumento no se puede inferir con seguridad, se deja vacío y aparece en `banco:check` como «falta instrumentos» para que el SME lo complete.
+- Un ensayo **requiere instrumento** si su plan es de tipo `continua`/`analítico` o si su objetivo/procedimiento/criterio declara medición (medir, pesar, cronometrar, usar patrón o instrumento calibrado). Esa regla la comparten `plantilla-docx.js` y `banco:check`.
+- Los ensayos **documentales o visuales** (diagrama de flujo, guardas, certificados, revisión de registros) y los de **software** (`SW-*`, aunque midan tiempos de respuesta) no requieren instrumento: quedan sin `data-instrumentos` y la cabecera del protocolo imprime `No aplica (ensayo sin medición)`.
+- Si el ensayo requiere medición y el instrumento no está declarado, su cabecera sale en rojo y `npm run banco:check -- --revisar-instrumentos` lista el ensayo para que el SME lo complete.
 
 ## 6. Criterios de aceptación
 
