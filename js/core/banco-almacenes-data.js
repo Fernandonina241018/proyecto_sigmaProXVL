@@ -566,7 +566,8 @@ var BancoAlmacenes = {
       "html": "<strong>Referencia:</strong><br>GDP; OMS TRS 1010 Anexo 7."
      }
     ],
-    "tabla": null
+    "tabla": null,
+    "instrumentos": "Cinta métrica/láser calibrada"
    },
    {
     "kind": "ensayo",

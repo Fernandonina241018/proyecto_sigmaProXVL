@@ -103,6 +103,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-21 (443): Validaciones — instrumentos solo en ensayos que miden y lista de revisión de ambiguos
+
+**Qué:**
+- Regla compartida `requiereInstrumento()` en `js/core/plantilla-docx.js`, usada también por `scripts/validar-banco-contenido.mjs`: un ensayo requiere instrumento si su plan es `Tipo de dato = continua`/`analítico` o si objetivo/procedimiento/criterio declara medición (medir, pesar, cronometrar, patrón o instrumento calibrado). Los ensayos documentales/visuales y los de software (`SW-*`, aunque midan tiempos) no requieren instrumento.
+- `cabeceraResultado()` imprime `Instrumentos: No aplica (ensayo sin medición)` en los ensayos que no miden y solo deja en rojo la tabla de instrumentos en los de medición; `pendientesProtocolo()` ya no marca como pendientes a los documentales/visuales/software.
+- `banco:check` valida que todo instrumento declarado incluya calibración/trazabilidad y añade `--revisar-instrumentos`, que lista los ensayos de medición con instrumento ambiguo o no inferible para revisión del responsable.
+- Se completaron **115 ensayos** con instrumento genérico calibrado inferido de la magnitud/unidad o de la convención del banco (temperatura, masa/humedad, presión, caudal, tiempo, geometría, velocidad, analizadores de OQ, detector de metales, etc.): de **794 a 909** ensayos con instrumento. Quedan **692** sin instrumento que no requieren (documentales/visuales/software) y **81** de medición en la lista de revisión.
+- Se actualizaron los HTML fuente y se regeneraron los bancos extraídos; documentación en `PROTOCOLO_MAESTRO.md` §5.6 y test de la regla en `tests/plantilla-docx.test.js`.
+
+**Archivos:** `js/core/plantilla-docx.js`, `scripts/validar-banco-contenido.mjs`, `docs/banco-ensayos/PROTOCOLO_MAESTRO.md`, `tests/plantilla-docx.test.js`, `docs/banco-ensayos/**/*.html` (fuentes de instrumentos), `js/core/banco-{equipos,sistemas,almacenes}-data.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1439/1439** (84 archivos); E2E **29/29**; `preflight` OK; `node --check`; `banco:check` **1682 ensayos · 1601 completos (95 %)** · falta instrumentos **81 (5 %)** · **909** con instrumento y **0** sin calibración; `--revisar-instrumentos` **81 ensayos**; `protocolo:check` OK; `urs:check` OK; `tokens:check` OK.
+
+**Pendiente (requiere SME/Calidad, no se inventa):** revisar los 81 ensayos de `npm run banco:check -- --revisar-instrumentos` (método analítico o instrumento no inferible) y declarar instrumento o justificar que no aplica. No se tocó el esquema PostgreSQL `validation_protocols`.
+
 ### 2026-12-21 (441): Validaciones — schema software, validación por grupo y falsos positivos de criterios
 
 **Qué:**

@@ -685,11 +685,26 @@ describe('H-05/H-08/H-09/H-11: límites, bloques fijos y trazabilidad', () => {
       const ensayos = [{ id: 'EQ-OQ-999', analisis: 'si', secciones: [{ et: 'Criterio de aceptación', html: 'Pendiente de confirmación' }] }];
       const nota = P.bloquesFijos('OQ', ensayos).at(-1);
       const txt = nota.secciones.find((s) => s.et === 'Pendientes').html;
-      expect(txt).toMatch(/Pendientes de este protocolo \(3\)/);
+      expect(txt).toMatch(/Pendientes de este protocolo \(2\)/);
       expect(txt).toContain('EQ-OQ-999');
       expect(txt).not.toMatch(/Criticidad sin declarar/);
       expect(txt).toMatch(/Análisis sin plan estadístico/);
       expect(txt).toMatch(/Criterio con valor por definir/);
+      expect(txt).not.toMatch(/Instrumentos y prerrequisitos sin declarar/);
+    });
+
+    test('un ensayo de medición sin instrumento sí queda pendiente; uno documental no', () => {
+      const medicion = {
+        id: 'EQ-OQ-998', criticidad: 'Alta',
+        secciones: [{ et: 'Plan estadístico', html: 'Variable = temperatura; unidad = °C. Tipo de dato = continua.' }],
+      };
+      const documental = {
+        id: 'EQ-OQ-997', criticidad: 'Alta',
+        secciones: [{ et: 'Procedimiento', html: 'Revisar que las guardas y tapas estén instaladas.' }],
+      };
+      const txt = P.bloquesFijos('OQ', [medicion, documental]).at(-1).secciones.find((s) => s.et === 'Pendientes').html;
+      expect(txt).toContain('EQ-OQ-998');
+      expect(txt).not.toContain('EQ-OQ-997');
       expect(txt).toMatch(/Instrumentos y prerrequisitos sin declarar/);
     });
 
@@ -749,7 +764,20 @@ describe('H-05/H-08/H-09/H-11: límites, bloques fijos y trazabilidad', () => {
       const cab = P._interno.cabeceraResultado({});
       expect(cab).toContain('Criticidad: ____________');
       expect(cab).not.toContain('\u0001Por definir por el responsable');
-      expect(cab).toContain('\u0001Tabla de instrumentos');
+      expect(cab).toContain('Instrumentos: No aplica (ensayo sin medición)');
+      const medible = P._interno.cabeceraResultado({
+        secciones: [{ et: 'Plan estadístico', html: 'Tipo de dato = continua' }],
+      });
+      expect(medible).toContain('\u0001Tabla de instrumentos del protocolo');
+      const explicito = P._interno.cabeceraResultado({
+        secciones: [{ et: 'Procedimiento', html: 'Pesar la carga con balanza.' }],
+      });
+      expect(explicito).toContain('\u0001Tabla de instrumentos del protocolo');
+      const software = P._interno.cabeceraResultado({
+        id: 'SW-OQ-COM-011',
+        secciones: [{ et: 'Procedimiento', html: 'Medir tiempos de respuesta y throughput.' }],
+      });
+      expect(software).toContain('Instrumentos: No aplica (ensayo sin medición)');
     });
 
     test('la nota de pendientes llega al ensayo generado, no se descarta', () => {
