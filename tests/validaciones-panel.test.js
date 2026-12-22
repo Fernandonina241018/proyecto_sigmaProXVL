@@ -431,10 +431,12 @@ describe('Validaciones V7', () => {
     expect(Validaciones.getEntidades('software').map((e) => e.id)).toEqual(['cat3', 'cat4', 'cat5', 'excel']);
     // El generador exige codigo/fecha/URS/riesgo: deben estar en el schema visible.
     const swSchema = Validaciones.getSchema('software').map((f) => f.k);
-    for (const k of ['descripcion', 'codigo', 'ubicacion', 'responsable', 'fecha', 'ursCodigo', 'ursVersion', 'riesgoCodigo', 'riesgoVersion', 'proveedor', 'versionSoftware', 'usoPrevisto', 'modalidad']) {
+    for (const k of ['descripcion', 'codigo', 'ubicacion', 'responsable', 'fecha', 'ursCodigo', 'ursVersion', 'riesgoCodigo', 'riesgoVersion', 'proveedor', 'versionSoftware', 'usoPrevisto', 'modalidad', 'versionProtocolo', 'controlCambios']) {
       expect(swSchema).toContain(k);
     }
     expect(sw).toContain('data-k="codigo"');
+    expect(sw).toContain('data-k="versionProtocolo"');
+    expect(sw).toContain('data-k="controlCambios"');
   });
 
   test('todos los schemas incluyen los campos base y los requeridos se renderizan', () => {
@@ -443,6 +445,7 @@ describe('Validaciones V7', () => {
       const schema = Validaciones.getSchema(cat);
       const keys = schema.map((f) => f.k);
       for (const k of base) expect(keys).toContain(k);
+      for (const k of ['versionProtocolo', 'controlCambios']) expect(keys).toContain(k);
       for (const k of ['ursCodigo', 'ursVersion', 'riesgoCodigo', 'riesgoVersion']) {
         expect(schema.filter((f) => f.k === k)[0].genReq).toBe(true);
       }
@@ -622,6 +625,16 @@ describe('Validaciones V7', () => {
     });
     expect(unaHumedad.join(' | ')).toMatch('ambos extremos de humedad');
     expect(Validaciones.validarDatos(schema, null).length).toBeGreaterThan(0);
+  });
+
+  test('validarDatos: subtipo se valida contra las opciones de su grupo', () => {
+    const sub = Validaciones.getSchema('procesos').find((f) => f.k === 'subtipo');
+    const schema = [{ ...sub, req: true }];
+    expect(Validaciones.validarDatos(schema, { subtipo: 'Crema' }, 'semisolidos')).toEqual([]);
+    expect(Validaciones.validarDatos(schema, { subtipo: 'Solución' }, 'liquidos')).toEqual([]);
+    expect(Validaciones.validarDatos(schema, { subtipo: 'Cápsula dura' }, 'semisolidos')).toContain('Subtipo de la forma tiene una opción no válida');
+    expect(Validaciones.validarDatos(schema, { subtipo: 'Crema' }, 'solidos')).toContain('Subtipo de la forma tiene una opción no válida');
+    expect(Validaciones.validarDatos(schema, { subtipo: 'Cápsula dura' }, 'solidos')).toEqual([]);
   });
 
   test('vista Protocolos: tabla de registro y estado vacío', () => {
