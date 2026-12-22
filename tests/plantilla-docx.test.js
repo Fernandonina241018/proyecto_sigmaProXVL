@@ -685,9 +685,9 @@ describe('H-05/H-08/H-09/H-11: límites, bloques fijos y trazabilidad', () => {
       const ensayos = [{ id: 'EQ-OQ-999', analisis: 'si', secciones: [{ et: 'Criterio de aceptación', html: 'Pendiente de confirmación' }] }];
       const nota = P.bloquesFijos('OQ', ensayos).at(-1);
       const txt = nota.secciones.find((s) => s.et === 'Pendientes').html;
-      expect(txt).toMatch(/Pendientes de este protocolo \(4\)/);
+      expect(txt).toMatch(/Pendientes de este protocolo \(3\)/);
       expect(txt).toContain('EQ-OQ-999');
-      expect(txt).toMatch(/Criticidad sin declarar/);
+      expect(txt).not.toMatch(/Criticidad sin declarar/);
       expect(txt).toMatch(/Análisis sin plan estadístico/);
       expect(txt).toMatch(/Criterio con valor por definir/);
       expect(txt).toMatch(/Instrumentos y prerrequisitos sin declarar/);
@@ -745,9 +745,10 @@ describe('H-05/H-08/H-09/H-11: límites, bloques fijos y trazabilidad', () => {
       expect(xml).not.toContain('\u0002');
     });
 
-    test('los datos de ensayo sin declarar salen en rojo en la cabecera', () => {
+    test('los datos de ensayo sin declarar salen en rojo en la cabecera (criticidad queda para el analista)', () => {
       const cab = P._interno.cabeceraResultado({});
-      expect(cab).toContain('\u0001Por definir por el responsable');
+      expect(cab).toContain('Criticidad: ____________');
+      expect(cab).not.toContain('\u0001Por definir por el responsable');
       expect(cab).toContain('\u0001Tabla de instrumentos');
     });
 

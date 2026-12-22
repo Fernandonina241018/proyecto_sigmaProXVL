@@ -22,7 +22,7 @@
 Cada ensayo debe incluir, en este orden:
 
 1. Código — título.
-2. Fase, condición y criticidad.
+2. Fase y condición. La **criticidad** la asigna el analista al completar el protocolo; si el banco no la declara queda una línea en blanco para completar.
 3. Objetivo.
 4. Prerrequisitos.
 5. Instrumentos y materiales.
@@ -86,8 +86,8 @@ El validador comprueba, para las 24 familias con protocolo (9 prioritarias + 15 
 ### 5.1 F2 — tabla de resultados
 
 - La tabla de resultados replica los **criterios de aceptación** (una fila por criterio), no los pasos del procedimiento. Si un ensayo no declara criterios, se conserva el procedimiento como respaldo para no dejar la tabla vacía.
-- La cabecera del resultado declara **criticidad, prerrequisitos e instrumentos**. Si el banco no los declara, el generador escribe una referencia explícita al bloque 2 (requisitos previos / tabla de instrumentos) y no inventa el dato.
-- Los campos opcionales del banco son `data-criticidad`, `data-prerrequisitos` y `data-instrumentos`.
+- La cabecera del resultado declara **criticidad, prerrequisitos e instrumentos**. La criticidad queda en blanco para que la asigne el analista al completar; prerrequisitos e instrumentos no declarados se muestran en rojo con referencia explícita al bloque 2. El generador no inventa el dato.
+- Campos opcionales del banco: `data-criticidad` (si ya está definida), `data-prerrequisitos` y `data-instrumentos`.
 
 ### 5.2 Sistemas IQ
 
@@ -134,7 +134,7 @@ Todo ensayo de bloques 2-3 usa las mismas seis secciones, en este orden:
 - No se acepta «deberá estar justificado», «con base en datos» ni «según criterio del responsable»: describen una expectativa, no un límite.
 - Si el límite se decide al ejecutar, el ensayo no está listo; la nota al analista lo declara como pendiente.
 - Todo límite tomado de una norma cita norma y versión (`USP <1231>`, ISO 8573-1, EN 285, ICH Q1A).
-- Una frecuencia o criticidad propuesta por un ensayo es provisional hasta que el monitoreo posterior la confirme.
+- Una frecuencia propuesta por un ensayo es provisional hasta que el monitoreo posterior la confirme.
 
 **Verificación:** `npm run banco:check` reporta, por familia, secciones ausentes, criterios sin valor numérico y grupos de criterios clonados.
 
@@ -144,9 +144,9 @@ Todo ensayo de bloques 2-3 usa las mismas seis secciones, en este orden:
 
 ### 5.5 Pendientes en rojo
 
-- Lo que el banco no puede confirmar se marca con `<span class="por-confirmar">` y sale en rojo en el protocolo DOCX y en el HTML del banco: límites farmacopeicos, frecuencias, criticidad e instrumentos no declarados.
+- Lo que el banco no puede confirmar se marca con `<span class="por-confirmar">` y sale en rojo en el protocolo DOCX y en el HTML del banco: límites farmacopeicos, frecuencias e instrumentos no declarados. La criticidad se asigna al completar por el analista.
 - El rojo no es un criterio aprobado: el responsable debe confirmarlo o reemplazarlo antes de firmar. La nota al analista lista esos pendientes en rojo y el protocolo no se ejecuta hasta resolverlos.
-- Si un ensayo no declara criticidad o instrumentos, la cabecera del resultado también los muestra en rojo.
+- Si un ensayo no declara instrumentos, la cabecera del resultado los muestra en rojo; si no declara criticidad, queda una línea en blanco para el analista.
 - El generador conserva la marca solo para el texto: nunca deja marcadores de control en el DOCX.
 - **Lista de confirmación:** `npm run banco:check -- --por-confirmar` imprime, por familia y ensayo, cada valor propuesto. Es la lista que firma el responsable; se genera desde el banco, no se mantiene a mano.
 

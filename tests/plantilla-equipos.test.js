@@ -688,7 +688,8 @@ describe('puntosTabla: analisis → tabla de recolección vacía', () => {
     expect(conDatos).toContain('Prerrequisitos: IQ aprobada');
     expect(conDatos).toContain('Instrumentos: Termopar calibrado');
     const sinDatos = P._interno.cabeceraResultado({});
-    expect(sinDatos).toContain('Por definir por el responsable');
+    expect(sinDatos).toContain('Criticidad: ____________');
+    expect(sinDatos).not.toContain('Por definir por el responsable');
     expect(sinDatos).toContain('Bloque 2');
   });
 
