@@ -1252,7 +1252,7 @@ const PlantillaDocx = (() => {
     if (sinCrit.length) out.push('Criticidad sin declarar: ' + ids(sinCrit));
     const sinPlan = lista.filter((e) => e.analisis === 'si' && !texto(e, 'Plan estadístico'));
     if (sinPlan.length) out.push('Análisis sin plan estadístico: ' + ids(sinPlan));
-    const pend = lista.filter((e) => /pendiente|por definir|por evaluar/i.test(texto(e, 'Criterio')));
+    const pend = lista.filter((e) => /\bpor\s+(?:definir|evaluar|confirmar)\b|\bpendiente\s+(?:de\s+(?:confirmar|confirmación|definir|definición|aprobar|aprobación|validar|validación)|del\s+responsable|por\s+(?:definir|confirmar|evaluar))\b|\bpendiente\s*[.;]?$/i.test(texto(e, 'Criterio')));
     if (pend.length) out.push('Criterio con valor por definir: ' + ids(pend));
     const sinInst = lista.filter((e) => !String(e.instrumentos || '').trim());
     if (sinInst.length) out.push('Instrumentos y prerrequisitos sin declarar: ' + ids(sinInst));

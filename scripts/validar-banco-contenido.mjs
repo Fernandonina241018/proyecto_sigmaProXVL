@@ -12,6 +12,7 @@ const BANCOS = [
   ['almacenes', require('../js/core/banco-almacenes-data.js')],
   ['estabilidad', require('../js/core/banco-estabilidad-data.js')],
   ['procesos', require('../js/core/banco-procesos-data.js')],
+  ['software', require('../js/core/banco-software-data.js')],
 ];
 const strict = process.argv.includes('--strict');
 
@@ -31,7 +32,7 @@ function textoPlano(html) {
 }
 const seccion = (e, prefijo) => (e.secciones || []).find((s) => s.et.startsWith(prefijo));
 const cuerpo = (e, prefijo) => textoPlano(seccion(e, prefijo)?.html || '').trim();
-const PENDIENTE = /pendiente|por definir|por evaluar/i;
+const PENDIENTE = /\bpor\s+(?:definir|evaluar|confirmar)\b|\bpendiente\s+(?:de\s+(?:confirmar|confirmación|definir|definición|aprobar|aprobación|validar|validación)|del\s+responsable|por\s+(?:definir|confirmar|evaluar))\b|\bpendiente\s*[.;]?$/i;
 
 const checks = {
   objetivo: (e) => cuerpo(e, 'Objetivo').length > 40,

@@ -26,4 +26,14 @@ describe('generador de software (Cat 4 / OQ)', () => {
     expect(r.ensayos).not.toContain('SW-OQ-C3-001');
     expect(r.ensayos).not.toContain('SW-OQ-EX-001');
   });
+
+  it('usa versión del protocolo y control de cambios del borrador', async () => {
+    const u8 = new Uint8Array(readFileSync(resolve(raiz, P.PLANTILLAS.OQ)));
+    const ent = { id: 'cat4', nombre: 'GAMP 5 Cat 4 — Producto configurado / ERP' };
+    const r = await P.generar('OQ', u8, banco, { ...DRAFT, versionProtocolo: '02', controlCambios: 'CC-009' }, ent, 'ambas');
+    const arch = Object.fromEntries((await P._interno.leerZip(r.bytes)).map((a) => [a.nombre, new TextDecoder().decode(a.datos)]));
+    const hs = Object.keys(arch).filter((n) => /^word\/header\d+\.xml$/.test(n)).map((n) => arch[n]).join('');
+    expect(hs).toContain('>02<');
+    expect(arch['word/document.xml']).toContain('Creación por control de cambios #CC-009');
+  });
 });

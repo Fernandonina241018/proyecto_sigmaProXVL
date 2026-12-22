@@ -371,6 +371,7 @@ const Validaciones = (() => {
       { k: 'modalidad', label: 'Modalidad', tipo: 'select', req: true, opciones: ['On-premise', 'Cloud / SaaS', 'Híbrida'] },
       { k: 'interfaces', label: 'Interfaces / integraciones', tipo: 'text', req: false },
       { k: 'datosMigrados', label: 'Datos migrados', tipo: 'text', req: false },
+      ..._protocolo,
     ],
   };
 
@@ -1543,9 +1544,10 @@ const Validaciones = (() => {
 
   // Validación compartida por guardar (solo informa pendientes) y generar
   // (bloquea). Mantiene los valores tal como los da el formulario.
-  function validarDatos(schema, data) {
+  function validarDatos(schema, data, grupo) {
     const errores = [];
     const d = data || {};
+    const grupoNorm = String(grupo || '').trim();
     (schema || []).forEach(function (f) {
       const raw = d[f.k];
       const s = String(raw == null ? '' : raw).trim();
@@ -1566,7 +1568,11 @@ const Validaciones = (() => {
           errores.push(f.label + ' no es una fecha válida');
         }
       }
-      if (f.tipo === 'select' && f.opciones && f.opciones.indexOf(s) < 0) errores.push(f.label + ' tiene una opción no válida');
+      if (f.tipo === 'select') {
+        const opcionesGrupo = f.opcionesPorGrupo && grupoNorm && f.opcionesPorGrupo[grupoNorm];
+        const permitidas = opcionesGrupo || f.opciones;
+        if (permitidas && permitidas.indexOf(s) < 0) errores.push(f.label + ' tiene una opción no válida');
+      }
     });
     const num = function (k) {
       const v = Number(d[k]);
@@ -1754,7 +1760,7 @@ const Validaciones = (() => {
 
     function validarErrores() {
       const data = recoger();
-      const errores = validarDatos(schemaTotal(), data);
+      const errores = validarDatos(schemaTotal(), data, entidadObj().grupo);
       if (catId === 'procesos' && (!data.trenEquipos || !data.trenEquipos.length)) {
         errores.push('Seleccione al menos un equipo del tren');
       }

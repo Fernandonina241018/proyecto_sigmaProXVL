@@ -90,6 +90,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ## CAMBIOS RECIENTES
 
+### 2026-12-21 (441): Validaciones — schema software, validación por grupo y falsos positivos de criterios
+
+**Qué:**
+- `SCHEMAS.software` ahora incluye `versionProtocolo` y `controlCambios` (`..._protocolo`), igual que las otras 5 categorías; los protocolos de software ya pueden registrar versión, historial y control de cambios.
+- `validarDatos(schema, data, grupo)` valida los `select` contra `opcionesPorGrupo` cuando corresponde; en Procesos el subtipo ya no acepta valores de otro grupo (p. ej. “Cápsula dura” en semisólidos). `validarErrores()` pasa el grupo de la entidad.
+- Corregido falso positivo en `plantilla-docx.js` (`pendientesProtocolo`) y `scripts/validar-banco-contenido.mjs`: la regex de “pendiente/por definir/por evaluar” marcaba como criterios faltantes los que contienen “independiente” o “pendiente ≥ 1 %” (pendiente geométrico). Ahora solo detecta frases de pendiente reales; `banco:check` reporta **0 criterios faltantes**.
+- `scripts/validar-banco-contenido.mjs` incorpora `banco-software-data.js` al reporte de los 6 bancos.
+
+**Archivos:** `js/core/indexx-validaciones.js`, `js/core/plantilla-docx.js`, `scripts/validar-banco-contenido.mjs`, `tests/validaciones-panel.test.js`, `tests/plantilla-docx.test.js`, `tests/plantilla-software.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1438/1438** (84 archivos); E2E **29/29**; `node --check`; `protocolo:check` OK (30 warnings de referencias pendientes del responsable); `urs:check` OK (8 warnings); `banco:check` ahora mide **1682 ensayos en los 6 bancos**: falta criterio **0**, falta criticidad **1682 (100 %)**, falta instrumentos **888 (53 %)**, criterio clonado **130 ensayos / 63 grupos**, `--por-confirmar` **766 ensayos**.
+
+**Pendiente de contenido (requiere responsable técnico/Calidad, no se inventa):** asignar criticidad a los 1682 ensayos; completar instrumentos en ensayos de medición; revisar/justificar 130 criterios clonados; aprobar o reemplazar los 766 ensayos con valores propuestos `por-confirmar`; cerrar las referencias específicas y campos URS/AR marcados `PENDIENTE DEL RESPONSABLE`. No se tocó el esquema PostgreSQL `validation_protocols` (cambio de migración aparte).
+
 ### 2026-12-15 (440): Análisis — menú convertido en catálogo funcional en dos paneles
 
 **Qué:** se reemplaza el dropdown de flyouts por el catálogo en dos paneles propuesto, conectado a los 78 estadísticos reales y a toda la lógica existente de Análisis:

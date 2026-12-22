@@ -693,6 +693,18 @@ describe('H-05/H-08/H-09/H-11: límites, bloques fijos y trazabilidad', () => {
       expect(txt).toMatch(/Instrumentos y prerrequisitos sin declarar/);
     });
 
+    test('la nota no confunde "independiente" ni "pendiente" geométrico con un criterio por definir', () => {
+      const ensayos = [
+        { id: 'EQ-OQ-901', criticidad: 'Alta', instrumentos: 'Patrón', analisis: 'si',
+          secciones: [{ et: 'Criterio de aceptación', html: 'Protección independiente del lazo de control.' }, { et: 'Plan estadístico', html: 'n = 3' }] },
+        { id: 'SIS-OQ-902', criticidad: 'Alta', instrumentos: 'Nivel',
+          secciones: [{ et: 'Criterio de aceptación', html: 'Pendiente ≥ 1 % hacia el punto de drenaje.' }] },
+      ];
+      const txt = P.bloquesFijos('OQ', ensayos).at(-1).secciones.find((s) => s.et === 'Pendientes').html;
+      expect(txt).not.toMatch(/Criterio con valor por definir/);
+      expect(txt).toMatch(/Ninguno/);
+    });
+
     test('la nota confirma el alcance restringido sin borrar el ensayo', () => {
       const ensayos = [{
         id: 'SIS-PQ-AP-015', aplica: 'WFI', criticidad: 'Alta', instrumentos: 'LAL',
