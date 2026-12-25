@@ -1613,6 +1613,20 @@ function clearCurrentSheet() {
 function generateSampleData() {
   var existing = document.getElementById('genDataModal');
   if (existing) existing.remove();
+  var G = (typeof GeneradorDatos !== 'undefined') ? GeneradorDatos : null;
+  if (!G) { showToast('⚠️ No se pudo cargar el generador de distribuciones'); return; }
+  var opcionesHtml = '';
+  var gruposDist = [{ id: 'continua', label: 'Continuas' }, { id: 'discreta', label: 'Discretas' }];
+  for (var gi = 0; gi < gruposDist.length; gi++) {
+    var items = [];
+    for (var oi = 0; oi < G.orden.length; oi++) {
+      var dk = G.orden[oi];
+      if (G.catalogo[dk].familia === gruposDist[gi].id) {
+        items.push('<option value="' + dk + '">' + G.catalogo[dk].nombre + '</option>');
+      }
+    }
+    if (items.length) opcionesHtml += '<optgroup label="' + gruposDist[gi].label + '">' + items.join('') + '</optgroup>';
+  }
   var modal = document.createElement('div');
   modal.id = 'genDataModal';
   modal.className = 'modal-overlay';
@@ -1624,14 +1638,7 @@ function generateSampleData() {
     '</div>' +
     '<div style="padding:.875rem 1.25rem 0">' +
       '<div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;color:var(--text-muted);margin-bottom:.5rem">Distribución</div>' +
-      '<div class="gen-fld"><select id="gdDistType">' +
-        '<option value="normal">Normal</option>' +
-        '<option value="uniform">Uniforme</option>' +
-        '<option value="lognormal">Log-normal</option>' +
-        '<option value="exponential">Exponencial</option>' +
-        '<option value="t">t-Student</option>' +
-        '<option value="beta">Beta</option>' +
-      '</select></div>' +
+      '<div class="gen-fld"><select id="gdDistType">' + opcionesHtml + '</select></div>' +
       '<p id="gdDistDesc" style="font-size:12px;color:var(--text-muted);margin:6px 0 0;font-style:italic;line-height:1.5"></p>' +
     '</div>' +
     '<div id="gdDistParams" style="padding:.75rem 1.25rem 0"></div>' +
@@ -1697,38 +1704,7 @@ function generateSampleData() {
   document.body.appendChild(modal);
   if (typeof a11yModal === 'function') a11yModal(modal);
 
-  var D = {
-    normal: {
-      desc:'Simétrica alrededor de la media. Ideal para datos con variación natural o errores de medición.',
-      params:[{id:'mu',lbl:'Media (μ)',v:50,s:.1},{id:'sig',lbl:'Desviación (σ)',v:10,s:.1,mn:.001}],
-      sf:function(p){return 'μ=' + p.mu + ', σ=' + p.sig;}, nm:'normales'
-    },
-    uniform: {
-      desc:'Probabilidad constante en todo el rango. Sin valores más probables que otros.',
-      params:[{id:'umin',lbl:'Mínimo',v:0},{id:'umax',lbl:'Máximo',v:100}],
-      sf:function(p){return 'rango [' + p.umin + ', ' + p.umax + ']';}, nm:'uniformes'
-    },
-    lognormal: {
-      desc:'Sesgada a la derecha. Solo valores positivos. Común en ingresos, tiempos de reacción.',
-      params:[{id:'lmu',lbl:'Media log (μ)',v:0,s:.1},{id:'lsig',lbl:'Desv. log (σ)',v:1,s:.1,mn:.001}],
-      sf:function(p){return 'μ_log=' + p.lmu + ', σ_log=' + p.lsig;}, nm:'log-normales'
-    },
-    exponential: {
-      desc:'Decrece desde el origen. Modela tiempos de espera y fallos en equipos.',
-      params:[{id:'lam',lbl:'Tasa (λ)',v:.1,s:.01,mn:.001}],
-      sf:function(p){var lam=Math.max(.001,+p.lam||.1);return 'λ=' + lam.toFixed(3) + ', μ≈' + (1/lam).toFixed(1);}, nm:'exponenciales'
-    },
-    t: {
-      desc:'Como la normal pero con colas más pesadas. Adecuada cuando n es pequeño.',
-      params:[{id:'df',lbl:'Grados libertad (df)',v:10,s:1,mn:1},{id:'loc',lbl:'Localización',v:0}],
-      sf:function(p){return 'df=' + p.df + ', loc=' + p.loc;}, nm:'t-Student'
-    },
-    beta: {
-      desc:'Valores entre 0 y 1. Forma flexible según α y β. Útil para proporciones.',
-      params:[{id:'al',lbl:'Forma α',v:2,s:.1,mn:.001},{id:'be',lbl:'Forma β',v:5,s:.1,mn:.001}],
-      sf:function(p){return 'α=' + p.al + ', β=' + p.be;}, nm:'Beta'
-    }
-  };
+  var D = G.catalogo;
 
   function getP() {
     var k = document.getElementById('gdDistType').value;
@@ -1758,36 +1734,25 @@ function generateSampleData() {
   }
 
   function buildCurve(k,pv,W,H) {
-    var N = 64, pts = [], i, x;
-    if (k === 'normal') {
-      var mu = +pv.mu || 50;
-      var sig = Math.max(.001, Math.abs(+pv.sig) || 10);
-      for (i = 0; i <= N; i++) { x = mu - 4*sig + i/N * 8*sig; pts.push([x, Math.exp(-(x-mu)*(x-mu)/(2*sig*sig))]); }
-    } else if (k === 'uniform') {
-      pts.push([0,0],[.02,0],[.02,1],[.98,1],[.98,0],[1,0]);
-    } else if (k === 'lognormal') {
-      var lmu = +pv.lmu || 0;
-      var lsig = Math.max(.001, Math.abs(+pv.lsig) || 1);
-      for (i = 1; i <= N; i++) { x = i/N * 5; var lnx = Math.log(x); pts.push([x, Math.exp(-(lnx-lmu)*(lnx-lmu)/(2*lsig*lsig))/(x*lsig)]); }
-    } else if (k === 'exponential') {
-      var lam = Math.max(.001, Math.abs(+pv.lam) || .1);
-      for (i = 0; i <= N; i++) { x = i/N * (6/lam); pts.push([x, lam * Math.exp(-lam * x)]); }
-    } else if (k === 't') {
-      var df = Math.max(1, +pv.df || 10);
-      for (i = 0; i <= N; i++) { x = i/N * 8 - 4; pts.push([x, Math.pow(1 + x*x/df, -(df+1)/2)]); }
-    } else {
-      var a = Math.max(.01, +pv.al || 2);
-      var b = Math.max(.01, +pv.be || 5);
-      for (i = 1; i < N; i++) { x = i/N; pts.push([x, Math.pow(x, a-1) * Math.pow(1-x, b-1)]); }
-    }
-    return p2svg(pts, W, H);
+    return p2svg(G.curva(k, pv), W, H);
   }
 
   function drawCurve() {
     var k = document.getElementById('gdDistType').value;
     var res = buildCurve(k, getP(), 280, 42);
     if (!res) return;
-    var d = res.d, m = res.m;
+    var m = res.m, d = res.d;
+    if (G.esDiscreta(k)) {
+      var n = m.length, slot = 280 / Math.max(1, n), bw = Math.max(1.5, slot * 0.7);
+      var bars = '';
+      for (var i = 0; i < n; i++) {
+        var top = Math.min(41, Math.max(1, m[i][1]));
+        var x = i * slot + (slot - bw) / 2;
+        bars += '<rect x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (42 - top).toFixed(1) + '" fill="#7c3aed" opacity="0.6"/>';
+      }
+      document.getElementById('gdCurveSvg').innerHTML = bars;
+      return;
+    }
     var area = d + ' L' + m[m.length-1][0].toFixed(1) + ',42 L' + m[0][0].toFixed(1) + ',42 Z';
     document.getElementById('gdCurveSvg').innerHTML =
       '<path d="' + area + '" fill="#7c3aed" opacity="0.1"/>' +
@@ -1804,7 +1769,8 @@ function generateSampleData() {
       var p = dist.params[i];
       h += '<div class="gen-fld"><label>' + p.lbl + '</label>' +
         '<input type="number" id="gdP_' + p.id + '" value="' + p.v + '" step="' + (p.s||1) + '"' +
-        (p.mn !== undefined ? ' min="' + p.mn + '"' : '') + '></div>';
+        (p.mn !== undefined ? ' min="' + p.mn + '"' : '') +
+        (p.mx !== undefined ? ' max="' + p.mx + '"' : '') + '></div>';
     }
     h += '</div>';
     con.innerHTML = h;
@@ -1823,7 +1789,8 @@ function generateSampleData() {
     document.getElementById('gdSumC').textContent = c;
     document.getElementById('gdSumD').textContent = D[k].nm;
     try { document.getElementById('gdSumP').textContent = D[k].sf(p); } catch(e) {}
-    var o = +document.getElementById('gdOutR').value;
+    var disc = G.esDiscreta(k);
+    var o = disc ? 0 : +document.getElementById('gdOutR').value;
     var ms = +document.getElementById('gdMisR').value;
     var ex = [];
     if (o > 0) ex.push(o + '% outliers');
@@ -1835,6 +1802,13 @@ function generateSampleData() {
   function onChange() {
     var k = dt.value;
     document.getElementById('gdDistDesc').textContent = D[k].desc;
+    var disc = G.esDiscreta(k);
+    ['gdOutR', 'gdCorR', 'gdDecV'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.disabled = disc;
+      el.style.opacity = disc ? '.4' : '';
+    });
     renderP(k); drawCurve(); updSummary();
   }
   dt.addEventListener('change', onChange);
@@ -1865,14 +1839,14 @@ function generateSampleData() {
     var distKey = document.getElementById('gdDistType').value;
     var n = Math.min(1000000, Math.max(1, parseInt(document.getElementById('gdNVal').value) || 100));
     var k = Math.min(50, Math.max(1, parseInt(document.getElementById('gdColsVal').value) || 2));
-    var dec = Math.min(8, Math.max(0, parseInt(document.getElementById('gdDecV').value) || 2));
-    var outlierPct = +document.getElementById('gdOutR').value / 100;
+    var isDiscrete = G.esDiscreta(distKey);
+    var dec = isDiscrete ? 0 : Math.min(8, Math.max(0, parseInt(document.getElementById('gdDecV').value) || 2));
+    var outlierPct = isDiscrete ? 0 : +document.getElementById('gdOutR').value / 100;
     var missingPct = +document.getElementById('gdMisR').value / 100;
-    var corr = +document.getElementById('gdCorR').value / 100;
+    var corr = isDiscrete ? 0 : +document.getElementById('gdCorR').value / 100;
     var useSeed = document.getElementById('gdSeedCb').checked;
     var seedVal = parseInt(document.getElementById('gdSeedV').value) || 42;
     var pv = getP();
-    var dist = D[distKey];
 
     var _lcg = seedVal;
     function _rand() {
@@ -1880,41 +1854,10 @@ function generateSampleData() {
       return Math.random();
     }
 
-    function _normal(mu, sig, r) { var u1=r(),u2=r(); return mu + sig * Math.sqrt(-2*Math.log(u1||1e-10)) * Math.cos(2*Math.PI*u2); }
-    function _uniform(a,b,r) { return a + r() * (b - a); }
-    function _lognormal(mu,sig,r) { return Math.exp(_normal(mu,sig,r)); }
-    function _exponential(lam,r) { return -Math.log(r()||1e-10) / lam; }
-    function _chiSq(df,r) { var s=0; for(var i=0;i<df;i++){var u1=r(),u2=r();var z=Math.sqrt(-2*Math.log(u1||1e-10))*Math.cos(2*Math.PI*u2);s+=z*z;} return s; }
-    function _tStudent(df,loc,r) { return loc + _normal(0,1,r) / Math.sqrt(_chiSq(Math.round(df),r)/df); }
-    function _gamma(alpha,r) {
-      if (alpha < 1) return _gamma(alpha+1,r) * Math.pow(r(),1/alpha);
-      var d = alpha - 1/3, c = 1 / Math.sqrt(9*d);
-      while (true) {
-        var x, v;
-        do { x = _normal(0,1,r); v = 1 + c*x; } while (v <= 0);
-        v = v*v*v; var u = r();
-        if (u < 1 - 0.0331*x*x*x*x) return d*v;
-        if (Math.log(u) < 0.5*x*x + d*(1 - v + Math.log(v))) return d*v;
-      }
-    }
-    function _beta(a,b,r) { var g1=_gamma(a,r),g2=_gamma(b,r); return g1/(g1+g2); }
-
-    function _genVal(k,pv,r) {
-      switch (k) {
-        case 'normal': return _normal(+pv.mu||50, Math.max(.001,Math.abs(+pv.sig)||10), r);
-        case 'uniform': return _uniform(+pv.umin||0, +pv.umax||100, r);
-        case 'lognormal': return _lognormal(+pv.lmu||0, Math.max(.001,Math.abs(+pv.lsig)||1), r);
-        case 'exponential': return _exponential(Math.max(.001,Math.abs(+pv.lam)||.1), r);
-        case 't': return _tStudent(Math.max(1,+pv.df||10), +pv.loc||0, r);
-        case 'beta': return _beta(Math.max(.01,+pv.al||2), Math.max(.01,+pv.be||5), r);
-        default: return r();
-      }
-    }
-
     var cols = [];
     for (var c = 0; c < k; c++) {
       var col = [];
-      for (var r = 0; r < n; r++) col.push(_genVal(distKey, pv, _rand));
+      for (var r = 0; r < n; r++) col.push(G.muestrear(distKey, pv, _rand));
       cols.push(col);
     }
 
