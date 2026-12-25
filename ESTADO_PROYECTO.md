@@ -103,6 +103,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-25 (444): Generador de datos — 9 distribuciones nuevas (15 en total)
+
+**Qué:**
+- Nuevo módulo puro `js/core/generador-datos.js`: catálogo de distribuciones, metadatos/parámetros, sampler con RNG inyectable y curva de vista previa. Lo consume el modal *Generar datos* de `js/core/indexx-trabajo.js`; cargado en el núcleo de `index.html`.
+- Se añaden las **9 distribuciones faltantes** al generador, agrupadas en el selector como **Continuas** y **Discretas** (total **15** con las 6 existentes):
+  - Continuas: **Gamma** (forma α, escala θ), **Weibull** (forma k, escala λ), **Chi-cuadrado** (df), **F de Fisher** (df1, df2) y **Cauchy** (localización x₀, escala γ).
+  - Discretas: **Poisson** (λ), **Binomial** (n, p), **Geométrica** (1..∞, p) y **Bernoulli** (p).
+- Las discretas generan enteros y deshabilitan outliers/correlación/decimales (no aplican a su soporte); la semilla fija, faltantes y el resto de controles se mantienen. Vista previa con barras para discretas y curva para continuas.
+- Tests unitarios e integración del modal en `tests/generador-datos.test.js` (catálogo, curvas finitas, medias/varianzas/rangos con RNG fijo, selector y generación Poisson entera).
+
+**Archivos:** `js/core/generador-datos.js` (nuevo), `js/core/indexx-trabajo.js`, `index.html`, `tests/generador-datos.test.js` (nuevo), `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1452/1452** (85 archivos); `node --check` en `generador-datos.js` e `indexx-trabajo.js`; `preflight` completo (protocolo, banco, URS/AR, tokens, backend y E2E) OK.
+
+**Pendiente / fuera de alcance:** ajuste y bondad de distribución (MLE + KS/AD) sobre datos reales en Análisis (acordado fuera de este plan).
+
 ### 2026-12-21 (443): Validaciones — instrumentos solo en ensayos que miden y lista de revisión de ambiguos
 
 **Qué:**
