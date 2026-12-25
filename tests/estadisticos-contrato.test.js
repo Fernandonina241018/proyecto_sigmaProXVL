@@ -1,4 +1,4 @@
-// Contrato + integración de los 78 estadísticos del catálogo.
+// Contrato + integración de los 79 estadísticos del catálogo.
 // Lote 3 de la auditoría: un caso por estadístico, `salidas` alineado y
 // render sin caídas al genérico ("Tipo de prueba no reconocido").
 import { readFileSync } from 'fs';
@@ -123,8 +123,8 @@ function desanidar(nombre, res) {
 const nombres = Object.keys(CONFIG);
 
 describe('Catálogo de estadísticos — ejecución', () => {
-  test('el catálogo tiene 78 entradas', () => {
-    expect(nombres).toHaveLength(78);
+  test('el catálogo tiene 79 entradas', () => {
+    expect(nombres).toHaveLength(79);
   });
 
   test.each(nombres)('%s se ejecuta sin lanzar y sin error', (nombre) => {

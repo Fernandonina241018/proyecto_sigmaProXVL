@@ -192,7 +192,8 @@ const PARAM_CONFIG_SET = new Set([
     'MKT (Mean Kinetic Temperature)',
     'Tendencia',
     'Capacidad del proceso (Cp/Cpk/Pp/Ppk)',
-    'Tamaño de muestra (dos medias)'
+    'Tamaño de muestra (dos medias)',
+    'Ajuste de Distribución (MLE)'
 ]);
 
 // ========================================

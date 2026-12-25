@@ -88,6 +88,13 @@ const EstadisticaDescriptiva = (() => {
         }
         return out;
     }
+
+    function calcularAjusteDistribucion(values, distribucion, alpha) {
+        if (typeof AjusteDistribuciones === 'undefined') {
+            return { error: 'Módulo de ajuste de distribuciones no cargado' };
+        }
+        return AjusteDistribuciones.ajustar(values, distribucion, alpha);
+    }
     
     function ejecutarAnalisis(data, estadisticos, hypothesisConfig = {}) {
         // Traza de la auditoría (EST-08/EST-09): nunca imputar el dataset del
@@ -980,6 +987,19 @@ const EstadisticaDescriptiva = (() => {
                 case 'Tamaño de muestra (dos medias)': {
                     const cfg = hypothesisConfig[stat] || {};
                     resultados[stat] = calcularTamanoMuestra(parseFloat(cfg.alpha), parseFloat(cfg.power), parseFloat(cfg.d));
+                    break;
+                }
+
+                case 'Ajuste de Distribución (MLE)': {
+                    const cfgAjuste = hypothesisConfig[stat] || {};
+                    const distAjuste = cfgAjuste.distribucion || 'normal';
+                    const colAjuste = cfgAjuste.columna || cfgAjuste.numericCol;
+                    const colsAjuste = colAjuste && data.headers.indexOf(colAjuste) !== -1 ? [colAjuste] : numericCols;
+                    resultados[stat] = {};
+                    colsAjuste.forEach(col => {
+                        const values = getNumericValues(data, col);
+                        resultados[stat][col] = calcularAjusteDistribucion(values, distAjuste, _alfa(cfgAjuste));
+                    });
                     break;
                 }
 
@@ -2202,7 +2222,8 @@ function generarHTML(analisisResultado) {
             statKey === 'PCA' || statKey === 'Análisis Factorial';
         const esNormalidadDirecta = statKey === 'Test de Kolmogorov-Smirnov' ||
             statKey === 'Test de Anderson-Darling' || statKey === "Test de D'Agostino-Pearson" ||
-            statKey === 'Test de Normalidad' || statKey === 'Test de Shapiro-Wilk';
+            statKey === 'Test de Normalidad' || statKey === 'Test de Shapiro-Wilk' ||
+            statKey === 'Ajuste de Distribución (MLE)';
         if ((HYPOTHESIS_SET.has(statKey) || esNormalidadDirecta) && !esMultivariadoDirecto) {
             return hypothesisKpiCards(statKey, data);
         }
@@ -3337,6 +3358,39 @@ function generarHTML(analisisResultado) {
                     <div class="ar-kpi-badge ${data.factorBayes > 3 ? 'ar-badge-ok' : 'ar-badge-info'}">${data.factorBayes > 3 ? '★ Evidencia sustancial' : '○ Evidencia débil'}</div>
                     <div class="ar-formula" style="margin-top:12px;"><span class="ar-formula-icon">💬</span><div><div class="ar-formula-desc">${escapeHtml(data.interpretacion || '')}</div></div></div></div>`;
         }
+        // Ajuste de Distribución (MLE)
+        if (statKey === 'Ajuste de Distribución (MLE)') {
+            const entriesA = Object.entries(data || {}).filter(([k]) => k !== 'error');
+            if (!entriesA.length) return `<p class="ar-error">${escapeHtml((data && data.error) || 'Sin resultados')}</p>`;
+            const fmtANum = (v) => (v == null || !isFinite(v)) ? '—' : Number(v).toFixed(4);
+            return entriesA.map(([col, r]) => {
+                if (!r || r.error) return `<div class="ar-kpi-card ar-kpi-multi"><div class="ar-kpi-col-label">📐 ${escapeHtml(col)}</div><p class="ar-error">${escapeHtml((r && r.error) || 'Sin resultado')}</p></div>`;
+                const esDiscA = r.familia === 'discreta';
+                const paramsRows = (r.parametros || []).map(p => `<tr><td style="padding:3px 8px;border-bottom:.5px solid var(--border)">${escapeHtml(p.parametro)}</td><td style="padding:3px 8px;border-bottom:.5px solid var(--border);text-align:right">${fmtANum(p.valor)}</td></tr>`).join('');
+                const bondadHTML = esDiscA
+                    ? `<div class="ar-kpi-sub"><span class="ar-kpi-sub-k">χ²</span><span class="ar-kpi-sub-v">${fmtANum(r.estadisticoChi2)}</span></div>
+                       <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">gl</span><span class="ar-kpi-sub-v">${r.glChi2 ?? '—'}</span></div>
+                       <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">p (χ²)</span><span class="ar-kpi-sub-v">${fmtP(r.valorPChi2)}</span></div>`
+                    : `<div class="ar-kpi-sub"><span class="ar-kpi-sub-k">KS D</span><span class="ar-kpi-sub-v">${fmtANum(r.estadisticoKS)}</span></div>
+                       <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">p (KS)</span><span class="ar-kpi-sub-v">${fmtP(r.valorPKS)}</span></div>
+                       <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">AD A²</span><span class="ar-kpi-sub-v">${fmtANum(r.estadisticoAD)}</span></div>
+                       <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">p (AD)</span><span class="ar-kpi-sub-v">${fmtP(r.valorPAD)}</span></div>`;
+                return `<div class="ar-kpi-card ar-kpi-multi">
+                    <div class="ar-kpi-col-label">📐 ${escapeHtml(col)} · ${escapeHtml(r.nombreDistribucion || r.distribucion || '')}</div>
+                    <div class="ar-kpi-sub-grid">
+                        <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">Familia</span><span class="ar-kpi-sub-v">${escapeHtml(r.familia || '—')}</span></div>
+                        <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">n</span><span class="ar-kpi-sub-v">${r.n ?? '—'}</span></div>
+                        <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">logLik</span><span class="ar-kpi-sub-v">${fmtANum(r.logLik)}</span></div>
+                        <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">AIC</span><span class="ar-kpi-sub-v">${fmtANum(r.aic)}</span></div>
+                        <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">BIC</span><span class="ar-kpi-sub-v">${fmtANum(r.bic)}</span></div>
+                        ${bondadHTML}
+                    </div>
+                    ${paramsRows ? `<table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:0.8rem"><thead><tr style="background:var(--item-bg)"><th style="padding:3px 8px;text-align:left">Parámetro MLE</th><th style="padding:3px 8px;text-align:right">Valor</th></tr></thead><tbody>${paramsRows}</tbody></table>` : ''}
+                    <div class="ar-kpi-badge ${r.ajusteAceptado ? 'ar-badge-ok' : 'ar-badge-danger'}">${r.ajusteAceptado ? '✓ Ajuste no rechazado' : '✗ Ajuste rechazado'}</div>
+                    <div class="ar-formula" style="margin-top:8px"><span class="ar-formula-icon">💬</span><div><div class="ar-formula-desc">${escapeHtml(r.interpretacion || '')}${r.nota ? ' ' + escapeHtml(r.nota) : ''}</div></div></div>
+                </div>`;
+            }).join('');
+        }
         // Fallback genérico para tests de validaciones sin renderer propio.
         if (data && typeof data === 'object' && !Array.isArray(data)) {
             if (data.error) return `<p class="ar-error">${escapeHtml(data.error)}</p>`;
@@ -3606,6 +3660,7 @@ function generarHTML(analisisResultado) {
         calcularKolmogorovSmirnov,
         calcularAndersonDarling,
         calcularDAgostinoPearson,
+        calcularAjusteDistribucion,
         // Funciones de calidad
         calcularPareto,
         // Funciones individuales - Correlación
