@@ -103,6 +103,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-25 (445): Análisis — ajuste de distribución (MLE + KS/AD o chi-cuadrado)
+
+**Qué:**
+- Nuevo módulo puro `js/core/ajuste-distribuciones.js`: MLE para las **15 distribuciones** del generador. Las 11 continuas reportan logLik, AIC, BIC, parámetros, KS y Anderson-Darling; las 4 discretas reportan parámetros y bondad por chi-cuadrado con clases agrupadas (esperado ≥ 5). Los p-valores se marcan como aproximados porque los parámetros se estiman con los mismos datos.
+- Nueva prueba en el catálogo de Análisis: `Ajuste de Distribución (MLE)` (sección Hipótesis, selector de distribución entre las 15 familias + nivel α, una columna numérica, n ≥ 10). Registrada en `PARAM_CONFIG_SET`, `ejecutarAnalisis` y `generarHTML` con tarjeta propia; rechaza distribuciones fuera de dominio con mensaje claro.
+- Módulo cargado en el núcleo de `index.html` y en `tests/setup.js`. El catálogo pasa de **78 a 79** pruebas; actualizados contrato y E2E.
+- Tests nuevos `tests/ajuste-distribuciones.test.js` (15 familias, recuperación de parámetros en familias analíticas, errores de dominio y render integrado).
+
+**Archivos:** `js/core/ajuste-distribuciones.js` (nuevo), `js/core/estadisticosConfig.js`, `js/core/EstadisticaDescriptiva.js`, `js/core/utils.js`, `index.html`, `tests/setup.js`, `tests/ajuste-distribuciones.test.js` (nuevo), `tests/estadisticos-contrato.test.js`, `e2e/analisis-menu-catalogo.spec.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1474/1474** (86 archivos); `node --check`; `preflight` completo OK (protocolo, banco, URS/AR, tokens, backend y E2E **29/29** con catálogo de 79 pruebas).
+
+**Pendiente / limitación:** los p-valores de bondad son aproximados al estimar parámetros con la muestra (KS/AD usan aproximación asintótica y chi-cuadrado agrupa colas); que el ajuste no se rechace no demuestra la distribución, solo no aporta evidencia en contra.
+
 ### 2026-12-25 (444): Generador de datos — 9 distribuciones nuevas (15 en total)
 
 **Qué:**

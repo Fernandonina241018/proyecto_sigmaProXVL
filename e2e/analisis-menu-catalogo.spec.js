@@ -1,4 +1,4 @@
-// Catálogo de Análisis en dos paneles: 78 pruebas reales, categorías,
+// Catálogo de Análisis en dos paneles: 79 pruebas reales, categorías,
 // búsqueda global, selección rápida y pie de estado.
 const { test, expect } = require('@playwright/test');
 const ADMIN = { user: 'e2e_admin', pass: 'E2ePass123!' };
@@ -32,7 +32,7 @@ test('Análisis: catálogo en dos paneles con estadísticos reales', async ({ pa
 
   // Contenido real y navegación por categorías.
   await expect(menu.locator('.stat-cat-nav-btn')).toHaveCount(10);
-  await expect(menu.locator('.child-check')).toHaveCount(78);
+  await expect(menu.locator('.child-check')).toHaveCount(79);
   await expect(menu.locator('#statPanelTitle')).toHaveText('Descriptiva');
   await expect(menu.locator('.stat-cat-group:not([hidden])')).toHaveCount(1);
   await expect(menu.locator('.stat-cat-group:not([hidden])')).toHaveAttribute('data-seccion', 'descriptiva');

@@ -703,6 +703,74 @@ const ESTADISTICOS_CONFIG = {
         ],
     },
 
+    'Ajuste de Distribución (MLE)': {
+        seccion:   'hipotesis',
+        calcular:  'calcularAjusteDistribucion',
+        formula:   'θ̂ = argmax L(θ | x); KS = max|Fₙ(x) − F(x; θ̂)|; AD = −n − (1/n)Σ(2i−1)[ln F(xᵢ) + ln(1 − F(xₙ₊₁₋ᵢ))]',
+        desc:      'Ajusta una distribución a los datos por máxima verosimilitud (MLE) y evalúa la bondad con Kolmogorov-Smirnov y Anderson-Darling (continuas) o chi-cuadrado con clases agrupadas (discretas). Los p-valores son aproximados porque los parámetros se estiman con los mismos datos.',
+        icono:     '📐',
+        minMuestra: 10,
+        paramConfig: [
+            { key: 'distribucion', label: 'Distribución a ajustar', type: 'select', default: 'normal', options: [
+                { value: 'normal', label: 'Normal' },
+                { value: 'uniform', label: 'Uniforme' },
+                { value: 'lognormal', label: 'Log-normal' },
+                { value: 'exponential', label: 'Exponencial' },
+                { value: 't', label: 't-Student' },
+                { value: 'beta', label: 'Beta' },
+                { value: 'gamma', label: 'Gamma' },
+                { value: 'weibull', label: 'Weibull' },
+                { value: 'chi2', label: 'Chi-cuadrado' },
+                { value: 'f', label: 'F de Fisher' },
+                { value: 'cauchy', label: 'Cauchy' },
+                { value: 'poisson', label: 'Poisson' },
+                { value: 'binomial', label: 'Binomial' },
+                { value: 'geometric', label: 'Geométrica' },
+                { value: 'bernoulli', label: 'Bernoulli' }
+            ] },
+            { key: 'nivelAlfa', label: 'Nivel de significancia (α)', type: 'number', default: 0.05, min: 0.001, max: 0.2, step: 0.005 }
+        ],
+        hipotesis: {
+            h0: 'Los datos siguen la distribución seleccionada',
+            h1: 'Los datos no siguen la distribución seleccionada',
+        },
+        supuestos: [
+            'Observaciones independientes',
+            'n ≥ 10',
+            'KS/AD para distribuciones continuas; chi-cuadrado para discretas (clases con esperado ≥ 5)',
+        ],
+        inputs: {
+            tipo:        'una-columna',
+            grupos:      1,
+            descripcion: 'Un vector numérico de al menos 10 observaciones (continuas o enteras según la distribución)',
+        },
+        salidas: ['prueba', 'distribucion', 'nombreDistribucion', 'familia', 'n', 'parametros', 'logLik', 'aic', 'bic', 'estadisticoKS', 'valorPKS', 'pasaKS', 'estadisticoAD', 'valorPAD', 'pasaAD', 'estadisticoChi2', 'glChi2', 'valorPChi2', 'pasaChi2', 'ajusteAceptado', 'significativo', 'nota', 'interpretacion'],
+        nivelAlfa: 0.05,
+        interpretacion: {
+            significativo:   'Se rechaza la distribución seleccionada (p < α).',
+            noSignificativo: 'No se rechaza la distribución seleccionada (p ≥ α).',
+        },
+        advertencias: [
+            { condicion: 'parametros_estimados', mensaje: 'Los p-valores de KS y AD son aproximados: los parámetros se estimaron con los mismos datos.' },
+        ],
+        referencia: [
+            {
+                autores:  'Anderson, T.W. & Darling, D.A.',
+                anio:     1952,
+                titulo:   'Asymptotic theory of certain goodness of fit criteria',
+                revista:  'Ann Math Statist',
+                volumen:  23,
+                paginas:  '193–212'
+            },
+            {
+                autores:  'Casella, G. & Berger, R.L.',
+                anio:     2002,
+                titulo:   'Statistical Inference (2ª ed.)',
+                revista:  'Duxbury',
+            }
+        ],
+    },
+
     // ════════════════════════════════════════
     // SECCIÓN: HIPÓTESIS — OTRAS PRUEBAS
     // ════════════════════════════════════════
