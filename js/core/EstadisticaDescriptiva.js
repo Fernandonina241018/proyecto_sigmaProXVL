@@ -992,13 +992,32 @@ const EstadisticaDescriptiva = (() => {
 
                 case 'Ajuste de Distribución (MLE)': {
                     const cfgAjuste = hypothesisConfig[stat] || {};
-                    const distAjuste = cfgAjuste.distribucion || 'normal';
-                    const colAjuste = cfgAjuste.columna || cfgAjuste.numericCol;
-                    const colsAjuste = colAjuste && data.headers.indexOf(colAjuste) !== -1 ? [colAjuste] : numericCols;
+                    const distsRaw = Array.isArray(cfgAjuste.distribuciones) && cfgAjuste.distribuciones.length
+                        ? cfgAjuste.distribuciones
+                        : (cfgAjuste.distribucion ? [cfgAjuste.distribucion] : ['normal']);
+                    const distsUnicas = new Set();
+                    const dists = [];
+                    distsRaw.forEach(d => { if (d && !distsUnicas.has(d)) { distsUnicas.add(d); dists.push(d); } });
+                    const modoAjuste = cfgAjuste.modoDistribucion === 'por-columna' ? 'por-columna' : 'global';
+                    const headersSet = new Set(data.headers);
+                    const colsCfg = Array.isArray(cfgAjuste.columnas)
+                        ? cfgAjuste.columnas.filter(c => headersSet.has(c))
+                        : null;
+                    const colUnica = cfgAjuste.columna || cfgAjuste.numericCol;
+                    const colsAjuste = colsCfg && colsCfg.length
+                        ? colsCfg
+                        : (colUnica && headersSet.has(colUnica) ? [colUnica] : (numericCols.length ? [numericCols[0]] : []));
                     resultados[stat] = {};
                     colsAjuste.forEach(col => {
                         const values = getNumericValues(data, col);
-                        resultados[stat][col] = calcularAjusteDistribucion(values, distAjuste, _alfa(cfgAjuste));
+                        let distsCol = dists;
+                        if (modoAjuste === 'por-columna') {
+                            const mapa = cfgAjuste.distribucionesPorColumna || {};
+                            const dcol = mapa[col] || cfgAjuste.distribucion || 'normal';
+                            distsCol = Array.isArray(dcol) ? dcol : [dcol];
+                        }
+                        const fits = distsCol.map(d => calcularAjusteDistribucion(values, d, _alfa(cfgAjuste)));
+                        resultados[stat][col] = fits.length === 1 ? fits[0] : { distribuciones: fits };
                     });
                     break;
                 }
@@ -3362,9 +3381,14 @@ function generarHTML(analisisResultado) {
         if (statKey === 'Ajuste de Distribución (MLE)') {
             const entriesA = Object.entries(data || {}).filter(([k]) => k !== 'error');
             if (!entriesA.length) return `<p class="ar-error">${escapeHtml((data && data.error) || 'Sin resultados')}</p>`;
+            const celdasA = [];
+            entriesA.forEach(([col, r]) => {
+                if (r && Array.isArray(r.distribuciones)) r.distribuciones.forEach(x => celdasA.push({ col, r: x }));
+                else celdasA.push({ col, r });
+            });
             const fmtANum = (v) => (v == null || !isFinite(v)) ? '—' : Number(v).toFixed(4);
-            return entriesA.map(([col, r]) => {
-                if (!r || r.error) return `<div class="ar-kpi-card ar-kpi-multi"><div class="ar-kpi-col-label">📐 ${escapeHtml(col)}</div><p class="ar-error">${escapeHtml((r && r.error) || 'Sin resultado')}</p></div>`;
+            const cardsA = celdasA.map(({ col, r }) => {
+                if (!r || r.error) return `<div class="ar-kpi-card ar-kpi-multi" style="min-width:0"><div class="ar-kpi-col-label">📐 ${escapeHtml(col)}</div><p class="ar-error">${escapeHtml((r && r.error) || 'Sin resultado')}</p></div>`;
                 const esDiscA = r.familia === 'discreta';
                 const paramsRows = (r.parametros || []).map(p => `<tr><td style="padding:3px 8px;border-bottom:.5px solid var(--border)">${escapeHtml(p.parametro)}</td><td style="padding:3px 8px;border-bottom:.5px solid var(--border);text-align:right">${fmtANum(p.valor)}</td></tr>`).join('');
                 const bondadHTML = esDiscA
@@ -3375,7 +3399,7 @@ function generarHTML(analisisResultado) {
                        <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">p (KS)</span><span class="ar-kpi-sub-v">${fmtP(r.valorPKS)}</span></div>
                        <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">AD A²</span><span class="ar-kpi-sub-v">${fmtANum(r.estadisticoAD)}</span></div>
                        <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">p (AD)</span><span class="ar-kpi-sub-v">${fmtP(r.valorPAD)}</span></div>`;
-                return `<div class="ar-kpi-card ar-kpi-multi">
+                return `<div class="ar-kpi-card ar-kpi-multi" style="min-width:0">
                     <div class="ar-kpi-col-label">📐 ${escapeHtml(col)} · ${escapeHtml(r.nombreDistribucion || r.distribucion || '')}</div>
                     <div class="ar-kpi-sub-grid">
                         <div class="ar-kpi-sub"><span class="ar-kpi-sub-k">Familia</span><span class="ar-kpi-sub-v">${escapeHtml(r.familia || '—')}</span></div>
@@ -3391,6 +3415,7 @@ function generarHTML(analisisResultado) {
                     <div class="ar-formula" style="margin-top:8px"><span class="ar-formula-icon">💬</span><div><div class="ar-formula-desc">${escapeHtml(r.interpretacion || '')}${r.nota ? ' ' + escapeHtml(r.nota) : ''}</div></div></div>
                 </div>`;
             }).join('');
+            return `<div class="ar-fit-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start">${cardsA}</div>`;
         }
         // Fallback genérico para tests de validaciones sin renderer propio.
         if (data && typeof data === 'object' && !Array.isArray(data)) {

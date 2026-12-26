@@ -710,8 +710,11 @@ const ESTADISTICOS_CONFIG = {
         desc:      'Ajusta una distribución a los datos por máxima verosimilitud (MLE) y evalúa la bondad con Kolmogorov-Smirnov y Anderson-Darling (continuas) o chi-cuadrado con clases agrupadas (discretas). Los p-valores son aproximados porque los parámetros se estiman con los mismos datos.',
         icono:     '📐',
         minMuestra: 10,
+        multiCol:  true,
+        colLabel:  'Columnas numéricas a analizar',
+        porColumnaDistribucion: true,
         paramConfig: [
-            { key: 'distribucion', label: 'Distribución a ajustar', type: 'select', default: 'normal', options: [
+            { key: 'distribuciones', label: 'Distribuciones a ajustar (global, una o varias)', type: 'multiselect', default: ['normal'], options: [
                 { value: 'normal', label: 'Normal' },
                 { value: 'uniform', label: 'Uniforme' },
                 { value: 'lognormal', label: 'Log-normal' },
@@ -728,6 +731,10 @@ const ESTADISTICOS_CONFIG = {
                 { value: 'geometric', label: 'Geométrica' },
                 { value: 'bernoulli', label: 'Bernoulli' }
             ] },
+            { key: 'modoDistribucion', label: 'Modo de distribución', type: 'select', default: 'global', options: [
+                { value: 'global', label: 'Global: las distribuciones elegidas aplican a todas las columnas' },
+                { value: 'por-columna', label: 'Una distribución distinta por cada columna' }
+            ] },
             { key: 'nivelAlfa', label: 'Nivel de significancia (α)', type: 'number', default: 0.05, min: 0.001, max: 0.2, step: 0.005 }
         ],
         hipotesis: {
@@ -740,9 +747,9 @@ const ESTADISTICOS_CONFIG = {
             'KS/AD para distribuciones continuas; chi-cuadrado para discretas (clases con esperado ≥ 5)',
         ],
         inputs: {
-            tipo:        'una-columna',
+            tipo:        'multiples-columnas',
             grupos:      1,
-            descripcion: 'Un vector numérico de al menos 10 observaciones (continuas o enteras según la distribución)',
+            descripcion: 'Una o más columnas numéricas de al menos 10 observaciones cada una (continuas o enteras según la distribución)',
         },
         salidas: ['prueba', 'distribucion', 'nombreDistribucion', 'familia', 'n', 'parametros', 'logLik', 'aic', 'bic', 'estadisticoKS', 'valorPKS', 'pasaKS', 'estadisticoAD', 'valorPAD', 'pasaAD', 'estadisticoChi2', 'glChi2', 'valorPChi2', 'pasaChi2', 'ajusteAceptado', 'significativo', 'nota', 'grafico', 'interpretacion'],
         nivelAlfa: 0.05,
