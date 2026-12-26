@@ -56,6 +56,8 @@ describe('AjusteDistribuciones: las 15 distribuciones del generador', () => {
     expect(Number.isFinite(r.bic)).toBe(true);
     expect(typeof r.ajusteAceptado).toBe('boolean');
     expect(typeof r.interpretacion).toBe('string');
+    expect(r.grafico).toContain('<svg');
+    expect(r.grafico).toContain('</svg>');
     if (r.familia === 'discreta') {
       expect(r.estadisticoKS).toBeNull();
       expect(r.estadisticoAD).toBeNull();
@@ -123,10 +125,77 @@ describe('Ajuste de Distribución (MLE): integración en Análisis', () => {
     expect(out.error).toBeUndefined();
     expect(out.n).toBe(40);
     expect(Number.isFinite(out.valorPKS)).toBe(true);
+    expect(out.grafico).toContain('<svg');
+    expect(out.grafico).toContain('Histograma');
     const html = ED.generarHTML(res);
     expect(html).toContain('Ajuste de Distribución (MLE)');
     expect(html).toContain('KS D');
+    expect(html).toContain('ar-fit-chart');
+    expect(html).toContain('<svg');
     expect(html).not.toContain('Tipo de prueba no reconocido');
     expect(html).not.toContain('[object Object]');
+  });
+
+  test('el reporte HTML/PDF incluye la gráfica y TXT/CSV el resumen', async () => {
+    // Sandbox mínimo de ReporteManager (sin DOM real).
+    function cargarReporte() {
+      const sandbox = {
+        console,
+        localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+        sessionStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+        document: { getElementById: () => null, createElement: () => null, querySelectorAll: () => [] },
+        window: {},
+        showToast: () => {},
+        escapeHtml: (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
+        formatDate: () => '01/Ene/2026',
+        nowDateFormatted: () => '01/Ene/2026',
+        nowFormatted: () => '01/Ene/2026 00:00:00',
+        QRCode: { toCanvas: async () => ({}) },
+        HYPOTHESIS_SET: new Set(['Media']),
+        estadisticosConfig: {},
+        StateManager: { getState: () => ({}), getUltimosResultados: () => null },
+        Logger: { logReportGenerate: () => {} },
+        _userCanGenerateReport: () => true,
+        getCurrentSheet: () => null,
+        Auth: { getSession: () => null },
+        API_URL: 'http://x',
+        fetchWithTimeout: async () => ({ json: async () => ({}) }),
+      };
+      sandbox.globalThis = sandbox;
+      sandbox.window = sandbox;
+      vm.createContext(sandbox);
+      vm.runInContext(readFileSync(join(__dirname, '..', 'js', 'managers', 'ReporteManager.js'), 'utf-8'), sandbox);
+      return sandbox;
+    }
+    const xs = muestra('normal', { mu: 10, sig: 2 }, 40);
+    const out = A.ajustar(xs, 'normal', 0.05);
+    const resultados = {
+      totalFilas: 40, totalColumnas: 1, columnasAnalizadas: ['X'], estadisticos: ['Ajuste de Distribución (MLE)'],
+      registrosPorColumna: { X: 40 }, resultados: { 'Ajuste de Distribución (MLE)': { X: out } }, filas: [],
+    };
+    const meta = {
+      organizacion: 'ORG', departamento: 'DEP', ubicacion: 'UB', descripcion: 'D',
+      marca: 'M', modelo: 'MOD', serie: 'S', fase: 'DQ', code: 'C1', ensayo: 'E',
+      version: '1.0', conf: 'CONFIDENTIAL', protocolo: 'P', dataset: 'DS', file: 'f.csv',
+      collect: '2026-01-01', analysis: '2026-01-01', observaciones: '', preparedBy: 'Ana',
+      reviewedBy: 'Beto', approvedBy: 'Carla', nombreDataset: 'DS',
+    };
+    const sb = cargarReporte();
+    sb.__R__ = resultados; sb.__M__ = meta;
+    const html = await vm.runInContext("ReporteManager.generarHTML(__R__, __M__, 'ABC123')", sb);
+    expect(html).toContain('Ajuste de Distribución (MLE)');
+    expect(html).toContain('<svg');
+    expect(html).toContain('Histograma');
+    expect(html).toContain('KS=');
+    expect(html).not.toContain('[object Object]');
+    const txt = vm.runInContext("ReporteManager.generarTXT(__R__, __M__, 'ABC123')", sb);
+    expect(txt).toContain('Ajuste de Distribución (MLE) (X)');
+    expect(txt).toContain('MLE:');
+    expect(txt).toContain('KS=');
+    expect(txt).toContain('Gráfico incluido');
+    const csv = vm.runInContext("ReporteManager.generarCSV(__R__, __M__, 'ABC123')", sb);
+    expect(csv).toContain('Ajuste de Distribución (MLE)');
+    expect(csv).toContain('MLE μ');
+    expect(csv).not.toContain('<svg');
   });
 });

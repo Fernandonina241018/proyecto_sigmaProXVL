@@ -9,6 +9,7 @@ const ReporteManager = (() => {
     };
 
     const EXCLUDE_KEYS = new Set(['columnaAgrupacion','columnaValores','grupo1','grupo2']);
+    const AJUSTE_MLE = 'Ajuste de Distribución (MLE)';
 
     const FLAGS = {
         CV_HIGH: 30, CV_VERY_HIGH: 50,
@@ -843,7 +844,7 @@ const ReporteManager = (() => {
             p(`  ${singleLine(W-4)}`);
             const hypothesisTests = HYPOTHESIS_SET;
             Object.entries(resultados.resultados).forEach(([stat,data])=>{
-                if (hypothesisTests.has(stat)) return;
+                if (hypothesisTests.has(stat) || stat === AJUSTE_MLE) return;
                 // Skip hypothesisTests, handled separately
                 const val=data[col]; if(val===undefined)return;
                 if(typeof val==='object'&&!Array.isArray(val)){
@@ -925,7 +926,7 @@ const ReporteManager = (() => {
         
         // ── Pruebas de Hipótesis ──
         const hypothesisTests = HYPOTHESIS_SET;
-        const hypResults = Object.entries(resultados.resultados).filter(([stat]) => hypothesisTests.has(stat));
+        const hypResults = Object.entries(resultados.resultados).filter(([stat]) => hypothesisTests.has(stat) || stat === AJUSTE_MLE);
         if (hypResults.length > 0) {
             p(singleLine(W)); p(`  ${lang === 'es' ? 'PRUEBAS DE HIPÓTESIS Y ESPECIFICACIÓN' : 'HYPOTHESIS AND SPECIFICATION TESTS'} (α = 0.05)`); p(singleLine(W));
             p('');
@@ -1121,6 +1122,17 @@ const ReporteManager = (() => {
                 } else if (stat === 'Análisis Bayesiano') {
                     if (data.error) { p(`  ${stat}: ERROR - ${data.error}`); }
                     else { p(`  ${stat} (${data.columna})`); p(`    Media posterior=${fmtNum(data.media_posterior)} IC95=[${fmtNum(data.ic95_credible?.inferior)},${fmtNum(data.ic95_credible?.superior)}]`); p(`    BF₁₀=${data.factorBayes} Media muestral=${fmtNum(data.mediaMuestral)}`); p(`    ${data.interpretacion}`); }
+                } else if (stat === AJUSTE_MLE) {
+                    Object.entries(data).filter(([k]) => k !== 'error').forEach(([col, r]) => {
+                        if (!r || r.error) { p(`  ${stat} (${col}): ERROR - ${(r && r.error) || 'sin resultado'}`); return; }
+                        p(`  ${stat} (${col}) — ${r.nombreDistribucion || r.distribucion} [${r.familia}] n=${r.n}`);
+                        p(`    MLE: ${(r.parametros || []).map(q => `${q.parametro}=${fmtNum(q.valor)}`).join(', ')}`);
+                        p(`    logLik=${fmtNum(r.logLik)} AIC=${fmtNum(r.aic)} BIC=${fmtNum(r.bic)}`);
+                        if (r.familia === 'discreta') p(`    χ²=${fmtNum(r.estadisticoChi2)} gl=${r.glChi2} p=${fmtNum(r.valorPChi2)}`);
+                        else p(`    KS=${fmtNum(r.estadisticoKS)} p=${fmtNum(r.valorPKS)} | AD=${fmtNum(r.estadisticoAD)} p=${fmtNum(r.valorPAD)}`);
+                        p(`    Decisión: ${r.ajusteAceptado ? '✓ No se rechaza' : '✗ Se rechaza'} | ${r.interpretacion || ''}`);
+                        p(`    Gráfico incluido en el reporte HTML/PDF.`);
+                    });
                 }
                 p('');
             });
@@ -1199,6 +1211,23 @@ const ReporteManager = (() => {
 
             Object.entries(resultados.resultados).forEach(([stat,data])=>{
                 const val=data[col]; if(val===undefined)return;
+                if (stat === AJUSTE_MLE) {
+                    if (!val || val.error) {
+                        rows.push([col,stat,'ERROR',(val && val.error) || 'sin resultado',cv,paramMin,paramMax,paramEsp,paramFuera,paramCumpl,flagCount,flagsTxt].join('|'));
+                        return;
+                    }
+                    rows.push([col,stat,'distribucion',val.nombreDistribucion || val.distribucion || '',cv,paramMin,paramMax,paramEsp,paramFuera,paramCumpl,flagCount,flagsTxt].join('|'));
+                    rows.push([col,stat,'familia',val.familia || '',cv,paramMin,paramMax,paramEsp,paramFuera,paramCumpl,flagCount,flagsTxt].join('|'));
+                    rows.push([col,stat,'n',val.n,cv,paramMin,paramMax,paramEsp,paramFuera,paramCumpl,flagCount,flagsTxt].join('|'));
+                    (val.parametros || []).forEach(pr => {
+                        rows.push([col,stat,'MLE ' + pr.parametro,fmtNum(pr.valor,6),cv,paramMin,paramMax,paramEsp,paramFuera,paramCumpl,flagCount,flagsTxt].join('|'));
+                    });
+                    ['logLik','aic','bic','estadisticoKS','valorPKS','estadisticoAD','valorPAD','estadisticoChi2','valorPChi2'].forEach(k => {
+                        if (val[k] !== null && val[k] !== undefined) rows.push([col,stat,k,fmtNum(val[k],6),cv,paramMin,paramMax,paramEsp,paramFuera,paramCumpl,flagCount,flagsTxt].join('|'));
+                    });
+                    rows.push([col,stat,'ajusteAceptado',val.ajusteAceptado ? 'Sí' : 'No',cv,paramMin,paramMax,paramEsp,paramFuera,paramCumpl,flagCount,flagsTxt].join('|'));
+                    return;
+                }
                 if(typeof val==='object'&&!Array.isArray(val)){
                     Object.entries(val).forEach(([k,v])=>{
                         if(k==='advertencias') return;
@@ -1231,7 +1260,7 @@ const ReporteManager = (() => {
         const hashId = (hash || '').slice(0, 12); // ID corto para mostrar; el hash completo va en "Hash de Integridad"
         const hypothesisTests = HYPOTHESIS_SET;
         const multivariadoTests = new Set(['Análisis Factorial', 'PCA (Componentes Principales)', 'PCA', 'Análisis de Cluster', 'Análisis Discriminante', 'M-ANOVA']);
-        const hypEntries = Object.entries(resultados.resultados).filter(([stat]) => hypothesisTests.has(stat) || multivariadoTests.has(stat));
+        const hypEntries = Object.entries(resultados.resultados).filter(([stat]) => hypothesisTests.has(stat) || multivariadoTests.has(stat) || stat === AJUSTE_MLE);
         const hasHyp = hypEntries.length > 0;
         const grafsArr = (typeof Visualizacion !== 'undefined') ? Visualizacion.getGraficosParaReporte(document.getElementById('rep-include-all-charts')?.checked) : [];
         const hasGrafs = grafsArr && grafsArr.length > 0;
@@ -1291,7 +1320,7 @@ const ReporteManager = (() => {
             let h='';
             const hypothesisTests = HYPOTHESIS_SET;
             Object.entries(resultados.resultados).forEach(([stat,data])=>{
-                if (hypothesisTests.has(stat)) return; // Skip hypothesis tests - shown separately
+                if (hypothesisTests.has(stat) || stat === AJUSTE_MLE) return; // Skip hypothesis tests - shown separately
                 const val=data[col]; if(val===undefined)return;
                 const formula=_getFormula(stat);
                 if(typeof val==='object'&&!Array.isArray(val)){
@@ -1708,7 +1737,7 @@ tr:hover td{background:#f7faff}
   ${(() => {
       const hypothesisTests = HYPOTHESIS_SET;
       const multivariadoTests = new Set(['Análisis Factorial', 'PCA (Componentes Principales)', 'PCA', 'Análisis de Cluster', 'Análisis Discriminante', 'M-ANOVA']);
-      const hypResults = Object.entries(resultados.resultados).filter(([stat]) => hypothesisTests.has(stat) || multivariadoTests.has(stat));
+      const hypResults = Object.entries(resultados.resultados).filter(([stat]) => hypothesisTests.has(stat) || multivariadoTests.has(stat) || stat === AJUSTE_MLE);
       if (hypResults.length === 0) return '';
 
       const hypRows = hypResults.map(([stat, data]) => {
@@ -2100,6 +2129,26 @@ tr:hover td{background:#f7faff}
           } else if (stat === 'Análisis de Supervivencia') {
               if (data.error) { content = `<tr><td>${escapeHtml(stat)}</td><td colspan="3" style="color:#c53030;font-style:italic">${escapeHtml(data.error)}</td></tr>`; }
               else { const lr = data.logRank; content = `<tr><td>${escapeHtml(stat)}</td><td style="font-family:monospace;text-align:right;font-weight:500;color:#2c5282">${lr?`χ²=${fmtNum(lr.chi2)}`:'—'}</td><td style="font-family:monospace;text-align:right;font-weight:500;color:#2c5282">${lr?`p=${fmtNum(lr.p)}`:'—'}</td><td style="text-align:center"><span style="padding:2px 8px;border-radius:3px;font-size:8pt;font-weight:600;${lr?.significativo?'background:#fed7d7;color:#c53030':'background:#c6f6d5;color:#276749'}">${lr?.significativo?'✗ Significativo':'✓ No significativo'}</span></td></tr>`; }
+          } else if (stat === AJUSTE_MLE) {
+              if (data.error) {
+                  content = `<tr><td>${escapeHtml(stat)}</td><td colspan="3" style="color:#c53030;font-style:italic">${escapeHtml(data.error)}</td></tr>`;
+              } else {
+                  const colsAjuste = Object.entries(data).filter(([k]) => k !== 'error');
+                  content = colsAjuste.map(([col, r]) => {
+                      if (!r || r.error) return `<tr><td>${escapeHtml(stat)} (${escapeHtml(col)})</td><td colspan="3" style="color:#c53030;font-style:italic">${escapeHtml((r && r.error) || 'sin resultado')}</td></tr>`;
+                      const paramsTxt = (r.parametros || []).map(q => `${q.parametro}=${fmtNum(q.valor)}`).join(', ');
+                      const bondad = r.familia === 'discreta'
+                          ? `χ²=${fmtNum(r.estadisticoChi2)} (gl=${r.glChi2}), p=${fmtNum(r.valorPChi2)}`
+                          : `KS=${fmtNum(r.estadisticoKS)} (p=${fmtNum(r.valorPKS)}), AD=${fmtNum(r.estadisticoAD)} (p=${fmtNum(r.valorPAD)})`;
+                      return `<tr><td colspan="4" style="padding:10px 12px;vertical-align:top;page-break-inside:avoid">
+                          <strong style="color:#1a3a6b;font-size:10pt">${escapeHtml(stat)} · ${escapeHtml(col)} · ${escapeHtml(r.nombreDistribucion || r.distribucion || '')}</strong>
+                          <div style="margin-top:4px;font-size:8.5pt;color:#333">MLE: ${escapeHtml(paramsTxt)} · n=${r.n} · logLik=${fmtNum(r.logLik)} · AIC=${fmtNum(r.aic)} · BIC=${fmtNum(r.bic)}</div>
+                          <div style="margin-top:2px;font-size:8.5pt;color:#333">${bondad} → <strong style="color:${r.ajusteAceptado ? '#276749' : '#c53030'}">${r.ajusteAceptado ? '✓ Ajuste no rechazado' : '✗ Ajuste rechazado'}</strong></div>
+                          <div style="margin-top:4px;font-size:8pt;font-style:italic;color:#555">${escapeHtml(r.interpretacion || '')}${r.nota ? ' ' + escapeHtml(r.nota) : ''}</div>
+                          ${r.grafico ? `<div style="margin-top:8px;max-width:600px">${r.grafico}</div>` : ''}
+                      </td></tr>`;
+                  }).join('');
+              }
           } else if (stat === 'Modelos Mixtos') {
               if (data.error) { content = `<tr><td>${escapeHtml(stat)}</td><td colspan="3" style="color:#c53030;font-style:italic">${escapeHtml(data.error)}</td></tr>`; }
               else { content = `<tr><td>${escapeHtml(stat)}</td><td style="font-family:monospace;text-align:right;font-weight:500;color:#2c5282">ICC=${data.icc}</td><td style="font-family:monospace;text-align:right;font-weight:500;color:#2c5282">AIC=${fmtNum(data.aic)}</td><td style="text-align:center;font-size:8pt;color:#718096">BIC=${fmtNum(data.bic)}</td></tr>`; }
