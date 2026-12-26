@@ -103,6 +103,20 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-25 (446): Ajuste de Distribución — gráfica en la tarjeta y exportación al reporte
+
+**Qué:**
+- `js/core/ajuste-distribuciones.js` genera `grafico` (SVG puro, sin librerías): histograma + curva PDF ajustada por MLE para continuas, y barras de frecuencia observada + PMF ajustada para discretas. El resultado incluye la gráfica con título accesible, ejes, leyenda y colores compatibles con tema claro/oscuro.
+- `js/core/EstadisticaDescriptiva.js` muestra la gráfica dentro de la tarjeta de `Ajuste de Distribución (MLE)` (clase `ar-fit-chart`), debajo de los parámetros MLE.
+- `js/managers/ReporteManager.js` incluye la prueba en la sección **Pruebas de Hipótesis** del reporte HTML/PDF con la gráfica SVG embebida y el resumen de parámetros/bondad; añade salida en TXT y filas de parámetros/estadísticos en CSV (sin incrustar SVG en CSV).
+- `estadisticosConfig.js` declara `grafico` en salidas de la prueba; tests ampliados en `tests/ajuste-distribuciones.test.js` (SVG en las 15 distribuciones, tarjeta de Análisis y reporte HTML/TXT/CSV).
+
+**Archivos:** `js/core/ajuste-distribuciones.js`, `js/core/EstadisticaDescriptiva.js`, `js/core/estadisticosConfig.js`, `js/managers/ReporteManager.js`, `tests/ajuste-distribuciones.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1475/1475** (86 archivos); `node --check`; `preflight` completo OK (incluye E2E 29/29).
+
+**Pendiente / limitación:** la gráfica de la tarjeta es SVG inline (se exporta vectorial en HTML/PDF del reporte); TXT sigue siendo solo texto y CSV datos tabulares, por diseño.
+
 ### 2026-12-25 (445): Análisis — ajuste de distribución (MLE + KS/AD o chi-cuadrado)
 
 **Qué:**

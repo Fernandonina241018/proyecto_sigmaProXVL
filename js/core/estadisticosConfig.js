@@ -744,7 +744,7 @@ const ESTADISTICOS_CONFIG = {
             grupos:      1,
             descripcion: 'Un vector numérico de al menos 10 observaciones (continuas o enteras según la distribución)',
         },
-        salidas: ['prueba', 'distribucion', 'nombreDistribucion', 'familia', 'n', 'parametros', 'logLik', 'aic', 'bic', 'estadisticoKS', 'valorPKS', 'pasaKS', 'estadisticoAD', 'valorPAD', 'pasaAD', 'estadisticoChi2', 'glChi2', 'valorPChi2', 'pasaChi2', 'ajusteAceptado', 'significativo', 'nota', 'interpretacion'],
+        salidas: ['prueba', 'distribucion', 'nombreDistribucion', 'familia', 'n', 'parametros', 'logLik', 'aic', 'bic', 'estadisticoKS', 'valorPKS', 'pasaKS', 'estadisticoAD', 'valorPAD', 'pasaAD', 'estadisticoChi2', 'glChi2', 'valorPChi2', 'pasaChi2', 'ajusteAceptado', 'significativo', 'nota', 'grafico', 'interpretacion'],
         nivelAlfa: 0.05,
         interpretacion: {
             significativo:   'Se rechaza la distribución seleccionada (p < α).',

@@ -3386,6 +3386,7 @@ function generarHTML(analisisResultado) {
                         ${bondadHTML}
                     </div>
                     ${paramsRows ? `<table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:0.8rem"><thead><tr style="background:var(--item-bg)"><th style="padding:3px 8px;text-align:left">Parámetro MLE</th><th style="padding:3px 8px;text-align:right">Valor</th></tr></thead><tbody>${paramsRows}</tbody></table>` : ''}
+                    ${r.grafico ? `<div class="ar-fit-chart" style="margin-top:10px;border-top:.5px solid var(--border);padding-top:8px">${r.grafico}</div>` : ''}
                     <div class="ar-kpi-badge ${r.ajusteAceptado ? 'ar-badge-ok' : 'ar-badge-danger'}">${r.ajusteAceptado ? '✓ Ajuste no rechazado' : '✗ Ajuste rechazado'}</div>
                     <div class="ar-formula" style="margin-top:8px"><span class="ar-formula-icon">💬</span><div><div class="ar-formula-desc">${escapeHtml(r.interpretacion || '')}${r.nota ? ' ' + escapeHtml(r.nota) : ''}</div></div></div>
                 </div>`;

@@ -656,6 +656,196 @@ var AjusteDistribuciones = (function () {
     return { chi2: chi2, gl: gl, p: p };
   }
 
+  function _pdf(nombre, x, p) {
+    if (nombre === 'normal') {
+      var z = (x - p.mu) / p.sd;
+      return Math.exp(-0.5 * z * z) / (p.sd * SQRT2PI);
+    }
+    if (nombre === 'uniform') return x >= p.a && x <= p.b ? 1 / (p.b - p.a) : 0;
+    if (nombre === 'lognormal') {
+      if (!(x > 0)) return 0;
+      var zl = (Math.log(x) - p.mu) / p.sd;
+      return Math.exp(-0.5 * zl * zl) / (x * p.sd * SQRT2PI);
+    }
+    if (nombre === 'exponential') return x >= 0 ? p.lam * Math.exp(-p.lam * x) : 0;
+    if (nombre === 't') {
+      var zt = (x - p.loc) / p.scale;
+      var cn = Math.exp(_lgamma((p.df + 1) / 2) - _lgamma(p.df / 2)) / (Math.sqrt(p.df * Math.PI) * p.scale);
+      return cn * Math.pow(1 + zt * zt / p.df, -(p.df + 1) / 2);
+    }
+    if (nombre === 'beta') {
+      if (!(x > 0 && x < 1)) return 0;
+      return Math.exp(_lgamma(p.a + p.b) - _lgamma(p.a) - _lgamma(p.b)
+        + (p.a - 1) * Math.log(x) + (p.b - 1) * Math.log(1 - x));
+    }
+    if (nombre === 'gamma') {
+      if (!(x > 0)) return 0;
+      return Math.exp((p.al - 1) * Math.log(x) - x / p.sc - p.al * Math.log(p.sc) - _lgamma(p.al));
+    }
+    if (nombre === 'weibull') {
+      if (!(x > 0)) return 0;
+      var r = x / p.lam;
+      if (r > 1e150) return 0;
+      return (p.k / p.lam) * Math.pow(r, p.k - 1) * Math.exp(-Math.pow(r, p.k));
+    }
+    if (nombre === 'chi2') {
+      if (!(x > 0)) return 0;
+      return Math.exp((p.df / 2 - 1) * Math.log(x) - x / 2 - (p.df / 2) * Math.log(2) - _lgamma(p.df / 2));
+    }
+    if (nombre === 'f') {
+      if (!(x > 0)) return 0;
+      return Math.exp(_lgamma((p.d1 + p.d2) / 2) - _lgamma(p.d1 / 2) - _lgamma(p.d2 / 2)
+        + (p.d1 / 2) * Math.log(p.d1 / p.d2) + (p.d1 / 2 - 1) * Math.log(x)
+        - ((p.d1 + p.d2) / 2) * Math.log(1 + p.d1 * x / p.d2));
+    }
+    if (nombre === 'cauchy') {
+      var zc = (x - p.loc) / p.scale;
+      return 1 / (Math.PI * p.scale * (1 + zc * zc));
+    }
+    return 0;
+  }
+
+  function _pmf(nombre, k, p) {
+    if (nombre === 'poisson') return _pmfPoissonFn(k, p);
+    if (nombre === 'binomial') return _pmfBinomialFn(k, p);
+    if (nombre === 'geometric') return _pmfGeometricFn(k, p);
+    if (nombre === 'bernoulli') return _pmfBernoulliFn(k, p);
+    return 0;
+  }
+
+  function _escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function _fmtEje(v) {
+    if (!isFinite(v)) return '';
+    if (v === 0) return '0';
+    var av = Math.abs(v);
+    if (av >= 10000 || av < 0.001) return v.toExponential(1);
+    return String(parseFloat(v.toFixed(av < 1 ? 3 : 2)));
+  }
+
+  function _svgAjuste(xs, nombre, params, info) {
+    var W = 560, H = 260, L = 52, R = 16, T = 30, B = 36;
+    var pw = W - L - R, ph = H - T - B;
+    var discreta = info.familia === 'discreta';
+    var colorBar = '#60a5fa', colorCurve = '#7c3aed', colorGrid = '#cbd5e1', colorText = '#64748b';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" class="ar-chart-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Ajuste ' + _escHtml(info.etiqueta) + '" style="display:block;width:100%;max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,sans-serif">';
+    svg += '<title>Ajuste ' + _escHtml(info.etiqueta) + ' (MLE) — histograma y ' + (discreta ? 'PMF' : 'PDF') + ' ajustada</title>';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="8" fill="var(--bg-primary,#ffffff)" opacity="0.85"/>';
+    function txt(x, y, s, anchor, size, fill) {
+      return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 10) + '" fill="' + (fill || colorText) + '">' + _escHtml(s) + '</text>';
+    }
+    function yAxis(ymax) {
+      var out = '';
+      for (var i = 0; i <= 4; i++) {
+        var val = ymax * i / 4;
+        var y = T + ph - (i / 4) * ph;
+        out += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (L + pw) + '" y2="' + y.toFixed(1) + '" stroke="' + colorGrid + '" stroke-width="0.6" opacity="0.65"/>';
+        out += txt(L - 7, y + 3.5, _fmtEje(val), 'end', 9.5);
+      }
+      return out;
+    }
+    svg += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ph) + '" stroke="' + colorGrid + '" stroke-width="1"/>';
+    svg += '<line x1="' + L + '" y1="' + (T + ph) + '" x2="' + (L + pw) + '" y2="' + (T + ph) + '" stroke="' + colorGrid + '" stroke-width="1"/>';
+
+    if (!discreta) {
+      var min = Math.min.apply(null, xs), max = Math.max.apply(null, xs);
+      if (!(max > min)) { max = min + 1; }
+      var nb = Math.min(30, Math.max(8, Math.ceil(Math.log2(xs.length) + 1)));
+      if (xs.length < 12) nb = Math.max(5, xs.length);
+      var bw = (max - min) / nb;
+      var counts = new Array(nb).fill(0);
+      for (var i = 0; i < xs.length; i++) {
+        var bi = Math.min(nb - 1, Math.floor((xs[i] - min) / bw));
+        if (bi < 0) bi = 0;
+        counts[bi]++;
+      }
+      var dens = counts.map(function (c) { return c / (xs.length * bw); });
+      var curve = [];
+      var N = 140;
+      for (var c = 0; c <= N; c++) {
+        var xv = min + (max - min) * c / N;
+        var yv = _pdf(nombre, xv, params);
+        if (!isFinite(yv) || yv < 0) yv = 0;
+        curve.push([xv, yv]);
+      }
+      var ys = curve.map(function (pt) { return pt[1]; }).filter(isFinite).sort(function (a, b) { return a - b; });
+      var p99 = ys.length ? ys[Math.min(ys.length - 1, Math.floor(ys.length * 0.99))] : 0;
+      var ymax = Math.max.apply(null, dens.concat([p99]).filter(isFinite));
+      if (!(ymax > 0)) ymax = 1;
+      ymax *= 1.08;
+      svg += yAxis(ymax);
+      var X = function (v) { return L + ((v - min) / (max - min)) * pw; };
+      var Y = function (v) { return T + ph - (Math.min(v, ymax) / ymax) * ph; };
+      for (var b = 0; b < nb; b++) {
+        if (!counts[b]) continue;
+        var x0 = X(min + b * bw);
+        var x1 = X(min + (b + 1) * bw);
+        var yTop = Y(dens[b]);
+        svg += '<rect x="' + (x0 + 0.4).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + Math.max(1, x1 - x0 - 0.8).toFixed(1) + '" height="' + Math.max(0, T + ph - yTop).toFixed(1) + '" fill="' + colorBar + '" opacity="0.62" rx="1"/>';
+      }
+      var path = '';
+      for (var q = 0; q < curve.length; q++) {
+        path += (q === 0 ? 'M' : ' L') + X(curve[q][0]).toFixed(1) + ',' + Y(curve[q][1]).toFixed(1);
+      }
+      svg += '<path d="' + path + '" fill="none" stroke="' + colorCurve + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+      for (var t = 0; t <= 4; t++) {
+        var xv2 = min + (max - min) * t / 4;
+        svg += txt(X(xv2), H - 13, _fmtEje(xv2), 'middle', 9.5);
+      }
+      svg += '<rect x="' + L + '" y="10" width="10" height="8" fill="' + colorBar + '" opacity="0.7"/>' + txt(L + 15, 17.5, 'Histograma', 'start', 10);
+      svg += '<line x1="' + (L + 95) + '" y1="14" x2="' + (L + 111) + '" y2="14" stroke="' + colorCurve + '" stroke-width="2.2"/>' + txt(L + 116, 17.5, 'PDF ' + info.etiqueta + ' (MLE)', 'start', 10);
+    } else {
+      var minS = Math.min.apply(null, xs), maxS = Math.max.apply(null, xs);
+      var support = [];
+      if (maxS - minS <= 60) {
+        for (var s = minS; s <= maxS; s++) support.push(s);
+      } else {
+        var uniq = Array.from(new Set(xs)).sort(function (a, b) { return a - b; });
+        support = uniq.slice(0, 60);
+      }
+      if (!support.length) support = [0];
+      var obs = support.map(function (v) {
+        var ct = 0;
+        for (var j = 0; j < xs.length; j++) if (xs[j] === v) ct++;
+        return ct / xs.length;
+      });
+      var exp = support.map(function (v) { var pr = _pmf(nombre, v, params); return isFinite(pr) && pr > 0 ? pr : 0; });
+      var ymaxD = Math.max.apply(null, obs.concat(exp));
+      if (!(ymaxD > 0)) ymaxD = 1;
+      ymaxD *= 1.08;
+      svg += yAxis(ymaxD);
+      var slot = pw / Math.max(1, support.length);
+      var bwD = Math.max(3, Math.min(28, slot * 0.58));
+      for (var d = 0; d < support.length; d++) {
+        var cx = L + (d + 0.5) * slot;
+        var yT = T + ph - (obs[d] / ymaxD) * ph;
+        svg += '<rect x="' + (cx - bwD / 2).toFixed(1) + '" y="' + yT.toFixed(1) + '" width="' + bwD.toFixed(1) + '" height="' + Math.max(0, T + ph - yT).toFixed(1) + '" fill="' + colorBar + '" opacity="0.62" rx="1"/>';
+      }
+      var pts = [];
+      for (var e = 0; e < support.length; e++) {
+        var cxe = L + (e + 0.5) * slot;
+        var ye = T + ph - (exp[e] / ymaxD) * ph;
+        pts.push(cxe.toFixed(1) + ',' + ye.toFixed(1));
+        svg += '<circle cx="' + cxe.toFixed(1) + '" cy="' + ye.toFixed(1) + '" r="2" fill="' + colorCurve + '"/>';
+      }
+      if (pts.length > 1) svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + colorCurve + '" stroke-width="2" stroke-linejoin="round"/>';
+      var step = Math.max(1, Math.ceil(support.length / 6));
+      for (var kx = 0; kx < support.length; kx += step) {
+        svg += txt(L + (kx + 0.5) * slot, H - 13, String(support[kx]), 'middle', 9.5);
+      }
+      if ((support.length - 1) % step !== 0 && support.length > 1) {
+        var lastX = L + (support.length - 0.5) * slot;
+        svg += txt(Math.min(lastX, L + pw), H - 13, String(support[support.length - 1]), 'middle', 9.5);
+      }
+      svg += '<rect x="' + L + '" y="10" width="10" height="8" fill="' + colorBar + '" opacity="0.7"/>' + txt(L + 15, 17.5, 'Frecuencia observada', 'start', 10);
+      svg += '<line x1="' + (L + 130) + '" y1="14" x2="' + (L + 146) + '" y2="14" stroke="' + colorCurve + '" stroke-width="2"/>' + txt(L + 151, 17.5, 'PMF ' + info.etiqueta + ' (MLE)', 'start', 10);
+    }
+    svg += '</svg>';
+    return svg;
+  }
+
   function _fmtParams(nombre, p) {
     var defs = {
       normal: [['μ', p.mu], ['σ', p.sd]],
@@ -762,6 +952,7 @@ var AjusteDistribuciones = (function () {
       nota: esDiscreta
         ? 'Bondad por chi-cuadrado con clases agrupadas (esperado ≥ 5); parámetros estimados por MLE.'
         : 'p-valores aproximados: los parámetros se estimaron con los mismos datos.',
+      grafico: _svgAjuste(xs, nombre, est.params, info),
       interpretacion: esDiscreta
         ? (ajusteAceptado
           ? 'No se rechaza ' + info.etiqueta + ' (chi²=' + chi2.toFixed(4) + ', p=' + chiP.toFixed(4) + ' ≥ ' + a + ').'
