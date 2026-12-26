@@ -103,6 +103,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-25 (447): Ajuste de Distribución — multicolumna, multidistribución, seleccionar todas y modo global/por columna
+
+**Qué:**
+- `Ajuste de Distribución (MLE)` permite seleccionar **varias columnas numéricas** y **varias distribuciones** por MLE; los resultados y gráficas se presentan en una **cuadrícula** (`ar-fit-grid`, una tarjeta por celda columna × distribución).
+- Nuevo control **Seleccionar todas las columnas** en el modal de configuración multicolumna (checkbox `#cfg-col-all`; aplica también a los estadísticos multicolumna existentes F0/MKT y sincroniza el estado parcial).
+- Nuevo **modo de distribución**: **global** (las distribuciones marcadas aplican a todas las columnas) o **una por cada columna** (selector de distribución junto a cada columna). Se guarda `modoDistribucion` y `distribucionesPorColumna`; se mantiene compatibilidad con `distribucion`/`columna` antiguos.
+- `js/core/indexx-analysis.js`: soporte genérico de `paramConfig.type = 'multiselect'`, selección múltiple de columnas con validación y restauración de configuración; `porColumnaDistribucion` en `estadisticosConfig.js`.
+- `EstadisticaDescriptiva.js` resolvió columnas×distribuciones y aplana la cuadrícula; `ReporteManager.js` exporta todas las celdas a HTML/PDF (con sus SVG), TXT y CSV.
+- E2E nuevo `e2e/ajuste-distribucion-multi.spec.js` (seleccionar todas, multicolumna/multidistribución global y modo por columna); tests unitarios ampliados.
+
+**Archivos:** `js/core/estadisticosConfig.js`, `js/core/indexx-analysis.js`, `js/core/EstadisticaDescriptiva.js`, `js/managers/ReporteManager.js`, `tests/ajuste-distribuciones.test.js`, `e2e/ajuste-distribucion-multi.spec.js` (nuevo), `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1477/1477** (86 archivos); `preflight` completo OK (E2E **30/30**); `node --check`.
+
+**Pendiente / limitación:** en modo por columna se elige una distribución por columna (no varias por columna); en modo global se pueden elegir varias y se aplican idénticas a cada columna. Los p-valores de bondad siguen siendo aproximados.
+
 ### 2026-12-25 (446): Ajuste de Distribución — gráfica en la tarjeta y exportación al reporte
 
 **Qué:**

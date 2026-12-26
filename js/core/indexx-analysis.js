@@ -740,6 +740,19 @@ function _mostrarModalParamConfig(nombre, callback, existingConfig) {
         '<select id="cfg-' + p.key + '" style="width:100%;padding:6px 8px;border:1.5px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary);font-size:0.85rem">' + opts + '</select>' +
         '</div>';
     }
+    if (p.type === 'multiselect') {
+      var defVals = Array.isArray(p.default) ? p.default : (p.default != null ? [p.default] : []);
+      var chks = (p.options || []).map(function(o) {
+        var checked = defVals.indexOf(o.value) !== -1 ? ' checked' : '';
+        return '<label style="display:flex;align-items:center;gap:6px;padding:3px 0;font-size:0.82rem;cursor:pointer">' +
+          '<input type="checkbox" class="cfg-param-multi cfg-param-multi-' + p.key + '" value="' + o.value + '"' + checked + '>' +
+          escapeHtml(o.label) + '</label>';
+      }).join('');
+      return '<div id="cfg-wrap-' + p.key + '" style="margin-bottom:8px">' +
+        '<label style="display:block;font-size:11px;color:var(--text-primary);margin-bottom:2px">' + escapeHtml(p.label) + '</label>' +
+        '<div style="max-height:170px;overflow-y:auto;border:1.5px solid var(--border);border-radius:6px;padding:6px 8px;background:var(--bg-primary)">' + chks + '</div>' +
+        '</div>';
+    }
     return '<div style="margin-bottom:8px">' +
       '<label style="display:block;font-size:11px;color:var(--text-primary);margin-bottom:2px">' + escapeHtml(p.label) + '</label>' +
       '<input type="' + p.type + '" id="cfg-' + p.key + '" value="' + (p.default || '') + '" ' +
@@ -753,12 +766,24 @@ function _mostrarModalParamConfig(nombre, callback, existingConfig) {
   if (cfg.columna === false) {
     colHTML = '';
   } else if (multi) {
-    colHTML = '<label style="display:block;font-size:11px;color:var(--text-primary);margin-bottom:4px">Columnas de temperatura (\u00B0C)</label>' +
-      '<div style="max-height:180px;overflow-y:auto;border:1.5px solid var(--border);border-radius:6px;padding:6px 8px;background:var(--bg-primary)">' +
+    var distParam = cfg.paramConfig.filter(function(p) { return p.key === 'distribuciones'; })[0];
+    var distDef = distParam ? (Array.isArray(distParam.default) ? distParam.default[0] : distParam.default) : 'normal';
+    var distOptsPerCol = (distParam && distParam.options ? distParam.options : []).map(function(o) {
+      return '<option value="' + o.value + '"' + (o.value === (distDef || 'normal') ? ' selected' : '') + '>' + escapeHtml(o.label) + '</option>';
+    }).join('');
+    colHTML = '<label style="display:block;font-size:11px;color:var(--text-primary);margin-bottom:4px">' + escapeHtml(cfg.colLabel || 'Columnas de temperatura (\u00B0C)') + '</label>' +
+      '<div style="max-height:220px;overflow-y:auto;border:1.5px solid var(--border);border-radius:6px;padding:6px 8px;background:var(--bg-primary)">' +
+      '<label style="display:flex;align-items:center;gap:6px;padding:0 0 6px;margin-bottom:4px;border-bottom:.5px solid var(--border);font-size:0.8rem;cursor:pointer">' +
+        '<input type="checkbox" id="cfg-col-all" checked> Seleccionar todas las columnas</label>' +
       tipos.numCols.map(function(c) {
-        return '<label style="display:flex;align-items:center;gap:6px;padding:3px 0;font-size:0.82rem;cursor:pointer">' +
-          '<input type="checkbox" class="cfg-col-chk" value="' + c.replace(/"/g,'&quot;') + '" checked>' +
-          escapeHtml(c) + '</label>';
+        var row = '<div class="cfg-col-row" style="display:flex;align-items:center;gap:6px;padding:3px 0">' +
+          '<label style="display:flex;align-items:center;gap:6px;flex:1;font-size:0.82rem;cursor:pointer">' +
+            '<input type="checkbox" class="cfg-col-chk" value="' + c.replace(/"/g,'&quot;') + '" checked>' +
+            escapeHtml(c) + '</label>';
+        if (cfg.porColumnaDistribucion) {
+          row += '<select class="cfg-col-dist" aria-label="Distribución para ' + escapeHtml(c) + '" style="width:150px;padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-primary);color:var(--text-primary);font-size:0.78rem">' + distOptsPerCol + '</select>';
+        }
+        return row + '</div>';
       }).join('') + '</div>';
   } else {
     colHTML = '<div style="margin-bottom:10px">' +
@@ -782,17 +807,76 @@ function _mostrarModalParamConfig(nombre, callback, existingConfig) {
   document.body.appendChild(modal);
   if (typeof a11yModal === 'function') a11yModal(modal);
   if (existingConfig) {
-    if (multi && Array.isArray(existingConfig.columnas)) {
-      existingConfig.columnas.forEach(function(c) { var chk = document.querySelector('.cfg-col-chk[value="' + c.replace(/"/g,'&quot;') + '"]'); if (chk) chk.checked = true; });
-    } else if (!multi) {
+    if (multi) {
+      var savedCols = Array.isArray(existingConfig.columnas) ? existingConfig.columnas
+        : (existingConfig.columna ? [existingConfig.columna] : null);
+      if (savedCols) {
+        document.querySelectorAll('.cfg-col-chk').forEach(function(chk) {
+          chk.checked = savedCols.indexOf(chk.value) !== -1;
+        });
+      }
+    } else {
       var colEl = document.getElementById('cfg-columna');
       if (colEl && existingConfig.columna) colEl.value = existingConfig.columna;
     }
     cfg.paramConfig.forEach(function(p) {
+      if (p.type === 'multiselect') {
+        var savedVals = existingConfig[p.key];
+        if (savedVals == null && p.key === 'distribuciones' && existingConfig.distribucion) savedVals = [existingConfig.distribucion];
+        if (!Array.isArray(savedVals)) savedVals = savedVals != null ? [savedVals] : [];
+        document.querySelectorAll('.cfg-param-multi-' + p.key).forEach(function(chk) {
+          chk.checked = savedVals.indexOf(chk.value) !== -1;
+        });
+        return;
+      }
       var el = document.getElementById('cfg-' + p.key);
       if (el && existingConfig[p.key] != null) el.value = existingConfig[p.key];
     });
+    if (cfg.porColumnaDistribucion && existingConfig.distribucionesPorColumna) {
+      var mapD = existingConfig.distribucionesPorColumna;
+      document.querySelectorAll('.cfg-col-row').forEach(function(row) {
+        var chk = row.querySelector('.cfg-col-chk');
+        var sel = row.querySelector('.cfg-col-dist');
+        if (sel && chk && mapD[chk.value]) sel.value = mapD[chk.value];
+      });
+    }
   }
+  function syncColAll() {
+    var all = document.getElementById('cfg-col-all');
+    if (!all) return;
+    var chks = Array.from(document.querySelectorAll('.cfg-col-chk'));
+    var n = chks.filter(function(c) { return c.checked; }).length;
+    all.checked = n === chks.length && n > 0;
+    all.indeterminate = n > 0 && n < chks.length;
+  }
+  function syncPerColMode() {
+    var modeEl = document.getElementById('cfg-modoDistribucion');
+    var per = cfg.porColumnaDistribucion && modeEl && modeEl.value === 'por-columna';
+    var wrap = document.getElementById('cfg-wrap-distribuciones');
+    if (wrap) wrap.style.display = per ? 'none' : '';
+    document.querySelectorAll('.cfg-col-row').forEach(function(row) {
+      var chk = row.querySelector('.cfg-col-chk');
+      var sel = row.querySelector('.cfg-col-dist');
+      if (sel) {
+        sel.style.display = per ? '' : 'none';
+        sel.disabled = !(chk && chk.checked);
+      }
+    });
+  }
+  var allChk = document.getElementById('cfg-col-all');
+  if (allChk) allChk.addEventListener('change', function() {
+    document.querySelectorAll('.cfg-col-chk').forEach(function(c) { c.checked = allChk.checked; });
+    syncColAll();
+    syncPerColMode();
+  });
+  document.querySelectorAll('.cfg-col-row').forEach(function(row) {
+    var chk = row.querySelector('.cfg-col-chk');
+    if (chk) chk.addEventListener('change', function() { syncColAll(); syncPerColMode(); });
+  });
+  var modeElInit = document.getElementById('cfg-modoDistribucion');
+  if (modeElInit) modeElInit.addEventListener('change', syncPerColMode);
+  syncColAll();
+  syncPerColMode();
   document.getElementById('pcgCancel').addEventListener('click', function() { modal.remove(); });
   document.getElementById('pcgConfirm').addEventListener('click', function() {
     var config = {};
@@ -801,11 +885,22 @@ function _mostrarModalParamConfig(nombre, callback, existingConfig) {
     } else if (multi) {
       var chk = document.querySelectorAll('.cfg-col-chk:checked');
       config.columnas = Array.from(chk).map(function(c) { return c.value; });
+      if (!config.columnas.length) { showToast('⚠️ Selecciona al menos una columna'); return; }
     } else {
       var colEl = document.getElementById('cfg-columna');
       if (colEl) config.columna = colEl.value;
     }
+    var modoDistEl = document.getElementById('cfg-modoDistribucion');
+    var modoDist = modoDistEl ? modoDistEl.value : 'global';
+    var multiErr = null;
     cfg.paramConfig.forEach(function(p) {
+      if (p.type === 'multiselect') {
+        var checked = document.querySelectorAll('.cfg-param-multi-' + p.key + ':checked');
+        var vals = Array.from(checked).map(function(c) { return c.value; });
+        if (!vals.length && !(p.key === 'distribuciones' && modoDist === 'por-columna')) multiErr = p.label;
+        else config[p.key] = vals;
+        return;
+      }
       var el = document.getElementById('cfg-' + p.key);
       var val;
       if (p.type === 'select') { val = el.value; }
@@ -813,6 +908,16 @@ function _mostrarModalParamConfig(nombre, callback, existingConfig) {
       else { val = el.value; }
       if (val !== undefined && val !== null) config[p.key] = val;
     });
+    if (multiErr) { showToast('⚠️ Selecciona al menos una opción en ' + multiErr); return; }
+    if (cfg.porColumnaDistribucion && modoDist === 'por-columna') {
+      var mapCols = {};
+      document.querySelectorAll('.cfg-col-row').forEach(function(row) {
+        var chk = row.querySelector('.cfg-col-chk');
+        var sel = row.querySelector('.cfg-col-dist');
+        if (chk && chk.checked && sel) mapCols[chk.value] = sel.value || 'normal';
+      });
+      config.distribucionesPorColumna = mapCols;
+    }
     StateManager.setParamConfig(nombre, config);
     modal.remove();
     callback();

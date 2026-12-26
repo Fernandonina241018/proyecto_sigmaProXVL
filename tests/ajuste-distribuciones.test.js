@@ -9,6 +9,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const core = join(__dirname, '..', 'js', 'core');
 const G = require('../js/core/generador-datos.js');
 const A = require('../js/core/ajuste-distribuciones.js');
+vm.runInThisContext(readFileSync(join(core, 'EstadisticaDescriptiva.js'), 'utf-8'));
+const ED = vm.runInThisContext('EstadisticaDescriptiva');
 
 function rng(seed = 7) {
   let s = seed;
@@ -103,19 +105,24 @@ describe('AjusteDistribuciones: las 15 distribuciones del generador', () => {
 });
 
 describe('Ajuste de Distribución (MLE): integración en Análisis', () => {
-  test('el catálogo declara la entrada, 15 opciones y salidas', () => {
+  test('el catálogo declara la entrada, multiselección, 15 opciones y salidas', () => {
     const cfg = globalThis.ESTADISTICOS_CONFIG['Ajuste de Distribución (MLE)'];
     expect(cfg).toBeTruthy();
     expect(cfg.seccion).toBe('hipotesis');
+    expect(cfg.multiCol).toBe(true);
+    expect(cfg.paramConfig[0].key).toBe('distribuciones');
+    expect(cfg.paramConfig[0].type).toBe('multiselect');
+    expect(cfg.paramConfig[0].default).toEqual(['normal']);
     expect(cfg.paramConfig[0].options).toHaveLength(15);
+    expect(cfg.porColumnaDistribucion).toBe(true);
+    expect(cfg.paramConfig.find((p) => p.key === 'modoDistribucion').options.map((o) => o.value))
+      .toEqual(['global', 'por-columna']);
     expect(cfg.salidas).toContain('parametros');
     expect(cfg.salidas).toContain('ajusteAceptado');
+    expect(cfg.salidas).toContain('grafico');
   });
 
   test('ejecutarAnalisis y generarHTML muestran el ajuste sin fallback', () => {
-    vm.runInThisContext(readFileSync(join(core, 'EstadisticaDescriptiva.js'), 'utf-8'));
-    globalThis.__AjusteED = vm.runInThisContext('EstadisticaDescriptiva');
-    const ED = globalThis.__AjusteED;
     const xs = muestra('normal', { mu: 10, sig: 2 }, 40);
     const data = { headers: ['X'], data: xs.map((x) => ({ X: x })), rowCount: xs.length };
     const res = ED.ejecutarAnalisis(data, ['Ajuste de Distribución (MLE)'], {
@@ -134,6 +141,48 @@ describe('Ajuste de Distribución (MLE): integración en Análisis', () => {
     expect(html).toContain('<svg');
     expect(html).not.toContain('Tipo de prueba no reconocido');
     expect(html).not.toContain('[object Object]');
+  });
+
+  test('varias columnas y varias distribuciones se muestran en una cuadrícula', () => {
+    const x = muestra('normal', { mu: 10, sig: 2 }, 40);
+    const y = muestra('gamma', { al: 3, sc: 2 }, 40);
+    const data = { headers: ['X', 'Y'], data: x.map((v, i) => ({ X: v, Y: y[i] })), rowCount: 40 };
+    const res = ED.ejecutarAnalisis(data, ['Ajuste de Distribución (MLE)'], {
+      'Ajuste de Distribución (MLE)': { columnas: ['X', 'Y'], distribuciones: ['normal', 'gamma'], nivelAlfa: 0.05 },
+    });
+    const out = res.resultados['Ajuste de Distribución (MLE)'];
+    expect(Object.keys(out)).toEqual(['X', 'Y']);
+    expect(out.X.distribuciones.map((r) => r.distribucion)).toEqual(['normal', 'gamma']);
+    expect(out.Y.distribuciones.map((r) => r.distribucion)).toEqual(['normal', 'gamma']);
+    expect(out.X.distribuciones.every((r) => !r.error && r.grafico.includes('<svg'))).toBe(true);
+    const html = ED.generarHTML(res);
+    expect(html).toContain('ar-fit-grid');
+    expect(html).toContain('X · Normal');
+    expect(html).toContain('Y · Gamma');
+    expect((html.match(/<svg/g) || []).length).toBeGreaterThanOrEqual(4);
+    expect(html).not.toContain('Tipo de prueba no reconocido');
+    expect(html).not.toContain('[object Object]');
+  });
+
+  test('modo por columna aplica una distribución distinta a cada columna', () => {
+    const x = muestra('normal', { mu: 10, sig: 2 }, 40);
+    const y = muestra('gamma', { al: 3, sc: 2 }, 40);
+    const data = { headers: ['X', 'Y'], data: x.map((v, i) => ({ X: v, Y: y[i] })), rowCount: 40 };
+    const res = ED.ejecutarAnalisis(data, ['Ajuste de Distribución (MLE)'], {
+      'Ajuste de Distribución (MLE)': {
+        columnas: ['X', 'Y'], modoDistribucion: 'por-columna',
+        distribucionesPorColumna: { X: 'gamma', Y: 'weibull' }, nivelAlfa: 0.05,
+      },
+    });
+    const out = res.resultados['Ajuste de Distribución (MLE)'];
+    expect(out.X.distribucion).toBe('gamma');
+    expect(out.Y.distribucion).toBe('weibull');
+    expect(out.X.grafico).toContain('<svg');
+    expect(out.Y.grafico).toContain('<svg');
+    const html = ED.generarHTML(res);
+    expect(html).toContain('X · Gamma');
+    expect(html).toContain('Y · Weibull');
+    expect(html).toContain('ar-fit-grid');
   });
 
   test('el reporte HTML/PDF incluye la gráfica y TXT/CSV el resumen', async () => {
@@ -197,5 +246,29 @@ describe('Ajuste de Distribución (MLE): integración en Análisis', () => {
     expect(csv).toContain('Ajuste de Distribución (MLE)');
     expect(csv).toContain('MLE μ');
     expect(csv).not.toContain('<svg');
+
+    const y = muestra('gamma', { al: 3, sc: 2 }, 40);
+    const resultadosMulti = {
+      totalFilas: 40, totalColumnas: 2, columnasAnalizadas: ['X', 'Y'], estadisticos: ['Ajuste de Distribución (MLE)'],
+      registrosPorColumna: { X: 40, Y: 40 },
+      resultados: {
+        'Ajuste de Distribución (MLE)': {
+          X: { distribuciones: [out, A.ajustar(xs, 'gamma', 0.05)] },
+          Y: { distribuciones: [A.ajustar(y, 'normal', 0.05), A.ajustar(y, 'gamma', 0.05)] },
+        },
+      }, filas: [],
+    };
+    sb.__R__ = resultadosMulti;
+    const htmlM = await vm.runInContext("ReporteManager.generarHTML(__R__, __M__, 'ABC123')", sb);
+    expect((htmlM.match(/<svg/g) || []).length).toBeGreaterThanOrEqual(4);
+    expect(htmlM).toContain('X · Normal');
+    expect(htmlM).toContain('Y · Gamma');
+    const txtM = vm.runInContext("ReporteManager.generarTXT(__R__, __M__, 'ABC123')", sb);
+    expect(txtM).toContain('(X) — Normal');
+    expect(txtM).toContain('(Y) — Gamma');
+    const csvM = vm.runInContext("ReporteManager.generarCSV(__R__, __M__, 'ABC123')", sb);
+    expect((csvM.match(/MLE μ/g) || []).length).toBeGreaterThanOrEqual(2);
+    expect(csvM).toContain('MLE α');
+    expect(csvM).toContain('distribucion|Gamma');
   });
 });
