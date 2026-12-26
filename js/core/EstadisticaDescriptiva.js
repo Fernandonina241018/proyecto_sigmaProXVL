@@ -995,15 +995,18 @@ const EstadisticaDescriptiva = (() => {
                     const distsRaw = Array.isArray(cfgAjuste.distribuciones) && cfgAjuste.distribuciones.length
                         ? cfgAjuste.distribuciones
                         : (cfgAjuste.distribucion ? [cfgAjuste.distribucion] : ['normal']);
-                    const dists = distsRaw.filter((d, i, a) => d && a.indexOf(d) === i);
+                    const distsUnicas = new Set();
+                    const dists = [];
+                    distsRaw.forEach(d => { if (d && !distsUnicas.has(d)) { distsUnicas.add(d); dists.push(d); } });
                     const modoAjuste = cfgAjuste.modoDistribucion === 'por-columna' ? 'por-columna' : 'global';
+                    const headersSet = new Set(data.headers);
                     const colsCfg = Array.isArray(cfgAjuste.columnas)
-                        ? cfgAjuste.columnas.filter(c => data.headers.indexOf(c) !== -1)
+                        ? cfgAjuste.columnas.filter(c => headersSet.has(c))
                         : null;
                     const colUnica = cfgAjuste.columna || cfgAjuste.numericCol;
                     const colsAjuste = colsCfg && colsCfg.length
                         ? colsCfg
-                        : (colUnica && data.headers.indexOf(colUnica) !== -1 ? [colUnica] : (numericCols.length ? [numericCols[0]] : []));
+                        : (colUnica && headersSet.has(colUnica) ? [colUnica] : (numericCols.length ? [numericCols[0]] : []));
                     resultados[stat] = {};
                     colsAjuste.forEach(col => {
                         const values = getNumericValues(data, col);
