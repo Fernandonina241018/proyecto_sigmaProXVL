@@ -2519,7 +2519,7 @@ document.querySelectorAll('.sec-title').forEach(function(el){var sec=el.closest(
         const _orgEl=document.getElementById('rep-org');
         if(_orgEl){
             const _orgVal=String(_orgEl.value||'').trim();
-            const _legacy=['LABORATORIO SUED S.R.L.','LABORATORIO X','LABORATORIO Y','LABORATORIO Z'];
+            const _legacy=['LABORATORIO X','LABORATORIO Y','LABORATORIO Z'];
             if(!_orgVal || _legacy.indexOf(_orgVal.toUpperCase())>=0) _orgEl.value=_empresaActual;
         }
 

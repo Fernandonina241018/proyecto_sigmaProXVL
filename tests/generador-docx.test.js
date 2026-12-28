@@ -15,7 +15,7 @@ const DRAFT = {
   tipoCalificacion: 'Calificación inicial', estudio: 'Mapeo térmico',
   condicionEstudio: 'Sin carga', duracionEstudio: '72 h',
   intervaloRegistro: '5 min', cantidadDataLoggers: '12',
-  organizacion: 'Laboratorios Sued, S.R.L.',
+  organizacion: 'Empresa Demo, S.R.L.',
 };
 const ENT = { id: 'cuarto-frio', nombre: 'Cuarto frío (2–8 °C)' };
 
@@ -61,13 +61,13 @@ describe('filtros y marcas', () => {
     expect(a).toContain('Cuarto frío principal');
     expect(a).toContain('CF-01');
     expect(a).toContain('Edificio A');
-    expect(a).toContain('Laboratorios Sued');
+    expect(a).toContain('Empresa Demo, S.R.L.');
   });
 
   test('alcanceTexto usa la empresa del borrador', () => {
     const a = GeneradorDocx.alcanceTexto({ ...DRAFT, organizacion: 'Laboratorio Nandu' }, ENT);
     expect(a).toContain('Laboratorio Nandu');
-    expect(a).not.toContain('Sued');
+    expect(a).not.toContain('Empresa Demo');
   });
 
   test('congelarMarcas elimina spans dinámicos', () => {
@@ -145,13 +145,13 @@ describe('render docx (estructura del modelo)', () => {
     expect(saltos).toBeGreaterThanOrEqual(11 + 3);
   }, 30000);
 
-  test('footer SUED en el documento', async () => {
+  test('footer con la organización del documento', async () => {
     const docx = require('docx');
     const { unzipXml } = await import('./helpers/unzip-xml.mjs');
     const m = GeneradorDocx.buildModelo('DQ', DRAFT, ENT, 'ambas');
     const buf = await docx.Packer.toBuffer(GeneradorDocx.modeloADocx(m));
     const foot = unzipXml(buf, 'word/footer1.xml');
-    expect(foot).toContain('PARA USO EXCLUSIVO DE LABORATORIOS SUED, S.R.L.');
+    expect(foot).toContain('PARA USO EXCLUSIVO DE EMPRESA DEMO, S.R.L.');
   }, 30000);
 });
 

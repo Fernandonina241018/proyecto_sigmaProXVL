@@ -657,7 +657,8 @@ const PlantillaDocx = (() => {
   const reClase = (c) => new RegExp('<span[^>]*class="[^"]*\\b' + c + '\\b[^"]*"[^>]*>[\\s\\S]*?<\\/span>', 'g');
   function congelar(html, ctx) {
     let s = String(html || '');
-    s = s.replace(/Laboratorios Sued, S\.R\.L\./g, ctx.organizacion || 'la organización');
+    s = s.replace(/\{\{ORGANIZACION\}\}/g, esc(ctx.organizacion || 'la organización'));
+    s = s.replace(/\{\{ORGANIZACION_MAYUS\}\}/g, esc(String(ctx.organizacion || 'la organización').toUpperCase()));
     const pon = (v) => (m, off, str) => {
       const prev = str.charAt(off - 1);
       return (/[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(prev) ? ' ' : '') + esc(v);
@@ -673,23 +674,84 @@ const PlantillaDocx = (() => {
     return s;
   }
 
+  const PNG_TRANSPARENTE_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+  function _b64ABytes(b64) {
+    try {
+      const bin = typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary');
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    } catch (e) { return null; }
+  }
+  function _pngTransparente() { return _b64ABytes(PNG_TRANSPARENTE_B64) || new Uint8Array([137,80,78,71,13,10,26,10]); }
+  function _logoPngDeDataUrl(v) {
+    const m = /^data:image\/png;base64,([A-Za-z0-9+/=\s]+)$/i.exec(String(v || '').trim());
+    if (!m) return null;
+    const u8 = _b64ABytes(m[1].replace(/\s+/g, ''));
+    if (!u8 || u8.length < 24 || u8[0] !== 137 || u8[1] !== 80 || u8[2] !== 78 || u8[3] !== 71) return null;
+    return u8;
+  }
+  function _pngTamano(u8) {
+    if (!u8 || u8.length < 24) return null;
+    const w = ((u8[16] << 24) | (u8[17] << 16) | (u8[18] << 8) | u8[19]) >>> 0;
+    const h = ((u8[20] << 24) | (u8[21] << 16) | (u8[22] << 8) | u8[23]) >>> 0;
+    return w > 0 && h > 0 ? { w: w, h: h } : null;
+  }
+  function _ajustarExtentLogo(archivos, parteXml, parteRels, target, imgU8) {
+    const aXml = archivos.find((a) => a.nombre === parteXml);
+    const aRels = archivos.find((a) => a.nombre === parteRels);
+    const png = _pngTamano(imgU8);
+    if (!aXml || !aRels || !png) return;
+    const rels = dec(aRels.datos);
+    let rid = null;
+    const relRe = /<Relationship\b[^>]*>/g;
+    let rm;
+    while ((rm = relRe.exec(rels))) {
+      const tag = rm[0];
+      const tm = /Target="([^"]+)"/.exec(tag);
+      if (!tm || tm[1].replace(/^\//, '') !== target) continue;
+      const im = /Id="([^"]+)"/.exec(tag);
+      if (im) { rid = im[1]; break; }
+    }
+    if (!rid) return;
+    let xml = dec(aXml.datos);
+    xml = xml.replace(/<w:drawing\b[\s\S]*?<\/w:drawing>/g, (dr) => {
+      if (dr.indexOf('r:embed="' + rid + '"') === -1) return dr;
+      const ex = /<wp:extent\b[^>]*cx="(\d+)"[^>]*cy="(\d+)"/.exec(dr);
+      if (!ex) return dr;
+      const bw = +ex[1], bh = +ex[2];
+      const k = Math.min(bw / png.w, bh / png.h);
+      const cx = Math.max(1, Math.round(png.w * k)), cy = Math.max(1, Math.round(png.h * k));
+      let out = dr.replace(/(<wp:extent\b[^>]*cx=")\d+("[^>]*cy=")\d+(")/, '$1' + cx + '$2' + cy + '$3');
+      out = out.replace(/(<a:ext\b[^>]*cx=")\d+("[^>]*cy=")\d+(")/, '$1' + cx + '$2' + cy + '$3');
+      return out;
+    });
+    aXml.datos = enc(xml);
+  }
+  function aplicarLogosEnArchivos(archivos, branding) {
+    const b = branding || {};
+    const logoHeader = _logoPngDeDataUrl(b.logoHeader || '');
+    const logoPortada = _logoPngDeDataUrl(b.logoPortada || b.logoHeader || '');
+    const m1 = archivos.find((a) => a.nombre === 'word/media/image1.png');
+    const m2 = archivos.find((a) => a.nombre === 'word/media/image2.png');
+    if (m1) m1.datos = logoHeader || _pngTransparente();
+    if (m2) m2.datos = logoPortada || _pngTransparente();
+    if (logoHeader) _ajustarExtentLogo(archivos, 'word/header1.xml', 'word/_rels/header1.xml.rels', 'media/image1.png', logoHeader);
+    if (logoPortada) _ajustarExtentLogo(archivos, 'word/document.xml', 'word/_rels/document.xml.rels', 'media/image2.png', logoPortada);
+  }
+
   function reemplazarOrgEnArchivos(archivos, org) {
     const target = String(org || '').trim();
     if (!target) return;
-    const fixed = 'Laboratorios Sued, S.R.L.';
-    const fixedUp = 'LABORATORIOS SUED, S.R.L.';
     for (const f of archivos) {
       if (!/^word\/(?:document|header\d*|footer\d*)\.xml$/i.test(f.nombre)) continue;
       let xml = dec(f.datos);
-      const hasLower = xml.indexOf(fixed) !== -1;
-      const hasUp = xml.indexOf(fixedUp) !== -1;
-      if (!hasLower && !hasUp) continue;
+      if (xml.indexOf('{{ORGANIZACION') === -1) continue;
       let out = xml;
       // Escapa el nombre: un '&' o '<' en la organización rompía el XML y
       // OnlyOffice dejaba de pintar el encabezado/pie.
-      if (hasLower) out = out.split(fixed).join(esc(target));
-      // El encabezado/pie usa el nombre fijo en MAYÚSCULAS.
-      if (hasUp) out = out.split(fixedUp).join(esc(target.toUpperCase()));
+      out = out.split('{{ORGANIZACION_MAYUS}}').join(esc(target.toUpperCase()));
+      out = out.split('{{ORGANIZACION}}').join(esc(target));
       f.datos = enc(out);
     }
   }
@@ -921,8 +983,9 @@ const PlantillaDocx = (() => {
   // Genera el documento con los datos del borrador (schema) y deja las
   // secciones técnicas 7.1–7.8 para completar después. No usa banco DQ.
   // ---------------------------------------------------------------
-  async function generarDQScaffold(plantillaU8, draft, entidad, ensayosDQ) {
-    const d = draft || {};
+  async function generarDQScaffold(plantillaU8, draft, entidad, ensayosDQ, branding) {
+    const d = Object.assign({}, draft || {});
+    if (!String(d.organizacion || '').trim() && branding && branding.orgName) d.organizacion = branding.orgName;
     const nombre = String(d.descripcion || '').trim() || (entidad && entidad.nombre) || 'EQUIPO';
     const marca = String(d.marca || d.producto || '').trim() || 'N/A';
     const modelo = String(d.modelo || d.concentracion || '').trim() || 'N/A';
@@ -1048,7 +1111,8 @@ const PlantillaDocx = (() => {
       }
     }
 
-    reemplazarOrgEnArchivos(archivos, d.organizacion);
+    reemplazarOrgEnArchivos(archivos, String(d.organizacion || '').trim() || 'la organización');
+    aplicarLogosEnArchivos(archivos, branding);
     const bytes = await escribirZip(archivos);
     const aviso = Array.isArray(ensayosDQ) && ensayosDQ.length
       ? 'DQ generado desde la plantilla con los ensayos de diseño del banco; complete los datos de sitio antes de aprobar.'
@@ -1556,10 +1620,11 @@ const PlantillaDocx = (() => {
     return n;
   }
 
-  async function generar(fase, plantillaU8, banco, draft, entidad, filtroCond) {
+  async function generar(fase, plantillaU8, banco, draft, entidad, filtroCond, branding) {
     if (FASES.indexOf(fase) < 0) throw new Error('Fase no soportada por plantilla: ' + fase);
     const filtro = filtroCond || 'ambas';
-    const d = draft || {};
+    const d = Object.assign({}, draft || {});
+    if (!String(d.organizacion || '').trim() && branding && branding.orgName) d.organizacion = branding.orgName;
     const avisos = [];
     BM = 90000;
 
@@ -2064,7 +2129,8 @@ const PlantillaDocx = (() => {
       sett = sett.replace(ancla, '<w:updateFields w:val="true"/>' + ancla);
       setTxt('word/settings.xml', sett);
     }
-    reemplazarOrgEnArchivos(archivos, d.organizacion);
+    reemplazarOrgEnArchivos(archivos, String(d.organizacion || '').trim() || 'la organización');
+    aplicarLogosEnArchivos(archivos, branding);
     const bytes = await escribirZip(archivos);
     return {
       bytes, fase, avisos,
@@ -2179,11 +2245,11 @@ const PlantillaDocx = (() => {
     return escribirZip(archivos);
   }
 
-  async function descargar(fase, draft, entidad, filtroCond, cat, onBeforeDownload) {
+  async function descargar(fase, draft, entidad, filtroCond, cat, onBeforeDownload, branding) {
     const resp = await fetch(plantilla(fase, cat), { cache: 'no-store' });
     if (!resp.ok) throw new Error('No se encontró la plantilla ' + plantilla(fase, cat) + ' (' + resp.status + ').');
     const u8 = new Uint8Array(await resp.arrayBuffer());
-    const r = await generar(fase, u8, mezclarComun(banco(cat), fase, cat), draft, entidad, filtroCond);
+    const r = await generar(fase, u8, mezclarComun(banco(cat), fase, cat), draft, entidad, filtroCond, branding);
     if (cat === 'procesos') r.bytes = await adaptarProceso(r.bytes);
     const filename = nombreArchivo(fase, draft, entidad, cat);
     if (typeof onBeforeDownload === 'function') await onBeforeDownload({ bytes: r.bytes, filename: filename, fase: fase });
@@ -2197,11 +2263,11 @@ const PlantillaDocx = (() => {
     return r;
   }
 
-  async function descargarDQ(draft, entidad, onBeforeDownload, ensayosDQ) {
+  async function descargarDQ(draft, entidad, onBeforeDownload, ensayosDQ, branding) {
     const resp = await fetch(PLANTILLAS.DQ, { cache: 'no-store' });
     if (!resp.ok) throw new Error('No se encontró la plantilla ' + PLANTILLAS.DQ + ' (' + resp.status + ').');
     const u8 = new Uint8Array(await resp.arrayBuffer());
-    const r = await generarDQScaffold(u8, draft, entidad, ensayosDQ);
+    const r = await generarDQScaffold(u8, draft, entidad, ensayosDQ, branding);
     const filename = nombreArchivo('DQ', draft, entidad);
     if (typeof onBeforeDownload === 'function') await onBeforeDownload({ bytes: r.bytes, filename: filename, fase: 'DQ' });
     const blob = new Blob([r.bytes], { type: MIME_DOCX });
@@ -2236,7 +2302,7 @@ const PlantillaDocx = (() => {
   return {
     FASES, PLANTILLAS, PLANTILLAS_CAT, OPC, SALTO_PAGINA, SALTO_H1, SALTO_H2, SALTO_TABLA, REFS_NORMATIVAS, refNormativa, soporta, configurar, generar, descargar, banco, mezclarComun, generarDQScaffold, descargarDQ, nombreArchivo, aplicaEnsayo, adaptarProceso,
     requiereInstrumento, LIMITES, limitesDe, aplicarLimites, limitesPendientes, limitesResumen, paramsFaltantes, parametrosFamilia, bloquesFijos, rtmLineas,
-    _interno: { leerZip, escribirZip, hijos, reemplazarOrgEnArchivos, texto, reemplazarEnParrafo, congelar, lineas, parrafo, estructura, puntosVerificacion, puntosTabla, cabeceraResultado, fechaTexto, crc32, llenarFirmas, fijarTahoma11, fijarTexto11, quitarHumedad, debeSaltar, debeSaltarH1, debeSaltarH2, debeSaltarTabla, saltoPrevio, generoDe, ajustarArticulos },
+    _interno: { leerZip, escribirZip, hijos, aplicarLogosEnArchivos, reemplazarOrgEnArchivos, texto, reemplazarEnParrafo, congelar, lineas, parrafo, estructura, puntosVerificacion, puntosTabla, cabeceraResultado, fechaTexto, crc32, llenarFirmas, fijarTahoma11, fijarTexto11, quitarHumedad, debeSaltar, debeSaltarH1, debeSaltarH2, debeSaltarTabla, saltoPrevio, generoDe, ajustarArticulos },
   };
 })();
 

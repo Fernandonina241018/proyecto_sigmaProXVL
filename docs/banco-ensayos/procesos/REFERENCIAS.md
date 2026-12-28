@@ -2,7 +2,7 @@
 
 Verificado en la red el **2026-11-20** antes de cargar el banco y adaptar la
 plantilla. Las ediciones farmacopeicas se confirman contra la edición que adopte
-Laboratorios Sued; el banco cita capítulo y título, no una edición no verificada.
+la organización; el banco cita capítulo y título, no una edición no verificada.
 
 ## Proceso y calidad
 

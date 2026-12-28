@@ -103,6 +103,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-28 (448): Validaciones — plantillas base white-label y marca por empresa del usuario
+
+**Qué:**
+- Las **4 plantillas base** (`docs/plantillas/{DQ,IQ,OQ,PQ}-1-400AAAA.docx`) se sanearon: sin textos ni imágenes de la marca anterior; usan marcadores `{{ORGANIZACION}}` / `{{ORGANIZACION_MAYUS}}` y slots de imagen `image1.png` (encabezado) e `image2.png` (portada) con PNG transparente.
+- **Metadatos de marca por empresa** en `validation_settings`: la clave es la empresa del usuario autenticado (`req.user.empresa`), almacenada como `empresa:<slug>` (la fila histórica `global` queda solo para llamadas sin empresa). Campos nuevos `logoHeader` y `logoPortada` (PNG en base64, hasta ~600 KB); `orgName`, `logoUrl`, `numberingPrefix`, `reviewRoles` y `approveRoles` se conservan. `PUT /api/val/v1/settings` admite el cuerpo ampliado para logos.
+- Configuración en la UI: muestra la empresa actual y añade carga de **logo encabezado** y **logo portada** (convierte la imagen a PNG); guarda y restaura por empresa.
+- Generación de protocolos: `indexx-validaciones.js` consulta la configuración de la empresa del usuario y pasa `branding` a `PlantillaDocx`; `generar()` y `generarDQScaffold()` sustituyen organización y logos y ajustan la proporción de la imagen; `GeneradorDocx` (fallback) usa pie y objetivo dinámicos del borrador. Los DOCX ya descargados no se reescriben.
+- Limpieza de referencias de la marca anterior en banco fuente/datos, docs y tests; tests nuevos/ampliados para branding, DQ, configuración por empresa y límite de cuerpo.
+
+**Archivos:** `docs/plantillas/*.docx`, `js/core/plantilla-docx.js`, `js/core/generador-docx.js`, `js/core/indexx-validaciones.js`, `js/core/banco-equipos-data.js`, `backend/database.js`, `backend/server.js`, `backend/body-limits.js`, `docs/banco-ensayos/equipos-comun.html`, `docs/auditoria-ensayos/inventario-ensayos.csv`, `docs/banco-ensayos/procesos/REFERENCIAS.md`, `docs/prototipos/usercard.html`, `js/managers/ReporteManager.js`, tests y `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1479/1479** (86 archivos); backend **189/189**; `preflight` completo OK (E2E **30/30**); `node --check`; plantillas verificadas sin textos de la marca anterior y con marcadores/PNG neutro; generación IQ y DQ con marca y logo de prueba verificada.
+
+**Pendiente / limitación:** los logos se inyectan como PNG en base64 (la UI convierte JPG); la configuración de marca se guarda por empresa, pero los protocolos ya generados/descargados conservan su marca histórica. La configuración histórica guardada en la fila global no se migra automáticamente a la clave de empresa; se guarda al usar Configuración.
+
 ### 2026-12-25 (447): Ajuste de Distribución — multicolumna, multidistribución, seleccionar todas y modo global/por columna
 
 **Qué:**
@@ -260,7 +275,7 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 ### 2026-12-14 (434): Pendientes — encabezado con la organización, `_jsAttr`, smoke de Pages y enlaces de equipos
 
 **Qué:**
-- `plantilla-docx.js`: `reemplazarOrgEnArchivos` sustituye también la variante en MAYÚSCULAS del encabezado/pie (`LABORATORIOS SUED, S.R.L.` → organización en mayúsculas, escapada).
+- `plantilla-docx.js`: `reemplazarOrgEnArchivos` sustituye también la variante en MAYÚSCULAS del encabezado/pie (`{{ORGANIZACION_MAYUS}}` → organización en mayúsculas, escapada).
 - `indexx-analysis.js`: `_jsAttr` deja de usar el `escapeHtml` basado en DOM (no escapa comillas): escapa `\` y `'` para el string JS, y `& " < >` para el atributo. Nuevo `_attr` para los `title="..."` de las tarjetas.
 - `.github/workflows/deploy.yml`: job `smoke-pages` — espera al build de Pages posterior al push, exige `built`, CSP en `indexx.html`, 200 en JS/CSS/version.json y marcadores de `indexx-firma.js` y `plantilla-docx.js`.
 - `docs/banco-ensayos/equipos.html`: el selector navega por `data-href` a la página existente de cada equipo (IQ → OQ → PQ); 40 destinos, todos existen. `cabina-vacio` y `cabina-filtracion` no tienen página y quedan sin destino.
@@ -310,7 +325,7 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 ### 2026-12-13 (431): Fix — un `&` en la organización invalidaba el .docx
 
-**Qué:** `plantilla-docx.js` reemplazaba "Laboratorios Sued, S.R.L." por la organización **sin escapar**. Un nombre como `FNDN SYSTEMS & SOFTWARE` dejaba un `&` crudo en `word/document.xml`, `header` y `footer`: el XML quedaba mal formado.
+**Qué:** `plantilla-docx.js` reemplazaba la organización por un texto fijo **sin escapar**. Un nombre como `FNDN SYSTEMS & SOFTWARE` dejaba un `&` crudo en `word/document.xml`, `header` y `footer`: el XML quedaba mal formado.
 - `reemplazarOrgEnArchivos`: usa `esc(target)` al sustituir (aplica también al scaffold DQ).
 - Exportado en `_interno` y test de regresión con `&` y `<`.
 
@@ -318,7 +333,7 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Verificación:** regeneradas las 4 fases con `FNDN SYSTEMS & SOFTWARE`: las 4 parsean como XML válido; OnlyOffice 10 vuelve a mostrar el cajetín en la PQ corregida (antes no). vitest **1357/1357**.
 
-**Pendiente:** los .docx ya descargados no se reparan; hay que volver a generarlos tras el deploy. El encabezado mantiene "LABORATORIOS SUED, S.R.L." en mayúsculas (el reemplazo es sensible a mayúsculas); es cosmético y aparte.
+**Pendiente:** los .docx ya descargados no se reparan; hay que volver a generarlos tras el deploy. El encabezado conserva la variante en mayúsculas de la organización; es cosmético y aparte.
 
 ### 2026-12-13 (430): Guardas contra regresiones — índice de firma y CSP
 
@@ -472,15 +487,15 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 ### 2026-12-12 (420): Empresa del usuario en reportes, protocolos y login
 
 **Qué:** la empresa deja de ser fija y se adapta al usuario:
-- Reportes: `rep-org` es un input (ya no un select fijo) precargado con la empresa de la sesión; los valores históricos “Laboratorio X/Y/Z/Sued” se migran al valor actual. Sigue siendo editable.
+- Reportes: `rep-org` es un input (ya no un select fijo) precargado con la empresa de la sesión; los valores históricos “Laboratorio X/Y/Z” se migran al valor actual. Sigue siendo editable.
 - Protocolos: el schema agrega “Organización / Empresa” con `auto: 'empresa'`; se completa con la empresa de la sesión y puede editarse. El borrador conserva la organización.
-- .docx: objetivo, alcance y textos del banco usan `draft.organizacion`; se elimina “Laboratorios Sued, S.R.L.” fijo de las plantillas y del banco al generar.
+- .docx: objetivo, alcance y textos del banco usan `draft.organizacion`; la organización sale del borrador y no de un texto fijo de las plantillas o del banco.
 - Login: la tarjeta de sesión recordada muestra la empresa del perfil (`av2-remembered-empresa`), oculta si el perfil cacheado no la tiene.
 - `empresaDisplay()` convierte el slug (`laboratorio-nandu`) en texto legible (“Laboratorio Nandu”).
 
 **Archivos:** `js/core/utils.js`, `js/managers/ReporteManager.js`, `js/core/indexx-validaciones.js`, `js/core/generador-docx.js`, `js/core/plantilla-docx.js`, `js/core/auth.js`, tests de generador/plantilla/login, `ESTADO_PROYECTO.md`.
 
-**Verificación:** `npm run preflight` OK — vitest **1353**, backend **187**, E2E **21**. Prueba real: Reportes muestra “Laboratorio Nandu”; protocolo lo muestra en Organización; login recordado muestra la etiqueta. Tests de .docx: usa la organización del borrador y no “Laboratorios Sued”.
+**Verificación:** `npm run preflight` OK — vitest **1353**, backend **187**, E2E **21**. Prueba real: Reportes muestra “Laboratorio Nandu”; protocolo lo muestra en Organización; login recordado muestra la etiqueta. Tests de .docx: usa la organización del borrador y no un nombre fijo.
 
 **Pendiente:** una caché de login anterior sin `empresa` oculta la etiqueta hasta el siguiente login. Cambiar la empresa del usuario no reescribe reportes/borradores viejos (son editables). El banco fuente aún conserva el texto histórico; el .docx generado lo sustituye.
 
@@ -10842,7 +10857,7 @@ Render inyectaba el `PORT` como variable de entorno; Fly.io también (`process.e
 - **Verificación:** .docx reales descargados en headless (DQ 5 + OQ 12 ensayos), contenido validado (título, portada, índice, bloques, sin marcas sin congelar). Vitest 266/266, backend 60/60.
 
 ### 2026-09-29 (98): Generador con esqueleto del modelo DQ-1-400AAAA
-- **Qué:** el .docx ahora replica la plantilla: 11 H1 en orden (firmas 2×2, TOC con páginas reales vía campo Word, objetivo, alcance con datos del borrador, responsabilidades 4 roles con bullets, descripción + tabla de datos, procedimiento, registro 17×4, referencias, anexos, historial) + footer SUED + Tahoma 11 (H1 azul 0F4761) + cada ensayo en su propia página + tabla de evidencia y CONCLUSIÓN DE LA PRUEBA por ensayo.
+- **Qué:** el .docx ahora replica la plantilla: 11 H1 en orden (firmas 2×2, TOC con páginas reales vía campo Word, objetivo, alcance con datos del borrador, responsabilidades 4 roles con bullets, descripción + tabla de datos, procedimiento, registro 17×4, referencias, anexos, historial) + footer con la organización + Tahoma 11 (H1 azul 0F4761) + cada ensayo en su propia página + tabla de evidencia y CONCLUSIÓN DE LA PRUEBA por ensayo.
 - **Cómo:** `generador-docx.js` reescrito con textos fijos del modelo; `docx@8.5.0` también instalado local (tests de render en node con unzip propio); RESUMEN como H2 dentro de procedimiento (igual que el modelo).
 - **Verificación:** comparación estructural modelo vs generado (11 H1, tablas, footer, TOC, saltos); descarga real en headless sin errores. Vitest 269/269, backend 60/60.
 - **Nota:** el TOC muestra páginas al abrir en Word (actualizar campos); tabla de evidencia deriva filas de los puntos del procedimiento.

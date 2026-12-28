@@ -43,6 +43,22 @@ test('reporte: agrega por fase, categoría, entidad, usuario y día', async () =
   assert.equal(rep.byDay.reduce((a, x) => a + x.total, 0), 3);
 });
 
+test('settings: se guardan por empresa sin mezclar marcas', async () => {
+  await db.saveValidationSettings('empresa-a-test', {
+    orgName: 'Empresa A', logoHeader: 'data:image/png;base64,AAAA', logoPortada: '', numberingPrefix: 'A',
+  });
+  const a = await db.getValidationSettings('empresa-a-test');
+  const b = await db.getValidationSettings('empresa-b-test');
+  assert.equal(a.orgName, 'Empresa A');
+  assert.equal(a.logoHeader, 'data:image/png;base64,AAAA');
+  assert.equal(b.orgName, 'Empresa B Test');
+  assert.equal(a.orgName, 'Empresa A');
+  assert.equal(b.logoHeader, '');
+  assert.match(SERVER, /getValidationSettings\(req\.user\.empresa \|\| 'general'\)/);
+  assert.match(SERVER, /saveValidationSettings\(empresa,/);
+  assert.match(SERVER, /logoHeader/);
+});
+
 test('server: endpoints de settings/reportes con auth y auditoría', () => {
   assert.match(SERVER, /app\.get\('\/api\/val\/v1\/settings',\s*requireAuth/);
   assert.match(SERVER, /app\.put\('\/api\/val\/v1\/settings',\s*requireAuth,\s*requireAdmin/);

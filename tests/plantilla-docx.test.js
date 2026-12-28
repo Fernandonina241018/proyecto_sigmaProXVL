@@ -49,7 +49,7 @@ describe.each(['IQ', 'OQ', 'PQ'])('%s con formato del modelo', (fase) => {
     await prep();
     const doc = arch['word/document.xml'];
     expect(doc).toContain('Laboratorio Nandu');
-    expect(doc).not.toContain('Laboratorios Sued');
+    expect(doc).not.toContain('{{ORGANIZACION');
   });
 
   it('encabezado y portada completos, sin marcadores ni HTML', async () => {
@@ -816,15 +816,53 @@ describe('nombreArchivo', () => {
   });
 });
 
+describe('branding por empresa (plantilla base + logo)', () => {
+  const LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAGElEQVR4nGM4ISf3nxTMMKphNJTksCYNAJd4IcBEq2xHAAAAAElFTkSuQmCC';
+  it('inyecta organización y logos en IQ desde la plantilla base', async () => {
+    const u8 = new Uint8Array(readFileSync(resolve(raiz, P.PLANTILLAS.IQ)));
+    const draft = { ...DRAFT, organizacion: '' };
+    const r = await P.generar('IQ', u8, banco, draft, ENT, 'ambas', {
+      orgName: 'Empresa Demo', logoHeader: LOGO, logoPortada: LOGO,
+    });
+    const arch = Object.fromEntries((await P._interno.leerZip(r.bytes)).map((a) => [a.nombre, a.datos]));
+    const doc = dec(arch['word/document.xml']);
+    const hdr = dec(arch['word/header1.xml']);
+    const ftr = dec(arch['word/footer1.xml']);
+    expect(doc).toContain('Empresa Demo');
+    expect(hdr).toContain('EMPRESA DEMO');
+    expect(ftr).toContain('EMPRESA DEMO');
+    expect(doc).not.toContain('{{ORGANIZACION');
+    expect(hdr).not.toContain('{{ORGANIZACION');
+    expect(ftr).not.toContain('{{ORGANIZACION');
+    expect(arch['word/media/image1.png'].length).toBeGreaterThan(68);
+    expect(arch['word/media/image2.png'].length).toBeGreaterThan(68);
+  });
+
+  it('en DQ aplica organización y logo de la empresa', async () => {
+    const u8 = new Uint8Array(readFileSync(resolve(raiz, P.PLANTILLAS.DQ)));
+    const ensayosDQ = (banco.fases.DQ || []).filter((x) => x.kind === 'ensayo');
+    const draft = { ...DRAFT, organizacion: '' };
+    const r = await P.generarDQScaffold(u8, draft, ENT, ensayosDQ, {
+      orgName: 'Empresa Demo', logoHeader: LOGO, logoPortada: LOGO,
+    });
+    const arch = Object.fromEntries((await P._interno.leerZip(r.bytes)).map((a) => [a.nombre, a.datos]));
+    expect(dec(arch['word/header1.xml'])).toContain('EMPRESA DEMO');
+    expect(dec(arch['word/header1.xml'])).not.toContain('{{ORGANIZACION');
+    expect(dec(arch['word/document.xml'])).toContain('Empresa Demo');
+    expect(arch['word/media/image1.png'].length).toBeGreaterThan(68);
+    expect(arch['word/media/image2.png'].length).toBeGreaterThan(68);
+  });
+});
+
 describe('organización con caracteres XML', () => {
   it('escapa & y < al reemplazarla en document/header/footer', () => {
-    const xml = '<w:t>Laboratorios Sued, S.R.L.</w:t><w:t>LABORATORIOS SUED, S.R.L.</w:t>';
+    const xml = '<w:t>{{ORGANIZACION}}</w:t><w:t>{{ORGANIZACION_MAYUS}}</w:t>';
     const archivos = [{ nombre: 'word/header1.xml', datos: new TextEncoder().encode(xml) }];
     P._interno.reemplazarOrgEnArchivos(archivos, 'FNDN SYSTEMS & SOFTWARE <Lab>');
     const out = dec(archivos[0].datos);
     expect(out).toContain('FNDN SYSTEMS &amp; SOFTWARE &lt;Lab&gt;');
     expect(out).toContain('FNDN SYSTEMS &amp; SOFTWARE &lt;LAB&gt;');
     expect(out).not.toMatch(/& SOFTWARE</);
-    expect(out).not.toContain('LABORATORIOS SUED');
+    expect(out).not.toContain('{{ORGANIZACION');
   });
 });

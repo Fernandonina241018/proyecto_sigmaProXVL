@@ -839,6 +839,8 @@ describe('Validaciones — Fase 4 rutas completas', () => {
     expect(Validaciones.viewReportes()).toContain('id="val-report"');
     expect(Validaciones.viewConfiguracion()).toContain('id="val-config-form"');
     expect(Validaciones.viewConfiguracion()).toContain('data-cfg="reviewRoles"');
+    expect(Validaciones.viewConfiguracion()).toContain('data-cfg="logoHeader"');
+    expect(Validaciones.viewConfiguracion()).toContain('data-logo-file="logoPortada"');
     expect(Validaciones.viewAyuda()).toContain('Preguntas frecuentes');
   });
 
