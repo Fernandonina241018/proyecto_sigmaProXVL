@@ -574,6 +574,22 @@ const Validaciones = (() => {
     return null;
   }
 
+  function empresaActual() {
+    const s = session();
+    return String((s && s.empresa) || 'general');
+  }
+
+  async function getBrandingSettings() {
+    const empresa = empresaActual();
+    const etiqueta = typeof empresaDisplay === 'function' ? empresaDisplay(empresa) : empresa;
+    const fallback = { orgName: etiqueta, logoHeader: '', logoPortada: '', empresa };
+    try {
+      const r = await apiGet('/api/val/v1/settings');
+      if (r && r.ok && r.settings) return Object.assign({}, fallback, r.settings, { empresa });
+    } catch (e) {}
+    return fallback;
+  }
+
   function currentArea() {
     try {
       if (typeof Auth !== 'undefined' && Auth.getArea) return Auth.getArea();
@@ -858,13 +874,16 @@ const Validaciones = (() => {
     const roles = [['admin', 'Administrador'], ['supervisor', 'Supervisor'], ['analista', 'Analista'],
       ['gerente', 'Gerente'], ['coordinador', 'Coordinador'], ['user', 'Usuario'], ['readonly', 'Solo lectura']];
     const opts = (sel) => roles.map((r) => '<option value="' + r[0] + '"' + (sel.indexOf(r[0]) >= 0 ? ' selected' : '') + '>' + r[1] + '</option>').join('');
+    const empKey = empresaActual();
+    const empLabel = typeof empresaDisplay === 'function' ? empresaDisplay(empKey) : empKey;
     return '<div class="v7-view"><h1>Configuración</h1>'
-      + '<p class="sub">Ajustes mínimos del área de Validaciones. Se guardan en el servidor y los usa el flujo de firma de la Fase 3.</p>'
+      + '<p class="sub">Ajustes del área de Validaciones guardados en el servidor por empresa. La empresa actual es <strong>' + esc(empLabel) + '</strong> (' + esc(empKey) + ').</p>'
       + '<form class="v7-dataform" id="val-config-form">'
-      + '<fieldset class="v7-fs"><legend>Organización</legend><div class="v7-grid">'
+      + '<fieldset class="v7-fs"><legend>Organización y marca</legend><div class="v7-grid">'
       + '<label class="v7-field"><span>Nombre de la organización <b>*</b></span><input type="text" data-cfg="orgName" maxlength="120" required></label>'
-      + '<label class="v7-field"><span>URL del logo</span><input type="url" data-cfg="logoUrl" maxlength="500" placeholder="https://…"></label>'
       + '<label class="v7-field"><span>Prefijo de numeración</span><input type="text" data-cfg="numberingPrefix" maxlength="20" pattern="[A-Za-z0-9-]+"></label>'
+      + '<label class="v7-field"><span>Logo encabezado (PNG/JPG)</span><input type="file" accept="image/png,image/jpeg" data-logo-file="logoHeader"><input type="hidden" data-cfg="logoHeader"><small data-logo-status="logoHeader" style="font-size:11px;color:var(--text-muted)">Sin logo</small></label>'
+      + '<label class="v7-field"><span>Logo portada (PNG/JPG)</span><input type="file" accept="image/png,image/jpeg" data-logo-file="logoPortada"><input type="hidden" data-cfg="logoPortada"><small data-logo-status="logoPortada" style="font-size:11px;color:var(--text-muted)">Sin logo</small></label>'
       + '</div></fieldset>'
       + '<fieldset class="v7-fs"><legend>Firmas (Fase 3)</legend><div class="v7-grid">'
       + '<label class="v7-field"><span>Roles que revisan</span><select multiple size="4" data-cfg="reviewRoles">' + opts(['gerente']) + '</select></label>'
@@ -1233,9 +1252,14 @@ const Validaciones = (() => {
     }
     function fill(settings) {
       const s = settings || {};
-      ['orgName', 'logoUrl', 'numberingPrefix'].forEach((k) => {
+      ['orgName', 'numberingPrefix', 'logoHeader', 'logoPortada'].forEach((k) => {
         const el = form.querySelector('[data-cfg="' + k + '"]');
         if (el) el.value = s[k] == null ? '' : String(s[k]);
+      });
+      ['logoHeader', 'logoPortada'].forEach((k) => {
+        const el = form.querySelector('[data-cfg="' + k + '"]');
+        const st = form.querySelector('[data-logo-status="' + k + '"]');
+        if (st) st.textContent = el && el.value ? 'Logo cargado (' + Math.round((el.value.length * 3 / 4) / 1024) + ' KB)' : 'Sin logo';
       });
       ['reviewRoles', 'approveRoles'].forEach((k) => {
         const el = form.querySelector('[data-cfg="' + k + '"]');
@@ -1244,8 +1268,45 @@ const Validaciones = (() => {
         for (let i = 0; i < el.options.length; i++) el.options[i].selected = sel.has(el.options[i].value);
       });
     }
-    const defaults = { orgName: 'StatAnalyzer Pro', logoUrl: '', numberingPrefix: 'VAL', reviewRoles: ['gerente'], approveRoles: ['admin', 'supervisor'] };
+    const defaults = { orgName: 'StatAnalyzer Pro', logoHeader: '', logoPortada: '', numberingPrefix: 'VAL', reviewRoles: ['gerente'], approveRoles: ['admin', 'supervisor'] };
     fill(defaults);
+    function logoFileToPng(file, cb) {
+      if (!file) { cb(''); return; }
+      const fr = new FileReader();
+      fr.onload = function () {
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const max = 480;
+            const k = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
+            const cv = document.createElement('canvas');
+            cv.width = Math.max(1, Math.round((img.width || 1) * k));
+            cv.height = Math.max(1, Math.round((img.height || 1) * k));
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            cb(cv.toDataURL('image/png'));
+          } catch (e) { cb(''); }
+        };
+        img.onerror = function () { cb(''); };
+        img.src = String(fr.result || '');
+      };
+      fr.onerror = function () { cb(''); };
+      fr.readAsDataURL(file);
+    }
+    ['logoHeader', 'logoPortada'].forEach(function (k) {
+      const fi = form.querySelector('[data-logo-file="' + k + '"]');
+      if (!fi) return;
+      fi.addEventListener('change', function () {
+        const file = fi.files && fi.files[0];
+        if (!file) return;
+        logoFileToPng(file, function (dataUrl) {
+          const hidden = form.querySelector('[data-cfg="' + k + '"]');
+          if (hidden) hidden.value = dataUrl || '';
+          const st = form.querySelector('[data-logo-status="' + k + '"]');
+          if (st) st.textContent = dataUrl ? 'Logo cargado (' + Math.round((dataUrl.length * 3 / 4) / 1024) + ' KB)' : 'No se pudo cargar el logo (use PNG/JPG)';
+          if (!dataUrl) setMsg('No se pudo leer el logo seleccionado.', false);
+        });
+      });
+    });
     try {
       const r = await apiGet('/api/val/v1/settings');
       if (!r || !r.ok) throw new Error((r && r.error) || 'No se pudo leer la configuración');
@@ -1256,7 +1317,7 @@ const Validaciones = (() => {
     form.addEventListener('submit', async function (ev) {
       ev.preventDefault();
       const values = {};
-      ['orgName', 'logoUrl', 'numberingPrefix'].forEach((k) => {
+      ['orgName', 'numberingPrefix', 'logoHeader', 'logoPortada'].forEach((k) => {
         const el = form.querySelector('[data-cfg="' + k + '"]');
         values[k] = el ? String(el.value || '').trim() : '';
       });
@@ -2192,12 +2253,18 @@ const Validaciones = (() => {
         }
       }
       const ent = entidadObj();
+      let branding = { orgName: (typeof empresaDisplay === 'function' ? empresaDisplay(empresaActual()) : empresaActual()), logoHeader: '', logoPortada: '', empresa: empresaActual() };
+      try { branding = await getBrandingSettings(); } catch (e) {}
+      const draftGen = Object.assign({}, draft);
+      const orgAuto = typeof empresaDisplay === 'function' ? empresaDisplay(empresaActual()) : empresaActual();
+      const orgDraft = String(draftGen.organizacion || '').trim();
+      if (!orgDraft || orgDraft === orgAuto) draftGen.organizacion = String(branding.orgName || orgAuto).trim();
       const registrar = async function (r) {
         const bytes = r && r.bytes;
         if (!bytes || !bytes.length) throw new Error('Documento vacío: no se registró.');
         const resp = await apiSend('/api/val/v1/protocols', 'POST', {
           category: catId, entity: entActual, phase: r.fase,
-          code: draft.codigo, version: draft.versionProtocolo || '01',
+          code: draftGen.codigo, version: draftGen.versionProtocolo || '01',
           filename: r.filename, fileBase64: bytesToBase64(bytes),
         });
         if (!resp || !resp.ok) throw new Error((resp && resp.error) || 'No se pudo registrar el protocolo. No se descargó.');
@@ -2222,19 +2289,19 @@ const Validaciones = (() => {
                   && (!x.familia || x.familia === entIdDQ)
                   && (condDQ === 'ambas' || x.cond === 'ambas' || x.cond === condDQ))
                 : null;
-            const rDQ = await PlantillaDocx.descargarDQ(draft, ent, registrar, ensayosDQ);
+            const rDQ = await PlantillaDocx.descargarDQ(draftGen, ent, registrar, ensayosDQ, branding);
             if (rDQ && rDQ.avisos && rDQ.avisos.length) setGenMsg('[' + f + '] ' + rDQ.avisos[0], true);
           } else if (typeof PlantillaDocx !== 'undefined' && PlantillaDocx.soporta(f)) {
             if (typeof window !== 'undefined' && (typeof DecompressionStream === 'undefined' || typeof CompressionStream === 'undefined')) {
               throw new Error('El navegador no soporta compresión ZIP (use Edge/Chrome).');
             }
-            const r = await PlantillaDocx.descargar(f, draft, ent, sel.cond, catId, registrar);
+            const r = await PlantillaDocx.descargar(f, draftGen, ent, sel.cond, catId, registrar, branding);
             if (r && r.avisos && r.avisos.length) setGenMsg('[' + f + '] ' + r.avisos[0], true);
           } else {
             if (typeof window !== 'undefined' && !window.docx) {
               throw new Error('Cargando librería docx… reintente en unos segundos.');
             }
-            await GeneradorDocx.descargar(f, draft, ent, sel.cond, registrar);
+            await GeneradorDocx.descargar(f, draftGen, ent, sel.cond, registrar);
           }
         }
         setGenMsg('Descargados ' + sel.fases.length + ' documento(s).', true);

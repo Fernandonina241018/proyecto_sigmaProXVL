@@ -824,6 +824,14 @@ function _cleanValSettings(body) {
         if (s && (!/^https?:\/\//i.test(s) || s.length > 500)) return { error: 'El logo debe ser una URL http(s) de hasta 500 caracteres' };
         out.logoUrl = s;
     }
+    for (const key of ['logoHeader', 'logoPortada']) {
+        if (src[key] === undefined) continue;
+        const s = String(src[key] || '').trim();
+        if (s && (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(s) || s.length > 800000)) {
+            return { error: 'El logo debe ser PNG en base64 de hasta ~600 KB' };
+        }
+        out[key] = s;
+    }
     if (src.numberingPrefix !== undefined) {
         const s = String(src.numberingPrefix || '').trim().toUpperCase();
         if (!/^[A-Z0-9-]{1,20}$/.test(s)) return { error: 'El prefijo de numeración admite A-Z, 0-9 y guion (1-20)' };
@@ -841,7 +849,7 @@ function _cleanValSettings(body) {
 
 app.get('/api/val/v1/settings', requireAuth, async (req, res) => {
     try {
-        res.json({ ok: true, settings: await db.getValidationSettings() });
+        res.json({ ok: true, settings: await db.getValidationSettings(req.user.empresa || 'general') });
     } catch (err) {
         console.error('Error reading validation settings:', err);
         res.status(500).json({ error: 'Error al leer la configuración' });
@@ -852,12 +860,13 @@ app.put('/api/val/v1/settings', requireAuth, requireAdmin, async (req, res) => {
     const clean = _cleanValSettings(req.body);
     if (clean.error) return res.status(400).json({ error: clean.error });
     try {
-        const current = await db.getValidationSettings();
-        const next = await db.saveValidationSettings(Object.assign({}, current, clean.value));
+        const empresa = req.user.empresa || 'general';
+        const current = await db.getValidationSettings(empresa);
+        const next = await db.saveValidationSettings(empresa, Object.assign({}, current, clean.value));
         await db.logAuditEvent({
             username: req.user.username, action: 'VALIDATION_SETTINGS_UPDATED', success: 1,
             ip: getClientIP(req), userAgent: req.headers['user-agent'], module: 'VALIDACIONES',
-            details: JSON.stringify({ keys: Object.keys(clean.value) }),
+            details: JSON.stringify({ keys: Object.keys(clean.value), empresa }),
         });
         res.json({ ok: true, settings: next });
     } catch (err) {

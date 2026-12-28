@@ -3,7 +3,7 @@
 // Ensambla protocolos .docx (Almacenes v1) con el esqueleto del modelo
 // DQ-1-400AAAA: firmas 2x2, TOC con páginas, objetivo, alcance,
 // responsabilidades, descripción, procedimiento (1 ensayo = 1 página),
-// resumen, registro 17x4, referencias, anexos, historial + footer SUED.
+// resumen, registro 17x4, referencias, anexos, historial y pie dinámico de la organización.
 // Textos fijos copiados del modelo. Parte pura testeable; el render usa
 // `docx` (window en navegador, require en node).
 // ========================================
@@ -16,7 +16,7 @@ const GeneradorDocx = (() => {
   const ENTIDADES = { '&lt;': '<', '&gt;': '>', '&amp;': '&', '&nbsp;': ' ' };
   const decodeEntities = (s) => String(s == null ? '' : s).replace(/&(?:lt|gt|amp|nbsp);/g, (m) => ENTIDADES[m]);
   const COND_TXT = { est: 'estática', dina: 'dinámica', ambas: 'estática y dinámica' };
-  const FOOTER_TXT = 'PARA USO EXCLUSIVO DE LABORATORIOS SUED, S.R.L.';
+  const FOOTER_TXT = 'PARA USO EXCLUSIVO DE ';
 
   // Salto de página por ensayo (espejo de plantilla-docx.js): id del banco
   // -> false = continúa en flujo; ausente = abre página nueva (default actual).
@@ -44,7 +44,7 @@ const GeneradorDocx = (() => {
   // ---- Textos fijos del modelo DQ-1-400AAAA ----
   const T = {
     firmaIntro: 'Los firmantes del presente documento certifican que han revisado y aprobado el protocolo de calificación para su ejecución. Cualquier modificación al alcance, contenido, metodología o criterios establecidos en este protocolo deberá ser documentada, justificada y aprobada formalmente antes de su implementación por parte de los responsables correspondientes.',
-    objetivo: 'Describir las verificaciones y criterios de evaluación utilizados para determinar que el equipo seleccionado, el proveedor y la configuración especificados pueden satisfacer las necesidades de cumplimiento para su uso previsto, según los requisitos del usuario y Laboratorios Sued, S.R.L.',
+    objetivo: 'Describir las verificaciones y criterios de evaluación utilizados para determinar que el equipo seleccionado, el proveedor y la configuración especificados pueden satisfacer las necesidades de cumplimiento para su uso previsto, según los requisitos del usuario y la organización.',
     roles: [
       { rol: 'Es Responsabilidad del Analista de Validaciones:', items: [
         'Redactar el protocolo de calificación conforme con las regulaciones, guías y procedimientos vigentes aplicables.',
@@ -152,7 +152,7 @@ const GeneradorDocx = (() => {
 
   function congelarMarcas(html, ctx) {
     let s = String(html || '');
-    s = s.replace(/Laboratorios Sued, S\.R\.L\./g, ctx.organizacion || 'la organización');
+    s = s.replace(/\{\{ORGANIZACION\}\}/g, ctx.organizacion || 'la organización');
     s = s.replace(/<span class="equipo">[\s\S]*?<\/span>/g, ctx.entidad);
     s = s.replace(/<span class="rango">[\s\S]*?<\/span>/g, ctx.rango);
     s = s.replace(/<span class="cond">[\s\S]*?<\/span>/g, ctx.cond);
@@ -273,7 +273,7 @@ const GeneradorDocx = (() => {
     H1('TABLA DE CONTENIDO:', [{ t: 'toc' }]);
     // 3. OBJETIVO
     const _orgObjetivo = String((draft && draft.organizacion) || '').trim() || 'la organización';
-    H1('OBJETIVO:', [{ t: 'h2', texto: T.objetivo.replace('Laboratorios Sued, S.R.L.', _orgObjetivo) }]);
+    H1('OBJETIVO:', [{ t: 'h2', texto: T.objetivo.replace('la organización', _orgObjetivo) }]);
     // 4. ALCANCE
     H1('ALCANCE:', [{ t: 'h2', texto: alcanceTexto(draft, entidad) }]);
     // 5. RESPONSABILIDADES (título del gerente dinámico según T2)
@@ -547,11 +547,13 @@ const GeneradorDocx = (() => {
       });
     });
 
+    const orgFooter = String((modelo.ctx && modelo.ctx.organizacion) || 'la organización').trim() || 'la organización';
+    const footerTxt = FOOTER_TXT + orgFooter.replace(/\.+$/, '').toUpperCase() + '.';
     const doc = new D.Document({
       styles: { paragraphStyles: estilosBase() },
       numbering: { config: [{ reference: 'bull', levels: [{ level: 0, format: D.LevelFormat.BULLET, text: '•', alignment: D.AlignmentType.LEFT, style: { paragraph: { indent: { left: 720, hanging: 360 } } } }] }] },
       sections: [{
-        footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.TextRun({ text: FOOTER_TXT, font: 'Tahoma', size: 18, color: '808080' })] })] }) },
+        footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.TextRun({ text: footerTxt, font: 'Tahoma', size: 18, color: '808080' })] })] }) },
         children: kids,
       }],
     });

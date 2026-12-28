@@ -21,10 +21,42 @@ const USE_PG = !!process.env.DATABASE_URL;
 const VALIDATION_SETTINGS_DEFAULT = {
     orgName: 'StatAnalyzer Pro',
     logoUrl: '',
+    logoHeader: '',
+    logoPortada: '',
     numberingPrefix: 'VAL',
     reviewRoles: ['gerente'],
     approveRoles: ['admin', 'supervisor'],
 };
+// Clave de configuración por empresa (tenant). Sin empresa = fila histórica global.
+function _valSettingsKey(empresa) {
+    if (empresa === undefined || empresa === null) return 'global';
+    return 'empresa:' + (normalizeEmpresa(empresa) || 'general');
+}
+function _valEmpresaLabel(empresa) {
+    return String(normalizeEmpresa(empresa) || 'general')
+        .replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim()
+        .replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+}
+// Preset de marca para presentaciones de FNDN Systems and Software.
+// Se aplica solo mientras la empresa no tenga una fila guardada en Configuración.
+const VALIDATION_EMPRESA_PRESET_FNDN = {
+    orgName: 'FNDN Systems and Software',
+    numberingPrefix: 'FNDN',
+};
+function _valEmpresaPreset(empresa) {
+    const key = normalizeEmpresa(empresa) || 'general';
+    if (key === 'general' || key === 'fndn' || /^fndn[-_](?:systems?)(?:[-_](?:and[-_])?)?software$/.test(key)) {
+        return VALIDATION_EMPRESA_PRESET_FNDN;
+    }
+    return null;
+}
+function _valEmpresaDefaults(empresa) {
+    const preset = _valEmpresaPreset(empresa);
+    if (preset) return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, preset);
+    const base = Object.assign({}, VALIDATION_SETTINGS_DEFAULT);
+    base.orgName = _valEmpresaLabel(empresa);
+    return base;
+}
 // Agrega el registro de protocolos en memoria. Se usa en ambos stores para
 // que el contrato del reporte sea idéntico (PG y JSON local).
 function _valReport(rows) {
@@ -905,17 +937,21 @@ function buildPostgres() {
     }
 
     // ── FASE 4 — Ajustes y reportes (PG) ─────────────────────────
-    async function getValidationSettings() {
-        const row = await get('SELECT data FROM validation_settings WHERE id = $1', ['global']);
+    async function getValidationSettings(empresa) {
+        const id = _valSettingsKey(empresa);
+        const row = await get('SELECT data FROM validation_settings WHERE id = $1', [id]);
+        if (!row && empresa !== undefined && empresa !== null) return _valEmpresaDefaults(empresa);
         return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row && row.data ? row.data : {});
     }
-    async function saveValidationSettings(data) {
+    async function saveValidationSettings(empresa, data) {
+        if (data === undefined) { data = empresa; empresa = undefined; }
+        const id = _valSettingsKey(empresa);
         const row = await get(
             `INSERT INTO validation_settings (id, data, updated_at)
-             VALUES ('global', $1::jsonb, to_char(now(),'YYYY-MM-DD"T"HH24:MI:SS'))
+             VALUES ($2, $1::jsonb, to_char(now(),'YYYY-MM-DD"T"HH24:MI:SS'))
              ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = EXCLUDED.updated_at
              RETURNING data`,
-            [JSON.stringify(data || {})]
+            [JSON.stringify(data || {}), id]
         );
         return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row && row.data ? row.data : {});
     }
@@ -2135,13 +2171,18 @@ function buildLocalStore() {
 
     // ── FASE 4 — Ajustes y reportes (local, mirror PG) ───────────
     if (!state.validation_settings) state.validation_settings = {};
-    async function getValidationSettings() {
-        return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, state.validation_settings.global || {});
+    async function getValidationSettings(empresa) {
+        const id = _valSettingsKey(empresa);
+        const row = state.validation_settings[id];
+        if (!row && empresa !== undefined && empresa !== null) return _valEmpresaDefaults(empresa);
+        return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row || {});
     }
-    async function saveValidationSettings(data) {
-        state.validation_settings.global = data || {};
+    async function saveValidationSettings(empresa, data) {
+        if (data === undefined) { data = empresa; empresa = undefined; }
+        const id = _valSettingsKey(empresa);
+        state.validation_settings[id] = data || {};
         save();
-        return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, state.validation_settings.global);
+        return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, state.validation_settings[id]);
     }
     async function getValidationReport() {
         return _valReport(state.validation_protocols);

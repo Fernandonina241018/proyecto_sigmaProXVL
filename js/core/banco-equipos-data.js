@@ -650,7 +650,7 @@ var BancoEquipos = {
     "secciones": [
      {
       "et": "Objetivo",
-      "html": "<strong>Objetivo:</strong><br>Verificar que el <span class=\"equipo\">equipo</span> cumple con los lineamientos de seguridad industrial del fabricante y de Laboratorios Sued, S.R.L."
+      "html": "<strong>Objetivo:</strong><br>Verificar que el <span class=\"equipo\">equipo</span> cumple con los lineamientos de seguridad industrial del fabricante y de la organización."
      },
      {
       "et": "Procedimiento",

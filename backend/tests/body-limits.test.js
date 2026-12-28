@@ -17,6 +17,10 @@ test('rutas de reportes/snapshots usan el parser grande', () => {
     }
 });
 
+test('settings de Validaciones (PUT) admite logos en base64', () => {
+    assert.equal(isLargeBodyRoute({ method: 'PUT', path: '/api/val/v1/settings' }), true);
+});
+
 test('el resto de rutas mantiene el límite pequeño', () => {
     assert.equal(isLargeBodyRoute(post('/api/login')), false);
     assert.equal(isLargeBodyRoute(post('/api/sign-sessions/abc/step')), false);
