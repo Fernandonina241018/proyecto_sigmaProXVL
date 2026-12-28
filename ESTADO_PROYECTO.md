@@ -103,6 +103,18 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-28 (450): Validaciones — logo FNDN (hexágono FN + wordmark) y sello GMP genérico
+
+**Qué:**
+- Nuevos logos vectoriales/PNG en `assets/branding/`: `fndn-logo.png/svg` (monograma FN en hexágono azul/turquesa + wordmark FNDN Systems & Software) y `gmp-generic.png/svg` (sello circular GMP genérico con check, sin marcas oficiales).
+- El preset FNDN (`backend/branding-presets.js`) incluye los logos como data URL PNG: `logoHeader` = logo FNDN y `logoPortada` = sello GMP genérico. Se aplican por defecto a las claves FNDN/general mientras no haya configuración guardada; otras empresas no los reciben.
+- Las plantillas base siguen neutras; al generar un protocolo FNDN, `PlantillaDocx` inyecta los logos en encabezado y portada y ajusta proporciones.
+- Test de integración: generación IQ con el preset FNDN verifica encabezado FNDN y bytes de logo de cabecera/portada; backend verifica que el preset trae ambos data URL y otras empresas no.
+
+**Archivos:** `assets/branding/*`, `backend/branding-presets.js`, `backend/database.js`, `backend/tests/validation-reports.test.js`, `tests/plantilla-docx.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1480/1480** (86 archivos); backend **190/190**; `preflight` completo OK (E2E **30/30**); `node --check`.
+
 ### 2026-12-28 (449): Validaciones — preset de marca FNDN Systems and Software
 
 **Qué:**

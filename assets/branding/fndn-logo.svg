@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="760" viewBox="0 0 600 760">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A2540"/>
+      <stop offset="100%" stop-color="#163E6E"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <polygon points="300,54 472,154 472,358 300,458 128,358 128,154" fill="url(#navy)"/>
+  <polygon points="300,82 448,170 448,342 300,430 152,342 152,170" fill="none" stroke="url(#teal)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M188 178 H286 V216 H226 V252 H278 V288 H226 V350 H188 Z" fill="#FFFFFF"/>
+  <rect x="316" y="178" width="36" height="172" fill="#FFFFFF"/>
+  <rect x="398" y="178" width="36" height="172" fill="#FFFFFF"/>
+  <polygon points="316,178 350,178 434,350 400,350" fill="#FFFFFF"/>
+  <circle cx="434" cy="178" r="10" fill="#2DD4BF"/>
+  <text x="300" y="602" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="10" fill="#0A2540">FNDN</text>
+  <line x1="165" y1="648" x2="435" y2="648" stroke="#14B8A6" stroke-width="5" stroke-linecap="round"/>
+  <text x="300" y="696" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="7" fill="#0F766E">SYSTEMS &amp; SOFTWARE</text>
+</svg>

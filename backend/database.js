@@ -8,6 +8,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { normalizeEmpresa } = require('./empresa');
+const BRANDING_PRESETS = require('./branding-presets');
 
 function hashToken(token) {
     return crypto.createHash('sha256').update(token).digest('hex');
@@ -39,10 +40,10 @@ function _valEmpresaLabel(empresa) {
 }
 // Preset de marca para presentaciones de FNDN Systems and Software.
 // Se aplica solo mientras la empresa no tenga una fila guardada en Configuración.
-const VALIDATION_EMPRESA_PRESET_FNDN = {
+const VALIDATION_EMPRESA_PRESET_FNDN = Object.assign({
     orgName: 'FNDN Systems and Software',
     numberingPrefix: 'FNDN',
-};
+}, BRANDING_PRESETS.fndn || {});
 function _valEmpresaPreset(empresa) {
     const key = normalizeEmpresa(empresa) || 'general';
     if (key === 'general' || key === 'fndn' || /^fndn[-_](?:systems?)(?:[-_](?:and[-_])?)?software$/.test(key)) {
