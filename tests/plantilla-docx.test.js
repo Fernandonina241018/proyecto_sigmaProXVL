@@ -838,6 +838,18 @@ describe('branding por empresa (plantilla base + logo)', () => {
     expect(arch['word/media/image2.png'].length).toBeGreaterThan(68);
   });
 
+  it('genera con los logos reales del preset FNDN (cabecera FNDN + portada GMP)', async () => {
+    const preset = require('../backend/branding-presets.js').fndn;
+    const headerPng = readFileSync(resolve(raiz, 'assets/branding/fndn-logo.png'));
+    const gmpPng = readFileSync(resolve(raiz, 'assets/branding/gmp-generic.png'));
+    const u8 = new Uint8Array(readFileSync(resolve(raiz, P.PLANTILLAS.IQ)));
+    const r = await P.generar('IQ', u8, banco, { ...DRAFT, organizacion: '' }, ENT, 'ambas', preset);
+    const arch = Object.fromEntries((await P._interno.leerZip(r.bytes)).map((a) => [a.nombre, a.datos]));
+    expect(dec(arch['word/header1.xml'])).toContain('FNDN SYSTEMS AND SOFTWARE');
+    expect(arch['word/media/image1.png'].length).toBe(headerPng.length);
+    expect(arch['word/media/image2.png'].length).toBe(gmpPng.length);
+  });
+
   it('en DQ aplica organización y logo de la empresa', async () => {
     const u8 = new Uint8Array(readFileSync(resolve(raiz, P.PLANTILLAS.DQ)));
     const ensayosDQ = (banco.fases.DQ || []).filter((x) => x.kind === 'ensayo');

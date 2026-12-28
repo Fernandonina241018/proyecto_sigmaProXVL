@@ -48,10 +48,14 @@ test('settings: preset FNDN para presentación sin afectar a otras empresas', as
     const s = await db.getValidationSettings(key);
     assert.equal(s.orgName, 'FNDN Systems and Software', key);
     assert.equal(s.numberingPrefix, 'FNDN', key);
+    assert.match(s.logoHeader, /^data:image\/png;base64,/);
+    assert.match(s.logoPortada, /^data:image\/png;base64,/);
   }
   const otra = await db.getValidationSettings('laboratorio-otro');
   assert.equal(otra.orgName, 'Laboratorio Otro');
   assert.equal(otra.numberingPrefix, 'VAL');
+  assert.equal(otra.logoHeader, '');
+  assert.equal(otra.logoPortada, '');
 });
 
 test('settings: se guardan por empresa sin mezclar marcas', async () => {
