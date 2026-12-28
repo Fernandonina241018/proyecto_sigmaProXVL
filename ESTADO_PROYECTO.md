@@ -103,6 +103,16 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-28 (449): Validaciones — preset de marca FNDN Systems and Software
+
+**Qué:**
+- Preset por defecto para las claves de empresa `fndn`, `fndn-systems-and-software` (variantes con `_`/guion) y `general` mientras esa empresa no tenga configuración guardada: `orgName: 'FNDN Systems and Software'` y `numberingPrefix: 'FNDN'`.
+- Otras empresas siguen recibiendo su nombre derivado de la clave; si se guarda configuración en Configuración, la fila guardada prevalece sobre el preset. Los logos quedan vacíos hasta cargarlos en Configuración (encabezado/portada).
+
+**Archivos:** `backend/database.js`, `backend/tests/validation-reports.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** backend **190/190** (incluye preset FNDN); `preflight` completo OK (vitest **1479/1479**, E2E **30/30**).
+
 ### 2026-12-28 (448): Validaciones — plantillas base white-label y marca por empresa del usuario
 
 **Qué:**
@@ -114,7 +124,7 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Archivos:** `docs/plantillas/*.docx`, `js/core/plantilla-docx.js`, `js/core/generador-docx.js`, `js/core/indexx-validaciones.js`, `js/core/banco-equipos-data.js`, `backend/database.js`, `backend/server.js`, `backend/body-limits.js`, `docs/banco-ensayos/equipos-comun.html`, `docs/auditoria-ensayos/inventario-ensayos.csv`, `docs/banco-ensayos/procesos/REFERENCIAS.md`, `docs/prototipos/usercard.html`, `js/managers/ReporteManager.js`, tests y `ESTADO_PROYECTO.md`.
 
-**Verificación:** vitest **1479/1479** (86 archivos); backend **189/189**; `preflight` completo OK (E2E **30/30**); `node --check`; plantillas verificadas sin textos de la marca anterior y con marcadores/PNG neutro; generación IQ y DQ con marca y logo de prueba verificada.
+**Verificación:** vitest **1479/1479** (86 archivos); backend **190/190**; `preflight` completo OK (E2E **30/30**); `node --check`; plantillas verificadas sin textos de la marca anterior y con marcadores/PNG neutro; generación IQ y DQ con marca y logo de prueba verificada.
 
 **Pendiente / limitación:** los logos se inyectan como PNG en base64 (la UI convierte JPG); la configuración de marca se guarda por empresa, pero los protocolos ya generados/descargados conservan su marca histórica. La configuración histórica guardada en la fila global no se migra automáticamente a la clave de empresa; se guarda al usar Configuración.
 

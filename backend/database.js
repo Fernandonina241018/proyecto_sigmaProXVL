@@ -37,6 +37,26 @@ function _valEmpresaLabel(empresa) {
         .replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim()
         .replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
 }
+// Preset de marca para presentaciones de FNDN Systems and Software.
+// Se aplica solo mientras la empresa no tenga una fila guardada en Configuración.
+const VALIDATION_EMPRESA_PRESET_FNDN = {
+    orgName: 'FNDN Systems and Software',
+    numberingPrefix: 'FNDN',
+};
+function _valEmpresaPreset(empresa) {
+    const key = normalizeEmpresa(empresa) || 'general';
+    if (key === 'general' || key === 'fndn' || /^fndn[-_](?:systems?)(?:[-_](?:and[-_])?)?software$/.test(key)) {
+        return VALIDATION_EMPRESA_PRESET_FNDN;
+    }
+    return null;
+}
+function _valEmpresaDefaults(empresa) {
+    const preset = _valEmpresaPreset(empresa);
+    if (preset) return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, preset);
+    const base = Object.assign({}, VALIDATION_SETTINGS_DEFAULT);
+    base.orgName = _valEmpresaLabel(empresa);
+    return base;
+}
 // Agrega el registro de protocolos en memoria. Se usa en ambos stores para
 // que el contrato del reporte sea idéntico (PG y JSON local).
 function _valReport(rows) {
@@ -920,9 +940,8 @@ function buildPostgres() {
     async function getValidationSettings(empresa) {
         const id = _valSettingsKey(empresa);
         const row = await get('SELECT data FROM validation_settings WHERE id = $1', [id]);
-        const base = Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row && row.data ? row.data : {});
-        if (!row && empresa !== undefined && empresa !== null) base.orgName = _valEmpresaLabel(empresa);
-        return base;
+        if (!row && empresa !== undefined && empresa !== null) return _valEmpresaDefaults(empresa);
+        return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row && row.data ? row.data : {});
     }
     async function saveValidationSettings(empresa, data) {
         if (data === undefined) { data = empresa; empresa = undefined; }
@@ -2155,9 +2174,8 @@ function buildLocalStore() {
     async function getValidationSettings(empresa) {
         const id = _valSettingsKey(empresa);
         const row = state.validation_settings[id];
-        const base = Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row || {});
-        if (!row && empresa !== undefined && empresa !== null) base.orgName = _valEmpresaLabel(empresa);
-        return base;
+        if (!row && empresa !== undefined && empresa !== null) return _valEmpresaDefaults(empresa);
+        return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row || {});
     }
     async function saveValidationSettings(empresa, data) {
         if (data === undefined) { data = empresa; empresa = undefined; }
