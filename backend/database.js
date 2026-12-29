@@ -45,11 +45,23 @@ const VALIDATION_EMPRESA_PRESET_FNDN = Object.assign({
     numberingPrefix: 'FNDN',
 }, BRANDING_PRESETS.fndn || {});
 function _valEmpresaPreset(empresa) {
+    if (empresa === undefined || empresa === null) return null;
     const key = normalizeEmpresa(empresa) || 'general';
     if (key === 'general' || key === 'fndn' || /^fndn[-_](?:systems?)(?:[-_](?:and[-_])?)?software$/.test(key)) {
         return VALIDATION_EMPRESA_PRESET_FNDN;
     }
     return null;
+}
+function _valCompletarPreset(base, empresa) {
+    const preset = _valEmpresaPreset(empresa);
+    if (!preset) return base;
+    if (!base.logoHeader && preset.logoHeader) base.logoHeader = preset.logoHeader;
+    if (!base.logoPortada && preset.logoPortada) base.logoPortada = preset.logoPortada;
+    if (!base.orgName || base.orgName === VALIDATION_SETTINGS_DEFAULT.orgName) base.orgName = preset.orgName;
+    if (!base.numberingPrefix || base.numberingPrefix === VALIDATION_SETTINGS_DEFAULT.numberingPrefix) {
+        base.numberingPrefix = preset.numberingPrefix;
+    }
+    return base;
 }
 function _valEmpresaDefaults(empresa) {
     const preset = _valEmpresaPreset(empresa);
@@ -942,7 +954,10 @@ function buildPostgres() {
         const id = _valSettingsKey(empresa);
         const row = await get('SELECT data FROM validation_settings WHERE id = $1', [id]);
         if (!row && empresa !== undefined && empresa !== null) return _valEmpresaDefaults(empresa);
-        return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row && row.data ? row.data : {});
+        return _valCompletarPreset(
+            Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row && row.data ? row.data : {}),
+            empresa
+        );
     }
     async function saveValidationSettings(empresa, data) {
         if (data === undefined) { data = empresa; empresa = undefined; }
@@ -2176,7 +2191,7 @@ function buildLocalStore() {
         const id = _valSettingsKey(empresa);
         const row = state.validation_settings[id];
         if (!row && empresa !== undefined && empresa !== null) return _valEmpresaDefaults(empresa);
-        return Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row || {});
+        return _valCompletarPreset(Object.assign({}, VALIDATION_SETTINGS_DEFAULT, row || {}), empresa);
     }
     async function saveValidationSettings(empresa, data) {
         if (data === undefined) { data = empresa; empresa = undefined; }

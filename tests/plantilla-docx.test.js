@@ -850,6 +850,14 @@ describe('branding por empresa (plantilla base + logo)', () => {
     expect(arch['word/media/image2.png'].length).toBe(gmpPng.length);
   });
 
+  it('sin logo inyecta PNG transparente RGBA (evita cuadrados visibles)', async () => {
+    const u8 = new Uint8Array(readFileSync(resolve(raiz, P.PLANTILLAS.IQ)));
+    const r = await P.generar('IQ', u8, banco, { ...DRAFT, organizacion: 'Laboratorio Nandu' }, ENT, 'ambas');
+    const arch = Object.fromEntries((await P._interno.leerZip(r.bytes)).map((a) => [a.nombre, a.datos]));
+    expect(arch['word/media/image1.png'][25]).toBe(6); // PNG RGBA
+    expect(arch['word/media/image2.png'][25]).toBe(6);
+  });
+
   it('en DQ aplica organización y logo de la empresa', async () => {
     const u8 = new Uint8Array(readFileSync(resolve(raiz, P.PLANTILLAS.DQ)));
     const ensayosDQ = (banco.fases.DQ || []).filter((x) => x.kind === 'ensayo');

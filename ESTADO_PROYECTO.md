@@ -103,6 +103,17 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-28 (451): Validaciones — corrige logos ausentes/cuadrados en protocolos generados
+
+**Qué:**
+- `backend/database.js`: si una empresa FNDN/general ya tenía una fila guardada en `validation_settings` con `logoHeader`/`logoPortada` vacíos (configuración anterior), al leerla se completan desde el preset FNDN; la fila guardada conserva prioridad si ya trae logos propios.
+- El PNG transparente de respaldo en `plantilla-docx.js` y en las 4 plantillas base cambió de modo LA (1×1) a **RGBA 8×8**, evitando que Word/OnlyOffice lo pinte como cuadrados gris/negro cuando no hay logo.
+- Test nuevo de generación sin logo verificando PNG RGBA; test backend de fila FNDN guardada sin logos completada con el preset.
+
+**Archivos:** `backend/database.js`, `backend/tests/validation-reports.test.js`, `js/core/plantilla-docx.js`, `docs/plantillas/*.docx`, `tests/plantilla-docx.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1481/1481** (86 archivos); backend **191/191**; `preflight` completo OK (E2E **30/30**); `node --check`.
+
 ### 2026-12-28 (450): Validaciones — logo FNDN (hexágono FN + wordmark) y sello GMP genérico
 
 **Qué:**
