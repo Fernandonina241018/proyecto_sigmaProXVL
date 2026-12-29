@@ -724,6 +724,8 @@ const PlantillaDocx = (() => {
       const cx = Math.max(1, Math.round(png.w * k)), cy = Math.max(1, Math.round(png.h * k));
       let out = dr.replace(/(<wp:extent\b[^>]*cx=")\d+("[^>]*cy=")\d+(")/, '$1' + cx + '$2' + cy + '$3');
       out = out.replace(/(<a:ext\b[^>]*cx=")\d+("[^>]*cy=")\d+(")/, '$1' + cx + '$2' + cy + '$3');
+      // El srcRect de la plantilla recortaba el logo nuevo (p. ej. sello circular GMP).
+      out = out.replace(/<a:srcRect\b[^>]*\/>|<a:srcRect\b[^>]*>[\s\S]*?<\/a:srcRect>/g, '');
       return out;
     });
     aXml.datos = enc(xml);
