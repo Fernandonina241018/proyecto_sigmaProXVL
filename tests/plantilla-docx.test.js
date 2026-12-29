@@ -848,6 +848,7 @@ describe('branding por empresa (plantilla base + logo)', () => {
     expect(dec(arch['word/header1.xml'])).toContain('FNDN SYSTEMS AND SOFTWARE');
     expect(arch['word/media/image1.png'].length).toBe(headerPng.length);
     expect(arch['word/media/image2.png'].length).toBe(gmpPng.length);
+    expect(dec(arch['word/document.xml'])).not.toMatch(/<a:srcRect\b/);
   });
 
   it('genera con preset Laboratorios Sued (logo de cabecera + portada) y su empresa', async () => {

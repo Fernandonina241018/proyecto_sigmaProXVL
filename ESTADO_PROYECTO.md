@@ -103,6 +103,16 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-29 (453): Validaciones — logo de portada FNDN sin recorte
+
+**Qué:**
+- `js/core/plantilla-docx.js`: `_ajustarExtentLogo()` elimina el `<a:srcRect>` de las plantillas al insertar un logo, de modo que el sello circular GMP de portada (FNDN) se ve completo y no recortado en un cuadrado.
+- Test: generación IQ con preset FNDN verifica que `word/document.xml` no conserva `srcRect`.
+
+**Archivos:** `js/core/plantilla-docx.js`, `tests/plantilla-docx.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1482/1482** (86 archivos); backend **191/191**; `preflight` completo OK (E2E **30/30**); `node --check`.
+
 ### 2026-12-29 (452): Validaciones — protocolos en blanco: preset Laboratorios Sued y fallback de marca por organización
 
 **Qué:**
