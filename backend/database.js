@@ -44,11 +44,18 @@ const VALIDATION_EMPRESA_PRESET_FNDN = Object.assign({
     orgName: 'FNDN Systems and Software',
     numberingPrefix: 'FNDN',
 }, BRANDING_PRESETS.fndn || {});
+const VALIDATION_EMPRESA_PRESET_SUED = Object.assign({
+    orgName: 'Laboratorios Sued, S.R.L.',
+    numberingPrefix: 'VAL',
+}, BRANDING_PRESETS.laboratoriosSued || {});
 function _valEmpresaPreset(empresa) {
     if (empresa === undefined || empresa === null) return null;
     const key = normalizeEmpresa(empresa) || 'general';
     if (key === 'general' || key === 'fndn' || /^fndn[-_](?:systems?)(?:[-_](?:and[-_])?)?software$/.test(key)) {
         return VALIDATION_EMPRESA_PRESET_FNDN;
+    }
+    if (/^(?:(?:laboratorios?|lab)[-_])?sued(?:[-_]*s[-_]?r[-_]?l)?$/.test(key)) {
+        return VALIDATION_EMPRESA_PRESET_SUED;
     }
     return null;
 }

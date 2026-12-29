@@ -103,6 +103,18 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-29 (452): Validaciones — protocolos en blanco: preset Laboratorios Sued y fallback de marca por organización
+
+**Qué:**
+- Se restauran los logos originales de Laboratorios Sued desde el historial (`assets/branding/laboratorios-sued-header.png` y `laboratorios-sued-portada.png`) y se añade el preset `laboratoriosSued` en `backend/branding-presets.js` (`orgName: Laboratorios Sued, S.R.L.`).
+- `backend/database.js` reconoce las claves de empresa `sued`, `laboratorio-sued`, `laboratorios-sued` y variantes con `S.R.L.`; si la fila guardada tiene logos vacíos, completa ambos desde el preset (igual que FNDN).
+- `js/core/indexx-validaciones.js`: si la configuración de la empresa no trae logos, `getBrandingSettings()` usa el preset de assets según la organización del borrador (`FNDN` o `Laboratorios Sued`), de modo que también funciona si la clave de empresa no coincide exactamente.
+- Tests: preset SueD en generación IQ (cabecera + portada) y backend para claves SueD.
+
+**Archivos:** `assets/branding/laboratorios-sued-*`, `backend/branding-presets.js`, `backend/database.js`, `backend/tests/validation-reports.test.js`, `js/core/indexx-validaciones.js`, `tests/plantilla-docx.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1482/1482** (86 archivos); backend **191/191**; `preflight` completo OK (E2E **30/30**); `node --check`.
+
 ### 2026-12-28 (451): Validaciones — corrige logos ausentes/cuadrados en protocolos generados
 
 **Qué:**

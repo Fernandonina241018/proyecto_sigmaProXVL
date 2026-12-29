@@ -850,6 +850,18 @@ describe('branding por empresa (plantilla base + logo)', () => {
     expect(arch['word/media/image2.png'].length).toBe(gmpPng.length);
   });
 
+  it('genera con preset Laboratorios Sued (logo de cabecera + portada) y su empresa', async () => {
+    const preset = require('../backend/branding-presets.js').laboratoriosSued;
+    const headerPng = readFileSync(resolve(raiz, 'assets/branding/laboratorios-sued-header.png'));
+    const portadaPng = readFileSync(resolve(raiz, 'assets/branding/laboratorios-sued-portada.png'));
+    const u8 = new Uint8Array(readFileSync(resolve(raiz, P.PLANTILLAS.IQ)));
+    const r = await P.generar('IQ', u8, banco, { ...DRAFT, organizacion: '' }, ENT, 'ambas', preset);
+    const arch = Object.fromEntries((await P._interno.leerZip(r.bytes)).map((a) => [a.nombre, a.datos]));
+    expect(dec(arch['word/header1.xml'])).toContain('LABORATORIOS SUED, S.R.L.');
+    expect(arch['word/media/image1.png'].length).toBe(headerPng.length);
+    expect(arch['word/media/image2.png'].length).toBe(portadaPng.length);
+  });
+
   it('sin logo inyecta PNG transparente RGBA (evita cuadrados visibles)', async () => {
     const u8 = new Uint8Array(readFileSync(resolve(raiz, P.PLANTILLAS.IQ)));
     const r = await P.generar('IQ', u8, banco, { ...DRAFT, organizacion: 'Laboratorio Nandu' }, ENT, 'ambas');
