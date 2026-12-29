@@ -579,15 +579,55 @@ const Validaciones = (() => {
     return String((s && s.empresa) || 'general');
   }
 
-  async function getBrandingSettings() {
+  const _brandAssetCache = {};
+  async function _assetDataUrl(path) {
+    if (_brandAssetCache[path] !== undefined) return _brandAssetCache[path];
+    try {
+      const res = await fetch(path, { cache: 'force-cache' });
+      if (!res.ok) throw new Error('asset');
+      const blob = await res.blob();
+      const dataUrl = await new Promise(function (resolve) {
+        const fr = new FileReader();
+        fr.onload = function () { resolve(String(fr.result || '')); };
+        fr.onerror = function () { resolve(''); };
+        fr.readAsDataURL(blob);
+      });
+      _brandAssetCache[path] = dataUrl;
+      return dataUrl;
+    } catch (e) {
+      _brandAssetCache[path] = '';
+      return '';
+    }
+  }
+  function _presetAssetsForName(name) {
+    const n = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (n.indexOf('fndn') !== -1) {
+      return { orgName: 'FNDN Systems and Software', header: 'assets/branding/fndn-logo.png', portada: 'assets/branding/gmp-generic.png' };
+    }
+    if (n.indexOf('sued') !== -1) {
+      return { orgName: 'Laboratorios Sued, S.R.L.', header: 'assets/branding/laboratorios-sued-header.png', portada: 'assets/branding/laboratorios-sued-portada.png' };
+    }
+    return null;
+  }
+  async function getBrandingSettings(orgHint) {
     const empresa = empresaActual();
     const etiqueta = typeof empresaDisplay === 'function' ? empresaDisplay(empresa) : empresa;
     const fallback = { orgName: etiqueta, logoHeader: '', logoPortada: '', empresa };
+    let settings = {};
     try {
       const r = await apiGet('/api/val/v1/settings');
-      if (r && r.ok && r.settings) return Object.assign({}, fallback, r.settings, { empresa });
+      if (r && r.ok && r.settings) settings = r.settings;
     } catch (e) {}
-    return fallback;
+    const branding = Object.assign({}, fallback, settings, { empresa });
+    const preset = _presetAssetsForName(orgHint || branding.orgName || etiqueta);
+    if (preset && (!branding.logoHeader || !branding.logoPortada)) {
+      if (!branding.logoHeader) branding.logoHeader = await _assetDataUrl(preset.header);
+      if (!branding.logoPortada) branding.logoPortada = await _assetDataUrl(preset.portada);
+      if (!branding.orgName || branding.orgName === 'StatAnalyzer Pro' || branding.orgName === etiqueta) {
+        branding.orgName = preset.orgName;
+      }
+    }
+    return branding;
   }
 
   function currentArea() {
@@ -2254,7 +2294,7 @@ const Validaciones = (() => {
       }
       const ent = entidadObj();
       let branding = { orgName: (typeof empresaDisplay === 'function' ? empresaDisplay(empresaActual()) : empresaActual()), logoHeader: '', logoPortada: '', empresa: empresaActual() };
-      try { branding = await getBrandingSettings(); } catch (e) {}
+      try { branding = await getBrandingSettings(draft.organizacion); } catch (e) {}
       const draftGen = Object.assign({}, draft);
       const orgAuto = typeof empresaDisplay === 'function' ? empresaDisplay(empresaActual()) : empresaActual();
       const orgDraft = String(draftGen.organizacion || '').trim();
