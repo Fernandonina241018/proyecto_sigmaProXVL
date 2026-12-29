@@ -584,7 +584,7 @@ const Validaciones = (() => {
     if (_brandAssetCache[path] !== undefined) return _brandAssetCache[path];
     try {
       const res = await fetch(path, { cache: 'force-cache' });
-      if (!res || !res.ok) throw new Error('asset');
+      if (!res.ok) throw new Error('asset');
       const blob = await res.blob();
       const dataUrl = await new Promise(function (resolve) {
         const fr = new FileReader();
