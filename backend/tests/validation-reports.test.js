@@ -58,6 +58,16 @@ test('settings: preset FNDN para presentación sin afectar a otras empresas', as
   assert.equal(otra.logoPortada, '');
 });
 
+test('settings: fila FNDN guardada sin logos recibe los logos del preset', async () => {
+  await db.saveValidationSettings('fndn-systems-and-software', {
+    orgName: 'FNDN Systems and Software', numberingPrefix: 'FNDN', logoHeader: '', logoPortada: '',
+  });
+  const s = await db.getValidationSettings('fndn-systems-and-software');
+  assert.match(s.logoHeader, /^data:image\/png;base64,/);
+  assert.match(s.logoPortada, /^data:image\/png;base64,/);
+  assert.equal(s.orgName, 'FNDN Systems and Software');
+});
+
 test('settings: se guardan por empresa sin mezclar marcas', async () => {
   await db.saveValidationSettings('empresa-a-test', {
     orgName: 'Empresa A', logoHeader: 'data:image/png;base64,AAAA', logoPortada: '', numberingPrefix: 'A',
