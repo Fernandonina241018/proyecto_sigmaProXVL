@@ -60,6 +60,7 @@ function resetStubs() {
   delete globalThis.AreaSelect;
   delete globalThis.Validaciones;
   delete globalThis.ValidacionesManifest;
+  delete globalThis.BancoAreas;
 }
 
 resetStubs();
@@ -94,8 +95,8 @@ describe('Validaciones V7', () => {
     expect(html).toContain('aria-live="polite"');
   });
 
-  test('6 categorías SIN enlaces a docs (flujo ciego)', () => {
-    expect(Validaciones.CATS.length).toBe(6);
+  test('7 categorías SIN enlaces a docs (flujo ciego)', () => {
+    expect(Validaciones.CATS.length).toBe(7);
     for (const c of Validaciones.CATS) {
       expect(c.href).toBeUndefined();
       // procesos tiene comprimidos; las demás formas se cargan con sus ensayos.
@@ -229,7 +230,7 @@ describe('Validaciones V7', () => {
   });
 
   test('cada input del schema trae ayuda contextual', () => {
-    for (const cat of ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'procesos', 'software']) {
+    for (const cat of ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'procesos', 'software', 'areas']) {
       const html = Validaciones.viewEntidad(cat);
       const n = (html.match(/class="v7-help"/g) || []).length;
       expect(n, cat).toBeGreaterThanOrEqual(Validaciones.getSchema(cat).length);
@@ -301,6 +302,29 @@ describe('Validaciones V7', () => {
       expect(Validaciones.mejorarFecha(null)).toBe(false);
     } finally { delete globalThis.flatpickr; }
     expect(Validaciones.mejorarFecha(fakeEl())).toBe(false);
+  });
+
+  test('areas: salas limpias A/B/C/D cableadas con DQ/IQ/OQ/PQ', () => {
+    globalThis.BancoAreas = require('../js/core/banco-areas-data.js');
+    try {
+      expect(Validaciones.CATS.map((c) => c.id)).toContain('areas');
+      expect(Validaciones.getEntidades('areas').map((e) => e.id)).toEqual([
+        'sala-limpia-a', 'sala-limpia-b', 'sala-limpia-c', 'sala-limpia-d',
+      ]);
+      expect(Validaciones.GEN_FASES.areas).toEqual(['DQ', 'IQ', 'OQ', 'PQ']);
+      expect(Validaciones.GEN_CATS).toContain('areas');
+      for (const fase of ['DQ', 'IQ', 'OQ', 'PQ']) {
+        expect(Validaciones.estadoBancoFam(fase, 'areas', 'sala-limpia-a')).toBe('ok');
+        expect(Validaciones.contarGen(fase, 'ambas', 'areas', 'sala-limpia-a')).toBeGreaterThan(0);
+      }
+      const ks = Validaciones.getSchema('areas').map((f) => f.k);
+      for (const k of ['descripcion', 'codigo', 'ubicacion', 'grado', 'clasificacionIso', 'controlCambios', 'versionProtocolo']) expect(ks).toContain(k);
+      expect(Validaciones.getSchema('areas').find((f) => f.k === 'grado').opciones).toEqual(['A', 'B', 'C', 'D']);
+      const html = Validaciones.viewEntidad('areas');
+      expect(html).toContain('Seleccione el área');
+      expect(html).toContain('data-ent="sala-limpia-a"');
+      expect(html).toContain('value="DQ"');
+    } finally { delete globalThis.BancoAreas; }
   });
 
   test('sistemas: banco de agua purificada cableado (conteo y gate)', () => {    globalThis.BancoSistemas = require('../js/core/banco-sistemas-data.js');
@@ -441,7 +465,7 @@ describe('Validaciones V7', () => {
 
   test('todos los schemas incluyen los campos base y los requeridos se renderizan', () => {
     const base = ['descripcion', 'codigo', 'ubicacion', 'responsable', 'fecha', 'ursCodigo', 'ursVersion', 'riesgoCodigo', 'riesgoVersion'];
-    for (const cat of ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'procesos', 'software']) {
+    for (const cat of ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'procesos', 'software', 'areas']) {
       const schema = Validaciones.getSchema(cat);
       const keys = schema.map((f) => f.k);
       for (const k of base) expect(keys).toContain(k);
@@ -525,7 +549,7 @@ describe('Validaciones V7', () => {
   });
 
   test('paso 1: combobox con buscador en todas las categorías', () => {
-    for (const cat of ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'software']) {
+    for (const cat of ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'software', 'areas']) {
       const html = Validaciones.viewEntidad(cat);
       expect(html).toContain('v7-ent-input');
       expect(html).toContain('v7-ent-list');

@@ -11,6 +11,7 @@ const Validaciones = (() => {
     { id: 'almacenes', nombre: 'Almacenes', icono: '📦', desc: 'Frío · ambiente · congelador', hot: true },
     { id: 'equipos', nombre: 'Equipos', icono: '🔧', desc: 'Producción y laboratorio' },
     { id: 'sistemas', nombre: 'Sistemas', icono: '🏭', desc: 'HVAC · agua · vapor' },
+    { id: 'areas', nombre: 'Áreas', icono: '🧼', desc: 'Salas limpias · A/B/C/D' },
     { id: 'estabilidad', nombre: 'Estabilidad', icono: '🌡️', desc: 'Cámaras · ICH Q1A' },
     { id: 'procesos', nombre: 'Procesos', icono: '🧪', desc: 'Formas farmacéuticas' },
     { id: 'software', nombre: 'Software', icono: '💾', desc: 'CSV / GAMP 5' },
@@ -87,6 +88,12 @@ const Validaciones = (() => {
       { id: 'agua-purificada', nombre: 'Agua purificada / WFI' },
       { id: 'vapor-limpio', nombre: 'Vapor limpio' },
       { id: 'aire-comprimido', nombre: 'Aire comprimido' },
+    ],
+    areas: [
+      { id: 'sala-limpia-a', nombre: 'Sala limpia grado A', genero: 'f', sinRango: true },
+      { id: 'sala-limpia-b', nombre: 'Sala limpia grado B', genero: 'f', sinRango: true },
+      { id: 'sala-limpia-c', nombre: 'Sala limpia grado C', genero: 'f', sinRango: true },
+      { id: 'sala-limpia-d', nombre: 'Sala limpia grado D', genero: 'f', sinRango: true },
     ],
     estabilidad: [
       { id: 'cabina-est-acelerada', nombre: 'Cabina estabilidad acelerada (38–42 °C)', tipo: 'Q' },
@@ -363,6 +370,12 @@ const Validaciones = (() => {
       { k: 'area', label: 'Área usuaria', tipo: 'text', req: true },
       ..._protocolo,
     ],
+    areas: [
+      ..._ident,
+      { k: 'grado', label: 'Grado de la sala', tipo: 'select', req: true, opciones: ['A', 'B', 'C', 'D'] },
+      { k: 'clasificacionIso', label: 'Clasificación ISO 14644-1', tipo: 'text', req: true },
+      ..._protocolo,
+    ],
     software: [
       ..._ident,
       { k: 'proveedor', label: 'Proveedor / desarrollador', tipo: 'text', req: true },
@@ -410,6 +423,8 @@ const Validaciones = (() => {
     metodoVersion: 'Versión del protocolo de validación del método analítico.',
     usoPrevisto: 'Uso previsto del producto o software; se imprime en la descripción del proceso.',
     area: 'Área o línea que usa el sistema; se imprime en el alcance.',
+    grado: 'Grado GMP de la sala limpia (A, B, C o D); se imprime en portada y alcance.',
+    clasificacionIso: 'Clase ISO 14644-1 en reposo u operación según la URS; se imprime en portada.',
     proveedor: 'Fabricante o equipo de desarrollo responsable del software.',
     versionSoftware: 'Versión y build que se validan; debe coincidir con la instalación.',
     modalidad: 'On-premise, cloud/SaaS o híbrida; define el alcance de IQ, proveedor y seguridad.',
@@ -546,6 +561,7 @@ const Validaciones = (() => {
       ['sistemas', typeof BancoSistemas !== 'undefined' ? BancoSistemas : null],
       ['procesos', typeof BancoProcesos !== 'undefined' ? BancoProcesos : null],
       ['software', typeof BancoSoftware !== 'undefined' ? BancoSoftware : null],
+      ['areas', typeof BancoAreas !== 'undefined' ? BancoAreas : null],
     ];
     const total = { total: 0, fases: { DQ: 0, IQ: 0, OQ: 0, PQ: 0 }, categorias: {} };
     let cargados = 0;
@@ -838,7 +854,7 @@ const Validaciones = (() => {
       { t: 'OQ · Operación', v: f.OQ || 0, u: 'Ensayos catalogados', i: '⚙', s: '--accent:var(--data-5);--glow:var(--data-5);--glowbg:var(--bg-accent)', g: sparkBars([6, 3, 8, 5, 9, 4, 7], 'var(--data-5)') },
       { t: 'PQ · Desempeño', v: f.PQ || 0, u: 'Ensayos catalogados', i: '▥', s: '--accent:var(--data-4);--glow:var(--data-4);--glowbg:var(--bg-accent)', g: sparkPulse('var(--data-4)') },
     ];
-    const catColor = { almacenes: 'var(--data-1)', equipos: 'var(--data-3)', sistemas: 'var(--data-5)', estabilidad: 'var(--data-2)', software: 'var(--data-4)' };
+    const catColor = { almacenes: 'var(--data-1)', equipos: 'var(--data-3)', sistemas: 'var(--data-5)', areas: 'var(--data-2)', estabilidad: 'var(--data-2)', software: 'var(--data-4)' };
     const catCards = CATS.map(function (c) {
       const n = Number(cats[c.id] || 0);
       const detalle = c.id === 'software'
@@ -1058,9 +1074,9 @@ const Validaciones = (() => {
   }
 
   const FASES_GEN = ['DQ', 'IQ', 'OQ', 'PQ'];
-  const GEN_CATS = ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'procesos', 'software'];
+  const GEN_CATS = ['almacenes', 'equipos', 'estabilidad', 'sistemas', 'areas', 'procesos', 'software'];
   // Fases con generador por categoría (equipos: IQ común + OQ/PQ por familia).
-  const GEN_FASES = { almacenes: FASES_GEN.slice(), equipos: ['DQ', 'IQ', 'OQ', 'PQ'], estabilidad: ['DQ', 'IQ', 'OQ', 'PQ'], sistemas: ['DQ', 'IQ', 'OQ', 'PQ'], procesos: ['PQ'], software: FASES_GEN.slice() };
+  const GEN_FASES = { almacenes: FASES_GEN.slice(), equipos: ['DQ', 'IQ', 'OQ', 'PQ'], estabilidad: ['DQ', 'IQ', 'OQ', 'PQ'], sistemas: ['DQ', 'IQ', 'OQ', 'PQ'], areas: ['DQ', 'IQ', 'OQ', 'PQ'], procesos: ['PQ'], software: FASES_GEN.slice() };
   // Para procesos el documento se llama protocolo de validación, no PQ.
   function faseLabel(fase, catId) {
     return (catId === 'procesos' && fase === 'PQ') ? 'Protocolo de validación' : fase;
@@ -1427,6 +1443,15 @@ const Validaciones = (() => {
     if (catId === 'software') {
       return (typeof BancoSoftware !== 'undefined' && BancoSoftware && BancoSoftware.fases) ? 'ok' : 'no-cargado';
     }
+    if (catId === 'areas') {
+      try {
+        if (typeof BancoAreas !== 'undefined' && BancoAreas && BancoAreas.fases) {
+          const items = (BancoAreas.fases[fase] || []).filter((i) => i.id && (i.bloque === 2 || i.bloque === 3));
+          return items.length ? 'ok' : 'sin-banco';
+        }
+      } catch (e) {}
+      return 'no-cargado';
+    }
     if (catId !== 'equipos' || (fase !== 'OQ' && fase !== 'PQ')) return 'ok';
     try {
       if (typeof BancoEquipos !== 'undefined' && BancoEquipos && BancoEquipos.fases) {
@@ -1462,7 +1487,7 @@ const Validaciones = (() => {
     try {
       // DQ es un documento base desde la plantilla (sin banco de ensayos);
       // almacenes conserva su DQ con contenido.
-      if (fase === 'DQ' && catId !== 'almacenes' && catId !== 'software') return null;
+      if (fase === 'DQ' && catId !== 'almacenes' && catId !== 'software' && catId !== 'areas') return null;
       if (catId === 'procesos') {
         if (typeof BancoProcesos === 'undefined' || !BancoProcesos || !BancoProcesos.fases) return null;
         const ent = getEntidades(catId).filter((x) => x.id === entId)[0];
@@ -1477,9 +1502,11 @@ const Validaciones = (() => {
           ? (typeof BancoSistemas !== 'undefined' ? BancoSistemas : null)
           : catId === 'software'
             ? (typeof BancoSoftware !== 'undefined' ? BancoSoftware : null)
-            : (typeof BancoEquipos !== 'undefined' ? BancoEquipos : null);
+            : catId === 'areas'
+              ? (typeof BancoAreas !== 'undefined' ? BancoAreas : null)
+              : (typeof BancoEquipos !== 'undefined' ? BancoEquipos : null);
       if (catId === 'software' && (!BB || !BB.fases)) return null;
-      if ((catId === 'equipos' || catId === 'estabilidad' || catId === 'sistemas' || catId === 'software') && BB && BB.fases) {
+      if ((catId === 'equipos' || catId === 'estabilidad' || catId === 'sistemas' || catId === 'software' || catId === 'areas') && BB && BB.fases) {
         // Núcleo compartido (igual que mezclarComun en descargar): estabilidad IQ
         // suma los ensayos comunes del IQ de equipos.
         let items = (BB.fases[fase] || []).filter((i) => i.id && (i.bloque === 2 || i.bloque === 3));
@@ -1615,7 +1642,7 @@ const Validaciones = (() => {
       + '<h1>' + esc(cat.nombre) + ' · Planilla de datos</h1>'
       + '<p class="sub">Cargue los datos de la entidad. No se muestran ensayos: el protocolo se genera después con estos datos.</p>'
       + '<div class="v7-step" data-step="1">'
-      + '<div class="gt">1 · ' + (esProc ? 'Seleccione la forma farmacéutica' : 'Seleccione la entidad') + '</div>'
+      + '<div class="gt">1 · ' + (esProc ? 'Seleccione la forma farmacéutica' : (catId === 'areas' ? 'Seleccione el área' : 'Seleccione la entidad')) + '</div>'
       + paso1Html(ents, catId)
       + (esProc && !ents.length ? '<p class="sub">Aún no hay formas farmacéuticas cargadas. Se agregarán junto con los ensayos de cada forma.</p>' : '')
       + '</div>'
@@ -2328,8 +2355,12 @@ const Validaciones = (() => {
                   && (x.bloque === 2 || x.bloque === 3)
                   && (!x.familia || x.familia === entIdDQ)
                   && (condDQ === 'ambas' || x.cond === 'ambas' || x.cond === condDQ))
-                : null;
-            const rDQ = await PlantillaDocx.descargarDQ(draftGen, ent, registrar, ensayosDQ, branding);
+                : catId === 'areas' && typeof BancoAreas !== 'undefined'
+                  ? ((BancoAreas.fases || {}).DQ || []).filter((x) => x.kind === 'ensayo'
+                    && (x.bloque === 2 || x.bloque === 3)
+                    && (condDQ === 'ambas' || x.cond === 'ambas' || x.cond === condDQ))
+                  : null;
+            const rDQ = await PlantillaDocx.descargarDQ(draftGen, ent, registrar, ensayosDQ, branding, catId);
             if (rDQ && rDQ.avisos && rDQ.avisos.length) setGenMsg('[' + f + '] ' + rDQ.avisos[0], true);
           } else if (typeof PlantillaDocx !== 'undefined' && PlantillaDocx.soporta(f)) {
             if (typeof window !== 'undefined' && (typeof DecompressionStream === 'undefined' || typeof CompressionStream === 'undefined')) {
@@ -2921,7 +2952,7 @@ const Validaciones = (() => {
   try { init(); } catch (e) {}
 
   return {
-    CATS, ROUTES, DOCS, ENTIDADES, GRUPOS_PROCESOS, TREN_EQUIPOS, SCHEMAS, FASES_GEN, GEN_FASES, AREAS_GERENCIA, parseRoute, catById, getSchema, getEntidades, trenHtml, claseEstadoCampo, faseLabel,
+    CATS, ROUTES, DOCS, ENTIDADES, GRUPOS_PROCESOS, TREN_EQUIPOS, SCHEMAS, FASES_GEN, GEN_CATS, GEN_FASES, AREAS_GERENCIA, parseRoute, catById, getSchema, getEntidades, trenHtml, claseEstadoCampo, faseLabel,
     entidadPorNombre, valoresDesdeBorrador, datosAlmacen, sinTablaPreaprobada, faltantesParametrosBanco, estadoIntegridad,
     puestoGerente, areaDesdeCargo, firmantesHtml, saveDraft, loadDraft, cargarBorrador, guardarBorrador, validarDatos, saveGen, loadGen, viewEntidad, show, hide, apply, currentArea, render, contarGen, tieneBancoFam, estadoBancoFam, resolverDescripcion, mejorarFecha, manifest, viewProtocolos,
     viewDocumentacion, viewReportes, viewConfiguracion, viewAyuda, viewCalendario, chartHtml, reportHtml, calendarHtml, cargarResumen, cargarCalendario, cargarReportes, bindConfiguracion,

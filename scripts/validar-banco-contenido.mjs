@@ -15,6 +15,7 @@ const BANCOS = [
   ['estabilidad', require('../js/core/banco-estabilidad-data.js')],
   ['procesos', require('../js/core/banco-procesos-data.js')],
   ['software', require('../js/core/banco-software-data.js')],
+  ['areas', require('../js/core/banco-areas-data.js')],
 ];
 const strict = process.argv.includes('--strict');
 const revisarInstr = process.argv.includes('--revisar-instrumentos');

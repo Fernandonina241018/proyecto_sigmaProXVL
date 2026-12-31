@@ -989,8 +989,8 @@ const PlantillaDocx = (() => {
     const d = Object.assign({}, draft || {});
     if (!String(d.organizacion || '').trim() && branding && branding.orgName) d.organizacion = branding.orgName;
     const nombre = String(d.descripcion || '').trim() || (entidad && entidad.nombre) || 'EQUIPO';
-    const marca = String(d.marca || d.producto || '').trim() || 'N/A';
-    const modelo = String(d.modelo || d.concentracion || '').trim() || 'N/A';
+    const marca = String(d.marca || d.producto || d.grado || '').trim() || 'N/A';
+    const modelo = String(d.modelo || d.concentracion || d.clasificacionIso || '').trim() || 'N/A';
     const area = String(d.area || d.ubicacion || '').trim() || '—';
     const codigo = String(d.codigo || '').trim() || '—';
     const version = String(d.versionProtocolo || '').trim() || '01';
@@ -1637,6 +1637,7 @@ const PlantillaDocx = (() => {
     // (tests) entran todos.
     const entId = String((entidad && entidad.id) || '').trim();
     const esProceso = !!(entidad && String(entidad.grupo || '').trim());
+    const esArea = !!(entidad && entidad.sinRango);
     const ensayosTodos = items.filter((i) => i.id && (i.bloque === 2 || i.bloque === 3) && i.kind !== 'tabla' && pasaCondicion(i.cond, filtro)
       && aplicaEnsayo(i, entId, entidad && entidad.grupo, d));
     const artReq = ensayosTodos.find((a) => /requisitos previos/i.test(a.titulo || ''));
@@ -1645,7 +1646,7 @@ const PlantillaDocx = (() => {
     const ensayosFiltrados = aplicarLimites(ensayosTodos.filter((a) => a !== artReq), d);
     const ensayos = ensayosFiltrados.concat(bloquesFijos(fase, ensayosFiltrados));
     const ctx = contexto(d, entidad, filtro, ensayosTodos);
-    if (!ctx.rango && !esProceso) avisos.push('Sin rango de temperatura/HR en el borrador: se imprime el rango del banco.');
+    if (!ctx.rango && !esProceso && !esArea) avisos.push('Sin rango de temperatura/HR en el borrador: se imprime el rango del banco.');
     if (!ensayos.length) avisos.push('El banco no tiene ensayos ' + fase + ' para la condición seleccionada.');
     // La referencia normativa depende del tipo de equipo (M/Q/L). Si la entidad
     // no lo declara y el banco usa la marca refnorma, se avisa: evita que un
@@ -1892,8 +1893,8 @@ const PlantillaDocx = (() => {
     for (let i = 0; i < iPrimerH1; i++) {
       let x = parts[i].xml;
       if (nombre) x = reemplazarTexto(x, 'NOMBRE DEL EQUIPO', nombre.toUpperCase()).xml;
-      x = reemplazarTexto(x, 'MARCA', String(d.marca || d.producto || 'N/A'), 'MARCA:').xml;
-      x = reemplazarTexto(x, 'MODELO', String(d.modelo || d.concentracion || 'N/A'), 'MODELO:').xml;
+      x = reemplazarTexto(x, 'MARCA', String(d.marca || d.producto || d.grado || 'N/A'), 'MARCA:').xml;
+      x = reemplazarTexto(x, 'MODELO', String(d.modelo || d.concentracion || d.clasificacionIso || 'N/A'), 'MODELO:').xml;
       const area = String(d.area || d.ubicacion || '').trim();
       if (area) x = reemplazarTexto(x, 'ÁREA', area, 'ÁREA:').xml;
       if (codigo) x = reemplazarTexto(x, 'CÓDIGO', codigo, 'CÓDIGO:').xml;
@@ -1922,7 +1923,7 @@ const PlantillaDocx = (() => {
       const iT2 = iUso >= 0 ? inf.findIndex((x, i) => i > iUso && x.tag === 'w:p' && sinEsp(x.texto) === 'Texto') : -1;
       if (iT2 >= 0 && d.usoPrevisto) parts[iT2] = { tag: 'w:p', xml: textoParrafo(parts[iT2].xml, String(d.usoPrevisto)) };
       else avisos.push('Sin uso previsto en el borrador: la sección 6 conserva "Texto" en USO.');
-      avisos.push('La imagen de la entidad no se inserta automáticamente ("' + (esProceso ? 'Diagrama de flujo del proceso' : 'Imagen del equipo') + '").');
+      avisos.push('La imagen de la entidad no se inserta automáticamente ("' + (esProceso ? 'Diagrama de flujo del proceso' : (esArea ? 'Imagen del área' : 'Imagen del equipo')) + '").');
     }
 
     // ---- responsabilidad del gerente: título dinámico según la gerencia del revisor (T2) ----
@@ -2158,6 +2159,7 @@ const PlantillaDocx = (() => {
       if (cat === 'estabilidad' && typeof BancoEstabilidad !== 'undefined') return BancoEstabilidad;
       if (cat === 'sistemas' && typeof BancoSistemas !== 'undefined') return BancoSistemas;
       if (cat === 'procesos' && typeof BancoProcesos !== 'undefined') return BancoProcesos;
+      if (cat === 'areas') return (typeof BancoAreas !== 'undefined' && BancoAreas) ? BancoAreas : { version: '', fases: {} };
       if (cat === 'software') return (typeof BancoSoftware !== 'undefined' && BancoSoftware) ? BancoSoftware : { version: '', fases: {} };
       if (typeof BancoAlmacenes !== 'undefined') return BancoAlmacenes;
       if (typeof GeneradorDocx !== 'undefined' && GeneradorDocx.banco) return GeneradorDocx.banco();
@@ -2247,12 +2249,57 @@ const PlantillaDocx = (() => {
     return escribirZip(archivos);
   }
 
+  // Rótulos de la plantilla de equipos que se adaptan a la calificación de áreas.
+  const REEMPLAZOS_AREA = [
+    ['NOMBRE DEL EQUIPO', 'NOMBRE DEL ÁREA'],
+    ['DEL EQUIPO', 'DEL ÁREA'],
+    ['del Equipo', 'del Área'],
+    ['del equipo', 'del área'],
+    ['calificación de este equipo', 'calificación de esta área'],
+    ['Calificación de este equipo', 'Calificación de esta área'],
+    ['Identificar el equipo:', 'Identificar el área:'],
+    ['marca, modelo, código interno, número de serie y ubicación', 'grado, clase ISO, código interno y ubicación'],
+    ['persona, fecha y equipo', 'persona, fecha y área'],
+    ['URS/AR del sistema o equipo', 'URS/AR del área'],
+    ['que el equipo cumple', 'que el área cumple'],
+    ['que el equipo seleccionado', 'que el área seleccionada'],
+    ['que el equipo opera', 'que el área opera'],
+    ['asociada al equipo y al proceso', 'asociada al área y al proceso'],
+    ['asociados al equipo, proceso o instalación', 'asociados al área, proceso o instalación'],
+    ['relacionada con el equipo', 'relacionada con el área'],
+    ['Esta calificación aplica a', 'Esta calificación aplica al área'],
+    ['MARCA:', 'GRADO:'],
+    ['MODELO:', 'ISO 14644-1:'],
+    ['Definición y Características del Equipo', 'Definición y Características del Área'],
+    ['Descripcion del Equipo', 'Descripción del Área'],
+    ['DESCRIPCION Y USO PREVISTO DEL EQUIPO', 'DESCRIPCIÓN Y USO PREVISTO DEL ÁREA'],
+    ['Imagen del equipo', 'Imagen del área'],
+  ];
+
+  async function adaptarAreas(u8) {
+    const archivos = await leerZip(u8);
+    for (const f of archivos) {
+      if (!/^word\/(?:document|header\d*|footer\d*)\.xml$/i.test(f.nombre)) continue;
+      let xml = dec(f.datos);
+      for (const par of REEMPLAZOS_AREA) {
+        for (let i = 0; i < 20; i++) {
+          const r = reemplazarTexto(xml, par[0], par[1]);
+          if (!r.n || r.xml === xml) break;
+          xml = r.xml;
+        }
+      }
+      f.datos = enc(xml);
+    }
+    return escribirZip(archivos);
+  }
+
   async function descargar(fase, draft, entidad, filtroCond, cat, onBeforeDownload, branding) {
     const resp = await fetch(plantilla(fase, cat), { cache: 'no-store' });
     if (!resp.ok) throw new Error('No se encontró la plantilla ' + plantilla(fase, cat) + ' (' + resp.status + ').');
     const u8 = new Uint8Array(await resp.arrayBuffer());
     const r = await generar(fase, u8, mezclarComun(banco(cat), fase, cat), draft, entidad, filtroCond, branding);
     if (cat === 'procesos') r.bytes = await adaptarProceso(r.bytes);
+    if (cat === 'areas') r.bytes = await adaptarAreas(r.bytes);
     const filename = nombreArchivo(fase, draft, entidad, cat);
     if (typeof onBeforeDownload === 'function') await onBeforeDownload({ bytes: r.bytes, filename: filename, fase: fase });
     const blob = new Blob([r.bytes], { type: MIME_DOCX });
@@ -2265,11 +2312,12 @@ const PlantillaDocx = (() => {
     return r;
   }
 
-  async function descargarDQ(draft, entidad, onBeforeDownload, ensayosDQ, branding) {
+  async function descargarDQ(draft, entidad, onBeforeDownload, ensayosDQ, branding, cat) {
     const resp = await fetch(PLANTILLAS.DQ, { cache: 'no-store' });
     if (!resp.ok) throw new Error('No se encontró la plantilla ' + PLANTILLAS.DQ + ' (' + resp.status + ').');
     const u8 = new Uint8Array(await resp.arrayBuffer());
     const r = await generarDQScaffold(u8, draft, entidad, ensayosDQ, branding);
+    if (cat === 'areas') r.bytes = await adaptarAreas(r.bytes);
     const filename = nombreArchivo('DQ', draft, entidad);
     if (typeof onBeforeDownload === 'function') await onBeforeDownload({ bytes: r.bytes, filename: filename, fase: 'DQ' });
     const blob = new Blob([r.bytes], { type: MIME_DOCX });
@@ -2302,7 +2350,7 @@ const PlantillaDocx = (() => {
   }
 
   return {
-    FASES, PLANTILLAS, PLANTILLAS_CAT, OPC, SALTO_PAGINA, SALTO_H1, SALTO_H2, SALTO_TABLA, REFS_NORMATIVAS, refNormativa, soporta, configurar, generar, descargar, banco, mezclarComun, generarDQScaffold, descargarDQ, nombreArchivo, aplicaEnsayo, adaptarProceso,
+    FASES, PLANTILLAS, PLANTILLAS_CAT, OPC, SALTO_PAGINA, SALTO_H1, SALTO_H2, SALTO_TABLA, REFS_NORMATIVAS, refNormativa, soporta, configurar, generar, descargar, banco, mezclarComun, generarDQScaffold, descargarDQ, nombreArchivo, aplicaEnsayo, adaptarProceso, adaptarAreas,
     requiereInstrumento, LIMITES, limitesDe, aplicarLimites, limitesPendientes, limitesResumen, paramsFaltantes, parametrosFamilia, bloquesFijos, rtmLineas,
     _interno: { leerZip, escribirZip, hijos, aplicarLogosEnArchivos, reemplazarOrgEnArchivos, texto, reemplazarEnParrafo, congelar, lineas, parrafo, estructura, puntosVerificacion, puntosTabla, cabeceraResultado, fechaTexto, crc32, llenarFirmas, fijarTahoma11, fijarTexto11, quitarHumedad, debeSaltar, debeSaltarH1, debeSaltarH2, debeSaltarTabla, saltoPrevio, generoDe, ajustarArticulos },
   };

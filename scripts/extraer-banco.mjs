@@ -47,6 +47,8 @@ const BANCOS = {
     'procesos/pq-liquidos.html', 'procesos/pq-soluciones.html', 'procesos/pq-suspensiones.html', 'procesos/pq-emulsiones.html'], dst: 'banco-procesos-data.js', global: 'BancoProcesos' },
   // software: núcleo común + plantillas generales GAMP 5 Cat 3/4/5 y Excel.
   software: { src: ['software/software-comun.html', 'software/cat3.html', 'software/cat4.html', 'software/cat5.html', 'software/excel.html'], dst: 'banco-software-data.js', global: 'BancoSoftware' },
+  // áreas: salas limpias grados A/B/C/D (propuesta base DQ/IQ/OQ/PQ).
+  areas: { src: ['areas/dq-salas-limpias.html', 'areas/iq-salas-limpias.html', 'areas/oq-salas-limpias.html', 'areas/pq-salas-limpias.html'], dst: 'banco-areas-data.js', global: 'BancoAreas' },
 };
 const cat = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'equipos';
 const ESTRICTO = process.argv.includes('--estricto');

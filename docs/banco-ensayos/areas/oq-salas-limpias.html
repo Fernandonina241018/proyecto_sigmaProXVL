@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Tahoma, sans-serif; font-size: 11pt; }
+  strong { text-transform: uppercase; }
+</style>
+<title>Banco de Ensayos OQ — Áreas: salas limpias</title>
+</head>
+<body>
+
+<p><a href="../index.html">← Banco de ensayos</a></p>
+<h2>OQ — Calificación de Operación de salas limpias</h2>
+<p>Versión del banco: <span data-banco-version>AREA-OQ 2026-12-30 v1</span></p>
+<p>Propuesta base de ensayos de operación para salas limpias grados A, B, C y D. Los límites numéricos marcados como por confirmar deben aprobarse contra la URS y la normativa adoptada antes de ejecutar.</p>
+
+<section id="fase-oq" data-fase="OQ">
+<h2>OQ — Ensayos de operación</h2>
+
+<article data-bloque="2" id="art-AREA-OQ-000" class="ensayo" data-id="AREA-OQ-000" data-fase="OQ" data-cond="ambas" data-prerrequisitos="IQ aprobada; instrumentos calibrados; protocolo aprobado">
+  <h3>AREA-OQ-000 — Requisitos previos a la Calificación de Operación</h3>
+  <p><strong>Objetivo:</strong><br>Confirmar que la Calificación de Instalación está aprobada, los instrumentos están calibrados y las condiciones para ejecutar la OQ de la <span class="equipo">sala</span> están definidas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar que la IQ está aprobada y que las desviaciones están cerradas o con disposición aprobada.<br>
+  2) Confirmar que los instrumentos y sensores requeridos tienen calibración vigente.<br>
+  3) Revisar el plan de pruebas y las condiciones de operación que se aplicarán.<br>
+  4) Verificar que el personal ejecutor está entrenado y que el protocolo está aprobado.<br>
+  5) Registrar pendientes y su impacto en el inicio de la OQ.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La IQ está aprobada y sus desviaciones tienen disposición aprobada.<br>
+  Los instrumentos y sensores requeridos tienen calibración vigente.<br>
+  El plan de pruebas y las condiciones de operación están definidos y aprobados.<br>
+  No existen pendientes críticos abiertos que impidan iniciar la OQ.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Checklist de requisitos previos firmado<br>
+  - Certificados de calibración de instrumentos y sensores<br>
+  - Plan de pruebas aprobado</p>
+  <p><strong>Nota:</strong><br>La OQ no inicia con instrumentos sin calibración ni con desviaciones críticas de IQ abiertas.</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 15; EU GMP Anexo 1 (2022), sección 5; ISO/IEC 17025.</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-OQ-001" class="ensayo" data-id="AREA-OQ-001" data-fase="OQ" data-cond="ambas" data-instrumentos="Generador de aerosol y fotómetro de partículas calibrado" data-prerrequisitos="IQ aprobada; filtros HEPA instalados y documentados">
+  <h3>AREA-OQ-001 — Integridad de filtros HEPA instalados</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que los filtros HEPA instalados no presentan fugas ni bypass que comprometan la clase de la sala.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Confirmar que el sistema de aire está estable y los filtros están limpios.<br>
+  2) Introducir aerosol de prueba aguas arriba del filtro HEPA.<br>
+  3) Escanear la cara del filtro, el marco y las juntas con el fotómetro calibrado.<br>
+  4) Registrar cada punto con lectura y ubicación.<br>
+  5) Investigar cualquier lectura superior al límite aprobado y registrar la desviación.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  No se detectan fugas ni bypass en la cara del filtro, el marco o las juntas.<br>
+  La fuga puntual máxima es ≤ <span class="por-confirmar">0,01 % de la concentración aguas arriba (límite de la norma adoptada)</span>.<br>
+  El 100 % de los filtros HEPA instalados fue probado y registrado.<br>
+  Toda fuga detectada tiene desviación y disposición antes de continuar.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de prueba de integridad por filtro<br>
+  - Certificado de calibración del fotómetro y del generador de aerosol<br>
+  - Desviaciones y disposición</p>
+  <p><strong>Plan estadístico:</strong><br>No aplica análisis estadístico inferencial; la decisión es por punto y por filtro contra el límite de fuga aprobado. Se registra el 100 % de los puntos escaneados y se conserva la data cruda del fotómetro.</p>
+  <p><strong>Nota:</strong><br>El límite de fuga en rojo se confirma contra la norma adoptada y la URS; la aceptación es punto a punto, no un promedio.</p>
+  <p><strong>Referencia:</strong><br>ISO 14644-3; EU GMP Anexo 1 (2022), sección 5; ISO 29463.</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-OQ-002" class="ensayo" data-id="AREA-OQ-002" data-fase="OQ" data-cond="ambas" data-instrumentos="Anemómetro calibrado; cinta métrica calibrada" data-prerrequisitos="IQ aprobada; plano HVAC y volumen de la sala verificados">
+  <h3>AREA-OQ-002 — Renovaciones de aire (ACH) y caudal</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que el caudal de suministro y las renovaciones de aire por hora (ACH) de la sala cumplen el diseño y la clase asignada.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar el volumen de la sala a partir de dimensiones as-built.<br>
+  2) Medir el caudal de suministro en cada difusor o terminal según el método aprobado.<br>
+  3) Calcular el caudal total y las renovaciones por hora (ACH = caudal / volumen).<br>
+  4) Comparar el resultado contra el diseño y la URS.<br>
+  5) Registrar las mediciones y los cálculos con su data cruda.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El caudal medido de suministro cumple el diseño aprobado dentro de <span class="por-confirmar">±10 %</span>.<br>
+  Las renovaciones de aire son ≥ <span class="por-confirmar">el mínimo definido en la URS y el diseño para el grado de la sala</span>.<br>
+  La medición cubre el 100 % de los difusores o terminales del sistema.<br>
+  Los cálculos y la data cruda están anexos al informe.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de caudal por difusor<br>
+  - Cálculo de volumen y ACH<br>
+  - Certificado de calibración del anemómetro</p>
+  <p><strong>Plan estadístico:</strong><br>No aplica análisis estadístico inferencial; cada difusor se compara contra el diseño y el resultado global se calcula con la suma de caudales medidos. Se conserva la data cruda de cada medición.</p>
+  <p><strong>Nota:</strong><br>El mínimo de ACH en rojo depende de la clase de la sala y de la edición normativa adoptada; se confirma antes de ejecutar y no se cambia después de ver los datos.</p>
+  <p><strong>Referencia:</strong><br>ISO 14644-3; EU GMP Anexo 1 (2022), sección 5; OMS TRS 1010 Anexo 2.</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-OQ-003" class="ensayo" data-id="AREA-OQ-003" data-fase="OQ" data-cond="ambas" data-instrumentos="Manómetro diferencial calibrado; generador de humo o trazador de flujo" data-prerrequisitos="IQ aprobada; sensores de presión instalados y calibrados">
+  <h3>AREA-OQ-003 — Presiones diferenciales y dirección de flujo</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la cascada de presiones diferenciales y la dirección de flujo entre la sala y las áreas adyacentes se mantienen según el diseño.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Registrar la presión diferencial entre la sala y cada área adyacente en las condiciones de operación definidas.<br>
+  2) Confirmar el sentido del gradiente (positivo o negativo) contra el plano aprobado.<br>
+  3) Visualizar la dirección del flujo en puertas, esclusas y zonas críticas con humo o trazador.<br>
+  4) Verificar que el sistema de control mantiene los setpoints.<br>
+  5) Registrar cada lectura y la evidencia de visualización.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La presión diferencial cumple el gradiente aprobado y es ≥ <span class="por-confirmar">10 Pa</span> entre áreas adyacentes, salvo justificación aprobada.<br>
+  El sentido del flujo protege la zona más crítica en el 100 % de los puntos verificados.<br>
+  No se observan zonas de estancamiento ni retorno de aire contaminado en las puertas y esclusas.<br>
+  Los setpoints del sistema de control coinciden con el diseño.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de presiones por área<br>
+  - Evidencia de visualización de flujo<br>
+  - Certificado de calibración del manómetro</p>
+  <p><strong>Plan estadístico:</strong><br>No aplica análisis estadístico inferencial; la decisión es por punto contra el gradiente aprobado. Se registra el 100 % de las lecturas y se conserva la data cruda.</p>
+  <p><strong>Nota:</strong><br>El valor de 10 Pa es una propuesta; se confirma con la URS y el diseño del HVAC. La dirección del flujo se evalúa en las condiciones de operación normal y de puerta cerrada.</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 1 (2022), secciones 4 y 5; ISO 14644-3; OMS TRS 1010 Anexo 2.</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-OQ-004" class="ensayo" data-id="AREA-OQ-004" data-fase="OQ" data-cond="ambas" data-instrumentos="Contador de partículas calibrado" data-prerrequisitos="IQ aprobada; filtros HEPA íntegros; plano de puntos de muestreo aprobado">
+  <h3>AREA-OQ-004 — Partículas en reposo</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la concentración de partículas en reposo cumple la clase asignada en cada punto de muestreo de la sala.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Confirmar que la sala está limpia, cerrada y sin actividad de personal.<br>
+  2) Muestrear cada punto definido en el plano con el volumen y el número de muestras según ISO 14644-1.<br>
+  3) Registrar partículas ≥ 0,5 µm y ≥ 5 µm por punto y muestra.<br>
+  4) Comparar cada punto contra el límite de la clase asignada.<br>
+  5) Investigar y documentar cualquier punto fuera de límite.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Cada punto cumple el límite de partículas en reposo de la clase asignada:<br>
+  <span class="por-confirmar">Grado A/B: clase ISO 5; Grado C: clase ISO 7; Grado D: clase ISO 8 (ISO 14644-1)</span>.<br>
+  El 100 % de los puntos del plano fue muestreado con volumen y número de muestras documentados.<br>
+  No existen puntos fuera de límite sin desviación y disposición.<br>
+  Los datos crudos del contador están anexos al informe.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de muestreo y concentración por punto<br>
+  - Data cruda del contador de partículas<br>
+  - Reporte del análisis estadístico<br>
+  - Certificado de calibración del contador</p>
+  <p><strong>Plan estadístico:</strong><br>Variable = concentración de partículas ≥ 0,5 µm y ≥ 5 µm; unidad = partículas/m³. Tipo de dato = continua. n = puntos y volumen según ISO 14644-1. Estadísticos = media, DE e IC 95 % por punto; regla de decisión = cada punto y su IC 95 % dentro del límite de la clase asignada. Atípicos = Grubbs solo si n ≥ 7 por punto; toda exclusión se documenta y se conserva el dato original.</p>
+  <p><strong>Nota:</strong><br>Los límites de clase en rojo deben confirmarse contra la edición de ISO 14644-1 y EU GMP Anexo 1 adoptada por la organización. El resultado en operación se evalúa en PQ.</p>
+  <p><strong>Referencia:</strong><br>ISO 14644-1:2015; ISO 14644-2; EU GMP Anexo 1 (2022), sección 5; 21 CFR 211.42(c).</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-OQ-005" class="ensayo" data-id="AREA-OQ-005" data-fase="OQ" data-cond="ambas" data-instrumentos="Termohigrómetro calibrado; cronómetro calibrado; manómetro diferencial calibrado" data-prerrequisitos="IQ aprobada; sensores de T/HR y presión calibrados">
+  <h3>AREA-OQ-005 — Temperatura, humedad relativa y recuperación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la temperatura y la humedad relativa de la sala se mantienen en el rango aprobado y que el sistema recupera las condiciones después de una perturbación.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Registrar temperatura y humedad en los puntos definidos durante el período de estabilización.<br>
+  2) Verificar que los valores se mantienen dentro del rango de la URS.<br>
+  3) Abrir una puerta o simular la perturbación definida en el plan.<br>
+  4) Medir el tiempo de recuperación de presión diferencial y T/HR hasta el rango aprobado.<br>
+  5) Registrar las observaciones y la evidencia del sistema de monitoreo.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Temperatura y humedad relativa dentro del rango de la URS: <span class="por-confirmar">18–25 °C / 45–65 % HR</span>.<br>
+  Tiempo de recuperación ≤ <span class="por-confirmar">15 min</span> después de la perturbación, o el definido en la URS.<br>
+  La presión diferencial retorna al setpoint aprobado.<br>
+  Los sensores y el cronómetro tienen calibración vigente.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de T/HR y presión<br>
+  - Registro de la perturbación y tiempo de recuperación<br>
+  - Certificados de calibración</p>
+  <p><strong>Plan estadístico:</strong><br>Variable = temperatura, humedad relativa y presión diferencial; unidad = °C, % HR y Pa. Tipo de dato = continua. n = mínimo 5 puntos o registro continuo durante el período definido. Estadísticos = media, DE, RSD e IC 95 %; regla de decisión = todos los valores dentro del rango aprobado. Atípicos = Grubbs solo si n ≥ 7; toda exclusión se documenta.</p>
+  <p><strong>Nota:</strong><br>El rango de T/HR y el tiempo de recuperación en rojo son propuestas; se confirman con la URS, el producto y el diseño de la sala.</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 1 (2022), secciones 2 y 5; ISO 14644-3; 21 CFR 211.46.</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-OQ-006" class="ensayo" data-id="AREA-OQ-006" data-fase="OQ" data-cond="ambas" data-prerrequisitos="IQ aprobada; sistema de monitoreo configurado">
+  <h3>AREA-OQ-006 — Alarmas y monitoreo continuo</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que las alarmas de presión diferencial, temperatura, humedad y estado de filtros se activan, se registran y notifican según el diseño.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar la matriz de alarmas: parámetro, setpoint, retardo y destinatario.<br>
+  2) Simular cada alarma crítica dentro del rango de prueba sin afectar la sala.<br>
+  3) Verificar la activación local, el registro en el sistema y la notificación al responsable.<br>
+  4) Confirmar la revisión de alarmas y el tratamiento de excursiones según el procedimiento.<br>
+  5) Registrar los resultados y la evidencia del sistema.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de las alarmas críticas definidas en la matriz se activa y registra.<br>
+  Cada alarma tiene setpoint, retardo, destinatario y registro verificados.<br>
+  El sistema conserva los datos y permite reconstruir la excursión.<br>
+  Los usuarios y roles del sistema cumplen el control de acceso aprobado.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Matriz de alarmas aprobada<br>
+  - Evidencia de activación y notificación<br>
+  - Registro de revisión de alarmas y usuarios</p>
+  <p><strong>Nota:</strong><br>La simulación de alarmas se ejecuta con el sistema en operación normal; toda anulación temporal se documenta y se restablece antes de cerrar el ensayo.</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 1 (2022), sección 9; 21 CFR Parte 11; EU GMP Anexo 11; ALCOA+.</p>
+</article>
+
+</section>
+</body>
+</html>

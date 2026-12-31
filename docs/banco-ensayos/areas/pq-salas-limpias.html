@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Tahoma, sans-serif; font-size: 11pt; }
+  strong { text-transform: uppercase; }
+</style>
+<title>Banco de Ensayos PQ — Áreas: salas limpias</title>
+</head>
+<body>
+
+<p><a href="../index.html">← Banco de ensayos</a></p>
+<h2>PQ — Calificación de Desempeño de salas limpias</h2>
+<p>Versión del banco: <span data-banco-version>AREA-PQ 2026-12-30 v1</span></p>
+<p>Propuesta base de ensayos de desempeño para salas limpias grados A, B, C y D en condiciones de operación. Los límites marcados como por confirmar los aprueba el responsable técnico contra la URS y la normativa adoptada.</p>
+
+<section id="fase-pq" data-fase="PQ">
+<h2>PQ — Ensayos de desempeño</h2>
+
+<article data-bloque="2" id="art-AREA-PQ-000" class="ensayo" data-id="AREA-PQ-000" data-fase="PQ" data-cond="ambas" data-prerrequisitos="OQ aprobada; plan de muestreo aprobado; protocolo aprobado">
+  <h3>AREA-PQ-000 — Requisitos previos a la Calificación de Desempeño</h3>
+  <p><strong>Objetivo:</strong><br>Confirmar que la Calificación de Operación está aprobada, el monitoreo operativo está disponible y las condiciones para ejecutar la PQ de la <span class="equipo">sala</span> están definidas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Verificar que la OQ está aprobada y que sus desviaciones tienen disposición aprobada.<br>
+  2) Confirmar que el plan de muestreo y los puntos de monitoreo están aprobados.<br>
+  3) Verificar que los instrumentos y sensores mantienen calibración vigente.<br>
+  4) Confirmar que el personal ejecutor está entrenado y que el protocolo está aprobado.<br>
+  5) Registrar pendientes y su impacto en el inicio de la PQ.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La OQ está aprobada y sus desviaciones tienen disposición aprobada.<br>
+  El plan de muestreo, los puntos y los métodos están aprobados.<br>
+  Los instrumentos y sensores mantienen calibración vigente.<br>
+  No existen pendientes críticos abiertos que impidan iniciar la PQ.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Checklist de requisitos previos firmado<br>
+  - Plan de muestreo aprobado<br>
+  - Evidencia de calibración vigente</p>
+  <p><strong>Nota:</strong><br>La PQ se ejecuta en las condiciones de operación aprobadas y representativas del uso previsto de la sala.</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 15; EU GMP Anexo 1 (2022), secciones 5 y 9; ISO 14644-2.</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-PQ-001" class="ensayo" data-id="AREA-PQ-001" data-fase="PQ" data-cond="ambas" data-instrumentos="Contador de partículas calibrado" data-prerrequisitos="OQ aprobada; sala limpia y en operación según el plan">
+  <h3>AREA-PQ-001 — Partículas en operación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la concentración de partículas durante la operación normal de la sala cumple la clase asignada en los puntos de mayor riesgo.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Confirmar el plan de muestreo, los puntos y las condiciones de operación (personal, proceso y flujos).<br>
+  2) Muestrear cada punto con el contador calibrado durante la actividad normal.<br>
+  3) Registrar partículas ≥ 0,5 µm y ≥ 5 µm por punto y corrida.<br>
+  4) Comparar cada punto contra el límite de la clase asignada en operación.<br>
+  5) Evaluar cualquier excursión con el responsable del área y Calidad.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Cada punto cumple el límite de partículas en operación de la clase asignada:<br>
+  <span class="por-confirmar">límites de EU GMP Anexo 1 (2022) para el grado A/B/C/D en operación</span>.<br>
+  El 100 % de los puntos y corridas planificados fue muestreado.<br>
+  No existen excursiones sin investigación, disposición y CAPA cuando corresponda.<br>
+  Los datos crudos y el reporte del análisis estadístico están anexos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de muestreo y registro por punto<br>
+  - Data cruda del contador de partículas<br>
+  - Reporte del análisis estadístico<br>
+  - Registro de excursiones, disposición y CAPA</p>
+  <p><strong>Plan estadístico:</strong><br>Variable = concentración de partículas ≥ 0,5 µm y ≥ 5 µm; unidad = partículas/m³. Tipo de dato = continua. n = puntos y corridas según el plan de muestreo aprobado (mínimo 3 corridas representativas). Estadísticos = media, DE, RSD e IC 95 % por punto; regla de decisión = cada punto y su IC 95 % dentro del límite de la clase en operación. Atípicos = Grubbs solo si n ≥ 7 por punto; toda exclusión se documenta y conserva el dato original.</p>
+  <p><strong>Nota:</strong><br>Los límites en operación en rojo dependen de la edición normativa y del grado de la sala; se confirman antes de ejecutar. La corrida debe representar la peor condición operativa aprobada.</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 1 (2022), sección 5; ISO 14644-1:2015; ISO 14644-2; 21 CFR 211.42(c).</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-PQ-002" class="ensayo" data-id="AREA-PQ-002" data-fase="PQ" data-cond="ambas" data-instrumentos="Muestreador de aire calibrado; placas de sedimentación y medios de cultivo" data-prerrequisitos="OQ aprobada; sala en operación; laboratorio de microbiología disponible">
+  <h3>AREA-PQ-002 — Monitoreo microbiológico en operación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la carga microbiológica del aire y de las superficies críticas durante la operación se mantiene dentro de los límites aprobados para la clase de la sala.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir puntos, método (aire activo, sedimentación o superficie) y frecuencia según el plan de monitoreo.<br>
+  2) Tomar las muestras durante la operación normal con los medios y tiempos aprobados.<br>
+  3) Incubar y contar las colonias según el procedimiento del laboratorio.<br>
+  4) Comparar cada resultado contra el límite microbiológico de la clase.<br>
+  5) Investigar y documentar cualquier resultado fuera de límite.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Cada punto cumple los límites microbiológicos de la clase asignada: <span class="por-confirmar">límites de EU GMP Anexo 1 (2022) para aire y superficies en operación</span>.<br>
+  El 100 % de los puntos y muestras planificados fue procesado.<br>
+  No existen resultados fuera de límite sin investigación, disposición y CAPA cuando corresponda.<br>
+  Los certificados de medios y el registro del laboratorio están anexos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan de monitoreo microbiológico y registro por punto<br>
+  - Resultados del laboratorio y certificados de medios<br>
+  - Registro de excursiones, disposición y CAPA</p>
+  <p><strong>Plan estadístico:</strong><br>Variable = UFC por volumen o superficie; unidad = UFC/m³ o UFC/placa. Tipo de dato = recuento. n = puntos y muestras según el plan aprobado. Estadísticos = media, DE y recuento por punto; regla de decisión = cada punto dentro del límite de la clase asignada. Atípicos = se investiga el resultado; no se descarta sin investigación documentada.</p>
+  <p><strong>Nota:</strong><br>Los límites microbiológicos en rojo se confirman con la normativa adoptada y la URS. Si la sala está clasificada como no estéril, el plan y los límites se ajustan a la clasificación aprobada.</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 1 (2022), secciones 5 y 9; ISO 14698; USP &lt;1116&gt;.</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-PQ-003" class="ensayo" data-id="AREA-PQ-003" data-fase="PQ" data-cond="ambas" data-instrumentos="Manómetro diferencial calibrado; Termohigrómetro calibrado" data-prerrequisitos="OQ aprobada; sensores y sistema de monitoreo calibrados">
+  <h3>AREA-PQ-003 — Presión diferencial y T/HR en operación</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la presión diferencial, la temperatura y la humedad relativa se mantienen en los rangos aprobados durante la operación normal de la sala.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Registrar presión diferencial, temperatura y humedad durante el período de operación definido.<br>
+  2) Confirmar que los datos provienen de sensores calibrados y del sistema de monitoreo.<br>
+  3) Revisar las excursiones y el tiempo fuera de rango.<br>
+  4) Evaluar la tendencia y la respuesta del sistema ante las perturbaciones normales.<br>
+  5) Anexar la data cruda y el reporte del análisis.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  Presión diferencial dentro del gradiente aprobado durante el 100 % del período de operación.<br>
+  Temperatura y humedad relativa dentro del rango de la URS: <span class="por-confirmar">18–25 °C / 45–65 % HR</span>.<br>
+  Toda excursión tiene investigación, disposición y CAPA cuando corresponda.<br>
+  La data cruda y el reporte del análisis estadístico están anexos.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro continuo de presión y T/HR<br>
+  - Data cruda del sistema de monitoreo<br>
+  - Reporte del análisis estadístico<br>
+  - Registro de excursiones y CAPA</p>
+  <p><strong>Plan estadístico:</strong><br>Variable = presión diferencial, temperatura y humedad relativa; unidad = Pa, °C y % HR. Tipo de dato = continua. n = registro continuo durante el período de operación definido (mínimo 3 corridas o el período aprobado). Estadísticos = media, DE, RSD, IC 95 % y porcentaje de tiempo dentro de rango; regla de decisión = 100 % de las lecturas dentro del rango aprobado. Atípicos = Grubbs solo si n ≥ 7; toda exclusión se documenta y conserva el dato original.</p>
+  <p><strong>Nota:</strong><br>El rango de T/HR en rojo es una propuesta; se confirma con la URS y el producto. La presión diferencial se evalúa en las condiciones de operación normal.</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 1 (2022), secciones 2, 5 y 9; ISO 14644-3; 21 CFR 211.46.</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-PQ-004" class="ensayo" data-id="AREA-PQ-004" data-fase="PQ" data-cond="dina" data-instrumentos="Manómetro diferencial calibrado; cronómetro calibrado" data-prerrequisitos="OQ aprobada; sala en operación; plan de perturbaciones aprobado">
+  <h3>AREA-PQ-004 — Recuperación de la sala ante perturbaciones</h3>
+  <p><strong>Objetivo:</strong><br>Verificar que la sala recupera la presión diferencial y las condiciones ambientales después de perturbaciones operativas definidas, como apertura de puertas o cambios de carga.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Definir la perturbación y su duración según el plan aprobado.<br>
+  2) Registrar la presión diferencial y T/HR antes, durante y después de la perturbación.<br>
+  3) Medir el tiempo de recuperación hasta el rango aprobado.<br>
+  4) Repetir la prueba en los puntos o condiciones de peor caso definidos.<br>
+  5) Registrar los resultados y la evidencia del sistema.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  La presión diferencial recupera el setpoint aprobado en ≤ <span class="por-confirmar">15 min</span> después de la perturbación.<br>
+  T/HR retorna al rango de la URS en el tiempo definido para la sala.<br>
+  La recuperación se cumple en el 100 % de las perturbaciones planificadas.<br>
+  No quedan excursiones sin investigación y disposición.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Plan y registro de perturbaciones<br>
+  - Registro de tiempo de recuperación<br>
+  - Evidencia del sistema de monitoreo</p>
+  <p><strong>Plan estadístico:</strong><br>Variable = tiempo de recuperación; unidad = min. Tipo de dato = continua. n = número de perturbaciones definido en el plan (mínimo 3). Estadísticos = media, DE y máximo; regla de decisión = máximo ≤ tiempo aprobado. Atípicos = Grubbs solo si n ≥ 7; toda exclusión se documenta.</p>
+  <p><strong>Nota:</strong><br>El tiempo de recuperación en rojo se confirma con la URS y la clasificación de la sala; debe evaluarse en la condición de mayor perturbación operativa aprobada.</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 1 (2022), sección 5; ISO 14644-3; ISO 14644-4.</p>
+</article>
+
+<article data-bloque="3" id="art-AREA-PQ-005" class="ensayo" data-id="AREA-PQ-005" data-fase="PQ" data-cond="ambas" data-prerrequisitos="OQ aprobada; registros del período de operación disponibles">
+  <h3>AREA-PQ-005 — Revisión de registros, desviaciones y desempeño</h3>
+  <p><strong>Objetivo:</strong><br>Revisar los registros del período de operación para confirmar que la sala mantiene el estado calificado y que las desviaciones fueron investigadas y cerradas.</p>
+  <p><strong>Procedimiento:</strong><br>
+  1) Revisar el 100 % de los registros de monitoreo, alarmas y mantenimiento del período.<br>
+  2) Verificar la revisión de excursiones, investigaciones y CAPA.<br>
+  3) Confirmar que los cambios realizados durante el período fueron aprobados por control de cambios.<br>
+  4) Evaluar la tendencia de partículas, microbiología, T/HR y presiones.<br>
+  5) Emitir la conclusión del desempeño de la sala y las acciones necesarias.</p>
+  <p><strong>Criterio de aceptación:</strong><br>
+  El 100 % de los registros del período está revisado y firmado.<br>
+  Toda desviación o excursión tiene investigación, disposición y CAPA cerrada o aprobada.<br>
+  No existen cambios sin control de cambios aprobado.<br>
+  La conclusión de desempeño de la sala está emitida y firmada.</p>
+  <p><strong>Documentos entregables:</strong><br>
+  - Registro de revisión de datos y tendencias<br>
+  - Lista de desviaciones, investigaciones y CAPA<br>
+  - Conclusión del desempeño de la sala</p>
+  <p><strong>Nota:</strong><br>Esta revisión no reemplaza el monitoreo continuo ni el programa de mantenimiento; verifica que ambos se ejecutaron y revisaron durante el período.</p>
+  <p><strong>Referencia:</strong><br>EU GMP Anexo 1 (2022), sección 9; 21 CFR 211.180; 21 CFR 211.192; ALCOA+.</p>
+</article>
+
+</section>
+</body>
+</html>

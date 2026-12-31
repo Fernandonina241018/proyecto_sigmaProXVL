@@ -12,6 +12,7 @@ const BANCOS = [
   ['sistemas', require('../js/core/banco-sistemas-data.js')],
   ['procesos', require('../js/core/banco-procesos-data.js')],
   ['software', require('../js/core/banco-software-data.js')],
+  ['areas', require('../js/core/banco-areas-data.js')],
 ];
 const SECCIONES = /^(objetivo|procedimiento|criterio|documentos entregables|nota|referencia)/i;
 const FINAL = /[.!?]$/;
