@@ -103,6 +103,21 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-30 (456): Validaciones — polarímetro, refractómetro y probador de fugas (NOM-059)
+
+**Qué:**
+- Se agregan las entidades `polarimetro`, `refractometro` y `probador-fugas` en Equipos (tipo L, solo OQ, 6 ensayos cada una) y se regenera `js/core/banco-equipos-data.js`.
+- Polarímetro: §EQ-OQ-PL-001…006§ con USP <781> Optical Rotation, control de temperatura de celda, exactitud, repetibilidad, linealidad y control de datos.
+- Refractómetro: §EQ-OQ-RT-001…006§ con USP <831> Refractive Index, temperatura de prisma, exactitud con materiales de referencia, repetibilidad, linealidad y limpieza del prisma.
+- Probador de fugas: §EQ-OQ-PF-001…006§ enfocado en **NOM-059-SSA1-2015** (10.7.3.6 y 10.7.3.6.1): ausencia de fugas después del llenado, método validado sin contaminación microbiana ni humedad residual; límites y método FEUM quedan `PENDIENTE DEL RESPONSABLE`.
+- `scripts/generar-bancos-equipos.mjs` actualizado con los tres instrumentos y soporte de `data-instrumentos`; `scripts/extraer-banco.mjs`, `docs/banco-ensayos/equipos.html`, `js/core/indexx-validaciones.js`, `PROTOCOLO_MAESTRO.md` y pruebas de contrato/contenido actualizados.
+
+**Archivos:** `docs/banco-ensayos/equipos/oq-polarimetro.html`, `oq-refractometro.html`, `oq-probador-fugas.html`, `docs/banco-ensayos/equipos.html`, `docs/banco-ensayos/PROTOCOLO_MAESTRO.md`, `js/core/banco-equipos-data.js`, `js/core/indexx-validaciones.js`, `scripts/generar-bancos-equipos.mjs`, `scripts/extraer-banco.mjs`, `tests/bancos-contrato.test.js`, `tests/bancos-contenido-equipos.test.js`, `tests/banco-tipo-equipos.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1497/1497** (88 archivos); backend **191/191**; `preflight` completo OK (E2E **30/30**); `node --check`; extracción de equipos **1271 artículos · 1271 IDs únicos**.
+
+**Pendiente:** límites numéricos y método FEUM del probador de fugas requieren confirmación del SME; la NOM-059 no fija límites numéricos.
+
 ### 2026-12-30 (455): Validaciones — homólogo ISO junto al grado de salas limpias
 
 **Qué:**

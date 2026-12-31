@@ -40,7 +40,7 @@ describe('clasificación de equipos por tipo', () => {
       expect(t('estabilidad', id)).toBe('Q');
     }
     // analíticos
-    for (const id of ['hplc', 'gc', 'espectrofotometro', 'balanza', 'karl-fischer', 'phmetro']) {
+    for (const id of ['hplc', 'gc', 'espectrofotometro', 'balanza', 'karl-fischer', 'phmetro', 'polarimetro', 'refractometro', 'probador-fugas']) {
       expect(t('equipos', id)).toBe('L');
     }
   });
