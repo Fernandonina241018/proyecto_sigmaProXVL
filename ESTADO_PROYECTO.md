@@ -103,6 +103,17 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-30 (455): Validaciones — homólogo ISO junto al grado de salas limpias
+
+**Qué:**
+- Las entidades de Áreas muestran el grado con su clase ISO: grado A/B (ISO 5), C (ISO 7) y D (ISO 8).
+- El selector `Grado de la sala` muestra la etiqueta `A (ISO 5)`…`D (ISO 8)` conservando el valor guardado A/B/C/D; la ayuda incluye la equivalencia ISO 14644-1.
+- Test de panel verifica las etiquetas visibles en entidades y selector de grado.
+
+**Archivos:** `js/core/indexx-validaciones.js`, `docs/banco-ensayos/PROTOCOLO_MAESTRO.md`, `tests/validaciones-panel.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1493/1493** (88 archivos); backend **191/191**; `preflight` completo OK (E2E **30/30**); `node --check`.
+
 ### 2026-12-30 (454): Validaciones — nueva categoría Áreas (salas limpias A/B/C/D)
 
 **Qué:**
