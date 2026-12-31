@@ -232,6 +232,47 @@ const PlantillaDocx = (() => {
     .replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 
+  // Fuente única de los DOCX: se toma de la variable global DOCX_CONFIG
+  // (js/core/docx-config.js). En Node se carga el mismo módulo por require.
+  let _docxCfgMod = null;
+  function _docxConfig() {
+    try {
+      if (typeof globalThis !== 'undefined' && globalThis.DOCX_CONFIG) return globalThis.DOCX_CONFIG;
+      if (typeof module !== 'undefined' && module.exports && typeof require === 'function') {
+        if (!_docxCfgMod) _docxCfgMod = require('./docx-config.js');
+        if (_docxCfgMod) return _docxCfgMod;
+      }
+    } catch (e) {}
+    return { fuente: 'Tahoma' };
+  }
+  function _escAttr(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function _fuenteDocx() {
+    try { return String(_docxConfig().fuente || 'Tahoma').trim() || 'Tahoma'; } catch (e) { return 'Tahoma'; }
+  }
+  function _rFonts(fuente) {
+    const f = _escAttr(fuente || _fuenteDocx());
+    return '<w:rFonts w:ascii="' + f + '" w:hAnsi="' + f + '" w:cs="' + f + '" />';
+  }
+  function _normalizarFuenteXml(xml, fuente) {
+    const f = _escAttr(fuente || _fuenteDocx());
+    const tag = '<w:rFonts w:ascii="' + f + '" w:hAnsi="' + f + '" w:cs="' + f + '" />';
+    let out = String(xml || '').replace(/<w:rFonts\b[^>]*\/>/g, () => tag);
+    out = out.replace(/<w:rFonts\b[^>]*>[^<]*<\/w:rFonts>/g, () => tag);
+    out = out.replace(/(<a:(?:latin|ea|cs)\b[^>]*typeface=")[^"]*(")/g, (m, a, b) => a + f + b);
+    return out;
+  }
+  function aplicarFuenteEnArchivos(archivos, fuente) {
+    const f = fuente || _fuenteDocx();
+    for (const a of archivos || []) {
+      if (!/^word\/.*\.xml$/i.test(a.nombre)) continue;
+      const xml = dec(a.datos);
+      if (xml.indexOf('w:rFonts') === -1 && xml.indexOf('typeface=') === -1) continue;
+      a.datos = enc(_normalizarFuenteXml(xml, f));
+    }
+  }
+
   function finElemento(xml, ini, tag) {
     const re = new RegExp('<(/?)' + tag + '(?=[\\s>/])[^>]*?(/?)>', 'g');
     re.lastIndex = ini;
@@ -911,7 +952,7 @@ const PlantillaDocx = (() => {
     const n = entries.length;
     const size = 22; // 11 pt: mismo tamaño que el texto del protocolo
     const after = n <= 15 ? 40 : n <= 30 ? 20 : 0;
-    const rpr = (bold) => '<w:rPr><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />'
+    const rpr = (bold) => '<w:rPr>' + _rFonts()
       + (bold ? '<w:b/><w:bCs/>' : '') + '<w:color w:val="000000" /><w:sz w:val="' + size + '" /><w:szCs w:val="' + size + '" /></w:rPr>';
     const ppr = (align, bold) => '<w:pPr><w:spacing w:after="' + after + '" w:line="240" w:lineRule="auto" />'
       + (align ? '<w:jc w:val="' + align + '" />' : '') + rpr(bold) + '</w:pPr>';
@@ -1081,7 +1122,7 @@ const PlantillaDocx = (() => {
     if (Array.isArray(ensayosDQ) && ensayosDQ.length) {
       const dp = archivos.find((a) => a.nombre === 'word/document.xml');
       if (dp) {
-        const run = (t, bold) => '<w:r><w:rPr><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>'
+        const run = (t, bold) => '<w:r><w:rPr>' + _rFonts()
           + (bold ? '<w:b/>' : '') + '<w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr>'
           + '<w:t xml:space="preserve">' + esc(String(t || '')) + '</w:t></w:r>';
         const par = (t, bold) => '<w:p><w:pPr><w:spacing w:after="80"/></w:pPr>' + run(t, bold) + '</w:p>';
@@ -1115,6 +1156,7 @@ const PlantillaDocx = (() => {
 
     reemplazarOrgEnArchivos(archivos, String(d.organizacion || '').trim() || 'la organización');
     aplicarLogosEnArchivos(archivos, branding);
+    aplicarFuenteEnArchivos(archivos);
     const bytes = await escribirZip(archivos);
     const aviso = Array.isArray(ensayosDQ) && ensayosDQ.length
       ? 'DQ generado desde la plantilla con los ensayos de diseño del banco; complete los datos de sitio antes de aprobar.'
@@ -1594,18 +1636,21 @@ const PlantillaDocx = (() => {
     return avisos;
   }
 
-  // Firmas en Tahoma 11 blindado: reescribe fuentes+tamaño de cada run de la
-  // sección FIRMA DE APROBACIÓN (conserva negrita, color y resto del rPr).
-  const TAHOMA11 = '<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/><w:sz w:val="22"/><w:szCs w:val="22"/>';
+  // Firmas en la fuente configurada, 11 pt blindado: reescribe fuentes+tamaño
+  // de cada run de la sección FIRMA DE APROBACIÓN (conserva negrita, color y resto).
+  function _rprFirma11() {
+    return _rFonts().replace(/\s*\/>$/, '/>') + '<w:sz w:val="22"/><w:szCs w:val="22"/>';
+  }
   function fijarTahoma11(xml) {
+    const firma11 = _rprFirma11();
     let out = String(xml || '').replace(/<w:rPr>([\s\S]*?)<\/w:rPr>/g, (m, inner) => {
       const limpio = inner
         .replace(/<w:rFonts\b[^>]*\/>/g, '')
         .replace(/<w:sz\b[^>]*\/>/g, '')
         .replace(/<w:szCs\b[^>]*\/>/g, '');
-      return '<w:rPr>' + TAHOMA11 + limpio + '</w:rPr>';
+      return '<w:rPr>' + firma11 + limpio + '</w:rPr>';
     });
-    out = out.replace(/<w:r(\s[^>]*)?>(<w:t)/g, '<w:r$1><w:rPr>' + TAHOMA11 + '</w:rPr>$2');
+    out = out.replace(/<w:r(\s[^>]*)?>(<w:t)/g, '<w:r$1><w:rPr>' + firma11 + '</w:rPr>$2');
     return out;
   }
 
@@ -2069,7 +2114,7 @@ const PlantillaDocx = (() => {
       parts[iToc] = { tag: 'w:tbl', xml: tocTabla(filasToc) };
     }
 
-    // ---- firmas T0/T2 dinámicas (T1/T3 fijas) + Tahoma 11 blindado ----
+    // ---- firmas T0/T2 dinámicas (T1/T3 fijas) + fuente configurada 11 blindada ----
     llenarFirmas(parts, inf, d).forEach((a) => avisos.push(a));
     blindarFirmas(parts, inf);
     inf = parts.map(info);
@@ -2134,6 +2179,7 @@ const PlantillaDocx = (() => {
     }
     reemplazarOrgEnArchivos(archivos, String(d.organizacion || '').trim() || 'la organización');
     aplicarLogosEnArchivos(archivos, branding);
+    aplicarFuenteEnArchivos(archivos);
     const bytes = await escribirZip(archivos);
     return {
       bytes, fase, avisos,
@@ -2352,7 +2398,7 @@ const PlantillaDocx = (() => {
   return {
     FASES, PLANTILLAS, PLANTILLAS_CAT, OPC, SALTO_PAGINA, SALTO_H1, SALTO_H2, SALTO_TABLA, REFS_NORMATIVAS, refNormativa, soporta, configurar, generar, descargar, banco, mezclarComun, generarDQScaffold, descargarDQ, nombreArchivo, aplicaEnsayo, adaptarProceso, adaptarAreas,
     requiereInstrumento, LIMITES, limitesDe, aplicarLimites, limitesPendientes, limitesResumen, paramsFaltantes, parametrosFamilia, bloquesFijos, rtmLineas,
-    _interno: { leerZip, escribirZip, hijos, aplicarLogosEnArchivos, reemplazarOrgEnArchivos, texto, reemplazarEnParrafo, congelar, lineas, parrafo, estructura, puntosVerificacion, puntosTabla, cabeceraResultado, fechaTexto, crc32, llenarFirmas, fijarTahoma11, fijarTexto11, quitarHumedad, debeSaltar, debeSaltarH1, debeSaltarH2, debeSaltarTabla, saltoPrevio, generoDe, ajustarArticulos },
+    _interno: { leerZip, escribirZip, hijos, aplicarLogosEnArchivos, aplicarFuenteEnArchivos, reemplazarOrgEnArchivos, texto, reemplazarEnParrafo, congelar, lineas, parrafo, estructura, puntosVerificacion, puntosTabla, cabeceraResultado, fechaTexto, crc32, llenarFirmas, fijarTahoma11, fijarTexto11, quitarHumedad, debeSaltar, debeSaltarH1, debeSaltarH2, debeSaltarTabla, saltoPrevio, generoDe, ajustarArticulos },
   };
 })();
 

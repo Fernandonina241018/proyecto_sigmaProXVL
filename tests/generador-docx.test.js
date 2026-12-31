@@ -4,6 +4,7 @@ import { createRequire } from 'module';
 import GeneradorDocx from '../js/core/generador-docx.js';
 
 const require = createRequire(import.meta.url);
+const DOCX_CONFIG = require('../js/core/docx-config.js');
 beforeAll(() => {
   globalThis.docx = require('docx');
 });
@@ -129,14 +130,14 @@ describe('render docx (estructura del modelo)', () => {
     expect(buf.length).toBeGreaterThan(8000);
   }, 30000);
 
-  test('xml: campo TOC, Tahoma, firmas, conclusiones y saltos de página', async () => {
+  test('xml: campo TOC, fuente configurada, firmas, conclusiones y saltos de página', async () => {
     const docx = require('docx');
     const { unzipXml } = await import('./helpers/unzip-xml.mjs');
     const m = GeneradorDocx.buildModelo('OQ', DRAFT, ENT, 'ambas');
     const buf = await docx.Packer.toBuffer(GeneradorDocx.modeloADocx(m));
     const xml = unzipXml(buf, 'word/document.xml');
     expect(xml).toContain('fldChar');
-    expect(xml).toContain('Tahoma');
+    expect(xml).toContain(DOCX_CONFIG.fuente);
     expect(xml).toContain('0F4761');
     expect(xml).toContain('Realizado Por:');
     expect((xml.match(/CONCLUSIÓN DE LA PRUEBA/g) || []).length).toBeGreaterThanOrEqual(3);

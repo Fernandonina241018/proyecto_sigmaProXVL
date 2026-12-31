@@ -103,6 +103,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-30 (457): Validaciones — fuente de todos los DOCX centralizada en DOCX_CONFIG
+
+**Qué:**
+- Nueva configuración global `js/core/docx-config.js` con `DOCX_CONFIG.fuente` (por defecto `Tahoma`); cambiarla en un solo lugar aplica a todos los protocolos generados.
+- `js/core/plantilla-docx.js`: `tocTabla`, anexo DQ y firmas usan la fuente configurada; `aplicarFuenteEnArchivos()` normaliza `w:rFonts` y fuentes del tema en `document.xml`, encabezados, pies, estilos y numeración al generar IQ/OQ/PQ y DQ.
+- `js/core/generador-docx.js`: todos los estilos y runs leen `DOCX_CONFIG.fuente`.
+- `index.html` y `tests/lazy-load.test.js` cargan `docx-config.js` en el grupo de Validaciones antes del generador.
+- Test nuevo `tests/docx-fuente.test.js` verifica que el cambio de variable se aplica a DQ/IQ y al generador legacy; pruebas existentes de fuente usan la configuración en vez de literal fijo.
+- Documentado en `PROTOCOLO_MAESTRO.md` §4.2.
+
+**Archivos:** `js/core/docx-config.js`, `js/core/plantilla-docx.js`, `js/core/generador-docx.js`, `index.html`, `docs/banco-ensayos/PROTOCOLO_MAESTRO.md`, `tests/docx-fuente.test.js`, `tests/lazy-load.test.js`, `tests/generador-docx.test.js`, `tests/dq-scaffold.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1502/1502** (89 archivos); backend **191/191**; `preflight` completo OK (E2E **30/30**); `node --check`.
+
+**Pendiente:** las plantillas base `.docx` conservan Tahoma en su XML, pero todo `.docx` generado se normaliza a la fuente configurada. No se inspeccionó visualmente en Word/OnlyOffice.
+
 ### 2026-12-30 (456): Validaciones — polarímetro, refractómetro y probador de fugas (NOM-059)
 
 **Qué:**

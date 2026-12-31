@@ -72,6 +72,10 @@ La balanza analítica/precisión y el viscosímetro rotacional son instrumentos 
 
 - **Viscosímetro rotacional (Brookfield):** banco `oq-viscosimetro.html` con 17 ensayos (`EQ-OQ-VS-001` a `EQ-OQ-VS-017`), **sin PQ**. La reproducibilidad se evalúa en OQ (`EQ-OQ-VS-009`). Referencias aprobadas el 2026-11-06: `USP <1058>`, `USP <912>`, `ISO 2555`, `ISO 3219-1/-2`, `ASTM D2196`, `IEC 61010-1`, `EU GMP Anexo 15` y `21 CFR Part 11 / EU GMP Anexo 11`. Los ensayos de usuarios y respaldo se declaran no aplica para la configuración actual sin software de gestión.
 
+## 4.2 Fuente de los DOCX
+
+La fuente de todos los protocolos generados (IQ/OQ/PQ/DQ y generador legacy de almacenes) se configura en un único lugar: `js/core/docx-config.js`, variable global `DOCX_CONFIG.fuente` (por defecto `Tahoma`). Al generar, la fuente se aplica a `document.xml`, encabezados, pies, estilos y tema.
+
 ## 5. Validación
 
 ```bash

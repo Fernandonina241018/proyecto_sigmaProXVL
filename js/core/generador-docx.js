@@ -9,6 +9,20 @@
 // ========================================
 
 const GeneradorDocx = (() => {
+  // Fuente única de los DOCX: se toma de DOCX_CONFIG (js/core/docx-config.js).
+  let _docxCfgMod = null;
+  function _fuenteDocx() {
+    try {
+      if (typeof globalThis !== 'undefined' && globalThis.DOCX_CONFIG && globalThis.DOCX_CONFIG.fuente) {
+        return String(globalThis.DOCX_CONFIG.fuente).trim() || 'Tahoma';
+      }
+      if (typeof module !== 'undefined' && module.exports && typeof require === 'function') {
+        if (!_docxCfgMod) _docxCfgMod = require('./docx-config.js');
+        if (_docxCfgMod && _docxCfgMod.fuente) return String(_docxCfgMod.fuente).trim() || 'Tahoma';
+      }
+    } catch (e) {}
+    return 'Tahoma';
+  }
   const FASE_NOMBRE = { DQ: 'DISEÑO', IQ: 'INSTALACIÓN', OQ: 'OPERACIÓN', PQ: 'DESEMPEÑO' };
 
   // Decodifica entidades en una sola pasada: `&amp;lt;` queda como `&lt;`
@@ -408,10 +422,10 @@ const GeneradorDocx = (() => {
   // ---- Render a docx ----
   function estilosBase() {
     return [
-      { id: 'Normal', name: 'Normal', basedOn: 'Normal', next: 'Normal', run: { font: 'Tahoma', size: 22, color: '0D0D0D' }, paragraph: {} },
-      { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', run: { font: 'Tahoma', size: 22, bold: true, color: '0F4761' }, paragraph: { spacing: { before: 240, after: 120 } } },
-      { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', run: { font: 'Tahoma', size: 22, color: '0D0D0D' }, paragraph: { spacing: { before: 120, after: 120 } } },
-      { id: 'ListParagraph', name: 'List Paragraph', basedOn: 'Normal', next: 'Normal', run: { font: 'Tahoma', size: 22, color: '0D0D0D' }, paragraph: {} },
+      { id: 'Normal', name: 'Normal', basedOn: 'Normal', next: 'Normal', run: { font: _fuenteDocx(), size: 22, color: '0D0D0D' }, paragraph: {} },
+      { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', run: { font: _fuenteDocx(), size: 22, bold: true, color: '0F4761' }, paragraph: { spacing: { before: 240, after: 120 } } },
+      { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', run: { font: _fuenteDocx(), size: 22, color: '0D0D0D' }, paragraph: { spacing: { before: 120, after: 120 } } },
+      { id: 'ListParagraph', name: 'List Paragraph', basedOn: 'Normal', next: 'Normal', run: { font: _fuenteDocx(), size: 22, color: '0D0D0D' }, paragraph: {} },
     ];
   }
 
@@ -423,26 +437,26 @@ const GeneradorDocx = (() => {
     const H1 = (texto, primera) => { nH1++; kids.push(new D.Paragraph({
       heading: D.HeadingLevel.HEADING_1,
       pageBreakBefore: !primera && debeSaltarH1(nH1),
-      children: [new D.TextRun({ text: texto, bold: true, font: 'Tahoma', size: 22, color: '0F4761' })],
+      children: [new D.TextRun({ text: texto, bold: true, font: _fuenteDocx(), size: 22, color: '0F4761' })],
     })); };
     const H2 = (texto, salto, negrita) => kids.push(new D.Paragraph({
       heading: D.HeadingLevel.HEADING_2,
       pageBreakBefore: !!salto,
       children: negrita
-        ? [new D.TextRun({ text: texto, font: 'Tahoma', size: 22, color: '0D0D0D' }),
-           new D.TextRun({ text: negrita, bold: true, font: 'Tahoma', size: 22, color: '0D0D0D' })]
-        : [new D.TextRun({ text: texto, font: 'Tahoma', size: 22, color: '0D0D0D' })],
+        ? [new D.TextRun({ text: texto, font: _fuenteDocx(), size: 22, color: '0D0D0D' }),
+           new D.TextRun({ text: negrita, bold: true, font: _fuenteDocx(), size: 22, color: '0D0D0D' })]
+        : [new D.TextRun({ text: texto, font: _fuenteDocx(), size: 22, color: '0D0D0D' })],
     }));
     const P = (runs) => kids.push(new D.Paragraph({
-      children: runs.map((r) => new D.TextRun({ text: r.t, bold: !!r.b, font: 'Tahoma', size: 22, color: '0D0D0D' })),
+      children: runs.map((r) => new D.TextRun({ text: r.t, bold: !!r.b, font: _fuenteDocx(), size: 22, color: '0D0D0D' })),
     }));
     const BUL = (texto) => kids.push(new D.Paragraph({
       style: 'List Paragraph',
       numbering: { reference: 'bull', level: 0 },
-      children: [new D.TextRun({ text: texto, font: 'Tahoma', size: 22, color: '0D0D0D' })],
+      children: [new D.TextRun({ text: texto, font: _fuenteDocx(), size: 22, color: '0D0D0D' })],
     }));
     const cellTxt = (t, bold, shade) => new D.TableCell({
-      children: [new D.Paragraph({ children: [new D.TextRun({ text: String(t == null ? '' : t), bold: !!bold, font: 'Tahoma', size: 22 })] })],
+      children: [new D.Paragraph({ children: [new D.TextRun({ text: String(t == null ? '' : t), bold: !!bold, font: _fuenteDocx(), size: 22 })] })],
       shading: shade ? { fill: 'D9D9D9' } : undefined,
     });
     const TABLA = (headers, rows) => {
@@ -466,7 +480,7 @@ const GeneradorDocx = (() => {
       const R = (cells) => new D.TableRow({
         cantSplit: true,
         children: cells.map(([t, span]) => new D.TableCell({
-          children: [new D.Paragraph({ children: [new D.TextRun({ text: t, font: 'Tahoma', size: 22 })] })],
+          children: [new D.Paragraph({ children: [new D.TextRun({ text: t, font: _fuenteDocx(), size: 22 })] })],
           columnSpan: span > 1 ? span : undefined,
         })),
       });
@@ -485,7 +499,7 @@ const GeneradorDocx = (() => {
       let saltoTablaHecho = false;
       const abrirPaginaTabla = (tipo) => {
         if (saltoTablaHecho || !debeSaltarTabla(it.articulo.id, tipo)) return;
-        kids.push(new D.Paragraph({ pageBreakBefore: true, children: [new D.TextRun({ text: '', font: 'Tahoma', size: 22 })] }));
+        kids.push(new D.Paragraph({ pageBreakBefore: true, children: [new D.TextRun({ text: '', font: _fuenteDocx(), size: 22 })] }));
         saltoTablaHecho = true;
       };
       (it.articulo.secciones || []).forEach((s) => {
@@ -510,7 +524,7 @@ const GeneradorDocx = (() => {
         abrirPaginaTabla('verificacion');
         TABLA([titulo, it.titulo, 'Cumple (C) / No Cumple (NC)'], filas);
         if (debeSaltarTabla(it.articulo.id, 'conclusion')) {
-          kids.push(new D.Paragraph({ pageBreakBefore: true, children: [new D.TextRun({ text: '', font: 'Tahoma', size: 22 })] }));
+          kids.push(new D.Paragraph({ pageBreakBefore: true, children: [new D.TextRun({ text: '', font: _fuenteDocx(), size: 22 })] }));
         }
         TABLA_CONC();
       } else if (it.articulo.tabla) {
@@ -553,7 +567,7 @@ const GeneradorDocx = (() => {
       styles: { paragraphStyles: estilosBase() },
       numbering: { config: [{ reference: 'bull', levels: [{ level: 0, format: D.LevelFormat.BULLET, text: '•', alignment: D.AlignmentType.LEFT, style: { paragraph: { indent: { left: 720, hanging: 360 } } } }] }] },
       sections: [{
-        footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.TextRun({ text: footerTxt, font: 'Tahoma', size: 18, color: '808080' })] })] }) },
+        footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.TextRun({ text: footerTxt, font: _fuenteDocx(), size: 18, color: '808080' })] })] }) },
         children: kids,
       }],
     });
