@@ -103,6 +103,22 @@ Mantener y mejorar la SPA vanilla-JS de análisis de datos (StatAnalyzer Pro) co
 
 **Pendiente de contenido robusto (no se inventa):** 888 ensayos sin instrumento (los documentales/visuales pueden quedar vacíos según §5.6, pero los de medición requieren que el SME los complete); 70 ensayos con plan estadístico genérico (17 compactadora/molino y 53 PQ vapor/aire); 2 criterios con “dentro de lo definido” (EQ-PQ-CR-004, EQ-PQ-ML-002); 130 criterios clonados en 63 grupos; 766 valores `por-confirmar` y 76 referencias que solo citan manual/URS (compactadora, molino y HVAC). Requieren aprobación técnica antes de editar el banco.
 
+### 2026-12-30 (454): Validaciones — nueva categoría Áreas (salas limpias A/B/C/D)
+
+**Qué:**
+- Se agrega la categoría `areas` (“Áreas”) al generador de Validaciones con las entidades `sala-limpia-a`, `sala-limpia-b`, `sala-limpia-c` y `sala-limpia-d`, y fases DQ/IQ/OQ/PQ.
+- Nuevo banco propuesto `docs/banco-ensayos/areas/{dq,iq,oq,pq}-salas-limpias.html` → `js/core/banco-areas-data.js` (23 ensayos: 4 DQ, 6 IQ, 7 OQ, 6 PQ), con límites propuestos marcados `por-confirmar` y referencias EU GMP Anexo 1 / ISO 14644 / 21 CFR 211.42.
+- `js/core/indexx-validaciones.js`: entidades, esquema (`grado`, `clasificacionIso`), ayuda contextual, conteo/manifest/gate fail-closed de `areas`, DQ con anexo de ensayos y paso 3 con las 4 fases.
+- `js/core/plantilla-docx.js`: `banco('areas')`, `adaptarAreas()` para rótulos de área (portada, grado, ISO 14644-1, bloques fijos) y DQ con adaptación; fallback de `marca`/`modelo` a `grado`/`clasificacionIso`.
+- Carga diferida en `index.html` y `tests/lazy-load.test.js`; extractor, validador de contenido, tests de panel, banco y generación de DOCX actualizados.
+- Documentación: `docs/banco-ensayos/index.html` y `PROTOCOLO_MAESTRO.md` §5.7.
+
+**Archivos:** `docs/banco-ensayos/areas/*`, `docs/banco-ensayos/index.html`, `docs/banco-ensayos/PROTOCOLO_MAESTRO.md`, `js/core/banco-areas-data.js`, `js/core/indexx-validaciones.js`, `js/core/plantilla-docx.js`, `index.html`, `scripts/extraer-banco.mjs`, `scripts/validar-banco-contenido.mjs`, `tests/banco-areas.test.js`, `tests/plantilla-areas.test.js`, `tests/banco-puntuacion.test.js`, `tests/lazy-load.test.js`, `tests/validaciones-panel.test.js`, `ESTADO_PROYECTO.md`.
+
+**Verificación:** vitest **1493/1493** (88 archivos); backend **191/191**; `banco:check` áreas **4/6/7/6** (23/23 completos); `preflight` completo OK (E2E **30/30**); `node --check`.
+
+**Pendiente:** los límites numéricos de partículas, presión diferencial, T/HR, recuperación y microbiología son propuestas en rojo; requieren confirmación del SME antes de firmar protocolos.
+
 ### 2026-12-29 (453): Validaciones — logo de portada FNDN sin recorte
 
 **Qué:**

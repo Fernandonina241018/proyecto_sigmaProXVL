@@ -158,6 +158,13 @@ Todo ensayo de bloques 2-3 usa las mismas seis secciones, en este orden:
 - Los ensayos **documentales o visuales** (diagrama de flujo, guardas, certificados, revisión de registros) y los de **software** (`SW-*`, aunque midan tiempos de respuesta) no requieren instrumento: quedan sin `data-instrumentos` y la cabecera del protocolo imprime `No aplica (ensayo sin medición)`.
 - Si el ensayo requiere medición y el instrumento no está declarado, su cabecera sale en rojo y `npm run banco:check -- --revisar-instrumentos` lista el ensayo para que el SME lo complete.
 
+### 5.7 Áreas — salas limpias (propuesta base)
+
+- Categoría `areas` del generador: entidades **Sala limpia grado A, B, C y D**, fases **DQ/IQ/OQ/PQ**.
+- Banco fuente en `docs/banco-ensayos/areas/*.html`; el extractor genera `js/core/banco-areas-data.js` (`node scripts/extraer-banco.mjs areas`).
+- Los límites numéricos propuestos (partículas, presión diferencial, T/HR, recuperación, microorganismos) están marcados con `<span class="por-confirmar">` y requieren aprobación del SME contra la URS y la edición normativa adoptada antes de firmar. El generador conserva la marca en rojo y lista los pendientes.
+- Los protocolos usan las plantillas white-label IQ/OQ/PQ/DQ con `adaptarAreas()` para rótulos de área (grado, clasificación ISO, alcance y registros).
+
 ## 6. Criterios de aceptación
 
 - [x] Las 18 familias con protocolo tienen bloques 6 y 8 (9 prioritarias + 9 backfill).
