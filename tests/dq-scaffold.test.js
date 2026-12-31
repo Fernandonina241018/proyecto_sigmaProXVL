@@ -6,6 +6,7 @@ import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 const P = require('../js/core/plantilla-docx.js');
+const DOCX_CONFIG = require('../js/core/docx-config.js');
 const dec = (u8) => new TextDecoder().decode(u8);
 
 const DRAFT = {
@@ -80,7 +81,7 @@ describe('DQ scaffold desde plantilla', () => {
       expect(h1p(t)).not.toContain('pageBreakBefore');
     }
     const toc1 = /<w:style\b[^>]*w:styleId="1180"[\s\S]*?<\/w:style>/.exec(styles)[0];
-    expect(toc1).toContain('Tahoma');
+    expect(toc1).toContain(DOCX_CONFIG.fuente);
     expect(toc1).not.toContain('w:caps');
     expect(toc1).toContain('w:leader="dot"');
   });

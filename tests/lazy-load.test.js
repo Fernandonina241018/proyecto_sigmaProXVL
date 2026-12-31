@@ -55,6 +55,7 @@ const DIFERIDOS = [
   'js/core/banco-sistemas-data.js',
   'js/core/banco-procesos-data.js',
   'js/core/banco-areas-data.js',
+  'js/core/docx-config.js',
   'js/core/generador-docx.js',
   'js/core/plantilla-docx.js',
   'js/pages/ml.js',
@@ -119,11 +120,12 @@ describe('cargador bajo demanda (D2)', () => {
     const antes = requests.length;
     await win.__sigmaLoadGroup('validaciones');
     const pedidos = requests.slice(antes);
-    expect(pedidos).toHaveLength(9);
+    expect(pedidos).toHaveLength(10);
     expect(pedidos).toContain('js/core/banco-equipos-data.js?v=abc123');
     expect(pedidos).toContain('js/core/banco-procesos-data.js?v=abc123');
     expect(pedidos).toContain('js/core/banco-software-data.js?v=abc123');
     expect(pedidos).toContain('js/core/banco-areas-data.js?v=abc123');
+    expect(pedidos).toContain('js/core/docx-config.js?v=abc123');
     expect(pedidos).toContain('js/core/plantilla-docx.js?v=abc123');
   });
 
