@@ -27,15 +27,15 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // Ensayo: t=título, o=objetivo, p=pasos, c=criterios, e=entregables, r=referencia,
 // a=true cuando el ensayo documenta un parámetro (dispara el paso y el entregable
 // de análisis estadístico + data cruda que exige tests/bancos-contrato.test.js).
-const E = (t, o, p, c, e, r, a = false) => ({ t, o, p, c, e, r, a });
+const E = (t, o, p, c, e, r, a = false, inst = '') => ({ t, o, p, c, e, r, a, inst });
 
 const PLAN = 'Variable = la magnitud medida en este ensayo según el procedimiento; '
-  + 'tamaño de muestra = las réplicas y puntos definidos en el procedimiento (mínimo por triplicado); '
+  + 'tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); '
   + 'estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; '
   + 'comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; '
   + 'tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; '
-  + 'valores atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa; '
-  + 'criterio = el especificado en el criterio de aceptación de este ensayo.';
+  + 'Regla de decisión = el criterio de aceptación de este ensayo; '
+  + 'atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa.';
 
 const SHELL = (fase) => `  <div class="portada" data-bloque="1">
   <p><strong>PORTADA DEL PROTOCOLO ${fase}</strong></p>
@@ -87,13 +87,13 @@ const ensayoHtml = (fase, fam, codigo, n, e) => {
   if (e.a) pasos.push(`${pasos.length + 1}) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia`);
   const entregables = e.e.slice();
   if (e.a) entregables.push('Data cruda y reporte estadístico del análisis correspondiente');
-  return `  <article data-bloque="3" id="art-${id}" class="ensayo" data-id="${id}" data-fase="${fase}" data-cond="ambas" data-familia="${fam}"${e.a ? ' data-analisis="si"' : ''}>
+  return `  <article${e.inst ? ` data-instrumentos="${esc(e.inst)}"` : ''} data-bloque="3" id="art-${id}" class="ensayo" data-id="${id}" data-fase="${fase}" data-cond="ambas" data-familia="${fam}"${e.a ? ' data-analisis="si"' : ''}>
   <h3>${id} — ${esc(e.t)}</h3>
   <p><strong>Objetivo:</strong><br>${esc(e.o)}</p>
   <p><strong>Procedimiento:</strong><br>
   ${pasos.join('<br>\n  ')}</p>
 ${e.a ? `  <p><strong>Plan estadístico:</strong><br>${PLAN}</p>\n` : ''}  <p><strong>Criterio de aceptación:</strong><br>
-  ${e.c.map(esc).join('<br>\n  ')}</p>
+  ${e.c.flatMap((x) => String(x).split(/<br\s*\/?>/i)).map(esc).join('<br>\n  ')}</p>
   <p><strong>Documentos entregables:</strong><br>
   ${entregables.map((x) => '- ' + esc(x)).join('<br>\n  ')}</p>
   <p><strong>Referencia:</strong><br>${esc(e.r)}</p>
@@ -2325,6 +2325,234 @@ const L = [
       'Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión',
     ],
   },
+
+  {
+    id: 'polarimetro', codigo: 'PL', nombre: 'Polarímetro', art: 'del',
+    fecha: '2026-12-30', ver: 'v1',
+    intro: 'Ensayos de Calificación de Operación específicos del polarímetro (control de temperatura de celda, exactitud con estándares certificados, repetibilidad, linealidad y control de datos). Se filtran por familia (<code>data-familia="polarimetro"</code>) según la entidad elegida en el paso 1. Banco creado el 2026-12-30: los criterios se toman de la URS aprobada, del manual del fabricante y de USP &lt;781&gt;.',
+    ensayos: [
+      E('Encendido, fuente de luz y autoprueba',
+        'Verificar que el polarímetro enciende, estabiliza la fuente de luz y completa la autoprueba.',
+        ['Encender el instrumento y registrar la versión de software y la configuración de la línea de trabajo',
+         'Esperar el tiempo de calentamiento y verificar la estabilidad de la fuente',
+         'Verificar el resultado de la autoprueba y la ausencia de alarmas'],
+        ['La autoprueba finaliza sin error.<br>La fuente de luz alcanza la estabilidad en el tiempo definido por el manual.<br>La línea de trabajo coincide con la configuración aprobada en la URS.'],
+        ['Registro de encendido, fuente de luz y autoprueba'],
+        'Manual del fabricante; URS aprobada; USP <1058>; EU GMP Anexo 15.'),
+      E('Control de temperatura de la celda y línea espectral',
+        'Verificar que la temperatura de la celda y la línea espectral de trabajo se mantienen dentro del criterio de la URS y de USP <781>.',
+        ['Registrar la temperatura de la celda en al menos tres puntos del rango de uso definido en la URS',
+         'Comparar la indicación con el termómetro patrón calibrado en cada punto',
+         'Verificar la línea espectral configurada contra la declarada en el método y en el manual',
+         'Calcular la diferencia por punto y procesar los datos con el módulo de análisis estadístico'],
+        ['Temperatura de celda dentro del criterio de la URS aprobada en al menos 3 puntos.<br>Diferencia frente al termómetro patrón ≤ límite definido en la URS.<br>Línea espectral configurada coincide con el método aprobado.<br>Registro por punto con data cruda.'],
+        ['Registro de temperatura de celda y línea espectral', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; USP <781>; ISO/IEC 17025; 21 CFR 211.160(b).', true, 'Termómetro patrón calibrado'),
+      E('Exactitud de rotación óptica con estándares certificados',
+        'Verificar que la lectura del polarímetro coincide con el valor certificado de los estándares de rotación óptica en el rango de uso.',
+        ['Medir al menos tres estándares o niveles certificados que cubran el rango de uso definido en la URS',
+         'Registrar la lectura y el valor certificado de cada estándar',
+         'Calcular la desviación en cada punto y procesar los datos con el módulo de análisis estadístico',
+         'Repetir la medición con el control de temperatura activo'],
+        ['Desviación en cada estándar ≤ criterio de la URS aprobada.<br>Al menos 3 estándares o niveles cubren el rango de uso.<br>100 % de las lecturas con temperatura de celda registrada.<br>Data cruda y reporte estadístico anexos.'],
+        ['Registro de exactitud por estándar con lectura y valor certificado', 'Certificados de los estándares de rotación óptica', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; USP <781>; ISO/IEC 17025; 21 CFR 211.160(b).', true, 'Estándares certificados de rotación óptica'),
+      E('Repetibilidad de la lectura',
+        'Verificar que las lecturas repetidas de una misma muestra en la misma celda son reproducibles.',
+        ['Colocar la muestra definida en la celda y esperar la estabilización de la lectura',
+         'Registrar al menos seis lecturas consecutivas con la misma preparación',
+         'Retirar y volver a colocar la celda y registrar al menos tres lecturas adicionales',
+         'Calcular la desviación estándar, el RSD y el rango y procesar los datos con el módulo de análisis estadístico'],
+        ['RSD de las lecturas repetidas ≤ criterio de la URS aprobada.<br>Al menos 6 lecturas con la misma preparación.<br>Diferencia por reposicionamiento ≤ criterio de la URS.<br>Data cruda y reporte estadístico anexos.'],
+        ['Registro de lecturas repetidas con cálculo estadístico', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; USP <781>; ISO/IEC 17025.', true, 'Polarímetro calibrado'),
+      E('Linealidad y rango de respuesta',
+        'Verificar que la respuesta del polarímetro es lineal en el rango de trabajo definido.',
+        ['Preparar al menos cinco niveles de rotación óptica del rango de uso con estándares certificados',
+         'Medir cada nivel al menos por triplicado',
+         'Calcular la regresión, el coeficiente de determinación y los residuos',
+         'Procesar los datos con el módulo de análisis estadístico'],
+        ['Coeficiente de determinación y residuos dentro del criterio de la URS aprobada.<br>Al menos 5 niveles medidos por triplicado.<br>Ningún nivel fuera de la recta fuera de la tolerancia aprobada.<br>Data cruda y reporte estadístico anexos.'],
+        ['Registro de linealidad con regresión y residuos', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; USP <781>; ISO/IEC 17025.', true, 'Estándares certificados de rotación óptica'),
+      E('Celda, portamuestras, alarmas y control de datos',
+        'Verificar el estado de la celda y el portamuestras, las alarmas de temperatura y el control de datos del software.',
+        ['Verificar la limpieza, ausencia de burbujas y estado del tubo o celda con el paso óptico identificado',
+         'Verificar la reproducibilidad de la posición de la celda en el portamuestras',
+         'Provocar las alarmas disponibles de temperatura y calibración vencida',
+         'Verificar el registro de fecha, hora y usuario y la transferencia o impresión si aplica'],
+        ['Celda y tubo sin rayas, burbujas ni residuos; paso óptico identificado.<br>Portamuestras devuelve lecturas reproducibles en la misma posición.<br>Alarmas configuradas y activas según el manual.<br>Registros trazables y no modificables por el usuario operativo (si aplica).'],
+        ['Registro de celda, portamuestras, alarmas y control de datos'],
+        'Manual del fabricante; 21 CFR 211.160(b); 21 CFR Part 11 / EU GMP Anexo 11 (si aplica).'),
+    ],
+    refs: [
+      'Manual del fabricante del equipo — Fuente de luz, celda, temperatura y límites de operación',
+      'URS aprobada — Rango de rotación óptica, exactitud, repetibilidad y criterios de aceptación',
+      'USP <1058> — Analytical Instrument Qualification',
+      'USP <781> — Optical Rotation',
+      'EU GMP Anexo 15 — Calificación y validación',
+      'ISO/IEC 17025 — Competencia de laboratorios; 21 CFR 211.160(b)',
+      '21 CFR Part 11 / EU GMP Anexo 11 — Registros electrónicos y firmas electrónicas (si aplica)',
+      'Norma específica del polarímetro — PENDIENTE DEL RESPONSABLE (FEUM vigente)',
+    ],
+    anexos: [
+      'Anexo A — Registros de temperatura, exactitud, repetibilidad y linealidad',
+      'Anexo B — Certificados de termómetro patrón y estándares de rotación óptica',
+      'Anexo C — Registros de celda, portamuestras, alarmas y control de datos',
+      'Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión',
+    ],
+  },
+  {
+    id: 'refractometro', codigo: 'RT', nombre: 'Refractómetro', art: 'del',
+    fecha: '2026-12-30', ver: 'v1',
+    intro: 'Ensayos de Calificación de Operación específicos del refractómetro (control de temperatura del prisma, exactitud con materiales de referencia certificados, repetibilidad, linealidad y control de datos). Se filtran por familia (<code>data-familia="refractometro"</code>) según la entidad elegida en el paso 1. Banco creado el 2026-12-30: los criterios se toman de la URS aprobada, del manual del fabricante y de USP &lt;831&gt;.',
+    ensayos: [
+      E('Encendido, fuente de luz y autoprueba',
+        'Verificar que el refractómetro enciende, estabiliza la fuente de luz y completa la autoprueba.',
+        ['Encender el instrumento y registrar la versión de software',
+         'Esperar el tiempo de calentamiento definido por el fabricante',
+         'Verificar el resultado de la autoprueba y la ausencia de alarmas'],
+        ['La autoprueba finaliza sin error.<br>La fuente de luz alcanza la estabilidad en el tiempo definido por el manual.<br>Sin alarmas activas al finalizar el encendido.'],
+        ['Registro de encendido, fuente de luz y autoprueba'],
+        'Manual del fabricante; URS aprobada; USP <1058>; EU GMP Anexo 15.'),
+      E('Control de temperatura del prisma y compensación',
+        'Verificar que la temperatura del prisma y la compensación de temperatura del refractómetro cumplen el método aprobado.',
+        ['Registrar la temperatura del prisma en al menos dos temperaturas de trabajo definidas en la URS',
+         'Comparar la indicación con el termómetro patrón calibrado en cada punto',
+         'Verificar que la compensación automática coincide con la corrección calculada para la temperatura medida',
+         'Procesar los datos con el módulo de análisis estadístico'],
+        ['Temperatura del prisma dentro del criterio de la URS aprobada en al menos 2 temperaturas.<br>Diferencia frente al termómetro patrón ≤ límite definido en la URS.<br>Compensación aplicada coincide con la corrección del método.<br>Data cruda y reporte estadístico anexos.'],
+        ['Registro de temperatura del prisma y compensación', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; USP <831>; ISO/IEC 17025; 21 CFR 211.160(b).', true, 'Termómetro patrón calibrado'),
+      E('Exactitud de índice de refracción con materiales de referencia certificados',
+        'Verificar que la lectura del refractómetro coincide con el índice de refracción certificado de los materiales de referencia en el rango de uso.',
+        ['Medir al menos tres materiales de referencia certificados que cubran el rango de uso',
+         'Registrar la lectura y el valor certificado a la temperatura definida en el método',
+         'Calcular la diferencia en cada material',
+         'Procesar los datos con el módulo de análisis estadístico'],
+        ['Diferencia en cada material ≤ criterio de la URS aprobada.<br>Al menos 3 materiales de referencia cubren el rango de uso.<br>100 % de las lecturas con temperatura registrada.<br>Data cruda y reporte estadístico anexos.'],
+        ['Registro de exactitud por material de referencia', 'Certificados de los materiales de referencia', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; USP <831>; ISO/IEC 17025; 21 CFR 211.160(b).', true, 'Materiales de referencia certificados de índice de refracción'),
+      E('Repetibilidad de la lectura',
+        'Verificar que las lecturas repetidas de una misma muestra en el prisma son reproducibles.',
+        ['Colocar la muestra definida en el prisma y estabilizar la lectura',
+         'Registrar al menos seis lecturas consecutivas con la misma preparación',
+         'Limpiar el prisma y repetir al menos tres lecturas con la misma muestra',
+         'Calcular la desviación estándar, el RSD y el rango y procesar los datos con el módulo de análisis estadístico'],
+        ['RSD de las lecturas repetidas ≤ criterio de la URS aprobada.<br>Al menos 6 lecturas con la misma preparación.<br>Diferencia tras limpieza del prisma ≤ criterio de la URS.<br>Data cruda y reporte estadístico anexos.'],
+        ['Registro de lecturas repetidas con cálculo estadístico', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; USP <831>; ISO/IEC 17025.', true, 'Refractómetro calibrado'),
+      E('Linealidad y rango de índice de refracción',
+        'Verificar que la respuesta del refractómetro es lineal en el rango de índice de refracción definido en la URS.',
+        ['Medir al menos cinco niveles de índice de refracción del rango de uso con materiales de referencia certificados',
+         'Medir cada nivel al menos por triplicado',
+         'Calcular la regresión, el coeficiente de determinación y los residuos',
+         'Procesar los datos con el módulo de análisis estadístico'],
+        ['Coeficiente de determinación y residuos dentro del criterio de la URS aprobada.<br>Al menos 5 niveles medidos por triplicado.<br>Ningún nivel fuera de la recta fuera de la tolerancia aprobada.<br>Data cruda y reporte estadístico anexos.'],
+        ['Registro de linealidad con regresión y residuos', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; USP <831>; ISO/IEC 17025.', true, 'Materiales de referencia certificados de índice de refracción'),
+      E('Limpieza del prisma, muestra, alarmas y control de datos',
+        'Verificar la limpieza del prisma, el estado de la muestra, las alarmas y el control de datos del software.',
+        ['Verificar la limpieza del prisma y la ausencia de residuos o rayas',
+         'Verificar que la muestra está homogénea y sin burbujas antes de cada lectura',
+         'Provocar las alarmas disponibles de temperatura y calibración vencida',
+         'Verificar el registro de fecha, hora y usuario y la transferencia o impresión si aplica'],
+        ['Prisma limpio, sin rayas ni residuos; muestra homogénea sin burbujas.<br>Alarmas configuradas y activas según el manual.<br>Registros trazables y no modificables por el usuario operativo (si aplica).<br>100 % de las verificaciones registradas.'],
+        ['Registro de limpieza del prisma, alarmas y control de datos'],
+        'Manual del fabricante; 21 CFR 211.160(b); 21 CFR Part 11 / EU GMP Anexo 11 (si aplica).'),
+    ],
+    refs: [
+      'Manual del fabricante del equipo — Prisma, fuente de luz, temperatura y límites de operación',
+      'URS aprobada — Rango de índice de refracción, exactitud, repetibilidad y criterios de aceptación',
+      'USP <1058> — Analytical Instrument Qualification',
+      'USP <831> — Refractive Index',
+      'EU GMP Anexo 15 — Calificación y validación',
+      'ISO/IEC 17025 — Competencia de laboratorios; 21 CFR 211.160(b)',
+      '21 CFR Part 11 / EU GMP Anexo 11 — Registros electrónicos y firmas electrónicas (si aplica)',
+      'Norma específica del refractómetro — PENDIENTE DEL RESPONSABLE (FEUM vigente)',
+    ],
+    anexos: [
+      'Anexo A — Registros de temperatura, exactitud, repetibilidad y linealidad',
+      'Anexo B — Certificados de termómetro patrón y materiales de referencia de índice de refracción',
+      'Anexo C — Registros de limpieza del prisma, alarmas y control de datos',
+      'Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión',
+    ],
+  },
+  {
+    id: 'probador-fugas', codigo: 'PF', nombre: 'Probador de fugas', art: 'del',
+    fecha: '2026-12-30', ver: 'v1',
+    intro: 'Ensayos de Calificación de Operación específicos del probador de fugas para envases primarios y empaques farmacéuticos, enfocados en NOM-059-SSA1-2015 (10.7.3.6 y 10.7.3.6.1): los controles después del llenado deben garantizar la ausencia de fugas y todo ensayo de fuga se realiza con un método validado que evite la contaminación microbiana o la humedad residual. La NOM no fija un límite numérico: los límites y el método se definen en la URS, el manual del fabricante y el método validado. Se filtran por familia (<code>data-familia="probador-fugas"</code>) según la entidad elegida en el paso 1.',
+    ensayos: [
+      E('Encendido, inicialización y autoprueba',
+        'Verificar que el probador de fugas enciende, inicializa sus sensores y completa la autoprueba.',
+        ['Encender el instrumento y registrar la versión de software y la configuración del método',
+         'Esperar el tiempo de estabilización definido por el fabricante',
+         'Verificar el resultado de la autoprueba y la ausencia de alarmas'],
+        ['La autoprueba finaliza sin error.<br>Los sensores y la cámara alcanzan la estabilidad en el tiempo definido por el manual.<br>La configuración del método coincide con la aprobada en la URS.'],
+        ['Registro de encendido, inicialización y autoprueba'],
+        'Manual del fabricante; URS aprobada; USP <1058>; EU GMP Anexo 15.'),
+      E('Estanqueidad del circuito de prueba y cámara',
+        'Verificar que la cámara, las mangueras, las válvulas y las conexiones del probador de fugas no presentan fugas propias que afecten el resultado.',
+        ['Verificar el estado de la cámara, mangueras, válvulas y conexiones según el manual',
+         'Cerrar la cámara con el dispositivo de bloqueo o la muestra de referencia y ejecutar la prueba de estanqueidad',
+         'Registrar la presión o vacío inicial y final, el tiempo y la tasa de fuga calculada',
+         'Repetir la prueba al menos tres veces y procesar los datos con el módulo de análisis estadístico'],
+        ['Tasa de fuga del circuito ≤ criterio establecido en la URS aprobada o en el manual del fabricante.<br>Al menos 3 repeticiones con presión o vacío inicial y final registrados.<br>Sin fugas en mangueras, válvulas, sellos ni conexiones.<br>Data cruda y reporte estadístico anexos.'],
+        ['Registro de estanqueidad con presión o vacío inicial, final, tiempo y tasa de fuga', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; NOM-059-SSA1-2015, 10.7.3.6; ISO/IEC 17025.', true, 'Manómetro patrón calibrado; cronómetro calibrado'),
+      E('Exactitud de la indicación de presión o vacío',
+        'Verificar que la indicación de presión o vacío del probador coincide con el patrón calibrado en el rango de uso.',
+        ['Conectar el manómetro patrón en el puerto de prueba definido por el fabricante',
+         'Registrar la indicación del probador y del patrón en al menos tres niveles del rango de uso',
+         'Calcular la diferencia en cada nivel y procesar los datos con el módulo de análisis estadístico'],
+        ['Diferencia entre indicación y patrón ≤ criterio de la URS aprobada.<br>Al menos 3 niveles del rango de uso verificados.<br>100 % de las lecturas con el patrón conectado.<br>Data cruda y reporte estadístico anexos.'],
+        ['Registro comparativo de presión o vacío por nivel', 'Certificado de calibración del manómetro patrón', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; NOM-059-SSA1-2015, 10.7.3.6.1; ISO/IEC 17025.', true, 'Manómetro patrón calibrado'),
+      E('Detección de fuga con patrón o muestra de referencia',
+        'Verificar que el probador detecta la fuga del patrón o muestra de referencia y la clasifica según el método validado.',
+        ['Seleccionar el patrón certificado de fuga o la muestra de referencia con defecto validado',
+         'Ejecutar el método de prueba definido en la URS y registrar la lectura y el veredicto',
+         'Repetir la prueba al menos tres veces con el mismo patrón',
+         'Verificar que la muestra de referencia sin fuga se clasifica como conforme y procesar los datos con el módulo de análisis estadístico'],
+        ['El patrón o muestra con fuga conocida se detecta en el 100 % de las repeticiones.<br>La muestra de referencia sin fuga se clasifica como conforme en el 100 % de las repeticiones.<br>Al menos 3 repeticiones por condición.<br>Registro con método validado y data cruda.'],
+        ['Registro de detección con patrón o muestra de referencia', 'Certificado del patrón de fuga', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; NOM-059-SSA1-2015, 10.7.3.6 y 10.7.3.6.1; método validado; ISO/IEC 17025.', true, 'Patrón certificado de fuga o muestra de referencia validada'),
+      E('Repetibilidad del método validado en muestras de referencia',
+        'Verificar que el método de prueba de fuga es repetible en muestras de referencia preparadas según el método validado.',
+        ['Preparar al menos seis muestras de referencia del mismo lote y tipo según el método validado',
+         'Ejecutar la prueba de fuga en cada muestra con los parámetros del método aprobado',
+         'Registrar el resultado y el valor de la variable de respuesta definida en el método',
+         'Calcular la media, desviación estándar, RSD y proporción de coincidencia y procesar los datos con el módulo de análisis estadístico'],
+        ['Repetibilidad dentro del criterio establecido en el método validado y la URS aprobada.<br>Al menos 6 muestras de referencia evaluadas.<br>100 % de coincidencias con el veredicto esperado o justificación documentada.<br>Data cruda y reporte estadístico anexos.'],
+        ['Registro de repetibilidad por muestra de referencia', 'Data cruda y reporte estadístico del análisis correspondiente'],
+        'Manual del fabricante; URS aprobada; NOM-059-SSA1-2015, 10.7.3.6; método validado; ISO/IEC 17025.', true, 'Muestras de referencia validadas; manómetro patrón calibrado'),
+      E('Parámetros del método validado, integridad de la muestra y control de datos',
+        'Verificar que el método validado se ejecuta con sus parámetros aprobados, que la muestra no se contamina y que los registros cumplen ALCOA+.',
+        ['Confirmar que la presión o vacío, el tiempo y la temperatura del método coinciden con el método validado y la URS',
+         'Verificar que la manipulación de la muestra evita contaminación microbiana y humedad residual conforme a NOM-059-SSA1-2015, 10.7.3.6.1',
+         'Verificar el registro de fecha, hora, usuario y resultado del método y la transferencia o impresión si aplica',
+         'Verificar que los parámetros se mantienen durante toda la prueba y que el resultado no puede modificarse sin trazabilidad'],
+        ['100 % de los parámetros del método coinciden con el método validado.<br>La manipulación de muestras evita contaminación microbiana y humedad residual.<br>Los registros son trazables y no modificables por el usuario operativo (si aplica).<br>Los controles después del llenado garantizan la ausencia de fugas conforme a NOM-059-SSA1-2015, 10.7.3.6.'],
+        ['Registro de parámetros del método y manejo de muestras', 'Registro de alarmas y control de datos', 'Matriz de trazabilidad requisito-prueba (RTM)'],
+        'NOM-059-SSA1-2015, 10.7.3.6 y 10.7.3.6.1; Manual del fabricante; URS aprobada; 21 CFR 211.160(b); 21 CFR Part 11 / EU GMP Anexo 11 (si aplica).'),
+    ],
+    refs: [
+      'NOM-059-SSA1-2015 — Buenas prácticas de fabricación de medicamentos, 10.7.3.6 (ausencia de fugas después del llenado) y 10.7.3.6.1 (ensayo de fuga sin contaminación microbiana ni humedad residual)',
+      'Método de prueba de fuga validado y especificación del envase — PENDIENTE DEL RESPONSABLE (FEUM vigente y límites por confirmar)',
+      'Manual del fabricante del equipo — Cámara, sensores, presión o vacío y límites de operación',
+      'URS aprobada — Rango de presión o vacío, tipo de envase, método y criterios de aceptación',
+      'USP <1058> — Analytical Instrument Qualification',
+      'EU GMP Anexo 15 — Calificación y validación; 21 CFR 211.160(b)',
+      'ISO/IEC 17025 — Competencia de laboratorios y calibración de patrones',
+      '21 CFR Part 11 / EU GMP Anexo 11 — Registros electrónicos y firmas electrónicas (si aplica)',
+    ],
+    anexos: [
+      'Anexo A — Registros de estanqueidad, exactitud, detección, repetibilidad y parámetros del método',
+      'Anexo B — Certificados del manómetro patrón, cronómetro y patrón de fuga',
+      'Anexo C — Registros de muestras, alarmas y control de datos',
+      'Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión',
+    ],
+  },
 ];
 
 // ============================== main ==============================
@@ -2354,6 +2582,7 @@ for (const i of L) {
     intro: i.intro,
     alcance: `Esta calificación aplica a <span class="equipo">equipo</span>, ${i.art} ${i.nombre.toLowerCase()}, instrumento analítico tipo L, y cubre los ${i.ensayos.length} ensayos listados en el índice. No incluye PQ: el desempeño se demuestra en este OQ y se mantiene con la verificación periódica definida en el procedimiento de uso. Los límites se toman de la URS aprobada y del manual del fabricante.`,
     refs: i.refs, anexos: i.anexos, ensayos: i.ensayos,
+    fecha: i.fecha || HOY, ver: i.ver || VER,
   });
   const file = join(DEST, `oq-${i.id}.html`);
   writeFileSync(file, html);

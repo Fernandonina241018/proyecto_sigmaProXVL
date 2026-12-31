@@ -37,7 +37,7 @@ describe('banco de equipos: contrato', () => {
 
   it('solo familias conocidas', () => {
     const fams = [...new Set(todos.filter((x) => x.familia).map((x) => x.familia))].sort();
-    expect(fams).toEqual(['autoclave', 'balanza', 'blistera', 'cabina-bioseguridad', 'cabina-flujo', 'centrifuga', 'compactadora-rodillos', 'congelador-lab', 'desintegrador', 'detector-metales', 'disolutor', 'durometro', 'encapsuladora', 'espectrofotometro', 'espectrofotometro-ir', 'espectrometro', 'etiquetadora', 'friabilometro', 'gc', 'granulador', 'horno-secado', 'horno-vacio', 'hplc', 'incubadora', 'karl-fischer', 'lecho-fluido', 'liofilizador', 'llenadora', 'llenadora-tubos', 'mezclador', 'molino', 'phmetro', 'reactor', 'recubridora', 'refrigerador-lab', 'secador-bandejas', 'secador-tambor', 'sistema-cremas-vacio', 'tableteadora', 'termometro', 'toc', 'tunel-despirogenizacion', 'viscosimetro']);
+    expect(fams).toEqual(['autoclave', 'balanza', 'blistera', 'cabina-bioseguridad', 'cabina-flujo', 'centrifuga', 'compactadora-rodillos', 'congelador-lab', 'desintegrador', 'detector-metales', 'disolutor', 'durometro', 'encapsuladora', 'espectrofotometro', 'espectrofotometro-ir', 'espectrometro', 'etiquetadora', 'friabilometro', 'gc', 'granulador', 'horno-secado', 'horno-vacio', 'hplc', 'incubadora', 'karl-fischer', 'lecho-fluido', 'liofilizador', 'llenadora', 'llenadora-tubos', 'mezclador', 'molino', 'phmetro', 'polarimetro', 'probador-fugas', 'reactor', 'recubridora', 'refractometro', 'refrigerador-lab', 'secador-bandejas', 'secador-tambor', 'sistema-cremas-vacio', 'tableteadora', 'termometro', 'toc', 'tunel-despirogenizacion', 'viscosimetro']);
   });
 
   it.each([
@@ -95,7 +95,7 @@ describe('banco de equipos: contrato', () => {
     ['PQ', 'autoclave', 17],
     ['PQ', 'mezclador', 14],
     ['OQ', 'viscosimetro', 17], // banco OQ tipo L, sin PQ (2026-11-06)
-    // Banco de ensayos 2026-11-08/2026-11-30: 8 familias M (OQ+PQ) y 15 instrumentos L (OQ).
+    // Banco de ensayos 2026-11-08/2026-12-30: 8 familias M (OQ+PQ) y 18 instrumentos L (OQ).
     ['OQ', 'liofilizador', 6],
     ['PQ', 'liofilizador', 6],
     ['OQ', 'tunel-despirogenizacion', 6],
@@ -132,8 +132,20 @@ describe('banco de equipos: contrato', () => {
     ['OQ', 'incubadora', 6],
     ['OQ', 'centrifuga', 6],
     ['OQ', 'termometro', 6],
+    ['OQ', 'polarimetro', 6],
+    ['OQ', 'refractometro', 6],
+    ['OQ', 'probador-fugas', 6],
   ])('%s %s tiene %i ensayos propios', (fase, fam, n) => {
     expect(familia.filter((x) => x.fase === fase && x.familia === fam).length).toBe(n);
+  });
+
+  it('probador de fugas cita la norma mexicana NOM-059-SSA1-2015', () => {
+    const pf = familia.filter((x) => x.familia === 'probador-fugas');
+    expect(pf.length).toBe(6);
+    const texto = pf.map(plano).join(' ');
+    expect(texto).toMatch(/NOM-059-SSA1-2015/);
+    expect(texto).toMatch(/10\.7\.3\.6/);
+    expect(texto).toMatch(/m[eé]todo validado/i);
   });
 
   it('EQ-OQ-MZ-010 presente (retiro pendiente de decisión del usuario)', () => {

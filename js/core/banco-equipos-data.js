@@ -1,7 +1,7 @@
 // Generado por scripts/extraer-banco.mjs equipos — NO EDITAR A MANO.
-// Fuente: docs/banco-ensayos/equipos-comun.html + docs/banco-ensayos/equipos/oq-comun.html + docs/banco-ensayos/equipos/pq-comun.html + docs/banco-ensayos/equipos/iq-autoclave.html + docs/banco-ensayos/equipos/iq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/iq-liofilizador.html + docs/banco-ensayos/equipos/iq-reactor.html + docs/banco-ensayos/equipos/iq-horno-vacio.html + docs/banco-ensayos/equipos/iq-llenadora.html + docs/banco-ensayos/equipos/oq-llenadora.html + docs/banco-ensayos/equipos/oq-llenadora-tubos.html + docs/banco-ensayos/equipos/pq-llenadora.html + docs/banco-ensayos/equipos/pq-llenadora-tubos.html + docs/banco-ensayos/equipos/iq-lecho-fluido.html + docs/banco-ensayos/equipos/iq-tableteadora.html + docs/banco-ensayos/equipos/iq-encapsuladora.html + docs/banco-ensayos/equipos/iq-granulador.html + docs/banco-ensayos/equipos/iq-recubridora.html + docs/banco-ensayos/equipos/iq-blistera.html + docs/banco-ensayos/equipos/iq-detector-metales.html + docs/banco-ensayos/equipos/iq-etiquetadora.html + docs/banco-ensayos/equipos/iq-mezclador.html + docs/banco-ensayos/equipos/iq-horno-secado.html + docs/banco-ensayos/equipos/iq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/iq-llenadora-tubos.html + docs/banco-ensayos/equipos/iq-secador-bandejas.html + docs/banco-ensayos/equipos/iq-secador-tambor.html + docs/banco-ensayos/equipos/iq-refrigerador-lab.html + docs/banco-ensayos/equipos/iq-congelador-lab.html + docs/banco-ensayos/equipos/iq-cabina-flujo.html + docs/banco-ensayos/equipos/iq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/oq-reactor.html + docs/banco-ensayos/equipos/pq-reactor.html + docs/banco-ensayos/equipos/oq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/pq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/oq-tableteadora.html + docs/banco-ensayos/equipos/pq-tableteadora.html + docs/banco-ensayos/equipos/oq-encapsuladora.html + docs/banco-ensayos/equipos/pq-encapsuladora.html + docs/banco-ensayos/equipos/oq-granulador.html + docs/banco-ensayos/equipos/pq-granulador.html + docs/banco-ensayos/equipos/oq-recubridora.html + docs/banco-ensayos/equipos/pq-recubridora.html + docs/banco-ensayos/equipos/oq-blistera.html + docs/banco-ensayos/equipos/pq-blistera.html + docs/banco-ensayos/equipos/oq-detector-metales.html + docs/banco-ensayos/equipos/pq-detector-metales.html + docs/banco-ensayos/equipos/oq-etiquetadora.html + docs/banco-ensayos/equipos/pq-etiquetadora.html + docs/banco-ensayos/equipos/oq-lecho-fluido.html + docs/banco-ensayos/equipos/oq-autoclave.html + docs/banco-ensayos/equipos/oq-mezclador.html + docs/banco-ensayos/equipos/oq-horno.html + docs/banco-ensayos/equipos/pq-lecho-fluido.html + docs/banco-ensayos/equipos/pq-autoclave.html + docs/banco-ensayos/equipos/pq-mezclador.html + docs/banco-ensayos/equipos/pq-horno.html + docs/banco-ensayos/equipos/pq-horno-vacio.html + docs/banco-ensayos/equipos/oq-horno-vacio.html + docs/banco-ensayos/equipos/oq-refrigerador-lab.html + docs/banco-ensayos/equipos/pq-refrigerador-lab.html + docs/banco-ensayos/equipos/oq-congelador-lab.html + docs/banco-ensayos/equipos/pq-congelador-lab.html + docs/banco-ensayos/equipos/oq-balanza.html + docs/banco-ensayos/equipos/oq-viscosimetro.html + docs/banco-ensayos/equipos/oq-liofilizador.html + docs/banco-ensayos/equipos/pq-liofilizador.html + docs/banco-ensayos/equipos/oq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/pq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/oq-secador-bandejas.html + docs/banco-ensayos/equipos/pq-secador-bandejas.html + docs/banco-ensayos/equipos/oq-secador-tambor.html + docs/banco-ensayos/equipos/pq-secador-tambor.html + docs/banco-ensayos/equipos/oq-cabina-flujo.html + docs/banco-ensayos/equipos/pq-cabina-flujo.html + docs/banco-ensayos/equipos/oq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/pq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/oq-compactadora-rodillos.html + docs/banco-ensayos/equipos/pq-compactadora-rodillos.html + docs/banco-ensayos/equipos/oq-molino.html + docs/banco-ensayos/equipos/pq-molino.html + docs/banco-ensayos/equipos/oq-phmetro.html + docs/banco-ensayos/equipos/oq-espectrofotometro.html + docs/banco-ensayos/equipos/oq-espectrofotometro-ir.html + docs/banco-ensayos/equipos/oq-espectrometro.html + docs/banco-ensayos/equipos/oq-hplc.html + docs/banco-ensayos/equipos/oq-gc.html + docs/banco-ensayos/equipos/oq-disolutor.html + docs/banco-ensayos/equipos/oq-desintegrador.html + docs/banco-ensayos/equipos/oq-friabilometro.html + docs/banco-ensayos/equipos/oq-durometro.html + docs/banco-ensayos/equipos/oq-karl-fischer.html + docs/banco-ensayos/equipos/oq-toc.html + docs/banco-ensayos/equipos/oq-incubadora.html + docs/banco-ensayos/equipos/oq-centrifuga.html + docs/banco-ensayos/equipos/oq-termometro.html (versión: EQ-COMUN 2026-11-04 v4 + EQ-OQ-COM 2026-11-04 v3 + EQ-PQ-COM 2026-11-04 v3 + EQ-IQ-AU 2026-10-07 v1 + EQ-IQ-TD 2026-10-07 v1 + EQ-IQ-LI 2026-10-07 v1 + EQ-IQ-RC 2026-10-21 v2 + EQ-IQ-VA 2026-10-21 v2 + EQ-IQ-LL 2026-10-29 v3 + EQ-OQ-LL 2026-10-29 v2 + EQ-OQ-LT 2026-10-29 v2 + EQ-PQ-LL 2026-10-29 v2 + EQ-PQ-LT 2026-10-29 v4 + EQ-IQ-LF 2026-10-07 v1 + EQ-IQ-TB 2026-10-08 v1 + EQ-IQ-EN 2026-10-08 v1 + EQ-IQ-GR 2026-10-08 v1 + EQ-IQ-RB 2026-10-09 v1 + EQ-IQ-BL 2026-10-09 v1 + EQ-IQ-DM 2026-10-11 v1 + EQ-IQ-ET 2026-10-11 v1 + EQ-IQ-MZ 2026-10-11 v1 + EQ-IQ-HO 2026-10-11 v1 + EQ-IQ-UC 2026-10-21 v2 + EQ-IQ-LT 2026-11-19 v1 + EQ-IQ-SB 2026-11-19 v1 + EQ-IQ-ST 2026-11-19 v1 + EQ-IQ-RF 2026-11-19 v1 + EQ-IQ-CG 2026-11-19 v1 + EQ-IQ-CF 2026-11-19 v1 + EQ-IQ-CB 2026-11-19 v1 + EQ-OQ-RC 2026-10-07 v1 + EQ-PQ-RC 2026-10-07 v1 + EQ-OQ-UC 2026-10-12 v1 + EQ-PQ-UC 2026-10-12 v1 + EQ-OQ-TB 2026-10-08 v1 + EQ-PQ-TB 2026-10-08 v1 + EQ-OQ-EN 2026-10-08 v1 + EQ-PQ-EN 2026-10-08 v1 + EQ-OQ-GR 2026-10-08 v1 + EQ-PQ-GR 2026-10-08 v1 + EQ-OQ-RB 2026-10-09 v1 + EQ-PQ-RB 2026-10-09 v1 + EQ-OQ-BL 2026-10-09 v1 + EQ-PQ-BL 2026-10-09 v1 + EQ-OQ-DM 2026-10-11 v1 + EQ-PQ-DM 2026-10-11 v1 + EQ-OQ-ET 2026-10-11 v1 + EQ-PQ-ET 2026-10-11 v1 + EQ-OQ-LF 2026-10-21 v3 + EQ-OQ-AU 2026-10-21 v3 + EQ-OQ-MZ 2026-10-21 v3 + EQ-OQ-HO 2026-10-21 v2 + EQ-PQ-LF 2026-10-21 v3 + EQ-PQ-AU 2026-10-21 v3 + EQ-PQ-MZ 2026-10-21 v3 + EQ-PQ-HO 2026-10-21 v2 + EQ-PQ-VA 2026-10-21 v2 + EQ-OQ-VA 2026-10-21 v2 + EQ-OQ-RF 2026-10-14 v1 + EQ-PQ-RF 2026-11-06 v2 + EQ-OQ-CG 2026-10-14 v1 + EQ-PQ-CG 2026-11-06 v2 + EQ-OQ-BA 2026-10-22 v1 + EQ-OQ-VS 2026-11-06 v1 + EQ-OQ-LI 2026-11-08 v1 + EQ-PQ-LI 2026-11-08 v1 + EQ-OQ-TD 2026-11-08 v1 + EQ-PQ-TD 2026-11-08 v1 + EQ-OQ-SB 2026-11-08 v1 + EQ-PQ-SB 2026-11-08 v1 + EQ-OQ-ST 2026-11-08 v1 + EQ-PQ-ST 2026-11-08 v1 + EQ-OQ-CF 2026-11-08 v1 + EQ-PQ-CF 2026-11-08 v1 + EQ-OQ-CB 2026-11-08 v1 + EQ-PQ-CB 2026-11-08 v1 + EQ-OQ-CR 2026-11-30 v1 + EQ-PQ-CR 2026-11-30 v1 + EQ-OQ-ML 2026-11-30 v1 + EQ-PQ-ML 2026-11-30 v1 + EQ-OQ-PH 2026-11-08 v1 + EQ-OQ-UV 2026-11-08 v1 + EQ-OQ-IR 2026-11-08 v1 + EQ-OQ-ES 2026-11-08 v1 + EQ-OQ-HL 2026-11-08 v1 + EQ-OQ-GC 2026-11-08 v1 + EQ-OQ-DS 2026-11-08 v1 + EQ-OQ-DI 2026-11-08 v1 + EQ-OQ-FR 2026-11-08 v1 + EQ-OQ-DU 2026-11-08 v1 + EQ-OQ-KF 2026-11-08 v1 + EQ-OQ-TO 2026-11-08 v1 + EQ-OQ-IN 2026-11-08 v1 + EQ-OQ-CE 2026-11-08 v1 + EQ-OQ-TE 2026-11-08 v1).
+// Fuente: docs/banco-ensayos/equipos-comun.html + docs/banco-ensayos/equipos/oq-comun.html + docs/banco-ensayos/equipos/pq-comun.html + docs/banco-ensayos/equipos/iq-autoclave.html + docs/banco-ensayos/equipos/iq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/iq-liofilizador.html + docs/banco-ensayos/equipos/iq-reactor.html + docs/banco-ensayos/equipos/iq-horno-vacio.html + docs/banco-ensayos/equipos/iq-llenadora.html + docs/banco-ensayos/equipos/oq-llenadora.html + docs/banco-ensayos/equipos/oq-llenadora-tubos.html + docs/banco-ensayos/equipos/pq-llenadora.html + docs/banco-ensayos/equipos/pq-llenadora-tubos.html + docs/banco-ensayos/equipos/iq-lecho-fluido.html + docs/banco-ensayos/equipos/iq-tableteadora.html + docs/banco-ensayos/equipos/iq-encapsuladora.html + docs/banco-ensayos/equipos/iq-granulador.html + docs/banco-ensayos/equipos/iq-recubridora.html + docs/banco-ensayos/equipos/iq-blistera.html + docs/banco-ensayos/equipos/iq-detector-metales.html + docs/banco-ensayos/equipos/iq-etiquetadora.html + docs/banco-ensayos/equipos/iq-mezclador.html + docs/banco-ensayos/equipos/iq-horno-secado.html + docs/banco-ensayos/equipos/iq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/iq-llenadora-tubos.html + docs/banco-ensayos/equipos/iq-secador-bandejas.html + docs/banco-ensayos/equipos/iq-secador-tambor.html + docs/banco-ensayos/equipos/iq-refrigerador-lab.html + docs/banco-ensayos/equipos/iq-congelador-lab.html + docs/banco-ensayos/equipos/iq-cabina-flujo.html + docs/banco-ensayos/equipos/iq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/oq-reactor.html + docs/banco-ensayos/equipos/pq-reactor.html + docs/banco-ensayos/equipos/oq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/pq-sistema-cremas-vacio.html + docs/banco-ensayos/equipos/oq-tableteadora.html + docs/banco-ensayos/equipos/pq-tableteadora.html + docs/banco-ensayos/equipos/oq-encapsuladora.html + docs/banco-ensayos/equipos/pq-encapsuladora.html + docs/banco-ensayos/equipos/oq-granulador.html + docs/banco-ensayos/equipos/pq-granulador.html + docs/banco-ensayos/equipos/oq-recubridora.html + docs/banco-ensayos/equipos/pq-recubridora.html + docs/banco-ensayos/equipos/oq-blistera.html + docs/banco-ensayos/equipos/pq-blistera.html + docs/banco-ensayos/equipos/oq-detector-metales.html + docs/banco-ensayos/equipos/pq-detector-metales.html + docs/banco-ensayos/equipos/oq-etiquetadora.html + docs/banco-ensayos/equipos/pq-etiquetadora.html + docs/banco-ensayos/equipos/oq-lecho-fluido.html + docs/banco-ensayos/equipos/oq-autoclave.html + docs/banco-ensayos/equipos/oq-mezclador.html + docs/banco-ensayos/equipos/oq-horno.html + docs/banco-ensayos/equipos/pq-lecho-fluido.html + docs/banco-ensayos/equipos/pq-autoclave.html + docs/banco-ensayos/equipos/pq-mezclador.html + docs/banco-ensayos/equipos/pq-horno.html + docs/banco-ensayos/equipos/pq-horno-vacio.html + docs/banco-ensayos/equipos/oq-horno-vacio.html + docs/banco-ensayos/equipos/oq-refrigerador-lab.html + docs/banco-ensayos/equipos/pq-refrigerador-lab.html + docs/banco-ensayos/equipos/oq-congelador-lab.html + docs/banco-ensayos/equipos/pq-congelador-lab.html + docs/banco-ensayos/equipos/oq-balanza.html + docs/banco-ensayos/equipos/oq-viscosimetro.html + docs/banco-ensayos/equipos/oq-liofilizador.html + docs/banco-ensayos/equipos/pq-liofilizador.html + docs/banco-ensayos/equipos/oq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/pq-tunel-despirogenizacion.html + docs/banco-ensayos/equipos/oq-secador-bandejas.html + docs/banco-ensayos/equipos/pq-secador-bandejas.html + docs/banco-ensayos/equipos/oq-secador-tambor.html + docs/banco-ensayos/equipos/pq-secador-tambor.html + docs/banco-ensayos/equipos/oq-cabina-flujo.html + docs/banco-ensayos/equipos/pq-cabina-flujo.html + docs/banco-ensayos/equipos/oq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/pq-cabina-bioseguridad.html + docs/banco-ensayos/equipos/oq-compactadora-rodillos.html + docs/banco-ensayos/equipos/pq-compactadora-rodillos.html + docs/banco-ensayos/equipos/oq-molino.html + docs/banco-ensayos/equipos/pq-molino.html + docs/banco-ensayos/equipos/oq-phmetro.html + docs/banco-ensayos/equipos/oq-espectrofotometro.html + docs/banco-ensayos/equipos/oq-espectrofotometro-ir.html + docs/banco-ensayos/equipos/oq-espectrometro.html + docs/banco-ensayos/equipos/oq-hplc.html + docs/banco-ensayos/equipos/oq-gc.html + docs/banco-ensayos/equipos/oq-disolutor.html + docs/banco-ensayos/equipos/oq-desintegrador.html + docs/banco-ensayos/equipos/oq-friabilometro.html + docs/banco-ensayos/equipos/oq-durometro.html + docs/banco-ensayos/equipos/oq-karl-fischer.html + docs/banco-ensayos/equipos/oq-toc.html + docs/banco-ensayos/equipos/oq-incubadora.html + docs/banco-ensayos/equipos/oq-centrifuga.html + docs/banco-ensayos/equipos/oq-termometro.html + docs/banco-ensayos/equipos/oq-polarimetro.html + docs/banco-ensayos/equipos/oq-refractometro.html + docs/banco-ensayos/equipos/oq-probador-fugas.html (versión: EQ-COMUN 2026-11-04 v4 + EQ-OQ-COM 2026-11-04 v3 + EQ-PQ-COM 2026-11-04 v3 + EQ-IQ-AU 2026-10-07 v1 + EQ-IQ-TD 2026-10-07 v1 + EQ-IQ-LI 2026-10-07 v1 + EQ-IQ-RC 2026-10-21 v2 + EQ-IQ-VA 2026-10-21 v2 + EQ-IQ-LL 2026-10-29 v3 + EQ-OQ-LL 2026-10-29 v2 + EQ-OQ-LT 2026-10-29 v2 + EQ-PQ-LL 2026-10-29 v2 + EQ-PQ-LT 2026-10-29 v4 + EQ-IQ-LF 2026-10-07 v1 + EQ-IQ-TB 2026-10-08 v1 + EQ-IQ-EN 2026-10-08 v1 + EQ-IQ-GR 2026-10-08 v1 + EQ-IQ-RB 2026-10-09 v1 + EQ-IQ-BL 2026-10-09 v1 + EQ-IQ-DM 2026-10-11 v1 + EQ-IQ-ET 2026-10-11 v1 + EQ-IQ-MZ 2026-10-11 v1 + EQ-IQ-HO 2026-10-11 v1 + EQ-IQ-UC 2026-10-21 v2 + EQ-IQ-LT 2026-11-19 v1 + EQ-IQ-SB 2026-11-19 v1 + EQ-IQ-ST 2026-11-19 v1 + EQ-IQ-RF 2026-11-19 v1 + EQ-IQ-CG 2026-11-19 v1 + EQ-IQ-CF 2026-11-19 v1 + EQ-IQ-CB 2026-11-19 v1 + EQ-OQ-RC 2026-10-07 v1 + EQ-PQ-RC 2026-10-07 v1 + EQ-OQ-UC 2026-10-12 v1 + EQ-PQ-UC 2026-10-12 v1 + EQ-OQ-TB 2026-10-08 v1 + EQ-PQ-TB 2026-10-08 v1 + EQ-OQ-EN 2026-10-08 v1 + EQ-PQ-EN 2026-10-08 v1 + EQ-OQ-GR 2026-10-08 v1 + EQ-PQ-GR 2026-10-08 v1 + EQ-OQ-RB 2026-10-09 v1 + EQ-PQ-RB 2026-10-09 v1 + EQ-OQ-BL 2026-10-09 v1 + EQ-PQ-BL 2026-10-09 v1 + EQ-OQ-DM 2026-10-11 v1 + EQ-PQ-DM 2026-10-11 v1 + EQ-OQ-ET 2026-10-11 v1 + EQ-PQ-ET 2026-10-11 v1 + EQ-OQ-LF 2026-10-21 v3 + EQ-OQ-AU 2026-10-21 v3 + EQ-OQ-MZ 2026-10-21 v3 + EQ-OQ-HO 2026-10-21 v2 + EQ-PQ-LF 2026-10-21 v3 + EQ-PQ-AU 2026-10-21 v3 + EQ-PQ-MZ 2026-10-21 v3 + EQ-PQ-HO 2026-10-21 v2 + EQ-PQ-VA 2026-10-21 v2 + EQ-OQ-VA 2026-10-21 v2 + EQ-OQ-RF 2026-10-14 v1 + EQ-PQ-RF 2026-11-06 v2 + EQ-OQ-CG 2026-10-14 v1 + EQ-PQ-CG 2026-11-06 v2 + EQ-OQ-BA 2026-10-22 v1 + EQ-OQ-VS 2026-11-06 v1 + EQ-OQ-LI 2026-11-08 v1 + EQ-PQ-LI 2026-11-08 v1 + EQ-OQ-TD 2026-11-08 v1 + EQ-PQ-TD 2026-11-08 v1 + EQ-OQ-SB 2026-11-08 v1 + EQ-PQ-SB 2026-11-08 v1 + EQ-OQ-ST 2026-11-08 v1 + EQ-PQ-ST 2026-11-08 v1 + EQ-OQ-CF 2026-11-08 v1 + EQ-PQ-CF 2026-11-08 v1 + EQ-OQ-CB 2026-11-08 v1 + EQ-PQ-CB 2026-11-08 v1 + EQ-OQ-CR 2026-11-30 v1 + EQ-PQ-CR 2026-11-30 v1 + EQ-OQ-ML 2026-11-30 v1 + EQ-PQ-ML 2026-11-30 v1 + EQ-OQ-PH 2026-11-08 v1 + EQ-OQ-UV 2026-11-08 v1 + EQ-OQ-IR 2026-11-08 v1 + EQ-OQ-ES 2026-11-08 v1 + EQ-OQ-HL 2026-11-08 v1 + EQ-OQ-GC 2026-11-08 v1 + EQ-OQ-DS 2026-11-08 v1 + EQ-OQ-DI 2026-11-08 v1 + EQ-OQ-FR 2026-11-08 v1 + EQ-OQ-DU 2026-11-08 v1 + EQ-OQ-KF 2026-11-08 v1 + EQ-OQ-TO 2026-11-08 v1 + EQ-OQ-IN 2026-11-08 v1 + EQ-OQ-CE 2026-11-08 v1 + EQ-OQ-TE 2026-11-08 v1 + EQ-OQ-PL 2026-12-30 v1 + EQ-OQ-RT 2026-12-30 v1 + EQ-OQ-PF 2026-12-30 v1).
 var BancoEquipos = {
- "version": "EQ-COMUN 2026-11-04 v4 + EQ-OQ-COM 2026-11-04 v3 + EQ-PQ-COM 2026-11-04 v3 + EQ-IQ-AU 2026-10-07 v1 + EQ-IQ-TD 2026-10-07 v1 + EQ-IQ-LI 2026-10-07 v1 + EQ-IQ-RC 2026-10-21 v2 + EQ-IQ-VA 2026-10-21 v2 + EQ-IQ-LL 2026-10-29 v3 + EQ-OQ-LL 2026-10-29 v2 + EQ-OQ-LT 2026-10-29 v2 + EQ-PQ-LL 2026-10-29 v2 + EQ-PQ-LT 2026-10-29 v4 + EQ-IQ-LF 2026-10-07 v1 + EQ-IQ-TB 2026-10-08 v1 + EQ-IQ-EN 2026-10-08 v1 + EQ-IQ-GR 2026-10-08 v1 + EQ-IQ-RB 2026-10-09 v1 + EQ-IQ-BL 2026-10-09 v1 + EQ-IQ-DM 2026-10-11 v1 + EQ-IQ-ET 2026-10-11 v1 + EQ-IQ-MZ 2026-10-11 v1 + EQ-IQ-HO 2026-10-11 v1 + EQ-IQ-UC 2026-10-21 v2 + EQ-IQ-LT 2026-11-19 v1 + EQ-IQ-SB 2026-11-19 v1 + EQ-IQ-ST 2026-11-19 v1 + EQ-IQ-RF 2026-11-19 v1 + EQ-IQ-CG 2026-11-19 v1 + EQ-IQ-CF 2026-11-19 v1 + EQ-IQ-CB 2026-11-19 v1 + EQ-OQ-RC 2026-10-07 v1 + EQ-PQ-RC 2026-10-07 v1 + EQ-OQ-UC 2026-10-12 v1 + EQ-PQ-UC 2026-10-12 v1 + EQ-OQ-TB 2026-10-08 v1 + EQ-PQ-TB 2026-10-08 v1 + EQ-OQ-EN 2026-10-08 v1 + EQ-PQ-EN 2026-10-08 v1 + EQ-OQ-GR 2026-10-08 v1 + EQ-PQ-GR 2026-10-08 v1 + EQ-OQ-RB 2026-10-09 v1 + EQ-PQ-RB 2026-10-09 v1 + EQ-OQ-BL 2026-10-09 v1 + EQ-PQ-BL 2026-10-09 v1 + EQ-OQ-DM 2026-10-11 v1 + EQ-PQ-DM 2026-10-11 v1 + EQ-OQ-ET 2026-10-11 v1 + EQ-PQ-ET 2026-10-11 v1 + EQ-OQ-LF 2026-10-21 v3 + EQ-OQ-AU 2026-10-21 v3 + EQ-OQ-MZ 2026-10-21 v3 + EQ-OQ-HO 2026-10-21 v2 + EQ-PQ-LF 2026-10-21 v3 + EQ-PQ-AU 2026-10-21 v3 + EQ-PQ-MZ 2026-10-21 v3 + EQ-PQ-HO 2026-10-21 v2 + EQ-PQ-VA 2026-10-21 v2 + EQ-OQ-VA 2026-10-21 v2 + EQ-OQ-RF 2026-10-14 v1 + EQ-PQ-RF 2026-11-06 v2 + EQ-OQ-CG 2026-10-14 v1 + EQ-PQ-CG 2026-11-06 v2 + EQ-OQ-BA 2026-10-22 v1 + EQ-OQ-VS 2026-11-06 v1 + EQ-OQ-LI 2026-11-08 v1 + EQ-PQ-LI 2026-11-08 v1 + EQ-OQ-TD 2026-11-08 v1 + EQ-PQ-TD 2026-11-08 v1 + EQ-OQ-SB 2026-11-08 v1 + EQ-PQ-SB 2026-11-08 v1 + EQ-OQ-ST 2026-11-08 v1 + EQ-PQ-ST 2026-11-08 v1 + EQ-OQ-CF 2026-11-08 v1 + EQ-PQ-CF 2026-11-08 v1 + EQ-OQ-CB 2026-11-08 v1 + EQ-PQ-CB 2026-11-08 v1 + EQ-OQ-CR 2026-11-30 v1 + EQ-PQ-CR 2026-11-30 v1 + EQ-OQ-ML 2026-11-30 v1 + EQ-PQ-ML 2026-11-30 v1 + EQ-OQ-PH 2026-11-08 v1 + EQ-OQ-UV 2026-11-08 v1 + EQ-OQ-IR 2026-11-08 v1 + EQ-OQ-ES 2026-11-08 v1 + EQ-OQ-HL 2026-11-08 v1 + EQ-OQ-GC 2026-11-08 v1 + EQ-OQ-DS 2026-11-08 v1 + EQ-OQ-DI 2026-11-08 v1 + EQ-OQ-FR 2026-11-08 v1 + EQ-OQ-DU 2026-11-08 v1 + EQ-OQ-KF 2026-11-08 v1 + EQ-OQ-TO 2026-11-08 v1 + EQ-OQ-IN 2026-11-08 v1 + EQ-OQ-CE 2026-11-08 v1 + EQ-OQ-TE 2026-11-08 v1",
+ "version": "EQ-COMUN 2026-11-04 v4 + EQ-OQ-COM 2026-11-04 v3 + EQ-PQ-COM 2026-11-04 v3 + EQ-IQ-AU 2026-10-07 v1 + EQ-IQ-TD 2026-10-07 v1 + EQ-IQ-LI 2026-10-07 v1 + EQ-IQ-RC 2026-10-21 v2 + EQ-IQ-VA 2026-10-21 v2 + EQ-IQ-LL 2026-10-29 v3 + EQ-OQ-LL 2026-10-29 v2 + EQ-OQ-LT 2026-10-29 v2 + EQ-PQ-LL 2026-10-29 v2 + EQ-PQ-LT 2026-10-29 v4 + EQ-IQ-LF 2026-10-07 v1 + EQ-IQ-TB 2026-10-08 v1 + EQ-IQ-EN 2026-10-08 v1 + EQ-IQ-GR 2026-10-08 v1 + EQ-IQ-RB 2026-10-09 v1 + EQ-IQ-BL 2026-10-09 v1 + EQ-IQ-DM 2026-10-11 v1 + EQ-IQ-ET 2026-10-11 v1 + EQ-IQ-MZ 2026-10-11 v1 + EQ-IQ-HO 2026-10-11 v1 + EQ-IQ-UC 2026-10-21 v2 + EQ-IQ-LT 2026-11-19 v1 + EQ-IQ-SB 2026-11-19 v1 + EQ-IQ-ST 2026-11-19 v1 + EQ-IQ-RF 2026-11-19 v1 + EQ-IQ-CG 2026-11-19 v1 + EQ-IQ-CF 2026-11-19 v1 + EQ-IQ-CB 2026-11-19 v1 + EQ-OQ-RC 2026-10-07 v1 + EQ-PQ-RC 2026-10-07 v1 + EQ-OQ-UC 2026-10-12 v1 + EQ-PQ-UC 2026-10-12 v1 + EQ-OQ-TB 2026-10-08 v1 + EQ-PQ-TB 2026-10-08 v1 + EQ-OQ-EN 2026-10-08 v1 + EQ-PQ-EN 2026-10-08 v1 + EQ-OQ-GR 2026-10-08 v1 + EQ-PQ-GR 2026-10-08 v1 + EQ-OQ-RB 2026-10-09 v1 + EQ-PQ-RB 2026-10-09 v1 + EQ-OQ-BL 2026-10-09 v1 + EQ-PQ-BL 2026-10-09 v1 + EQ-OQ-DM 2026-10-11 v1 + EQ-PQ-DM 2026-10-11 v1 + EQ-OQ-ET 2026-10-11 v1 + EQ-PQ-ET 2026-10-11 v1 + EQ-OQ-LF 2026-10-21 v3 + EQ-OQ-AU 2026-10-21 v3 + EQ-OQ-MZ 2026-10-21 v3 + EQ-OQ-HO 2026-10-21 v2 + EQ-PQ-LF 2026-10-21 v3 + EQ-PQ-AU 2026-10-21 v3 + EQ-PQ-MZ 2026-10-21 v3 + EQ-PQ-HO 2026-10-21 v2 + EQ-PQ-VA 2026-10-21 v2 + EQ-OQ-VA 2026-10-21 v2 + EQ-OQ-RF 2026-10-14 v1 + EQ-PQ-RF 2026-11-06 v2 + EQ-OQ-CG 2026-10-14 v1 + EQ-PQ-CG 2026-11-06 v2 + EQ-OQ-BA 2026-10-22 v1 + EQ-OQ-VS 2026-11-06 v1 + EQ-OQ-LI 2026-11-08 v1 + EQ-PQ-LI 2026-11-08 v1 + EQ-OQ-TD 2026-11-08 v1 + EQ-PQ-TD 2026-11-08 v1 + EQ-OQ-SB 2026-11-08 v1 + EQ-PQ-SB 2026-11-08 v1 + EQ-OQ-ST 2026-11-08 v1 + EQ-PQ-ST 2026-11-08 v1 + EQ-OQ-CF 2026-11-08 v1 + EQ-PQ-CF 2026-11-08 v1 + EQ-OQ-CB 2026-11-08 v1 + EQ-PQ-CB 2026-11-08 v1 + EQ-OQ-CR 2026-11-30 v1 + EQ-PQ-CR 2026-11-30 v1 + EQ-OQ-ML 2026-11-30 v1 + EQ-PQ-ML 2026-11-30 v1 + EQ-OQ-PH 2026-11-08 v1 + EQ-OQ-UV 2026-11-08 v1 + EQ-OQ-IR 2026-11-08 v1 + EQ-OQ-ES 2026-11-08 v1 + EQ-OQ-HL 2026-11-08 v1 + EQ-OQ-GC 2026-11-08 v1 + EQ-OQ-DS 2026-11-08 v1 + EQ-OQ-DI 2026-11-08 v1 + EQ-OQ-FR 2026-11-08 v1 + EQ-OQ-DU 2026-11-08 v1 + EQ-OQ-KF 2026-11-08 v1 + EQ-OQ-TO 2026-11-08 v1 + EQ-OQ-IN 2026-11-08 v1 + EQ-OQ-CE 2026-11-08 v1 + EQ-OQ-TE 2026-11-08 v1 + EQ-OQ-PL 2026-12-30 v1 + EQ-OQ-RT 2026-12-30 v1 + EQ-OQ-PF 2026-12-30 v1",
  "fases": {
   "DQ": [],
   "IQ": [
@@ -33536,6 +33536,1038 @@ var BancoEquipos = {
     "bloque": 8,
     "html": "<p><strong>ANEXOS:</strong></p>\n  <table>\n  <tbody><tr><th>SECCIÓN</th><th>TÍTULO</th></tr>\n<tr><td>8.1</td><td>Anexo A — Registros de exactitud, repetibilidad, tiempo de respuesta y marcas de tiempo</td></tr>\n<tr><td>8.2</td><td>Anexo B — Certificados de los patrones de temperatura y de calibración del instrumento</td></tr>\n<tr><td>8.3</td><td>Anexo C — Registros de alarmas, descarga y control de datos</td></tr>\n<tr><td>8.4</td><td>Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión</td></tr>\n  </tbody></table>",
     "familia": "termometro"
+   },
+   {
+    "kind": "div",
+    "clase": "portada",
+    "bloque": 1,
+    "html": "<p><strong>PORTADA DEL PROTOCOLO OQ</strong></p>\n  <p><strong>Logo:</strong><br><img class=\"ent-logo\" alt=\"Logo de la entidad\"></p>\n  <p><strong>Calificación de Operación de <span class=\"equipo\">equipo</span>:</strong> <span class=\"ent-descripcion\">______</span></p>\n  <ol>\n    <li><strong>Marca:</strong> <span class=\"ent-marca\">______</span></li>\n    <li><strong>Modelo:</strong> <span class=\"ent-modelo\">______</span></li>\n    <li><strong>Código:</strong> <span class=\"ent-codigo\">______</span></li>\n  </ol>",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "div",
+    "clase": "firmas",
+    "bloque": 1,
+    "html": "<p><strong>FLUJO DE FIRMAS DEL PROTOCOLO:</strong></p>\n  <p>Este apartado establece que los responsables revisan y aprueban el presente protocolo, declarando que está apto para su ejecución. Cualquier cambio posterior a la firma obliga a reiniciar el flujo de firmas, con el fin de garantizar que todos los departamentos involucrados estén al tanto de los ensayos a ejecutar.</p>\n  <ol>\n    <li><strong>Elaborado Por:</strong> <br> Analista de validaciones — elabora / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Coordinador de validaciones — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Gerente de Área — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Aprobado por:</strong> <br> Gerente de gestión de calidad — aprueba / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n  </ol>",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "div",
+    "clase": "responsabilidades",
+    "bloque": 1,
+    "html": "<p><strong>RESPONSABILIDADES DEL PROTOCOLO:</strong></p>\n  <p><strong>Responsabilidad del Analista de validaciones:</strong></p>\n  <ol><li>Coordinar la ejecución de la Calificación de Operación con las áreas involucradas, asegurando personal, <span class=\"equipo\">equipo</span>, patrones, materiales e instrumentos y documentación.</li><li>Verificar que los instrumentos de medición estén identificados y con calibración vigente.</li><li>Ejecutar y/o supervisar los ensayos del protocolo según los criterios aprobados.</li><li>Registrar los datos de forma completa, legible y trazable (ALCOA+).</li><li>Documentar las desviaciones según los procedimientos internos vigentes.</li><li>Elaborar el informe de calificación con resultados, conclusiones y anexos.</li></ol>\n  <p><strong>Responsabilidad del Coordinador de validaciones:</strong></p>\n  <ol><li>Revisar técnicamente el protocolo antes de su ejecución.</li><li>Asignar al analista responsable y coordinar recursos.</li><li>Revisar las desviaciones, su tratamiento y las CAPA asociadas.</li><li>Revisar el informe final y autorizar la fase siguiente.</li></ol>\n  <p><strong>Responsabilidad del Gerente de Área:</strong></p>\n  <ol><li>Garantizar la disponibilidad del <span class=\"equipo\">equipo</span> y los accesos para la ejecución.</li><li>Facilitar la documentación técnica del fabricante y del proveedor.</li><li>Implementar las acciones operativas derivadas de desviaciones y CAPA.</li></ol>\n  <p><strong>Responsabilidad del Gerente de gestión de calidad:</strong></p>\n  <ol><li>Aprobar el protocolo y sus criterios de aceptación.</li><li>Aprobar las desviaciones y sus evaluaciones de impacto.</li><li>Emitir el dictamen final del estado de calificación.</li></ol>",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "div",
+    "clase": "alcance",
+    "bloque": 1,
+    "html": "<p><strong>ALCANCE</strong></p>\n  <p>Esta calificación aplica a <span class=\"equipo\">equipo</span>, del polarímetro, instrumento analítico tipo L, y cubre los 6 ensayos listados en el índice. No incluye PQ: el desempeño se demuestra en este OQ y se mantiene con la verificación periódica definida en el procedimiento de uso. Los límites se toman de la URS aprobada y del manual del fabricante.</p>",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "div",
+    "clase": "def-usp",
+    "bloque": 1,
+    "html": "<p><strong>DEFINICIÓN USP</strong></p>\n  <p>Calificación de Operación: colección documentada de las actividades necesarias para demostrar que un instrumento se desempeña de manera uniforme de acuerdo con las especificaciones definidas por el usuario y es apropiado para el uso previsto, en el entorno seleccionado (<span class=\"refnorma\"></span>).</p>",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "div",
+    "clase": "nota-datos",
+    "bloque": 1,
+    "html": "<p><strong>NOTA — DATOS DIGITALES</strong></p>\n  <p>Si el equipo entrega datos digitales, se procesan directamente y se anexan la data cruda y el reporte estadístico como parte de la evidencia. Si el equipo no dispone de impresión, transferencia, gestión de usuarios o respaldo electrónico, los ensayos correspondientes se declaran no aplica con su justificación, sin sustituir la evidencia por una suposición.</p>",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PL-001",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PL-001 — Encendido, fuente de luz y autoprueba",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el polarímetro enciende, estabiliza la fuente de luz y completa la autoprueba."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Encender el instrumento y registrar la versión de software y la configuración de la línea de trabajo.<br>\n  2) Esperar el tiempo de calentamiento y verificar la estabilidad de la fuente.<br>\n  3) Verificar el resultado de la autoprueba y la ausencia de alarmas."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La autoprueba finaliza sin error.<br>\n  La fuente de luz alcanza la estabilidad en el tiempo definido por el manual.<br>\n  La línea de trabajo coincide con la configuración aprobada en la URS."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de encendido, fuente de luz y autoprueba."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; USP &lt;781&gt;; EU GMP Anexo 15."
+     }
+    ],
+    "tabla": null,
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PL-002",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PL-002 — Control de temperatura de la celda y línea espectral",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la temperatura de la celda y la línea espectral de trabajo se mantienen dentro del criterio de la URS y de USP &lt;781&gt;."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar la temperatura de la celda en al menos tres puntos del rango de uso definido en la URS.<br>\n  2) Comparar la indicación con el termómetro patrón calibrado en cada punto.<br>\n  3) Verificar la línea espectral configurada contra la declarada en el método y en el manual.<br>\n  4) Calcular la diferencia por punto y procesar los datos con el módulo de análisis estadístico.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Temperatura de celda dentro del criterio de la URS aprobada en al menos 3 puntos.<br>\n  Diferencia frente al termómetro patrón ≤ límite definido en la URS.<br>\n  Línea espectral configurada coincide con el método aprobado.<br>\n  Registro por punto con data cruda."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de temperatura de celda y línea espectral.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; USP &lt;781&gt;; ISO/IEC 17025; 21 CFR 211.160(b)."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Termómetro patrón calibrado",
+    "analisis": "si",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PL-003",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PL-003 — Exactitud de rotación óptica con estándares certificados",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la lectura del polarímetro coincide con el valor certificado de los estándares de rotación óptica en el rango de uso."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir al menos tres estándares o niveles certificados que cubran el rango de uso definido en la URS.<br>\n  2) Registrar la lectura y el valor certificado de cada estándar.<br>\n  3) Calcular la desviación en cada punto y procesar los datos con el módulo de análisis estadístico.<br>\n  4) Repetir la medición con el control de temperatura activo.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Desviación en cada estándar ≤ criterio de la URS aprobada.<br>\n  Al menos 3 estándares o niveles cubren el rango de uso.<br>\n  100 % de las lecturas con temperatura de celda registrada.<br>\n  Data cruda y reporte estadístico anexos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de exactitud por estándar con lectura y valor certificado.<br>\n  - Certificados de los estándares de rotación óptica.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; USP &lt;781&gt;; ISO/IEC 17025; 21 CFR 211.160(b)."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Estándares certificados de rotación óptica",
+    "analisis": "si",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PL-004",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PL-004 — Repetibilidad de la lectura",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que las lecturas repetidas de una misma muestra en la misma celda son reproducibles."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Colocar la muestra definida en la celda y esperar la estabilización de la lectura.<br>\n  2) Registrar al menos seis lecturas consecutivas con la misma preparación.<br>\n  3) Retirar y volver a colocar la celda y registrar al menos tres lecturas adicionales.<br>\n  4) Calcular la desviación estándar, el RSD y el rango y procesar los datos con el módulo de análisis estadístico.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  RSD de las lecturas repetidas ≤ criterio de la URS aprobada.<br>\n  Al menos 6 lecturas con la misma preparación.<br>\n  Diferencia por reposicionamiento ≤ criterio de la URS.<br>\n  Data cruda y reporte estadístico anexos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de lecturas repetidas con cálculo estadístico.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; USP &lt;781&gt;; ISO/IEC 17025."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Polarímetro calibrado",
+    "analisis": "si",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PL-005",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PL-005 — Linealidad y rango de respuesta",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la respuesta del polarímetro es lineal en el rango de trabajo definido."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Preparar al menos cinco niveles de rotación óptica del rango de uso con estándares certificados.<br>\n  2) Medir cada nivel al menos por triplicado.<br>\n  3) Calcular la regresión, el coeficiente de determinación y los residuos.<br>\n  4) Procesar los datos con el módulo de análisis estadístico.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Coeficiente de determinación y residuos dentro del criterio de la URS aprobada.<br>\n  Al menos 5 niveles medidos por triplicado.<br>\n  Ningún nivel fuera de la recta fuera de la tolerancia aprobada.<br>\n  Data cruda y reporte estadístico anexos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de linealidad con regresión y residuos.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; USP &lt;781&gt;; ISO/IEC 17025."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Estándares certificados de rotación óptica",
+    "analisis": "si",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PL-006",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PL-006 — Celda, portamuestras, alarmas y control de datos",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar el estado de la celda y el portamuestras, las alarmas de temperatura y el control de datos del software."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la limpieza, ausencia de burbujas y estado del tubo o celda con el paso óptico identificado.<br>\n  2) Verificar la reproducibilidad de la posición de la celda en el portamuestras.<br>\n  3) Provocar las alarmas disponibles de temperatura y calibración vencida.<br>\n  4) Verificar el registro de fecha, hora y usuario y la transferencia o impresión si aplica."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Celda y tubo sin rayas, burbujas ni residuos; paso óptico identificado.<br>\n  Portamuestras devuelve lecturas reproducibles en la misma posición.<br>\n  Alarmas configuradas y activas según el manual.<br>\n  Registros trazables y no modificables por el usuario operativo (si aplica)."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de celda, portamuestras, alarmas y control de datos."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; 21 CFR 211.160(b); 21 CFR Part 11 / EU GMP Anexo 11 (si aplica)."
+     }
+    ],
+    "tabla": null,
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "resumen",
+    "id": "EQ-OQ-PL-RES",
+    "bloque": 4,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PL-RES — Tabla resumen de los ensayos del OQ",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Consolidar el listado de ensayos del OQ para la tabla resumen del protocolo."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EQ-OQ-PL-001 a EQ-OQ-PL-006 están incluidos en el índice del protocolo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Los 6 ensayos aparecen en la tabla resumen con su veredicto."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>EU GMP Anexo 15."
+     }
+    ],
+    "tabla": null,
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "tabla",
+    "id": "EQ-OQ-PL-REF",
+    "bloque": 6,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PL-REF — Referencias del OQ de Polarímetro",
+    "secciones": [],
+    "tabla": {
+     "headers": [
+      "SECCIÓN",
+      "TÍTULO",
+      "ESTADO"
+     ],
+     "rows": [
+      [
+       "6.1",
+       "Manual del fabricante del equipo — Fuente de luz, celda, temperatura y límites de operación",
+       "VIGENTE"
+      ],
+      [
+       "6.2",
+       "URS aprobada — Rango de rotación óptica, exactitud, repetibilidad y criterios de aceptación",
+       "VIGENTE"
+      ],
+      [
+       "6.3",
+       "USP <1058> — Analytical Instrument Qualification",
+       "VIGENTE"
+      ],
+      [
+       "6.4",
+       "USP <781> — Optical Rotation",
+       "VIGENTE"
+      ],
+      [
+       "6.5",
+       "EU GMP Anexo 15 — Calificación y validación",
+       "VIGENTE"
+      ],
+      [
+       "6.6",
+       "ISO/IEC 17025 — Competencia de laboratorios; 21 CFR 211.160(b)",
+       "VIGENTE"
+      ],
+      [
+       "6.7",
+       "21 CFR Part 11 / EU GMP Anexo 11 — Registros electrónicos y firmas electrónicas (si aplica)",
+       "VIGENTE"
+      ],
+      [
+       "6.8",
+       "Norma específica del polarímetro — PENDIENTE DEL RESPONSABLE (FEUM vigente)",
+       "PENDIENTE"
+      ]
+     ]
+    },
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "div",
+    "clase": "anexos",
+    "bloque": 8,
+    "html": "<p><strong>ANEXOS:</strong></p>\n  <table>\n  <tbody><tr><th>SECCIÓN</th><th>TÍTULO</th></tr>\n<tr><td>8.1</td><td>Anexo A — Registros de temperatura, exactitud, repetibilidad y linealidad</td></tr>\n<tr><td>8.2</td><td>Anexo B — Certificados de termómetro patrón y estándares de rotación óptica</td></tr>\n<tr><td>8.3</td><td>Anexo C — Registros de celda, portamuestras, alarmas y control de datos</td></tr>\n<tr><td>8.4</td><td>Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión</td></tr>\n  </tbody></table>",
+    "familia": "polarimetro"
+   },
+   {
+    "kind": "div",
+    "clase": "portada",
+    "bloque": 1,
+    "html": "<p><strong>PORTADA DEL PROTOCOLO OQ</strong></p>\n  <p><strong>Logo:</strong><br><img class=\"ent-logo\" alt=\"Logo de la entidad\"></p>\n  <p><strong>Calificación de Operación de <span class=\"equipo\">equipo</span>:</strong> <span class=\"ent-descripcion\">______</span></p>\n  <ol>\n    <li><strong>Marca:</strong> <span class=\"ent-marca\">______</span></li>\n    <li><strong>Modelo:</strong> <span class=\"ent-modelo\">______</span></li>\n    <li><strong>Código:</strong> <span class=\"ent-codigo\">______</span></li>\n  </ol>",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "div",
+    "clase": "firmas",
+    "bloque": 1,
+    "html": "<p><strong>FLUJO DE FIRMAS DEL PROTOCOLO:</strong></p>\n  <p>Este apartado establece que los responsables revisan y aprueban el presente protocolo, declarando que está apto para su ejecución. Cualquier cambio posterior a la firma obliga a reiniciar el flujo de firmas, con el fin de garantizar que todos los departamentos involucrados estén al tanto de los ensayos a ejecutar.</p>\n  <ol>\n    <li><strong>Elaborado Por:</strong> <br> Analista de validaciones — elabora / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Coordinador de validaciones — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Gerente de Área — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Aprobado por:</strong> <br> Gerente de gestión de calidad — aprueba / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n  </ol>",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "div",
+    "clase": "responsabilidades",
+    "bloque": 1,
+    "html": "<p><strong>RESPONSABILIDADES DEL PROTOCOLO:</strong></p>\n  <p><strong>Responsabilidad del Analista de validaciones:</strong></p>\n  <ol><li>Coordinar la ejecución de la Calificación de Operación con las áreas involucradas, asegurando personal, <span class=\"equipo\">equipo</span>, patrones, materiales e instrumentos y documentación.</li><li>Verificar que los instrumentos de medición estén identificados y con calibración vigente.</li><li>Ejecutar y/o supervisar los ensayos del protocolo según los criterios aprobados.</li><li>Registrar los datos de forma completa, legible y trazable (ALCOA+).</li><li>Documentar las desviaciones según los procedimientos internos vigentes.</li><li>Elaborar el informe de calificación con resultados, conclusiones y anexos.</li></ol>\n  <p><strong>Responsabilidad del Coordinador de validaciones:</strong></p>\n  <ol><li>Revisar técnicamente el protocolo antes de su ejecución.</li><li>Asignar al analista responsable y coordinar recursos.</li><li>Revisar las desviaciones, su tratamiento y las CAPA asociadas.</li><li>Revisar el informe final y autorizar la fase siguiente.</li></ol>\n  <p><strong>Responsabilidad del Gerente de Área:</strong></p>\n  <ol><li>Garantizar la disponibilidad del <span class=\"equipo\">equipo</span> y los accesos para la ejecución.</li><li>Facilitar la documentación técnica del fabricante y del proveedor.</li><li>Implementar las acciones operativas derivadas de desviaciones y CAPA.</li></ol>\n  <p><strong>Responsabilidad del Gerente de gestión de calidad:</strong></p>\n  <ol><li>Aprobar el protocolo y sus criterios de aceptación.</li><li>Aprobar las desviaciones y sus evaluaciones de impacto.</li><li>Emitir el dictamen final del estado de calificación.</li></ol>",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "div",
+    "clase": "alcance",
+    "bloque": 1,
+    "html": "<p><strong>ALCANCE</strong></p>\n  <p>Esta calificación aplica a <span class=\"equipo\">equipo</span>, del refractómetro, instrumento analítico tipo L, y cubre los 6 ensayos listados en el índice. No incluye PQ: el desempeño se demuestra en este OQ y se mantiene con la verificación periódica definida en el procedimiento de uso. Los límites se toman de la URS aprobada y del manual del fabricante.</p>",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "div",
+    "clase": "def-usp",
+    "bloque": 1,
+    "html": "<p><strong>DEFINICIÓN USP</strong></p>\n  <p>Calificación de Operación: colección documentada de las actividades necesarias para demostrar que un instrumento se desempeña de manera uniforme de acuerdo con las especificaciones definidas por el usuario y es apropiado para el uso previsto, en el entorno seleccionado (<span class=\"refnorma\"></span>).</p>",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "div",
+    "clase": "nota-datos",
+    "bloque": 1,
+    "html": "<p><strong>NOTA — DATOS DIGITALES</strong></p>\n  <p>Si el equipo entrega datos digitales, se procesan directamente y se anexan la data cruda y el reporte estadístico como parte de la evidencia. Si el equipo no dispone de impresión, transferencia, gestión de usuarios o respaldo electrónico, los ensayos correspondientes se declaran no aplica con su justificación, sin sustituir la evidencia por una suposición.</p>",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-RT-001",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-RT-001 — Encendido, fuente de luz y autoprueba",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el refractómetro enciende, estabiliza la fuente de luz y completa la autoprueba."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Encender el instrumento y registrar la versión de software.<br>\n  2) Esperar el tiempo de calentamiento definido por el fabricante.<br>\n  3) Verificar el resultado de la autoprueba y la ausencia de alarmas."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La autoprueba finaliza sin error.<br>\n  La fuente de luz alcanza la estabilidad en el tiempo definido por el manual.<br>\n  Sin alarmas activas al finalizar el encendido."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de encendido, fuente de luz y autoprueba."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; USP &lt;831&gt;; EU GMP Anexo 15."
+     }
+    ],
+    "tabla": null,
+    "familia": "refractometro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-RT-002",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-RT-002 — Control de temperatura del prisma y compensación",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la temperatura del prisma y la compensación de temperatura del refractómetro cumplen el método aprobado."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Registrar la temperatura del prisma en al menos dos temperaturas de trabajo definidas en la URS.<br>\n  2) Comparar la indicación con el termómetro patrón calibrado en cada punto.<br>\n  3) Verificar que la compensación automática coincide con la corrección calculada para la temperatura medida.<br>\n  4) Procesar los datos con el módulo de análisis estadístico.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Temperatura del prisma dentro del criterio de la URS aprobada en al menos 2 temperaturas.<br>\n  Diferencia frente al termómetro patrón ≤ límite definido en la URS.<br>\n  Compensación aplicada coincide con la corrección del método.<br>\n  Data cruda y reporte estadístico anexos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de temperatura del prisma y compensación.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; USP &lt;831&gt;; ISO/IEC 17025; 21 CFR 211.160(b)."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Termómetro patrón calibrado",
+    "analisis": "si",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-RT-003",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-RT-003 — Exactitud de índice de refracción con materiales de referencia certificados",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la lectura del refractómetro coincide con el índice de refracción certificado de los materiales de referencia en el rango de uso."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir al menos tres materiales de referencia certificados que cubran el rango de uso.<br>\n  2) Registrar la lectura y el valor certificado a la temperatura definida en el método.<br>\n  3) Calcular la diferencia en cada material.<br>\n  4) Procesar los datos con el módulo de análisis estadístico.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Diferencia en cada material ≤ criterio de la URS aprobada.<br>\n  Al menos 3 materiales de referencia cubren el rango de uso.<br>\n  100 % de las lecturas con temperatura registrada.<br>\n  Data cruda y reporte estadístico anexos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de exactitud por material de referencia.<br>\n  - Certificados de los materiales de referencia.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; USP &lt;831&gt;; ISO/IEC 17025; 21 CFR 211.160(b)."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Materiales de referencia certificados de índice de refracción",
+    "analisis": "si",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-RT-004",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-RT-004 — Repetibilidad de la lectura",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que las lecturas repetidas de una misma muestra en el prisma son reproducibles."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Colocar la muestra definida en el prisma y estabilizar la lectura.<br>\n  2) Registrar al menos seis lecturas consecutivas con la misma preparación.<br>\n  3) Limpiar el prisma y repetir al menos tres lecturas con la misma muestra.<br>\n  4) Calcular la desviación estándar, el RSD y el rango y procesar los datos con el módulo de análisis estadístico.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  RSD de las lecturas repetidas ≤ criterio de la URS aprobada.<br>\n  Al menos 6 lecturas con la misma preparación.<br>\n  Diferencia tras limpieza del prisma ≤ criterio de la URS.<br>\n  Data cruda y reporte estadístico anexos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de lecturas repetidas con cálculo estadístico.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; USP &lt;831&gt;; ISO/IEC 17025."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Refractómetro calibrado",
+    "analisis": "si",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-RT-005",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-RT-005 — Linealidad y rango de índice de refracción",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la respuesta del refractómetro es lineal en el rango de índice de refracción definido en la URS."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Medir al menos cinco niveles de índice de refracción del rango de uso con materiales de referencia certificados.<br>\n  2) Medir cada nivel al menos por triplicado.<br>\n  3) Calcular la regresión, el coeficiente de determinación y los residuos.<br>\n  4) Procesar los datos con el módulo de análisis estadístico.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Coeficiente de determinación y residuos dentro del criterio de la URS aprobada.<br>\n  Al menos 5 niveles medidos por triplicado.<br>\n  Ningún nivel fuera de la recta fuera de la tolerancia aprobada.<br>\n  Data cruda y reporte estadístico anexos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de linealidad con regresión y residuos.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; USP &lt;831&gt;; ISO/IEC 17025."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Materiales de referencia certificados de índice de refracción",
+    "analisis": "si",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-RT-006",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-RT-006 — Limpieza del prisma, muestra, alarmas y control de datos",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar la limpieza del prisma, el estado de la muestra, las alarmas y el control de datos del software."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar la limpieza del prisma y la ausencia de residuos o rayas.<br>\n  2) Verificar que la muestra está homogénea y sin burbujas antes de cada lectura.<br>\n  3) Provocar las alarmas disponibles de temperatura y calibración vencida.<br>\n  4) Verificar el registro de fecha, hora y usuario y la transferencia o impresión si aplica."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Prisma limpio, sin rayas ni residuos; muestra homogénea sin burbujas.<br>\n  Alarmas configuradas y activas según el manual.<br>\n  Registros trazables y no modificables por el usuario operativo (si aplica).<br>\n  100 % de las verificaciones registradas."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de limpieza del prisma, alarmas y control de datos."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; 21 CFR 211.160(b); 21 CFR Part 11 / EU GMP Anexo 11 (si aplica)."
+     }
+    ],
+    "tabla": null,
+    "familia": "refractometro"
+   },
+   {
+    "kind": "resumen",
+    "id": "EQ-OQ-RT-RES",
+    "bloque": 4,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-RT-RES — Tabla resumen de los ensayos del OQ",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Consolidar el listado de ensayos del OQ para la tabla resumen del protocolo."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EQ-OQ-RT-001 a EQ-OQ-RT-006 están incluidos en el índice del protocolo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Los 6 ensayos aparecen en la tabla resumen con su veredicto."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>EU GMP Anexo 15."
+     }
+    ],
+    "tabla": null,
+    "familia": "refractometro"
+   },
+   {
+    "kind": "tabla",
+    "id": "EQ-OQ-RT-REF",
+    "bloque": 6,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-RT-REF — Referencias del OQ de Refractómetro",
+    "secciones": [],
+    "tabla": {
+     "headers": [
+      "SECCIÓN",
+      "TÍTULO",
+      "ESTADO"
+     ],
+     "rows": [
+      [
+       "6.1",
+       "Manual del fabricante del equipo — Prisma, fuente de luz, temperatura y límites de operación",
+       "VIGENTE"
+      ],
+      [
+       "6.2",
+       "URS aprobada — Rango de índice de refracción, exactitud, repetibilidad y criterios de aceptación",
+       "VIGENTE"
+      ],
+      [
+       "6.3",
+       "USP <1058> — Analytical Instrument Qualification",
+       "VIGENTE"
+      ],
+      [
+       "6.4",
+       "USP <831> — Refractive Index",
+       "VIGENTE"
+      ],
+      [
+       "6.5",
+       "EU GMP Anexo 15 — Calificación y validación",
+       "VIGENTE"
+      ],
+      [
+       "6.6",
+       "ISO/IEC 17025 — Competencia de laboratorios; 21 CFR 211.160(b)",
+       "VIGENTE"
+      ],
+      [
+       "6.7",
+       "21 CFR Part 11 / EU GMP Anexo 11 — Registros electrónicos y firmas electrónicas (si aplica)",
+       "VIGENTE"
+      ],
+      [
+       "6.8",
+       "Norma específica del refractómetro — PENDIENTE DEL RESPONSABLE (FEUM vigente)",
+       "PENDIENTE"
+      ]
+     ]
+    },
+    "familia": "refractometro"
+   },
+   {
+    "kind": "div",
+    "clase": "anexos",
+    "bloque": 8,
+    "html": "<p><strong>ANEXOS:</strong></p>\n  <table>\n  <tbody><tr><th>SECCIÓN</th><th>TÍTULO</th></tr>\n<tr><td>8.1</td><td>Anexo A — Registros de temperatura, exactitud, repetibilidad y linealidad</td></tr>\n<tr><td>8.2</td><td>Anexo B — Certificados de termómetro patrón y materiales de referencia de índice de refracción</td></tr>\n<tr><td>8.3</td><td>Anexo C — Registros de limpieza del prisma, alarmas y control de datos</td></tr>\n<tr><td>8.4</td><td>Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión</td></tr>\n  </tbody></table>",
+    "familia": "refractometro"
+   },
+   {
+    "kind": "div",
+    "clase": "portada",
+    "bloque": 1,
+    "html": "<p><strong>PORTADA DEL PROTOCOLO OQ</strong></p>\n  <p><strong>Logo:</strong><br><img class=\"ent-logo\" alt=\"Logo de la entidad\"></p>\n  <p><strong>Calificación de Operación de <span class=\"equipo\">equipo</span>:</strong> <span class=\"ent-descripcion\">______</span></p>\n  <ol>\n    <li><strong>Marca:</strong> <span class=\"ent-marca\">______</span></li>\n    <li><strong>Modelo:</strong> <span class=\"ent-modelo\">______</span></li>\n    <li><strong>Código:</strong> <span class=\"ent-codigo\">______</span></li>\n  </ol>",
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "div",
+    "clase": "firmas",
+    "bloque": 1,
+    "html": "<p><strong>FLUJO DE FIRMAS DEL PROTOCOLO:</strong></p>\n  <p>Este apartado establece que los responsables revisan y aprueban el presente protocolo, declarando que está apto para su ejecución. Cualquier cambio posterior a la firma obliga a reiniciar el flujo de firmas, con el fin de garantizar que todos los departamentos involucrados estén al tanto de los ensayos a ejecutar.</p>\n  <ol>\n    <li><strong>Elaborado Por:</strong> <br> Analista de validaciones — elabora / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Coordinador de validaciones — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Revisado Por:</strong> <br> Gerente de Área — revisa / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n    <li><strong>Aprobado por:</strong> <br> Gerente de gestión de calidad — aprueba / Nombre: ______ Firma: ______ Fecha: ______</li><br>\n  </ol>",
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "div",
+    "clase": "responsabilidades",
+    "bloque": 1,
+    "html": "<p><strong>RESPONSABILIDADES DEL PROTOCOLO:</strong></p>\n  <p><strong>Responsabilidad del Analista de validaciones:</strong></p>\n  <ol><li>Coordinar la ejecución de la Calificación de Operación con las áreas involucradas, asegurando personal, <span class=\"equipo\">equipo</span>, patrones, materiales e instrumentos y documentación.</li><li>Verificar que los instrumentos de medición estén identificados y con calibración vigente.</li><li>Ejecutar y/o supervisar los ensayos del protocolo según los criterios aprobados.</li><li>Registrar los datos de forma completa, legible y trazable (ALCOA+).</li><li>Documentar las desviaciones según los procedimientos internos vigentes.</li><li>Elaborar el informe de calificación con resultados, conclusiones y anexos.</li></ol>\n  <p><strong>Responsabilidad del Coordinador de validaciones:</strong></p>\n  <ol><li>Revisar técnicamente el protocolo antes de su ejecución.</li><li>Asignar al analista responsable y coordinar recursos.</li><li>Revisar las desviaciones, su tratamiento y las CAPA asociadas.</li><li>Revisar el informe final y autorizar la fase siguiente.</li></ol>\n  <p><strong>Responsabilidad del Gerente de Área:</strong></p>\n  <ol><li>Garantizar la disponibilidad del <span class=\"equipo\">equipo</span> y los accesos para la ejecución.</li><li>Facilitar la documentación técnica del fabricante y del proveedor.</li><li>Implementar las acciones operativas derivadas de desviaciones y CAPA.</li></ol>\n  <p><strong>Responsabilidad del Gerente de gestión de calidad:</strong></p>\n  <ol><li>Aprobar el protocolo y sus criterios de aceptación.</li><li>Aprobar las desviaciones y sus evaluaciones de impacto.</li><li>Emitir el dictamen final del estado de calificación.</li></ol>",
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "div",
+    "clase": "alcance",
+    "bloque": 1,
+    "html": "<p><strong>ALCANCE</strong></p>\n  <p>Esta calificación aplica a <span class=\"equipo\">equipo</span>, del probador de fugas, instrumento analítico tipo L, y cubre los 6 ensayos listados en el índice. No incluye PQ: el desempeño se demuestra en este OQ y se mantiene con la verificación periódica definida en el procedimiento de uso. Los límites se toman de la URS aprobada y del manual del fabricante.</p>",
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "div",
+    "clase": "def-usp",
+    "bloque": 1,
+    "html": "<p><strong>DEFINICIÓN USP</strong></p>\n  <p>Calificación de Operación: colección documentada de las actividades necesarias para demostrar que un instrumento se desempeña de manera uniforme de acuerdo con las especificaciones definidas por el usuario y es apropiado para el uso previsto, en el entorno seleccionado (<span class=\"refnorma\"></span>).</p>",
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "div",
+    "clase": "nota-datos",
+    "bloque": 1,
+    "html": "<p><strong>NOTA — DATOS DIGITALES</strong></p>\n  <p>Si el equipo entrega datos digitales, se procesan directamente y se anexan la data cruda y el reporte estadístico como parte de la evidencia. Si el equipo no dispone de impresión, transferencia, gestión de usuarios o respaldo electrónico, los ensayos correspondientes se declaran no aplica con su justificación, sin sustituir la evidencia por una suposición.</p>",
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PF-001",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PF-001 — Encendido, inicialización y autoprueba",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el probador de fugas enciende, inicializa sus sensores y completa la autoprueba."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Encender el instrumento y registrar la versión de software y la configuración del método.<br>\n  2) Esperar el tiempo de estabilización definido por el fabricante.<br>\n  3) Verificar el resultado de la autoprueba y la ausencia de alarmas."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  La autoprueba finaliza sin error.<br>\n  Los sensores y la cámara alcanzan la estabilidad en el tiempo definido por el manual.<br>\n  La configuración del método coincide con la aprobada en la URS."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de encendido, inicialización y autoprueba."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; NOM-059-SSA1-2015; EU GMP Anexo 15."
+     }
+    ],
+    "tabla": null,
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PF-002",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PF-002 — Estanqueidad del circuito de prueba y cámara",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la cámara, las mangueras, las válvulas y las conexiones del probador de fugas no presentan fugas propias que afecten el resultado."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Verificar el estado de la cámara, mangueras, válvulas y conexiones según el manual.<br>\n  2) Cerrar la cámara con el dispositivo de bloqueo o la muestra de referencia y ejecutar la prueba de estanqueidad.<br>\n  3) Registrar la presión o vacío inicial y final, el tiempo y la tasa de fuga calculada.<br>\n  4) Repetir la prueba al menos tres veces y procesar los datos con el módulo de análisis estadístico.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Tasa de fuga del circuito ≤ criterio establecido en la URS aprobada o en el manual del fabricante.<br>\n  Al menos 3 repeticiones con presión o vacío inicial y final registrados.<br>\n  Sin fugas en mangueras, válvulas, sellos ni conexiones.<br>\n  Data cruda y reporte estadístico anexos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de estanqueidad con presión o vacío inicial, final, tiempo y tasa de fuga.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; NOM-059-SSA1-2015, 10.7.3.6; ISO/IEC 17025."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Manómetro patrón calibrado; cronómetro calibrado",
+    "analisis": "si",
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PF-003",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PF-003 — Exactitud de la indicación de presión o vacío",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que la indicación de presión o vacío del probador coincide con el patrón calibrado en el rango de uso."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Conectar el manómetro patrón en el puerto de prueba definido por el fabricante.<br>\n  2) Registrar la indicación del probador y del patrón en al menos tres niveles del rango de uso.<br>\n  3) Calcular la diferencia en cada nivel y procesar los datos con el módulo de análisis estadístico.<br>\n  4) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Diferencia entre indicación y patrón ≤ criterio de la URS aprobada.<br>\n  Al menos 3 niveles del rango de uso verificados.<br>\n  100 % de las lecturas con el patrón conectado.<br>\n  Data cruda y reporte estadístico anexos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro comparativo de presión o vacío por nivel.<br>\n  - Certificado de calibración del manómetro patrón.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; NOM-059-SSA1-2015, 10.7.3.6.1; ISO/IEC 17025."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Manómetro patrón calibrado",
+    "analisis": "si",
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PF-004",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PF-004 — Detección de fuga con patrón o muestra de referencia",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el probador detecta la fuga del patrón o muestra de referencia y la clasifica según el método validado."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Seleccionar el patrón certificado de fuga o la muestra de referencia con defecto validado.<br>\n  2) Ejecutar el método de prueba definido en la URS y registrar la lectura y el veredicto.<br>\n  3) Repetir la prueba al menos tres veces con el mismo patrón.<br>\n  4) Verificar que la muestra de referencia sin fuga se clasifica como conforme y procesar los datos con el módulo de análisis estadístico.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  El patrón o muestra con fuga conocida se detecta en el 100 % de las repeticiones.<br>\n  La muestra de referencia sin fuga se clasifica como conforme en el 100 % de las repeticiones.<br>\n  Al menos 3 repeticiones por condición.<br>\n  Registro con método validado y data cruda."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de detección con patrón o muestra de referencia.<br>\n  - Certificado del patrón de fuga.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; NOM-059-SSA1-2015, 10.7.3.6 y 10.7.3.6.1; método validado; ISO/IEC 17025."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Patrón certificado de fuga o muestra de referencia validada",
+    "analisis": "si",
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PF-005",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PF-005 — Repetibilidad del método validado en muestras de referencia",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el método de prueba de fuga es repetible en muestras de referencia preparadas según el método validado."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Preparar al menos seis muestras de referencia del mismo lote y tipo según el método validado.<br>\n  2) Ejecutar la prueba de fuga en cada muestra con los parámetros del método aprobado.<br>\n  3) Registrar el resultado y el valor de la variable de respuesta definida en el método.<br>\n  4) Calcular la media, desviación estándar, RSD y proporción de coincidencia y procesar los datos con el módulo de análisis estadístico.<br>\n  5) Procesar los datos crudos de este ensayo en el módulo de análisis estadístico y anexar la data cruda y el reporte generado como evidencia."
+     },
+     {
+      "et": "Plan estadístico",
+      "html": "<strong>Plan estadístico:</strong><br>Variable = la magnitud medida en este ensayo según el procedimiento; tipo de dato = continua; n = réplicas y puntos definidos en el procedimiento (mínimo por triplicado); estadísticos = media, desviación estándar y RSD, con intervalo de confianza al 95 % cuando aplique; comparaciones entre lotes, puntos o condiciones con ANOVA cuando aplique; tendencia = regresión de la variable contra tiempo o secuencia, sin pendiente estadísticamente significativa; Regla de decisión = el criterio de aceptación de este ensayo; atípicos = prueba de Grubbs con investigación y justificación documentada, sin exclusión silenciosa."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Repetibilidad dentro del criterio establecido en el método validado y la URS aprobada.<br>\n  Al menos 6 muestras de referencia evaluadas.<br>\n  100 % de coincidencias con el veredicto esperado o justificación documentada.<br>\n  Data cruda y reporte estadístico anexos."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de repetibilidad por muestra de referencia.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente.<br>\n  - Data cruda y reporte estadístico del análisis correspondiente."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>Manual del fabricante; URS aprobada; NOM-059-SSA1-2015, 10.7.3.6; método validado; ISO/IEC 17025."
+     }
+    ],
+    "tabla": null,
+    "instrumentos": "Muestras de referencia validadas; manómetro patrón calibrado",
+    "analisis": "si",
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "ensayo",
+    "id": "EQ-OQ-PF-006",
+    "bloque": 3,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PF-006 — Parámetros del método validado, integridad de la muestra y control de datos",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Verificar que el método validado se ejecuta con sus parámetros aprobados, que la muestra no se contamina y que los registros cumplen ALCOA+."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que la presión o vacío, el tiempo y la temperatura del método coinciden con el método validado y la URS.<br>\n  2) Verificar que la manipulación de la muestra evita contaminación microbiana y humedad residual conforme a NOM-059-SSA1-2015, 10.7.3.6.1.<br>\n  3) Verificar el registro de fecha, hora, usuario y resultado del método y la transferencia o impresión si aplica.<br>\n  4) Verificar que los parámetros se mantienen durante toda la prueba y que el resultado no puede modificarse sin trazabilidad."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  100 % de los parámetros del método coinciden con el método validado.<br>\n  La manipulación de muestras evita contaminación microbiana y humedad residual.<br>\n  Los registros son trazables y no modificables por el usuario operativo (si aplica).<br>\n  Los controles después del llenado garantizan la ausencia de fugas conforme a NOM-059-SSA1-2015, 10.7.3.6."
+     },
+     {
+      "et": "Documentos entregables",
+      "html": "<strong>Documentos entregables:</strong><br>\n  - Registro de parámetros del método y manejo de muestras.<br>\n  - Registro de alarmas y control de datos.<br>\n  - Matriz de trazabilidad requisito-prueba (RTM)."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>NOM-059-SSA1-2015, 10.7.3.6 y 10.7.3.6.1; Manual del fabricante; URS aprobada; 21 CFR 211.160(b); 21 CFR Part 11 / EU GMP Anexo 11 (si aplica)."
+     }
+    ],
+    "tabla": null,
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "resumen",
+    "id": "EQ-OQ-PF-RES",
+    "bloque": 4,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PF-RES — Tabla resumen de los ensayos del OQ",
+    "secciones": [
+     {
+      "et": "Objetivo",
+      "html": "<strong>Objetivo:</strong><br>Consolidar el listado de ensayos del OQ para la tabla resumen del protocolo."
+     },
+     {
+      "et": "Procedimiento",
+      "html": "<strong>Procedimiento:</strong><br>\n  1) Confirmar que los ensayos EQ-OQ-PF-001 a EQ-OQ-PF-006 están incluidos en el índice del protocolo."
+     },
+     {
+      "et": "Criterio de aceptación",
+      "html": "<strong>Criterio de aceptación:</strong><br>\n  Los 6 ensayos aparecen en la tabla resumen con su veredicto."
+     },
+     {
+      "et": "Referencia",
+      "html": "<strong>Referencia:</strong><br>EU GMP Anexo 15."
+     }
+    ],
+    "tabla": null,
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "tabla",
+    "id": "EQ-OQ-PF-REF",
+    "bloque": 6,
+    "cond": "ambas",
+    "titulo": "EQ-OQ-PF-REF — Referencias del OQ de Probador de fugas",
+    "secciones": [],
+    "tabla": {
+     "headers": [
+      "SECCIÓN",
+      "TÍTULO",
+      "ESTADO"
+     ],
+     "rows": [
+      [
+       "6.1",
+       "NOM-059-SSA1-2015 — Buenas prácticas de fabricación de medicamentos, 10.7.3.6 (ausencia de fugas después del llenado) y 10.7.3.6.1 (ensayo de fuga sin contaminación microbiana ni humedad residual)",
+       "VIGENTE"
+      ],
+      [
+       "6.2",
+       "Método de prueba de fuga validado y especificación del envase — PENDIENTE DEL RESPONSABLE (FEUM vigente y límites por confirmar)",
+       "PENDIENTE"
+      ],
+      [
+       "6.3",
+       "Manual del fabricante del equipo — Cámara, sensores, presión o vacío y límites de operación",
+       "VIGENTE"
+      ],
+      [
+       "6.4",
+       "URS aprobada — Rango de presión o vacío, tipo de envase, método y criterios de aceptación",
+       "VIGENTE"
+      ],
+      [
+       "6.5",
+       "USP <1058> — Analytical Instrument Qualification",
+       "VIGENTE"
+      ],
+      [
+       "6.6",
+       "EU GMP Anexo 15 — Calificación y validación; 21 CFR 211.160(b)",
+       "VIGENTE"
+      ],
+      [
+       "6.7",
+       "ISO/IEC 17025 — Competencia de laboratorios y calibración de patrones",
+       "VIGENTE"
+      ],
+      [
+       "6.8",
+       "21 CFR Part 11 / EU GMP Anexo 11 — Registros electrónicos y firmas electrónicas (si aplica)",
+       "VIGENTE"
+      ]
+     ]
+    },
+    "familia": "probador-fugas"
+   },
+   {
+    "kind": "div",
+    "clase": "anexos",
+    "bloque": 8,
+    "html": "<p><strong>ANEXOS:</strong></p>\n  <table>\n  <tbody><tr><th>SECCIÓN</th><th>TÍTULO</th></tr>\n<tr><td>8.1</td><td>Anexo A — Registros de estanqueidad, exactitud, detección, repetibilidad y parámetros del método</td></tr>\n<tr><td>8.2</td><td>Anexo B — Certificados del manómetro patrón, cronómetro y patrón de fuga</td></tr>\n<tr><td>8.3</td><td>Anexo C — Registros de muestras, alarmas y control de datos</td></tr>\n<tr><td>8.4</td><td>Anexo D — Matriz de trazabilidad requisito-prueba (RTM) y evidencia de revisión</td></tr>\n  </tbody></table>",
+    "familia": "probador-fugas"
    }
   ],
   "PQ": [

@@ -60,6 +60,8 @@ Cada ensayo debe incluir, en este orden:
 
 **Banco 2026-11-08:** se agregaron 6 familias M con OQ+PQ (liofilizador, túnel de despirogenización, secador de bandejas, secador de tambor, cabina de flujo laminar y cabina de bioseguridad) y 15 instrumentos L con OQ. Las 12 documentos M llevan bloques 4, 6 y 8, anexos A–D y la fila 6.6 como `PENDIENTE DEL RESPONSABLE`; los 15 bancos L declaran `USP <1058>` y dejan la norma específica del instrumento pendiente. Total: 27 archivos generados por `scripts/generar-bancos-equipos.mjs`.
 
+**Instrumentos L incorporados el 2026-12-30:** polarímetro (`EQ-OQ-PL-001…006`), refractómetro (`EQ-OQ-RT-001…006`) y probador de fugas (`EQ-OQ-PF-001…006`), cada uno con banco OQ de 6 ensayos y sin PQ. El polarímetro cita USP <781> y el refractómetro USP <831>; el probador de fugas se enfoca en NOM-059-SSA1-2015, puntos 10.7.3.6 y 10.7.3.6.1 (ausencia de fugas después del llenado y ensayo de fuga con método validado que evite contaminación microbiana o humedad residual). Los límites numéricos del probador de fugas y el método validado de FEUM quedan como `PENDIENTE DEL RESPONSABLE`.
+
 **Refrigerador y congelador de laboratorio (2026-11-06):** el PQ de ambas familias queda consolidado en **16 ensayos** (`EQ-PQ-RF-001…016` y `EQ-PQ-CG-001…016`), con la repetibilidad del desempeño (`015`) y la revisión de registros y datos (`016`) incorporadas desde la lista fuente de 20 ensayos. Se mantiene un solo protocolo por familia porque los equipos **solo difieren en el rango de temperatura** (2–8 °C frente a −20 °C); setpoints y criterios provienen de la URS de cada equipo.
 
 ### 4.1 Instrumentos analíticos tipo L (excepción declarada)
