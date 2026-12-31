@@ -90,10 +90,10 @@ const Validaciones = (() => {
       { id: 'aire-comprimido', nombre: 'Aire comprimido' },
     ],
     areas: [
-      { id: 'sala-limpia-a', nombre: 'Sala limpia grado A', genero: 'f', sinRango: true },
-      { id: 'sala-limpia-b', nombre: 'Sala limpia grado B', genero: 'f', sinRango: true },
-      { id: 'sala-limpia-c', nombre: 'Sala limpia grado C', genero: 'f', sinRango: true },
-      { id: 'sala-limpia-d', nombre: 'Sala limpia grado D', genero: 'f', sinRango: true },
+      { id: 'sala-limpia-a', nombre: 'Sala limpia grado A (ISO 5)', genero: 'f', sinRango: true },
+      { id: 'sala-limpia-b', nombre: 'Sala limpia grado B (ISO 5)', genero: 'f', sinRango: true },
+      { id: 'sala-limpia-c', nombre: 'Sala limpia grado C (ISO 7)', genero: 'f', sinRango: true },
+      { id: 'sala-limpia-d', nombre: 'Sala limpia grado D (ISO 8)', genero: 'f', sinRango: true },
     ],
     estabilidad: [
       { id: 'cabina-est-acelerada', nombre: 'Cabina estabilidad acelerada (38–42 °C)', tipo: 'Q' },
@@ -372,7 +372,8 @@ const Validaciones = (() => {
     ],
     areas: [
       ..._ident,
-      { k: 'grado', label: 'Grado de la sala', tipo: 'select', req: true, opciones: ['A', 'B', 'C', 'D'] },
+      { k: 'grado', label: 'Grado de la sala', tipo: 'select', req: true, opciones: ['A', 'B', 'C', 'D'],
+        etiquetas: { A: 'A (ISO 5)', B: 'B (ISO 5)', C: 'C (ISO 7)', D: 'D (ISO 8)' } },
       { k: 'clasificacionIso', label: 'Clasificación ISO 14644-1', tipo: 'text', req: true },
       ..._protocolo,
     ],
@@ -423,7 +424,7 @@ const Validaciones = (() => {
     metodoVersion: 'Versión del protocolo de validación del método analítico.',
     usoPrevisto: 'Uso previsto del producto o software; se imprime en la descripción del proceso.',
     area: 'Área o línea que usa el sistema; se imprime en el alcance.',
-    grado: 'Grado GMP de la sala limpia (A, B, C o D); se imprime en portada y alcance.',
+    grado: 'Grado GMP de la sala limpia (A, B, C o D); homólogo ISO 14644-1: A y B → ISO 5, C → ISO 7, D → ISO 8. Se imprime en portada y alcance.',
     clasificacionIso: 'Clase ISO 14644-1 en reposo u operación según la URS; se imprime en portada.',
     proveedor: 'Fabricante o equipo de desarrollo responsable del software.',
     versionSoftware: 'Versión y build que se validan; debe coincidir con la instalación.',
@@ -1038,7 +1039,10 @@ const Validaciones = (() => {
     const lab = '<label class="v7-field"' + grupos + ' data-f="' + f.k + '"><span>' + esc(f.label) + (f.auto === 'login' ? ' (automático)' : '') + ((f.req || f.genReq) ? ' <b>*</b>' : '') + '</span>';
     if (f.tipo === 'select') {
       const opts = ['<option value="">— Seleccione —</option>'].concat(
-        (f.opciones || []).map((o) => '<option value="' + esc(o) + '"' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>')
+        (f.opciones || []).map((o) => {
+          const etq = (f.etiquetas && f.etiquetas[o]) || o;
+          return '<option value="' + esc(o) + '"' + (o === v ? ' selected' : '') + '>' + esc(etq) + '</option>';
+        })
       ).join('');
       return lab + '<select class="v7-ctl" enterkeyhint="next" data-k="' + f.k + '"' + req + auto + desc + '>' + opts + '</select>' + help + '</label>';
     }

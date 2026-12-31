@@ -321,6 +321,9 @@ describe('Validaciones V7', () => {
       for (const k of ['descripcion', 'codigo', 'ubicacion', 'grado', 'clasificacionIso', 'controlCambios', 'versionProtocolo']) expect(ks).toContain(k);
       expect(Validaciones.getSchema('areas').find((f) => f.k === 'grado').opciones).toEqual(['A', 'B', 'C', 'D']);
       const html = Validaciones.viewEntidad('areas');
+      expect(html).toContain('Sala limpia grado A (ISO 5)');
+      expect(html).toContain('>A (ISO 5)</option>');
+      expect(html).toContain('>D (ISO 8)</option>');
       expect(html).toContain('Seleccione el área');
       expect(html).toContain('data-ent="sala-limpia-a"');
       expect(html).toContain('value="DQ"');

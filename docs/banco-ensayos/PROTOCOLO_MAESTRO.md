@@ -160,7 +160,7 @@ Todo ensayo de bloques 2-3 usa las mismas seis secciones, en este orden:
 
 ### 5.7 Áreas — salas limpias (propuesta base)
 
-- Categoría `areas` del generador: entidades **Sala limpia grado A, B, C y D**, fases **DQ/IQ/OQ/PQ**.
+- Categoría `areas` del generador: entidades **Sala limpia grado A (ISO 5), B (ISO 5), C (ISO 7) y D (ISO 8)**, fases **DQ/IQ/OQ/PQ**.
 - Banco fuente en `docs/banco-ensayos/areas/*.html`; el extractor genera `js/core/banco-areas-data.js` (`node scripts/extraer-banco.mjs areas`).
 - Los límites numéricos propuestos (partículas, presión diferencial, T/HR, recuperación, microorganismos) están marcados con `<span class="por-confirmar">` y requieren aprobación del SME contra la URS y la edición normativa adoptada antes de firmar. El generador conserva la marca en rojo y lista los pendientes.
 - Los protocolos usan las plantillas white-label IQ/OQ/PQ/DQ con `adaptarAreas()` para rótulos de área (grado, clasificación ISO, alcance y registros).
