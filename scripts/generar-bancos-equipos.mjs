@@ -22,7 +22,7 @@ const DEST = join(root, 'docs', 'banco-ensayos', 'equipos');
 const HOY = '2026-11-08';
 const VER = 'v1';
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 // Ensayo: t=título, o=objetivo, p=pasos, c=criterios, e=entregables, r=referencia,
 // a=true cuando el ensayo documenta un parámetro (dispara el paso y el entregable
